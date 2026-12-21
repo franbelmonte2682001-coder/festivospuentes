@@ -362,6 +362,7 @@ ${cuerpo}
 <p class="pie-t">Calendario laboral ${YEAR} por comunidad</p>
 <ul class="pie-l">${CCAAS.map(l => `<li><a href="${l.path}">${esc(l.nombre)}</a></li>`).join('')}</ul>
 <p class="pie-n">${MARCA} es una web independiente: no es una página oficial ni depende de ninguna administración. Los festivos salen del Boletín Oficial del Estado y de los boletines autonómicos y municipales. Antes de reservar un viaje o pedir vacaciones, confirma el calendario de tu empresa.</p>
+<p class="pie-n pie-mas">Lo más buscado: <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
@@ -402,6 +403,16 @@ ${busca('mi', 'Escribe tu municipio o tu comunidad')}
 ${planificador(celda)}
 ${leyenda('<li><span class="k fp">1</span> Festivo solo en algunas comunidades</li>')}
 <p class="acciones"><button type="button" class="boton" data-imprimir>Imprimir el calendario</button> <a class="boton boton-2" href="${RUTA_CAL}">Calendario ${YEAR} en PDF</a></p>
+
+<section id="lo-mas"><h2>Lo más consultado</h2>
+<ul class="momentos">${[
+    [`/puentes-${YEAR}/semana-santa/`, `Semana Santa ${YEAR}`, 'Fechas, festivos de cada comunidad y qué días pedir'],
+    [RUTA_CAL, `Calendario ${YEAR} en PDF`, 'Para imprimir, de España y de cada comunidad'],
+    [RUTA_PLAN, 'Planificador de vacaciones', 'Qué días pedir para descansar más'],
+    [`/puentes-${YEAR}/`, `Puentes de ${YEAR}`, 'Reyes, el Pilar, Todos los Santos, diciembre…'],
+    [`/dias-laborables-${YEAR}/`, `Días laborables ${YEAR}`, 'Por comunidad y calculadora entre dos fechas'],
+  ].map(([h, t, d]) => `<li><a href="${h}"><span class="mo-n">${esc(t)}</span><span class="mo-d">${esc(d)}</span></a></li>`).join('')}</ul>
+</section>
 
 <section id="comunes">
 <h2>Los 9 festivos de toda España en ${YEAR}</h2>
