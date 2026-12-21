@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const { YEAR, COMPROBADO, T, ALL, F, ZONAS, FUENTE_BOE } = require('./data/festivos-2027.js');
+const PLAN = require('./static/plan.js'); // el mismo planificador que usa la página del planificador
 // Fiestas locales: un archivo por boletín, data/locales-AAAA-*.txt. Cabecera «# clave: valor» (parent, comprobado, fuente, url);
 // una línea por municipio «Nombre|MM-DD[ letra del día][ nombre de la fiesta]|MM-DD…»; «! Nombre» = municipio que se deja fuera.
 // «> Núcleo|MM-DD|MM-DD» debajo de un municipio = núcleo suyo con otras fiestas locales; se cuenta en la página del municipio.
@@ -278,12 +279,31 @@ function ics(l) {
   return L.join('\r\n') + '\r\n';
 }
 
+// ---------- planes de vacaciones (ejemplos fijos en cada página) ----------
+function planDe(l, n, modo) {
+  const tipo = PLAN.tipos(l.an.days.map(x => ({ w: x.w, f: x.fest ? 1 : null })), false);
+  const es = PLAN.escapadas(tipo, PLAN.planificar(tipo, n, modo || 'escapadas'));
+  return { es, total: es.reduce((t, e) => t + e.len, 0), pedidos: es.reduce((t, e) => t + e.pedir.length, 0) };
+}
+function pedidosTxt(idx) {
+  const g = []; let a = idx[0], b = idx[0];
+  for (let k = 1; k <= idx.length; k++) {
+    if (k < idx.length && idx[k] === b + 1) { b = idx[k]; continue; }
+    g.push(a === b ? 'el ' + largo(a) : rango(a, b));
+    if (k < idx.length) a = b = idx[k];
+  }
+  return lista(g);
+}
+const tramoTxt = e => `${rango(e.a, e.b)} (${plural(e.len, 'día', 'días')}, pidiendo ${pedidosTxt(e.pedir)})`;
+
 // ---------- plantilla ----------
 const CCAAS = LUGARES.filter(l => l.kind === 'ccaa');
-const NAV = [['/', 'Calendario'], [`/puentes-${YEAR}/`, 'Puentes'], [`/dias-laborables-${YEAR}/`, 'Días laborables'], [`/festivos-${YEAR}/`, 'Mes a mes']];
+const RUTA_PLAN = `/planificador-vacaciones-${YEAR}/`;
+const RUTA_DATOS = `/datos/lugares-${YEAR}.json`;
+const NAV = [['/', 'Calendario'], [RUTA_PLAN, 'Planificador'], [`/puentes-${YEAR}/`, 'Puentes'], [`/dias-laborables-${YEAR}/`, 'Días laborables'], [`/festivos-${YEAR}/`, 'Mes a mes']];
 const paginas = [];
 
-function pagina({ ruta, titulo, desc, cuerpo, migas, clase }) {
+function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts }) {
   const canon = url(ruta);
   const ld = migas && migas.length ? `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -329,7 +349,7 @@ ${cuerpo}
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
 </footer>
-<script src="/app.js" defer></script>
+${(scripts || []).map(x => `<script src="${x}" defer></script>`).join('')}<script src="/app.js" defer></script>
 </body>
 </html>
 `;
@@ -337,6 +357,7 @@ ${cuerpo}
 }
 
 const selector = actual => `<form class="elige" action="/" method="get"><label for="ir">Ver el calendario de</label> <select id="ir" data-ir><option value="/"${!actual ? ' selected' : ''}>Toda España</option>${CCAAS.map(l => `<option value="${l.path}"${actual === l ? ' selected' : ''}>${esc(l.nombre)}</option>${l.hijos.filter(h => h.kind === 'zona' || h === actual).map(h => `<option value="${h.path}"${actual === h ? ' selected' : ''}>&nbsp;&nbsp;${esc(h.nombre)}</option>`).join('')}`).join('')}</select></form>`;
+const busca = (id, ph) => `<div class="busca" data-busca><label class="salto-l" for="${id}-q">Municipio, isla o comunidad</label><input id="${id}-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="${id}-lista" aria-autocomplete="list" placeholder="${esc(ph)}"><ul id="${id}-lista" class="busca-l" role="listbox" hidden></ul></div>`;
 const comprobadoTxt = f => { const [a, m, d] = f.split('-'); return `${+d} de ${MESES[+m - 1]} de ${a}`; };
 
 // ---------- portada ----------
@@ -353,6 +374,11 @@ const comprobadoTxt = f => { const [a, m, d] = f.split('-'); return `${+d} de ${
 <p class="entrada">Los festivos de cada comunidad, los puentes y los días laborables de ${YEAR}, sacados del BOE. Elige tu comunidad y verás su calendario completo.</p>
 ${selector(null)}
 <p id="prox" class="prox" hidden></p>
+<div class="mi" data-mi data-src="${RUTA_DATOS}">
+<p class="mi-t">¿Cuándo es tu próximo festivo?</p>
+${busca('mi', 'Escribe tu municipio o tu comunidad')}
+<div class="mi-res" id="mi-res" aria-live="polite"></div>
+</div>
 </div>
 </section>
 <div class="ancho">
@@ -473,6 +499,9 @@ ${islas}
 <h2>Puentes de ${YEAR} ${l.en}</h2>
 <p>Un puente es un día laborable que queda entre un festivo y el fin de semana. Pidiendo ese día encadenas varios de descanso.${l.kind === 'muni' ? '' : ' Las fiestas locales de tu municipio pueden crear alguno más.'}</p>
 ${bloquePuentes(l)}
+${(pl => `<h3>Si tienes 5 días de vacaciones</h3>
+<p>Bien colocados, 5 días de vacaciones ${l.en} dan <strong>${pl.total} días de descanso</strong> en ${plural(pl.es.length, 'escapada', 'escapadas')}: ${lista(pl.es.map(tramoTxt))}.${l.kind === 'muni' ? '' : ' Con las fiestas locales de tu municipio el plan puede cambiar.'}</p>
+<p class="acciones"><a class="boton" href="${RUTA_PLAN}?l=${l.id}">Planifica tus vacaciones ${l.en}</a></p>`)(planDe(l, 5))}
 </section>
 
 <section id="laborables">
@@ -542,17 +571,19 @@ ${[...largosG.values()].sort((x, y) => x.r.a - y.r.a).map(g => `<tr><td>${cap(ra
 })();
 
 // ---------- días laborables ----------
+// Datos de todos los lugares para la calculadora, el planificador y la caja de la portada: /datos/lugares-AÑO.json
+// l: [{ id, n: nombre, c: comunidad (si no es una), p: lugar del que hereda los festivos, f: { 'MM-DD': nombre }, u: ruta }]
+const DATOS_LUGARES = { y: YEAR, l: CCAAS.flatMap(c => [c, ...c.hijos]).map(l => l.kind === 'muni'
+  ? { id: l.id, n: l.nombre, c: l.parent.nombre, p: (l.base || l.parent).id, f: Object.fromEntries(l.propios.map(md => [md, l.fm.get(md).nombre])), u: l.path }
+  : { id: l.id, n: l.nombre, ...(l.kind === 'ccaa' ? {} : { c: l.parent.nombre }), f: Object.fromEntries([...l.fm].map(([md, f]) => [md, f.nombre])), u: l.path }) };
 (function laborables() {
-  const datos = CCAAS.flatMap(c => [c, ...c.hijos]).map(l => l.kind === 'muni'
-    ? { id: l.id, n: `${l.parent.nombre}: ${l.nombre}`, p: (l.base || l.parent).id, f: Object.fromEntries(l.propios.map(md => [md, l.fm.get(md).nombre])) }
-    : { id: l.id, n: l.kind === 'ccaa' ? l.nombre : `${l.parent.nombre}: ${l.nombre}`, f: Object.fromEntries([...l.fm].map(([md, f]) => [md, f.nombre])) });
   const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Días laborables de ${YEAR}</h1>
 <p class="entrada">Cuántos días de trabajo tiene ${YEAR} en cada comunidad y una calculadora para contar los días laborables entre dos fechas.</p>
 </div></section>
 <div class="ancho">
 <section id="calculadora"><h2>Calculadora de días laborables entre dos fechas</h2>
-<form class="calc" data-calc>
+<form class="calc" data-calc data-src="${RUTA_DATOS}">
 <p><label for="c-ter">Comunidad, isla o municipio</label><select id="c-ter">${CCAAS.map(c => { const o = `<option value="${c.id}"${c.id === 'madrid' ? ' selected' : ''}>${esc(c.nombre)}${c.hijos.some(h => h.kind === 'muni') ? ' (sin fiestas locales)' : ''}</option>`; return c.hijos.length ? `<optgroup label="${esc(c.nombre)}">${o}${c.hijos.map(h => `<option value="${h.id}">${esc(h.nombre)}</option>`).join('')}</optgroup>` : o; }).join('')}</select></p>
 <p><label for="c-ini">Desde</label><input type="date" id="c-ini" min="${YEAR}-01-01" max="${YEAR}-12-31" value="${YEAR}-01-01"></p>
 <p><label for="c-fin">Hasta</label><input type="date" id="c-fin" min="${YEAR}-01-01" max="${YEAR}-12-31" value="${YEAR}-01-31"></p>
@@ -570,9 +601,56 @@ ${CCAAS.map(l => `<tr><td><a href="${l.path}">${esc(l.nombre)}</a></td><td>${l.a
 <section><h2>Cómo contamos</h2>
 <p>Día laborable aquí es cualquier día de lunes a viernes que no sea festivo. Es la cuenta que sirve para una jornada de lunes a viernes. Tu convenio puede contar de otra manera, por ejemplo incluyendo los sábados: marca la casilla de la calculadora si es tu caso.</p></section>
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>.</p>
-</div>
-<script type="application/json" id="calc-datos">${JSON.stringify({ y: YEAR, l: datos })}</script>`;
+</div>`;
   pagina({ ruta: `/dias-laborables-${YEAR}/`, titulo: `Días laborables ${YEAR}: calculadora y tabla por comunidad`, desc: `Cuántos días laborables tiene ${YEAR} en cada comunidad autónoma, mes a mes, y calculadora para contar los días laborables entre dos fechas con los festivos del BOE.`, cuerpo, migas: [[`Días laborables ${YEAR}`, `/dias-laborables-${YEAR}/`]] });
+})();
+
+// ---------- planificador de vacaciones ----------
+(function planificadorVacaciones() {
+  const def = LUGARES.find(l => l.id === 'madrid-madrid-capital') || ccaa('MAD');
+  const filas = CCAAS.map(c => ({ c, p5: planDe(c, 5), p10: planDe(c, 10, 'viajes') }));
+  const mejor = pl => pl.es.reduce((m, e) => (!m || e.len > m.len ? e : m), null);
+  const top = [...filas].sort((a, b) => b.p5.total - a.p5.total)[0];
+  const cuerpo = `<section class="portada pl-portada"><div class="ancho">
+<h1>Planificador de vacaciones ${YEAR}</h1>
+<p class="entrada">Dinos dónde trabajas y cuántos días de vacaciones quieres repartir. Te decimos qué días pedir para encadenar el máximo descanso con los festivos de tu calendario, incluidas las 2 fiestas locales de tu municipio.</p>
+</div></section>
+<div class="ancho">
+<section id="planificador" class="pl" data-plan data-src="${RUTA_DATOS}" data-def="${def.id}" data-def-n="${esc(def.nombre)}">
+<form class="pl-form" action="${RUTA_PLAN}" method="get">
+<div class="pl-campo pl-donde"><p class="pl-l">Dónde trabajas</p>${busca('pl', 'Escribe tu municipio o tu comunidad')}<p class="pl-elegido" id="pl-elegido">${esc(def.nombre)}</p></div>
+<div class="pl-campo"><label class="pl-l" for="pl-d">Días de vacaciones para repartir</label><div class="pl-dias"><input type="range" id="pl-d" name="d" min="1" max="30" value="5"><output id="pl-dn" for="pl-d">5</output></div><p class="pl-ayuda">Solo cuentan los días laborables que pides.</p></div>
+<fieldset class="pl-campo pl-modo"><legend class="pl-l">Cómo los quieres</legend>
+<label><input type="radio" name="m" value="escapadas" checked> Muchas escapadas cortas</label>
+<label><input type="radio" name="m" value="viajes"> Pocos viajes largos</label></fieldset>
+<p class="chk pl-campo"><input type="checkbox" id="pl-s" name="s" value="1"><label for="pl-s">En mi trabajo el sábado es laborable</label></p>
+</form>
+<div class="pl-res" id="pl-res" aria-live="polite"><noscript><p>El planificador funciona en tu navegador y necesita JavaScript. Mientras tanto, en la página de tu comunidad están sus puentes de ${YEAR} y un plan con 5 días de vacaciones.</p></noscript></div>
+</section>
+
+<section id="como">
+<h2>Cómo elige los días</h2>
+<p>El planificador mira tu calendario día a día: los fines de semana, los festivos nacionales y autonómicos y, si eliges un municipio, sus 2 fiestas locales. Después prueba todas las formas de usar tus días de vacaciones y se queda, una a una, con las que más descanso añaden por cada día pedido. Un día que une un festivo con el fin de semana vale mucho; uno suelto en mitad de la semana, poco.</p>
+<p>Con <strong>muchas escapadas cortas</strong> busca puentes y fines de semana de 3, 4 o 5 días repartidos por el año. Con <strong>pocos viajes largos</strong> prefiere juntar los días alrededor de los festivos para salir una o dos semanas seguidas.</p>
+<p>Puedes tocar cualquier día laborable del calendario para pedirlo o quitarlo, y el planificador recalcula tus escapadas. Cuando te guste el plan, guárdalo en tu calendario o copia el enlace para enseñárselo a quien viaja contigo.</p>
+</section>
+
+<section id="comunidades">
+<h2>Cuánto descansas con 5 días de vacaciones en cada comunidad</h2>
+<p>Así queda el mejor reparto de 5 días de vacaciones en ${YEAR} con los festivos de cada comunidad, sin contar las fiestas locales. ${esc(top.c.nombre)} es donde más rinden: ${top.p5.total} días de descanso. Con 10 días y pocos viajes largos, la columna de la derecha muestra el viaje más largo que se puede hacer.</p>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Descanso con 5 días</th><th scope="col">Escapadas</th><th scope="col">El viaje más largo con 10 días</th></tr></thead><tbody>
+${filas.map(({ c, p5, p10 }) => { const m = mejor(p10); return `<tr><td><a href="${RUTA_PLAN}?l=${c.id}">${esc(c.nombre)}</a></td><td class="c">${p5.total} días</td><td>${p5.es.length}</td><td>${m ? `${m.len} días, ${rango(m.a, m.b)}` : '—'}</td></tr>`; }).join('\n')}
+</tbody></table></div>
+<p>En Canarias falta sumar la fiesta de cada isla. El calendario de cada comunidad y de cada municipio tiene su propio plan con 5 días: en las páginas de los municipios ya cuenta sus fiestas locales.</p>
+</section>
+
+<section id="antes">
+<h2>Antes de pedir los días</h2>
+<p>Las fechas de vacaciones se acuerdan con la empresa, según el convenio y el calendario laboral de cada centro de trabajo, que puede tener días distintos a los oficiales. Pide con tiempo los días de los puentes más buscados, como Semana Santa o diciembre: suelen ser los primeros en llenarse. Y comprueba siempre el calendario de tu empresa antes de reservar un viaje.</p>
+</section>
+<p class="nota">Festivos: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a> y los boletines de cada comunidad para las fiestas locales (están en <a href="/fuentes/">fuentes y método</a>).</p>
+</div>`;
+  pagina({ ruta: RUTA_PLAN, titulo: `Planificador de vacaciones ${YEAR}: qué días pedir para descansar más`, desc: `Elige tu municipio y cuántos días de vacaciones tienes: te decimos qué días pedir en ${YEAR} para encadenar puentes y festivos y descansar el máximo.`, cuerpo, clase: 'plan', scripts: ['/plan.js'], migas: [[`Planificador de vacaciones ${YEAR}`, RUTA_PLAN]] });
 })();
 
 // ---------- mes a mes ----------
@@ -672,6 +750,7 @@ const escribir = (rel, contenido) => { const f = path.join(OUT, rel); fs.mkdirSy
 for (const p of paginas) escribir(path.join(p.ruta, 'index.html'), p.html);
 for (const f of fs.readdirSync(path.join(__dirname, 'static'))) fs.copyFileSync(path.join(__dirname, 'static', f), (fs.mkdirSync(OUT, { recursive: true }), path.join(OUT, f)));
 for (const l of LUGARES) escribir(`ics/festivos-${YEAR}-${l.id}.ics`, ics(l));
+escribir(RUTA_DATOS.slice(1), JSON.stringify(DATOS_LUGARES));
 escribir(`datos/festivos-${YEAR}.json`, JSON.stringify({
   anio: YEAR, fuente: FUENTE_BOE, comprobado: COMPROBADO,
   lugares: LUGARES.map(l => ({ id: l.id, nombre: l.nombre, tipo: l.kind === 'ccaa' ? 'comunidad' : l.tipo, pertenece_a: l.parent ? l.parent.id : null, url: url(l.path), festivos: l.an.festivos.map(x => ({ fecha: iso(x.i), dia: DIAS[x.w], nombre: x.fest.nombre, ambito: TIPO[x.fest.tipo].toLowerCase() })) })),
@@ -681,7 +760,7 @@ escribir('404.html', paginas.find(p => p.ruta === '/fuentes/').html
   .replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n')
   .replace(/<main id="contenido">[\s\S]*<\/main>/, `<main id="contenido"><section class="portada"><div class="ancho"><h1>Esta página no existe</h1><p class="entrada">Puede que el enlace esté mal escrito. El calendario de cada comunidad está en la <a href="/">portada</a>.</p></div></section></main>`));
 escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(p => `<url><loc>${url(p.ruta)}</loc><lastmod>${HOY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
-escribir('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`);
+escribir('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: ${url('/sitemap.xml')}\n`);
 escribir('ads.txt', `google.com, ${ADSENSE}, DIRECT, f08c47fec0942fa0\n`);
 escribir('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/estilos.css\n  Cache-Control: public, max-age=3600\n/app.js\n  Cache-Control: public, max-age=3600\n/ics/*\n  Content-Type: text/calendar; charset=utf-8\n/src/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-store\n`);
 escribir('_redirects', `${SITE !== NETLIFY_APP ? `${NETLIFY_APP}/* ${SITE}/:splat 301!\n` : ''}${BASE} / 301\n`);

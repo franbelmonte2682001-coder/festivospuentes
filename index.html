@@ -23,7 +23,7 @@
 <header class="cab">
 <div class="ancho cab-in">
 <a class="marca" href="/"><span class="marca-dia" aria-hidden="true">1</span>Días en rojo</a>
-<nav aria-label="Secciones"><ul><li><a href="/" aria-current="page">Calendario</a></li><li><a href="/puentes-2027/">Puentes</a></li><li><a href="/dias-laborables-2027/">Días laborables</a></li><li><a href="/festivos-2027/">Mes a mes</a></li></ul></nav>
+<nav aria-label="Secciones"><ul><li><a href="/" aria-current="page">Calendario</a></li><li><a href="/planificador-vacaciones-2027/">Planificador</a></li><li><a href="/puentes-2027/">Puentes</a></li><li><a href="/dias-laborables-2027/">Días laborables</a></li><li><a href="/festivos-2027/">Mes a mes</a></li></ul></nav>
 </div>
 </header>
 <main id="contenido">
@@ -34,6 +34,11 @@
 <p class="entrada">Los festivos de cada comunidad, los puentes y los días laborables de 2027, sacados del BOE. Elige tu comunidad y verás su calendario completo.</p>
 <form class="elige" action="/" method="get"><label for="ir">Ver el calendario de</label> <select id="ir" data-ir><option value="/" selected>Toda España</option><option value="/calendario-laboral-2027/andalucia/">Andalucía</option><option value="/calendario-laboral-2027/aragon/">Aragón</option><option value="/calendario-laboral-2027/asturias/">Asturias</option><option value="/calendario-laboral-2027/baleares/">Baleares</option><option value="/calendario-laboral-2027/canarias/">Canarias</option><option value="/calendario-laboral-2027/canarias/tenerife/">&nbsp;&nbsp;Tenerife</option><option value="/calendario-laboral-2027/canarias/gran-canaria/">&nbsp;&nbsp;Gran Canaria</option><option value="/calendario-laboral-2027/canarias/la-palma/">&nbsp;&nbsp;La Palma</option><option value="/calendario-laboral-2027/canarias/lanzarote/">&nbsp;&nbsp;Lanzarote y La Graciosa</option><option value="/calendario-laboral-2027/canarias/fuerteventura/">&nbsp;&nbsp;Fuerteventura</option><option value="/calendario-laboral-2027/canarias/el-hierro/">&nbsp;&nbsp;El Hierro</option><option value="/calendario-laboral-2027/canarias/la-gomera/">&nbsp;&nbsp;La Gomera</option><option value="/calendario-laboral-2027/cantabria/">Cantabria</option><option value="/calendario-laboral-2027/castilla-la-mancha/">Castilla-La Mancha</option><option value="/calendario-laboral-2027/castilla-y-leon/">Castilla y León</option><option value="/calendario-laboral-2027/cataluna/">Cataluña</option><option value="/calendario-laboral-2027/cataluna/valle-de-aran/">&nbsp;&nbsp;Valle de Arán</option><option value="/calendario-laboral-2027/extremadura/">Extremadura</option><option value="/calendario-laboral-2027/galicia/">Galicia</option><option value="/calendario-laboral-2027/madrid/">Comunidad de Madrid</option><option value="/calendario-laboral-2027/murcia/">Región de Murcia</option><option value="/calendario-laboral-2027/navarra/">Navarra</option><option value="/calendario-laboral-2027/pais-vasco/">País Vasco</option><option value="/calendario-laboral-2027/la-rioja/">La Rioja</option><option value="/calendario-laboral-2027/comunidad-valenciana/">Comunidad Valenciana</option><option value="/calendario-laboral-2027/ceuta/">Ceuta</option><option value="/calendario-laboral-2027/melilla/">Melilla</option></select></form>
 <p id="prox" class="prox" hidden></p>
+<div class="mi" data-mi data-src="/datos/lugares-2027.json">
+<p class="mi-t">¿Cuándo es tu próximo festivo?</p>
+<div class="busca" data-busca><label class="salto-l" for="mi-q">Municipio, isla o comunidad</label><input id="mi-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="mi-lista" aria-autocomplete="list" placeholder="Escribe tu municipio o tu comunidad"><ul id="mi-lista" class="busca-l" role="listbox" hidden></ul></div>
+<div class="mi-res" id="mi-res" aria-live="polite"></div>
+</div>
 </div>
 </section>
 <div class="ancho">

@@ -41,6 +41,7 @@ section{margin:3.25rem 0}
 .elige label{font-weight:600}
 select,input[type=date]{font:inherit;color:var(--tinta);background:#fff;border:2px solid var(--tinta);border-radius:0;padding:.5rem .6rem;max-width:100%}
 .portada select{border-color:#fff}
+.prox[hidden]{display:none}
 .prox{margin:1.2rem 0 0;display:inline-block;background:var(--rotu);color:var(--tinta);font-weight:600;padding:.35rem .7rem}
 
 /* la hoja del calendario */
@@ -157,3 +158,92 @@ select,input[type=date]{font:inherit;color:var(--tinta);background:#fff;border:2
   .leyenda{font-size:7.5pt;margin-top:5pt}
   @page{margin:11mm}
 }
+
+/* ---------- buscador de municipio ---------- */
+.salto-l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.busca{position:relative;max-width:30rem}
+.busca input{font:inherit;width:100%;color:var(--tinta);background:#fff;border:2px solid var(--tinta);border-radius:0;padding:.6rem .7rem;-webkit-appearance:none;appearance:none}
+.busca input::placeholder{color:#6b778a}
+.busca-l{position:absolute;z-index:6;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;background:#fff;color:var(--tinta);border:2px solid var(--tinta);border-top:0;box-shadow:0 16px 28px -16px rgba(27,42,65,.55);max-height:22rem;overflow-y:auto}
+.busca-l li{padding:.5rem .7rem;cursor:pointer;border-top:1px solid var(--linea)}
+.busca-l li:first-child{border-top:0}
+.busca-l li[aria-selected=true]{background:var(--rotu)}
+.busca-n{display:block;font-weight:700}
+.busca-c{display:block;font-size:.84rem;color:var(--tinta-2)}
+.busca-no{color:var(--tinta-2);cursor:default}
+
+/* ---------- portada: tu próximo festivo ---------- */
+.mi{margin:1.6rem 0 0;max-width:34rem}
+.mi-t{font:700 1.15rem/1.2 var(--num);font-stretch:85%;margin:0 0 .45rem;color:#fff}
+.mi-res:empty{display:none}
+.mi-res{background:#fff;color:var(--tinta);border-left:.55rem solid var(--rotu);padding:.9rem 1.1rem 1rem;margin-top:.6rem}
+.mi-con .busca,.mi-con .mi-t{display:none}
+.mi-con .mi-res{margin-top:0}
+.mi-res a:not(.boton){color:var(--tinta)}
+.mi-donde{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .5rem;margin:0 0 .4rem;font-size:.95rem;color:var(--tinta-2)}
+.mi-donde strong{color:var(--tinta);font-size:1.05rem}
+.mi-cambia{margin-left:auto;font:600 .85rem/1 var(--txt);background:none;border:0;color:var(--tinta);text-decoration:underline;text-decoration-color:var(--rojo);text-underline-offset:3px;cursor:pointer;padding:.2rem 0}
+.mi-cuenta{display:flex;align-items:flex-end;gap:.6rem;margin:0}
+.mi-n{font:700 clamp(3.4rem,12vw,5rem)/.85 var(--num);font-stretch:85%;color:var(--rojo-osc);font-variant-numeric:tabular-nums}
+.mi-u{font-weight:600;color:var(--tinta-2);padding-bottom:.35rem;max-width:9rem;line-height:1.2}
+.mi-cual{margin:.4rem 0 0;font-weight:600}
+.mi-hoy{display:inline-block;background:var(--rojo);color:#fff;font-weight:700;padding:.2rem .55rem;margin:0 0 .5rem}
+.mi-res .acciones{margin-top:.9rem}
+
+/* ---------- planificador de vacaciones ---------- */
+.pl{margin-top:2.5rem}
+.pl-form{display:grid;gap:1.1rem 1.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));background:var(--mesa);border-left:.55rem solid var(--rotu);padding:1.2rem 1.3rem;margin:0 0 1.5rem}
+.pl-form p{margin:0;max-width:none}
+.pl-campo{margin:0;min-width:0}
+.pl-l{display:block;font-weight:700;font-size:.92rem;margin:0 0 .3rem;padding:0}
+.pl-elegido{margin:.4rem 0 0!important;font-size:.9rem;color:var(--tinta-2)}
+.pl-elegido::before{content:"Ahora: ";font-weight:600}
+.pl-dias{display:flex;align-items:center;gap:.9rem}
+.pl-dias input{flex:1;accent-color:var(--rojo);min-width:0;height:2rem}
+.pl-dias output{font:700 2.4rem/1 var(--num);font-stretch:85%;color:var(--rojo-osc);min-width:2.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.pl-ayuda{font-size:.86rem;color:var(--tinta-2);margin:.25rem 0 0}
+.pl-modo{border:0;padding:0}
+.pl-modo label{display:flex;align-items:center;gap:.5rem;margin:.3rem 0;font-size:.97rem;cursor:pointer}
+.pl-modo input,.pl-form .chk input{width:1.15rem;height:1.15rem;accent-color:var(--rojo)}
+.pl-form .chk{display:flex;align-items:center;gap:.5rem;align-self:end}
+.pl-form .chk label{margin:0}
+.pl-res{min-height:12rem}
+.pl-cifra{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.4rem 1.2rem;margin:0 0 1.4rem}
+.pl-n{font:700 clamp(5rem,19vw,9.5rem)/.78 var(--num);font-stretch:80%;color:var(--rojo);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pl-cifra p{margin:0;max-width:30ch;font-size:1.12rem;line-height:1.35;padding-bottom:.4rem}
+.pl-cifra strong{display:block;font:700 1.6rem/1.1 var(--num);font-stretch:85%}
+.pl-aviso{display:block;margin-top:.35rem;font-size:.95rem;background:var(--rosa);color:var(--rojo-osc);padding:.2rem .45rem;font-weight:600}
+
+/* la tira del año: una línea por mes, una raya por día */
+.tira{display:grid;gap:.28rem;margin:0 0 .6rem}
+.tira-m{display:grid;grid-template-columns:2.4rem 1fr;align-items:center}
+.tira-l{font:600 .78rem/1 var(--txt);color:var(--tinta-2);text-transform:capitalize}
+.tira-d{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}
+.tira i,.tira-ley i{display:block;height:1.35rem;background:#e3e8f0}
+.tira .t-w{background:#c3cddb}
+.tira .t-e{background:var(--tinta)}
+.tira .t-f{background:var(--rojo)}
+.tira .t-v{background:var(--rotu);box-shadow:inset 0 -3px 0 var(--tinta)}
+.tira-ley{margin:.4rem 0 1.6rem}
+.tira-ley li{display:flex;align-items:center}
+.tira-ley i{width:.9rem;height:1.1rem;margin-right:.45rem}
+.tira-ley .t-w{background:#c3cddb}.tira-ley .t-e{background:var(--tinta)}.tira-ley .t-f{background:var(--rojo)}.tira-ley .t-v{background:var(--rotu);box-shadow:inset 0 -3px 0 var(--tinta)}
+.tira-anim .t-e,.tira-anim .t-v,.tira-anim .t-f{animation:rayas .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--k) * 3ms)}
+@keyframes rayas{from{transform:scaleY(.15);opacity:.2}to{transform:none;opacity:1}}
+@media(max-width:30rem){.tira i{height:1.05rem}.tira-d{gap:1px}.tira-m{grid-template-columns:2rem 1fr}}
+
+/* calendario del planificador: los días laborables se pueden tocar */
+.pl-hoja{margin-top:1rem}
+.pl-mes td{position:relative}
+.pl-mes td.e{box-shadow:inset 0 -4px 0 var(--tinta)}
+.pl-mes td.f.e{box-shadow:inset 0 0 0 1px #fff,inset 0 -4px 0 var(--tinta)}
+.pl-mes td.p{box-shadow:inset 0 0 0 1px #fff,inset 0 -4px 0 var(--tinta)}
+.pl-mes td button{display:block;width:100%;height:100%;min-height:1.9rem;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;border-radius:0}
+.pl-mes td button:hover{background:var(--rosa)}
+.pl-mes td.p button:hover{background:#ffd61f}
+.pl-hoja + h3{margin-top:2rem}
+@media(prefers-reduced-motion:reduce){.tira-anim .t-e,.tira-anim .t-v,.tira-anim .t-f{animation:none}}
+@media print{.pl-form,.pl-res .acciones,.pl-ayuda,.mi{display:none!important}}
+.mi-res .boton{color:#fff}
+.mi-res .boton-2{color:var(--tinta)}
+.mi-res .boton-2:hover{color:#fff}
