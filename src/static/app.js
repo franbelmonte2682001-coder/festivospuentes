@@ -465,6 +465,97 @@
     inp.addEventListener('input', function () { clearTimeout(t0); t0 = setTimeout(aplica, 120); });
   })();
 
+  // ---------- cuentas atrás: «faltan N días» con la fecha del visitante ----------
+  [].forEach.call(document.querySelectorAll('[data-falta]'), function (n) {
+    var d = Math.round((utcDe(n.getAttribute('data-falta')) - hoyUTC) / 864e5), u = document.querySelector('[data-falta-u="' + n.getAttribute('data-falta') + '"]');
+    var li = n.closest('li');
+    if (d < 0) { if (li) li.hidden = true; return; }
+    if (d === 0) { n.textContent = '¡Hoy!'; n.classList.add('fa-hoy'); if (u) u.textContent = ''; return; }
+    cuentaNum(n, 0, d); if (u) u.textContent = d === 1 ? 'día' : 'días';
+  });
+
+  // ---------- ¿es festivo hoy? ----------
+  var hoyBox = document.querySelector('[data-hoy]');
+  if (hoyBox) cargar(hoyBox.getAttribute('data-src')).then(function (D) {
+    var res = document.getElementById('hoy-res'), tit = document.getElementById('hoy-t'), mio = document.getElementById('hoy-mio');
+    var comunidades = D.l.filter(function (x) { return !x.c; });
+    var fechaTxt = function (t) { var d = new Date(t); return DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] + ' de ' + d.getUTCFullYear(); };
+    var mdDe = function (t) { var d = new Date(t); return pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); };
+    var antesDe = function (t) { for (var k = 0; k < ANTES.length; k++) if (utcDe(ANTES[k][0]) === t) return ANTES[k][1]; return null; };
+    var dia = function (t, etiqueta) {
+      var bloque = el('div', null, 'hoy-dia'), y = new Date(t).getUTCFullYear(), md = mdDe(t);
+      bloque.appendChild(el('h3', cap(etiqueta) + ', ' + fechaTxt(t)));
+      if (y !== D.y) {
+        var a = antesDe(t);
+        bloque.appendChild(el('p', a ? 'Es festivo en toda España: ' + a + '.' : 'No es festivo nacional. Nuestro calendario es de ' + D.y + ': de ' + y + ' solo tenemos las fiestas nacionales que quedan.', a ? 'hoy-si' : 'hoy-no'));
+        return bloque;
+      }
+      var si = [], nombres = {};
+      comunidades.forEach(function (c) { var f = festivosDe(D, c)[md]; if (f) { si.push(c); nombres[f] = (nombres[f] || []).concat(c.n); } });
+      var locales = D.l.filter(function (x) { return x.c && x.p && x.f && x.f[md]; });
+      var zonas = D.l.filter(function (x) { if (!x.c || x.p || !x.f[md]) return false; var cc = comunidades.filter(function (c) { return c.n === x.c; })[0]; return !cc || !cc.f[md]; });
+      if (!si.length && !locales.length && !zonas.length) { bloque.appendChild(el('p', 'No es festivo en ninguna comunidad.', 'hoy-no')); return bloque; }
+      if (si.length === comunidades.length) bloque.appendChild(el('p', 'Es festivo en toda España: ' + Object.keys(nombres)[0] + '.', 'hoy-si'));
+      else if (si.length) Object.keys(nombres).forEach(function (n) { bloque.appendChild(el('p', n + ': festivo en ' + lista(nombres[n]) + '.', 'hoy-si')); });
+      else bloque.appendChild(el('p', 'No es festivo en ninguna comunidad entera.', 'hoy-no'));
+      zonas.forEach(function (z) { var pz = el('p', null, 'hoy-si'); pz.appendChild(document.createTextNode(z.f[md] + ': festivo en ')); var az = el('a', z.n); az.href = z.u; pz.appendChild(az); pz.appendChild(document.createTextNode('.')); bloque.appendChild(pz); });
+      if (locales.length) {
+        var p = el('p', null, 'hoy-loc'); p.appendChild(document.createTextNode('Fiesta local en ' + locales.length + (locales.length === 1 ? ' municipio' : ' municipios') + ': '));
+        locales.slice(0, 40).forEach(function (x, k) { var a = el('a', x.n); a.href = x.u; p.appendChild(a); p.appendChild(document.createTextNode(k < Math.min(40, locales.length) - 1 ? ', ' : (locales.length > 40 ? ' y ' + (locales.length - 40) + ' más.' : '.'))); });
+        bloque.appendChild(p);
+      }
+      return bloque;
+    };
+    res.textContent = ''; tit.textContent = 'Hoy y mañana';
+    res.appendChild(dia(hoyUTC, 'hoy')); res.appendChild(dia(hoyUTC + 864e5, 'mañana'));
+    var pintaMio = function (l) {
+      mio.textContent = ''; guarda('dr-lugar', l.id);
+      var f = festivosDe(D, l), y0 = new Date(hoyUTC).getUTCFullYear();
+      var estado = function (t) { var y = new Date(t).getUTCFullYear(); return y === D.y ? f[mdDe(t)] || null : antesDe(t); };
+      var fuera = new Date(hoyUTC).getUTCFullYear() !== D.y, fuera2 = new Date(hoyUTC + 864e5).getUTCFullYear() !== D.y;
+      var h = estado(hoyUTC), m = estado(hoyUTC + 864e5);
+      var cab = el('p', null, 'mi-donde'); cab.appendChild(el('strong', l.n)); if (l.c) cab.appendChild(document.createTextNode(' · ' + l.c)); mio.appendChild(cab);
+      mio.appendChild(el('p', h ? 'Hoy es festivo: ' + h + '.' : (fuera ? 'Hoy no es festivo nacional (de ' + new Date(hoyUTC).getUTCFullYear() + ' no tenemos sus fiestas locales).' : 'Hoy no es festivo.'), h ? 'hoy-si' : 'hoy-no'));
+      mio.appendChild(el('p', m ? 'Mañana es festivo: ' + m + '.' : (fuera2 ? 'Mañana no es festivo nacional.' : 'Mañana no es festivo.'), m ? 'hoy-si' : 'hoy-no'));
+      var sig = null;
+      for (var k = 0; k < ANTES.length && !sig; k++) { var ta = utcDe(ANTES[k][0]); if (ta > hoyUTC + 864e5) sig = [ta, ANTES[k][1]]; }
+      if (!sig) { var dias = anioDe(D, f); for (var i = 0; i < dias.length; i++) { var t = Date.UTC(D.y, 0, 1 + i); if (dias[i].f && t > hoyUTC + 864e5) { sig = [t, dias[i].f]; break; } } }
+      if (sig) { var n = Math.round((sig[0] - hoyUTC) / 864e5); mio.appendChild(el('p', 'Próximo festivo: ' + fechaTxt(sig[0]).replace(/ de \d{4}$/, '') + ', ' + sig[1] + '. Faltan ' + n + ' días.')); if (taco) taco.ir(sig[0], sig[1]); }
+      var a = el('a', 'Ver su calendario', 'boton'); a.href = l.u; var pa = el('p', null, 'acciones'); pa.appendChild(a); mio.appendChild(pa);
+    };
+    buscador(hoyBox.querySelector('[data-busca]'), D, pintaMio);
+    var g = lee('dr-lugar'); if (g && D.porId[g]) pintaMio(D.porId[g]);
+  }).catch(function () { var o = document.getElementById('hoy-res'); if (o) o.textContent = 'No se han podido cargar los festivos. Recarga la página.'; });
+
+  // ---------- días entre dos fechas ----------
+  var ent = document.querySelector('[data-entre]');
+  if (ent) (function () {
+    var a = document.getElementById('e-ini'), b = document.getElementById('e-fin'), ult = document.getElementById('e-ult'), out = document.getElementById('e-out');
+    var parse = function (v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
+    var prev = 0;
+    var calc = function () {
+      out.textContent = '';
+      var x = parse(a.value), y = parse(b.value);
+      if (isNaN(x) || isNaN(y)) { out.appendChild(el('p', 'Elige las dos fechas.')); return; }
+      if (y < x) { var t = x; x = y; y = t; }
+      var dif = Math.round((y - x) / 864e5), tot = dif + (ult.checked ? 1 : 0), lv = 0, fs = 0;
+      var desde = ult.checked ? x : x + 864e5;
+      for (var d = desde; d <= y; d += 864e5) { var w = new Date(d).getUTCDay(); if (w === 0 || w === 6) fs++; else lv++; }
+      var gr = el('span', String(tot), 'gr'); out.appendChild(gr); cuentaNum(gr, prev, tot); prev = tot;
+      out.appendChild(el('p', (tot === 1 ? 'día' : 'días') + (ult.checked ? ', contando los dos días.' : ' de diferencia.')));
+      var ul = el('ul');
+      ul.appendChild(el('li', Math.floor(tot / 7) + ' semanas' + (tot % 7 ? ' y ' + (tot % 7) + (tot % 7 === 1 ? ' día' : ' días') : '')));
+      ul.appendChild(el('li', lv + ' de lunes a viernes y ' + fs + (fs === 1 ? ' de fin de semana' : ' de fin de semana (sábados y domingos)')));
+      ul.appendChild(el('li', 'Unos ' + (Math.round(tot / 30.44 * 10) / 10).toString().replace('.', ',') + ' meses, ' + (tot * 24).toLocaleString('es-ES') + ' horas'));
+      out.appendChild(ul);
+    };
+    [a, b, ult].forEach(function (z) { z.addEventListener('input', calc); z.addEventListener('change', calc); });
+    ent.addEventListener('submit', function (e) { e.preventDefault(); });
+    if (!a.value || parse(a.value) < Date.UTC(2000, 0, 1)) a.value = new Date(hoyUTC).toISOString().slice(0, 10);
+    a.value = new Date(hoyUTC).toISOString().slice(0, 10);
+    calc();
+  })();
+
   // ---------- calendarios: los festivos se sellan en rojo al llegar a ellos ----------
   if (!quieto && 'IntersectionObserver' in window) {
     var hojasCal = [].slice.call(document.querySelectorAll('.hoja')).filter(function (h) { return !h.closest('[data-plan]'); });

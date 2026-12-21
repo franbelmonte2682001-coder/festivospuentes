@@ -405,7 +405,7 @@ select,input[type=date]{font:inherit;color:var(--tinta);background:#fff;border:2
 /* Semana Santa: fechas y tabla de festivos */
 .fechas-ss{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:3px;grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5rem),1fr))}
 .fechas-ss li{display:grid;grid-template-columns:auto 1fr;column-gap:.7rem;align-items:center;background:var(--mesa);padding:.6rem .8rem}
-.fechas-ss li:nth-child(2),.fechas-ss li:nth-child(3){background:var(--rosa)}
+.fechas-ss li.fs-rojo{background:var(--rosa)}
 .fs-d{grid-row:1/3;font:700 2.4rem/1 var(--num);font-stretch:85%;color:var(--rojo-osc)}
 .fs-m{font-size:.8rem;color:var(--tinta-2);font-weight:600}
 .fs-n{font-weight:700;line-height:1.2}
@@ -424,3 +424,34 @@ select,input[type=date]{font:inherit;color:var(--tinta);background:#fff;border:2
 .pdfs a{display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;background:var(--mesa);text-decoration:none;font-weight:600}
 .pdfs a::before{content:"PDF";font:700 .66rem/1 var(--txt);background:var(--rojo);color:#fff;padding:.28rem .3rem}
 .pdfs a:hover{background:var(--rosa)}
+
+/* ¿es festivo hoy? */
+.hoy-dia{background:var(--mesa);border-left:.55rem solid var(--rotu);padding:.9rem 1.1rem;margin:0 0 .8rem}
+.hoy-dia h3{margin:0 0 .4rem;font-size:1.25rem}
+.hoy-dia p{margin:.25rem 0 0}
+.hoy-si{font-weight:700;color:var(--rojo-osc)}
+.hoy-si::before{content:"";display:inline-block;width:.75rem;height:.75rem;background:var(--rojo);margin-right:.45rem;vertical-align:.02rem}
+.hoy-no{font-weight:600;color:var(--tinta-2)}
+.hoy-loc{font-size:.93rem}
+.hoy-lugar{margin-top:1.6rem;max-width:34rem}
+.hoy-lugar .mi-t{color:var(--tinta)}
+.hoy-lugar .busca input{border:2px solid var(--tinta)}
+#hoy-mio:not(:empty){background:#fff;border:1px solid var(--linea);border-left:.55rem solid var(--rojo);padding:.9rem 1.1rem;margin-top:.7rem}
+#hoy-mio p{margin:.25rem 0 0}
+
+/* carnaval */
+.cuantos{font:600 .85rem/1 var(--txt);color:var(--tinta-2);margin-left:.4rem}
+.carn{list-style:none;padding:0;margin:.6rem 0 1.4rem;columns:15rem auto;column-gap:1.6rem}
+.carn li{break-inside:avoid;padding:.2rem 0;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between;gap:.6rem}
+.carn li span{color:var(--tinta-2);font-size:.88rem;white-space:nowrap}
+
+/* cuánto falta */
+.faltas{list-style:none;padding:0;margin:2.2rem 0 0;display:grid;gap:3px;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr))}
+.faltas li{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:center;background:var(--mesa);padding:.8rem 1rem;border-left:.4rem solid var(--rojo)}
+.faltas li[hidden]{display:none}
+.fa-n{grid-row:1/4;font:700 2.9rem/1 var(--num);font-stretch:85%;color:var(--rojo-osc);font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:right}
+.fa-n.fa-hoy{font-size:1.6rem}
+.fa-u{font-size:.78rem;font-weight:600;color:var(--tinta-2)}
+.fa-t{font:700 1.2rem/1.15 var(--num);font-stretch:85%}
+.fa-t a{text-decoration-thickness:1px}
+.fa-f{font-size:.86rem;color:var(--tinta-2)}
