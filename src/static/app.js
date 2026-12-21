@@ -206,12 +206,13 @@
       m: q.get('m') === 'viajes' ? 'viajes' : 'escapadas',
       s: q.get('s') === '1',
       v: q.get('v') ? q.get('v').split('.').map(function (x) { return parseInt(x, 36); }).filter(function (x) { return x >= 0 && x < 366; }) : null,
+      x: q.get('x') ? q.get('x').split('.').map(function (x) { return parseInt(x, 36); }).filter(function (x) { return x >= 0 && x < 366; }) : [],
       anim: true,
     };
     rng.value = st.d; num.textContent = st.d; sab.checked = st.s;
     form.querySelector('input[value="' + st.m + '"]').checked = true;
     form.addEventListener('submit', function (e) { e.preventDefault(); });
-    buscador(pl.querySelector('[data-busca]'), D, function (l) { st.l = l; st.v = null; st.anim = true; guarda('dr-lugar', l.id); pinta(); });
+    buscador(pl.querySelector('[data-busca]'), D, function (l) { st.l = l; st.v = null; st.x = []; st.anim = true; guarda('dr-lugar', l.id); pinta(); });
     rng.addEventListener('input', function () { st.d = +rng.value; num.textContent = st.d; st.v = null; pinta(); });
     sab.addEventListener('change', function () { st.s = sab.checked; st.v = null; pinta(); });
     [].forEach.call(form.querySelectorAll('input[name=m]'), function (r) { r.addEventListener('change', function () { st.m = r.value; st.v = null; st.anim = true; pinta(); }); });
@@ -221,6 +222,7 @@
       var u = new URLSearchParams();
       u.set('l', st.l.id); u.set('d', st.d); if (st.m !== 'escapadas') u.set('m', st.m); if (st.s) u.set('s', '1');
       if (st.v) u.set('v', st.v.map(function (x) { return x.toString(36); }).join('.'));
+      if (st.x.length) u.set('x', st.x.map(function (x) { return x.toString(36); }).join('.'));
       return location.pathname + '?' + u.toString();
     }
     function ics(dias, es) {
@@ -270,7 +272,7 @@
       var l = st.l; elegido.textContent = nombreDe(l);
       var dias = anioDe(D, festivosDe(D, l)), tipo = P.tipos(dias, st.s), vac;
       if (st.v) { vac = dias.map(function () { return false; }); st.v.forEach(function (i) { if (tipo[i] === 'l') vac[i] = true; }); }
-      else vac = P.planificar(tipo, st.d, st.m);
+      else vac = P.planificar(tipo, st.d, st.m, null, st.x);
       var es = P.escapadas(tipo, vac), total = 0, usados = 0, enEsc = [];
       es.forEach(function (x) { total += x.len; for (var i = x.a; i <= x.b; i++) enEsc[i] = true; });
       vac.forEach(function (v) { if (v) usados++; });
@@ -284,6 +286,7 @@
       txt.appendChild(el('strong', total === 1 ? 'día de descanso' : 'días de descanso'));
       txt.appendChild(document.createTextNode(' en ' + es.length + (es.length === 1 ? ' escapada' : ' escapadas') + ', pidiendo ' + usados + (usados === 1 ? ' día' : ' días') + ' de vacaciones en ' + l.n + '.'));
       if (st.v && usados !== st.d) txt.appendChild(el('span', ' Tenías ' + st.d + ' para repartir: ' + (usados > st.d ? 'te has pasado en ' + (usados - st.d) + '.' : 'te quedan ' + (st.d - usados) + '.'), 'pl-aviso'));
+      if (st.x.length && !st.v) txt.appendChild(el('span', ' Sin las escapadas que has quitado.', 'pl-quitadas'));
       cifra.appendChild(txt); out.appendChild(cifra);
 
       // tu año de un vistazo: una línea por mes, una raya por día
@@ -313,7 +316,22 @@
           var li = el('li'); li.appendChild(el('span', String(x.len), 'n')); li.appendChild(el('span', 'días seguidos', 'u'));
           var p = el('p'); p.appendChild(el('strong', 'Pide ' + (x.pedir.length === 1 ? '' : x.pedir.length + ' días: ') + pedidos(dias, x.pedir) + '.'));
           p.appendChild(document.createTextNode(' Descansas ' + rango(dias, x.a, x.b) + '.'));
-          li.appendChild(p); ol.appendChild(li);
+          li.appendChild(p);
+          var pie = el('p', null, 'pl-pie');
+          var rd = el('span', null, 'rinde'); rd.title = 'Días que pides y días que descansas';
+          rd.appendChild(el('b', String(x.pedir.length))); rd.appendChild(document.createTextNode(x.pedir.length === 1 ? ' pedido ' : ' pedidos '));
+          var fl = el('i', '→'); fl.setAttribute('aria-hidden', 'true'); rd.appendChild(fl);
+          rd.appendChild(document.createTextNode(' ')); rd.appendChild(el('b', String(x.len))); rd.appendChild(document.createTextNode(' libres'));
+          pie.appendChild(rd);
+          var qb = el('button', 'Quitar esta escapada', 'quitar'); qb.type = 'button';
+          qb.setAttribute('aria-label', 'Quitar la escapada ' + rango(dias, x.a, x.b) + ' y repartir esos días en otra parte');
+          qb.addEventListener('click', function () {
+            if (st.v) st.v = st.v.filter(function (i) { return x.pedir.indexOf(i) < 0; });
+            else for (var i = Math.max(0, x.a - 4); i <= Math.min(dias.length - 1, x.b + 4); i++) if (tipo[i] === 'l' && st.x.indexOf(i) < 0) st.x.push(i);
+            st.anim = true; pinta();
+            var h = out.querySelector('h3'); if (h) h.scrollIntoView({ block: 'start' });
+          });
+          pie.appendChild(qb); li.appendChild(pie); ol.appendChild(li);
         });
         out.appendChild(ol);
       }
@@ -333,7 +351,7 @@
       });
       if (es.length) acc.appendChild(bIcs);
       acc.appendChild(bLink);
-      if (st.v) { var bRe = el('button', 'Volver al plan automático', 'boton boton-2'); bRe.type = 'button'; bRe.addEventListener('click', function () { st.v = null; pinta(); }); acc.appendChild(bRe); }
+      if (st.v || st.x.length) { var bRe = el('button', 'Volver al plan automático', 'boton boton-2'); bRe.type = 'button'; bRe.addEventListener('click', function () { st.v = null; st.x = []; st.anim = true; pinta(); }); acc.appendChild(bRe); }
       out.appendChild(acc);
 
       out.appendChild(el('h3', 'Ajusta tu plan a mano'));

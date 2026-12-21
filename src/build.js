@@ -531,6 +531,59 @@ ${fxJson(l)}`;
   });
 }
 
+// ---------- los puentes grandes, uno a uno ----------
+// Para cada fiesta grande: en cada comunidad, el descanso más largo que contiene ese día pidiendo 0, 1, 2… días.
+// Solo se enseña un número de días pedidos si descansas más que con uno menos.
+const MOMENTOS = [
+  { slug: 'puente-de-reyes', core: '01-06', max: 4, corto: 'Reyes', h1: `Puente de Reyes ${YEAR}`, fiesta: 'el Día de Reyes' },
+  { slug: 'semana-santa', core: '03-26', max: 5, corto: 'Semana Santa', h1: `Semana Santa ${YEAR}`, fiesta: 'el Viernes Santo', cae: `En ${YEAR} el Domingo de Resurrección es el 28 de marzo: el Jueves Santo cae el 25 y el Viernes Santo el 26.` },
+  { slug: 'puente-de-agosto', core: '08-15', max: 4, corto: 'Agosto', h1: `Puente de agosto ${YEAR}`, fiesta: 'la Asunción', sinPuente: 'El 15 de agosto cae en domingo y aquí no se pasa al lunes, así que no hay puente.' },
+  { slug: 'puente-del-pilar', core: '10-12', max: 4, corto: 'El Pilar', h1: `Puente del Pilar ${YEAR}`, fiesta: 'la Fiesta Nacional de España (el Pilar)' },
+  { slug: 'puente-de-todos-los-santos', core: '11-01', max: 4, corto: 'Todos los Santos', h1: `Puente de Todos los Santos ${YEAR}`, fiesta: 'Todos los Santos' },
+  { slug: 'puente-de-diciembre', core: '12-08', max: 4, corto: 'Diciembre', h1: `Puente de diciembre ${YEAR}`, fiesta: 'la Inmaculada Concepción' },
+];
+function opcionesMomento(l, c, max) {
+  const d = l.an.days, mejor = [];
+  for (let a = Math.max(0, c - 14); a <= c; a++) for (let b = c; b <= Math.min(N_DIAS - 1, c + 14); b++) {
+    if (!d[a].free || !d[b].free) continue;
+    if ((a > 0 && d[a - 1].free) || (b < N_DIAS - 1 && d[b + 1].free)) continue;
+    const pedir = []; for (let i = a; i <= b; i++) if (!d[i].free) pedir.push(i);
+    const k = pedir.length, len = b - a + 1;
+    if (k <= max && (!mejor[k] || len > mejor[k].len)) mejor[k] = { k, a, b, len, pedir };
+  }
+  const out = []; let antes = 0;
+  for (let k = 0; k <= max; k++) if (mejor[k] && mejor[k].len > antes) { if (k > 0 || mejor[k].len >= 3) out.push(mejor[k]); antes = mejor[k].len; } // sin pedir nada solo cuenta si es un fin de semana largo
+  return out;
+}
+const INI = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+// Tira de días: el descanso más largo, con un día antes y otro después
+function regla(l, o, grande) {
+  const ped = new Set(o.pedir); let h = '';
+  for (let i = Math.max(0, o.a - 1); i <= Math.min(N_DIAS - 1, o.b + 1); i++) {
+    const x = DAYS[i], f = l.fm.get(x.md), fuera = i < o.a || i > o.b;
+    const cls = [f ? 'f' : ped.has(i) ? 'p' : x.w === 0 || x.w === 6 ? 'w' : 'l', fuera ? 'fuera' : '', i === o.a || (i > o.a && DAYS[i].d === 1) ? 'mes-ini' : ''].filter(Boolean).join(' ');
+    h += `<span class="${cls}"${f ? ` title="${esc(f.nombre)}"` : ''}><small>${INI[x.w]}</small>${x.d}${i === o.a || DAYS[i].d === 1 ? `<i>${MESES[x.m].slice(0, 3)}</i>` : ''}</span>`;
+  }
+  const leer = `${cap(rango(o.a, o.b))}: ${o.len} días seguidos${o.k ? `, pidiendo ${pedidosTxt(o.pedir)}` : ' sin pedir nada'}.`;
+  return `<div class="regla${grande ? ' regla-g' : ''}" role="img" aria-label="${esc(leer)}">${h}</div>`;
+}
+const rindeTxt = o => o.k ? `<span class="rinde"><b>${o.k}</b> ${o.k === 1 ? 'pedido' : 'pedidos'} <i aria-hidden="true">→</i> <b>${o.len}</b> libres</span>` : `<span class="rinde"><b>0</b> pedidos <i aria-hidden="true">→</i> <b>${o.len}</b> libres</span>`;
+for (const mo of MOMENTOS) {
+  mo.ruta = `/puentes-${YEAR}/${mo.slug}/`;
+  mo.c = IDX.get(mo.core);
+  const g = new Map();
+  for (const l of CCAAS) {
+    const ops = opcionesMomento(l, mo.c, mo.max);
+    const k = ops.map(o => `${o.k}:${o.a}-${o.b}:${o.pedir.join('.')}`).join('|');
+    if (!g.has(k)) g.set(k, { ops, ls: [] });
+    g.get(k).ls.push(l);
+  }
+  mo.grupos = [...g.values()].sort((x, y) => (y.ops.length ? 1 : 0) - (x.ops.length ? 1 : 0) || y.ls.length - x.ls.length || x.ls[0].nombre.localeCompare(y.ls[0].nombre, 'es'));
+  mo.gE = mo.grupos.find(x => x.ops.some(o => o.k > 0)) || mo.grupos[0]; // el grupo que sale en la entrada: el más grande que tenga algo que pedir
+  mo.tope = mo.gE.ops[mo.gE.ops.length - 1];
+  mo.record = mo.grupos.flatMap(x => x.ops).reduce((m, o) => (o.len > m.len || (o.len === m.len && o.k < m.k) ? o : m));
+}
+
 // ---------- puentes ----------
 (function puentes() {
   const grupos = new Map();
@@ -554,6 +607,9 @@ ${fxJson(l)}`;
 <p class="entrada">Qué día pedir para encadenar descansos en ${YEAR}, comunidad por comunidad. Calculado con los festivos nacionales y autonómicos del BOE, sin las fiestas locales.</p>
 </div></section>
 <div class="ancho">
+<section><h2>Los puentes grandes de ${YEAR}, uno a uno</h2>
+<ul class="momentos">${MOMENTOS.map(mo => `<li><a href="${mo.ruta}"><span class="mo-n">${esc(mo.corto)}</span><span class="mo-d">Hasta <b>${mo.tope.len}</b> días seguidos pidiendo ${plural(mo.tope.k, 'día', 'días')}</span></a></li>`).join('')}</ul>
+<p>Cada página dice qué días pedir en cada comunidad según cuántos días de vacaciones quieras gastar.</p></section>
 <section><h2>Puentes pidiendo un solo día</h2>
 <p>Un día laborable entre un festivo y el fin de semana, o entre dos festivos.</p>
 ${tabla(filas.filter(g => g.p.k === 1))}</section>
@@ -568,6 +624,58 @@ ${[...largosG.values()].sort((x, y) => x.r.a - y.r.a).map(g => `<tr><td>${cap(ra
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>. Los puentes se calculan para una jornada de lunes a viernes.</p>
 </div>`;
   pagina({ ruta: `/puentes-${YEAR}/`, titulo: `Puentes ${YEAR}: qué días pedir en cada comunidad`, desc: `Todos los puentes de ${YEAR} en España y en cada comunidad autónoma: qué día pedir, cuántos días seguidos descansas y dónde. Con los festivos del BOE.`, cuerpo, migas: [[`Puentes ${YEAR}`, `/puentes-${YEAR}/`]] });
+})();
+
+
+// ---------- páginas de cada puente grande ----------
+(function momentos() {
+  for (const mo of MOMENTOS) {
+    const x = DAYS[mo.c], g0 = mo.gE, t = mo.tope;
+    const cae = mo.cae ? mo.cae : x.w === 0 || x.w === 6
+      ? `En ${YEAR} el ${corto(mo.c)} cae en ${DIAS[x.w]}.`
+      : `En ${YEAR} ${mo.fiesta} cae en ${DIAS[x.w]}, ${corto(mo.c)}.`;
+    const traslado = (() => { // festivos que una comunidad pone justo al lado del día central (el lunes siguiente, el jueves anterior…)
+      const m = new Map();
+      for (const l of CCAAS) for (let i = mo.c - 3; i <= mo.c + 3; i++) { if (i === mo.c || i < 0 || i >= N_DIAS) continue; const f = l.fm.get(DAYS[i].md); if (f && DAYS[i].w >= 1 && DAYS[i].w <= 5 && !F.some(z => z[0] === DAYS[i].md && z[3].length === ALL.length)) { const k = i + '|' + f.nombre; if (!m.has(k)) m.set(k, { i, n: f.nombre, cs: [] }); m.get(k).cs.push(l.code); } }
+      return [...m.values()].sort((a, b) => a.i - b.i).map(z => `${cap(largo(z.i))} (${esc(z.n)}) es festivo en ${esc(donde(z.cs).replace(/^Toda/, 'toda'))}.`).join(' ');
+    })();
+    const resumen = g0.ls.length === CCAAS.length ? 'En toda España' : (g0.ls.length >= 13 ? `En ${donde(g0.ls.map(l => l.code)).replace(/^Toda/, 'toda')}` : `En ${lista(g0.ls.map(l => l.nombre))}`);
+    const tarjeta = gr => {
+      const ult = gr.ops[gr.ops.length - 1], l = gr.ls[0];
+      if (!ult) return `<article class="mom-g">
+<h3>${lista(gr.ls.map(z => `<a href="${z.path}">${esc(z.nombre)}</a>`))}</h3>
+<p class="mom-no">${esc(mo.sinPuente || `No hay puente: ni pidiendo ${mo.max} días se alarga el descanso.`)}</p>
+</article>`;
+      const fest = []; for (let i = ult.a; i <= ult.b; i++) { const f = l.fm.get(DAYS[i].md); if (f) fest.push(`${largo(i)} (${esc(f.nombre)})`); }
+      return `<article class="mom-g">
+<h3>${gr.ls.length === CCAAS.length ? 'Toda España' : lista(gr.ls.map(z => `<a href="${z.path}">${esc(z.nombre)}</a>`))}</h3>
+${regla(l, ult)}
+<p class="mom-f">${fest.length ? `${fest.length === 1 ? 'Festivo' : 'Festivos'}: ${lista(fest)}.` : ''}</p>
+<ol class="mom-op">${gr.ops.map(o => `<li>${rindeTxt(o)}<p>${o.k ? `<strong>Pide ${pedidosTxt(o.pedir)}.</strong> ` : '<strong>Sin pedir nada.</strong> '}Descansas ${rango(o.a, o.b)}.</p></li>`).join('')}</ol>
+</article>`;
+    };
+    const otros = MOMENTOS.filter(z => z !== mo);
+    const cuerpo = `<section class="portada portada-mo"><div class="ancho">
+<h1>${esc(mo.h1)}</h1>
+<p class="entrada">${cae} ${resumen}, pidiendo ${plural(t.k, 'día', 'días')} descansas ${plural(t.len, 'día', 'días')} seguidos, ${rango(t.a, t.b)}.</p>
+${regla(g0.ls[0], t, true)}
+<ul class="leyenda leyenda-o"><li><span class="k f">1</span> Festivo</li><li><span class="k p">1</span> Día que pides</li><li><span class="k w">1</span> Sábado y domingo</li></ul>
+</div></section>
+<div class="ancho">
+${traslado ? `<p class="aviso-mo">${traslado}</p>` : ''}
+<section><h2>Qué días pedir en cada comunidad</h2>
+<p>Cada fila suma un día más de vacaciones. Solo aparece cuando ese día de más te da más descanso.</p>
+<div class="mom-gs">${mo.grupos.map(tarjeta).join('\n')}</div>
+</section>
+<section class="mom-tu"><h2>¿Y en tu pueblo?</h2>
+<p>Las fiestas locales cambian las cuentas: si tu municipio tiene fiesta esos días, el puente puede ser más largo. El planificador ya las tiene en cuenta en los municipios comprobados.</p>
+<p class="acciones"><a class="boton" href="${RUTA_PLAN}">Abrir el planificador</a> <a class="boton boton-2" href="/puentes-${YEAR}/">Todos los puentes de ${YEAR}</a></p>
+</section>
+<nav class="mom-otros" aria-label="Otros puentes de ${YEAR}"><h2>Otros puentes de ${YEAR}</h2><ul class="momentos">${otros.map(z => `<li><a href="${z.ruta}"><span class="mo-n">${esc(z.corto)}</span><span class="mo-d">Hasta <b>${z.tope.len}</b> días pidiendo ${plural(z.tope.k, 'día', 'días')}</span></a></li>`).join('')}</ul></nav>
+<p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>. Calculado para una jornada de lunes a viernes, con los festivos nacionales y autonómicos; sin fiestas locales ni insulares.</p>
+</div>`;
+    pagina({ ruta: mo.ruta, titulo: `${mo.h1}: qué días pedir en cada comunidad`, desc: `${cae} Qué días de vacaciones pedir en cada comunidad para alargar ${mo.corto === 'Semana Santa' ? 'la Semana Santa' : 'el puente'}: hasta ${t.len} días seguidos pidiendo ${plural(t.k, 'día', 'días')}.`, cuerpo, clase: 'mom', migas: [[`Puentes ${YEAR}`, `/puentes-${YEAR}/`], [mo.corto, mo.ruta]] });
+  }
 })();
 
 // ---------- días laborables ----------
@@ -642,6 +750,12 @@ ${CCAAS.map(l => `<tr><td><a href="${l.path}">${esc(l.nombre)}</a></td><td>${l.a
 ${filas.map(({ c, p5, p10 }) => { const m = mejor(p10); return `<tr><td><a href="${RUTA_PLAN}?l=${c.id}">${esc(c.nombre)}</a></td><td class="c">${p5.total} días</td><td>${p5.es.length}</td><td>${m ? `${m.len} días, ${rango(m.a, m.b)}` : '—'}</td></tr>`; }).join('\n')}
 </tbody></table></div>
 <p>En Canarias falta sumar la fiesta de cada isla. El calendario de cada comunidad y de cada municipio tiene su propio plan con 5 días: en las páginas de los municipios ya cuenta sus fiestas locales.</p>
+</section>
+
+<section id="puentes-grandes">
+<h2>Los puentes grandes de ${YEAR}, uno a uno</h2>
+<p>Qué días pedir en cada comunidad para alargar cada uno, según cuántos días de vacaciones quieras gastar.</p>
+<ul class="momentos">${MOMENTOS.map(mo => `<li><a href="${mo.ruta}"><span class="mo-n">${esc(mo.corto)}</span><span class="mo-d">Hasta <b>${mo.tope.len}</b> días seguidos pidiendo ${plural(mo.tope.k, 'día', 'días')}</span></a></li>`).join('')}</ul>
 </section>
 
 <section id="antes">
@@ -737,7 +851,7 @@ pagina({
 <h2>Qué es esta web</h2>
 <p>${MARCA} es una web informativa e independiente. No es una página oficial y no tiene relación con el Boletín Oficial del Estado ni con ninguna administración. La información es general: el calendario que vale para tu trabajo es el oficial y el de tu empresa.</p>
 <h2>Datos personales y cookies</h2>
-<p>Esta web no pide datos personales, no tiene formularios de registro y no usa cookies. La calculadora funciona en tu navegador y no envía las fechas a ningún sitio. El alojamiento (Netlify) registra datos técnicos de cada visita, como la dirección IP, para poder servir las páginas.</p>
+<p>Esta web no pide datos personales, no tiene formularios de registro y no usa cookies. La calculadora funciona en tu navegador y no envía las fechas a ningún sitio. El alojamiento (GitHub Pages, de GitHub) registra datos técnicos de cada visita, como la dirección IP, para poder servir las páginas.</p>
 <h2>Publicidad</h2>
 <p>Ahora mismo la web no muestra publicidad. Está en revisión para mostrar anuncios de Google AdSense. Antes de que aparezca el primer anuncio, esta página explicará qué cookies se usan, y la web te preguntará si las aceptas o las rechazas.</p>
 <h2>Contenido</h2>

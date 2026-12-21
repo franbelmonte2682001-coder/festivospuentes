@@ -26,11 +26,13 @@
     return p * Math.min(tramo, TOPE);
   }
 
-  function planificar(tipo, dias, modo, fijos) {
-    var n = tipo.length, vac = new Array(n), r = dias, i;
-    for (i = 0; i < n; i++) vac[i] = false;
-    if (fijos) for (i = 0; i < fijos.length; i++) if (tipo[fijos[i]] === 'l' && !vac[fijos[i]]) { vac[fijos[i]] = true; r--; }
-    var libre = function (k) { return k >= 0 && k < n && (tipo[k] !== 'l' || vac[k]); };
+  // bloqueados: días laborables que no se pueden pedir (escapadas que la persona ha quitado); cortan los tramos
+  function planificar(tipo, dias, modo, fijos, bloqueados) {
+    var n = tipo.length, vac = new Array(n), no = new Array(n), r = dias, i;
+    for (i = 0; i < n; i++) { vac[i] = false; no[i] = false; }
+    if (bloqueados) for (i = 0; i < bloqueados.length; i++) if (tipo[bloqueados[i]] === 'l') no[bloqueados[i]] = true;
+    if (fijos) for (i = 0; i < fijos.length; i++) if (tipo[fijos[i]] === 'l' && !vac[fijos[i]] && !no[fijos[i]]) { vac[fijos[i]] = true; r--; }
+    var libre = function (k) { return k >= 0 && k < n && ((tipo[k] !== 'l') || vac[k]); };
     var lejos = new Array(n);
     while (r > 0) {
       // distancia de cada día al día pedido más cercano: en caso de empate, mejor repartir por el año
@@ -46,10 +48,10 @@
           mejor = { desde: desde, hasta: hasta, tramo: tramo, p: p, d: d };
       };
       for (i = 0; i < n;) {
-        if (libre(i)) { i++; continue; }
+        if (libre(i) || no[i]) { i++; continue; }
         var s = i, e = i;
-        while (e + 1 < n && !libre(e + 1)) e++;
-        var L = 0, R = 0, vL = false, vR = false;
+        while (e + 1 < n && !libre(e + 1) && !no[e + 1]) e++;
+        var L = 0, R = 0, vL = false, vR = false; // un día bloqueado al lado no cuenta como descanso: libre() es falso
         while (libre(s - 1 - L)) { if (vac[s - 1 - L]) vL = true; L++; }
         while (libre(e + 1 + R)) { if (vac[e + 1 + R]) vR = true; R++; }
         var g = e - s + 1, yaL = vL ? L : 0, yaR = vR ? R : 0;
