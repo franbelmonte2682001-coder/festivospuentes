@@ -372,4 +372,37 @@
     }
     pinta();
   }).catch(function () { var o = document.getElementById('pl-res'); if (o) o.textContent = 'No se han podido cargar los festivos. Recarga la página.'; });
+
+  // ---------- filtrar la lista de municipios de una comunidad ----------
+  var fil = document.querySelector('[data-filtra]');
+  if (fil) (function () {
+    var inp = fil.querySelector('input'), cuenta = fil.querySelector('.filtra-n'), sec = fil.parentNode;
+    var filas = [].slice.call(sec.querySelectorAll('table.locales tbody tr')).map(function (tr) { return { tr: tr, t: norm(tr.cells[0].textContent) }; });
+    var tablas = [].slice.call(sec.querySelectorAll('table.locales'));
+    var t0;
+    var aplica = function () {
+      var q = norm(inp.value.trim()), n = 0;
+      filas.forEach(function (f) { var ok = !q || f.t.indexOf(q) >= 0; f.tr.classList.toggle('oculto', !ok); if (ok) n++; });
+      tablas.forEach(function (tb) {
+        var hay = !!tb.querySelector('tbody tr:not(.oculto)'), caja = tb.closest('.scroll'), h3 = caja && caja.previousElementSibling;
+        if (caja) caja.classList.toggle('oculto', !hay);
+        if (h3 && h3.tagName === 'H3') h3.classList.toggle('oculto', !hay);
+      });
+      cuenta.textContent = q ? (n ? (n === 1 ? '1 municipio' : n + ' municipios') : 'Ningún municipio con ese nombre en la lista. Puede que todavía no lo hayamos añadido.') : '';
+    };
+    inp.addEventListener('input', function () { clearTimeout(t0); t0 = setTimeout(aplica, 120); });
+  })();
+
+  // ---------- añadir la web a la pantalla de inicio (solo si el navegador lo ofrece) ----------
+  var aviso = null, cajaInst = document.querySelector('.pie-inst');
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); aviso = e;
+    if (cajaInst) cajaInst.hidden = false;
+  });
+  if (cajaInst) cajaInst.querySelector('button').addEventListener('click', function () {
+    if (!aviso) return;
+    aviso.prompt();
+    aviso.userChoice.then(function () { aviso = null; cajaInst.hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { if (cajaInst) cajaInst.hidden = true; });
 })();

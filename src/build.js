@@ -300,7 +300,18 @@ const tramoTxt = e => `${rango(e.a, e.b)} (${plural(e.len, 'día', 'días')}, pi
 const CCAAS = LUGARES.filter(l => l.kind === 'ccaa');
 const RUTA_PLAN = `/planificador-vacaciones-${YEAR}/`;
 const RUTA_DATOS = `/datos/lugares-${YEAR}.json`;
-const NAV = [['/', 'Calendario'], [RUTA_PLAN, 'Planificador'], [`/puentes-${YEAR}/`, 'Puentes'], [`/dias-laborables-${YEAR}/`, 'Días laborables'], [`/festivos-${YEAR}/`, 'Mes a mes']];
+// [ruta, nombre, nombre corto (barra de abajo en el móvil), icono, prefijos de las páginas que cuentan como esa sección]
+const NAV = [
+  ['/', 'Calendario', 'Calendario', '<rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', [BASE]],
+  [RUTA_PLAN, 'Planificador', 'Planificar', '<rect x="3.5" y="7.5" width="17" height="12.5"/><path d="M9 7.5V4.5h6v3M3.5 12.5h17"/>', []],
+  [`/puentes-${YEAR}/`, 'Puentes', 'Puentes', '<path d="M2 18.5h20M2 12c3.6 0 6-5 10-5s6.4 5 10 5M6 18.5v-7M12 18.5V7M18 18.5v-7"/>', [`/puentes-${YEAR}/`]],
+  [`/dias-laborables-${YEAR}/`, 'Días laborables', 'Laborables', '<rect x="5" y="3.5" width="14" height="17"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/>', []],
+  [`/festivos-${YEAR}/`, 'Mes a mes', 'Meses', '<path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z"/>', [`/festivos-${YEAR}/`]],
+];
+const navItem = ruta => ([p, t, c, ico, pre]) => {
+  const cur = p === ruta ? ' aria-current="page"' : pre.some(x => ruta.startsWith(x)) ? ' aria-current="true"' : '';
+  return `<li><a href="${p}"${cur}><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true">${ico}</svg><span class="nl">${t}</span>${c !== t ? `<span class="nc">${c}</span>` : ''}</a></li>`;
+};
 const paginas = [];
 
 function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts }) {
@@ -313,7 +324,7 @@ function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts }) {
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google-adsense-account" content="ca-${ADSENSE}">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -326,6 +337,9 @@ function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts }) {
 <meta property="og:url" content="${canon}">
 <meta name="theme-color" content="#1b2a41">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icono-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Días en rojo">
 <link rel="stylesheet" href="/estilos.css">
 ${ld}
 </head>
@@ -334,7 +348,7 @@ ${ld}
 <header class="cab">
 <div class="ancho cab-in">
 <a class="marca" href="/"><span class="marca-dia" aria-hidden="true">1</span>${MARCA}</a>
-<nav aria-label="Secciones"><ul>${NAV.map(([p, t]) => `<li><a href="${p}"${p === ruta ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
+<nav class="nav" aria-label="Secciones"><ul>${NAV.map(navItem(ruta)).join('')}</ul></nav>
 </div>
 </header>
 <main id="contenido">
@@ -346,6 +360,7 @@ ${cuerpo}
 <p class="pie-t">Calendario laboral ${YEAR} por comunidad</p>
 <ul class="pie-l">${CCAAS.map(l => `<li><a href="${l.path}">${esc(l.nombre)}</a></li>`).join('')}</ul>
 <p class="pie-n">${MARCA} es una web independiente: no es una página oficial ni depende de ninguna administración. Los festivos salen del Boletín Oficial del Estado y de los boletines autonómicos y municipales. Antes de reservar un viaje o pedir vacaciones, confirma el calendario de tu empresa.</p>
+<p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
 </footer>
@@ -465,12 +480,13 @@ for (const l of LUGARES) {
   else {
     const munis = (l.kind === 'ccaa' ? l.hijos : p.hijos).filter(h => h.kind === 'muni' && (l.kind !== 'zona' || h.base === l));
     const fuera = l.kind === 'ccaa' ? GRUPOS.filter(g => g.parent === l).flatMap(g => g.fuera) : [];
-    const tablaMunis = ms => `<div class="scroll"><table class="datos"><thead><tr><th scope="col">Municipio</th><th scope="col">Primera fiesta local</th><th scope="col">Segunda fiesta local</th></tr></thead><tbody>${ms.map(h => `<tr><td><a href="${h.path}">${esc(h.nombre)}</a>${h.base && l.kind === 'ccaa' ? ` (${esc(h.base.nombre)})` : ''}</td>${h.an.festivos.filter(x => h.propios.includes(x.md)).map(x => `<td>${cap(largo(x.i))}${x.fest.sinNombre ? '' : `, ${esc(x.fest.nombre)}`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const fechaFl = x => `<span class="fl-l">${cap(largo(x.i))}</span><span class="fl-c" aria-hidden="true">${DIAS[DAYS[x.i].w].slice(0, 3)} ${DAYS[x.i].d} ${MESES[DAYS[x.i].m].slice(0, 3)}</span>${x.fest.sinNombre ? '' : `<span class="fl-n">, ${esc(x.fest.nombre)}</span>`}`;
+    const tablaMunis = ms => `<div class="scroll"><table class="datos locales"><thead><tr><th scope="col">Municipio</th><th scope="col">Primera fiesta local</th><th scope="col">Segunda fiesta local</th></tr></thead><tbody>${ms.map(h => `<tr><td><a href="${h.path}">${esc(h.nombre)}</a>${h.base && l.kind === 'ccaa' ? ` (${esc(h.base.nombre)})` : ''}</td>${h.an.festivos.filter(x => h.propios.includes(x.md)).map(x => `<td>${fechaFl(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     const provs = [...new Set(munis.map(h => h.grupo).filter(Boolean))];
     const tablas = provs.length > 1 ? `<p>Por provincia: ${lista(provs.map(g => `<a href="#prov-${slugify(g)}">${esc(g)}</a>`))}.</p>${provs.map(g => `<h3 id="prov-${slugify(g)}">Provincia de ${esc(g)}</h3>${tablaMunis(munis.filter(h => h.grupo === g))}`).join('')}` : tablaMunis(munis);
     locales = `<section id="locales"><h2>Fiestas locales ${l.en}</h2>
 <p>Cada ayuntamiento fija 2 fiestas locales, que se publican en el boletín oficial de la comunidad o de la provincia. ${munis.length ? `De momento tenemos comprobado${munis.length > 1 ? 's' : ''} ${plural(munis.length, 'municipio', 'municipios')} ${l.de}. Pulsa en el tuyo para ver su calendario completo, con sus puentes y sus días laborables.` : 'No están en este calendario hasta que las comprobamos una a una en su boletín.'}</p>
-${munis.length ? `${tablas}<p class="nota">${[...new Map(munis.map(h => [h.fuente.url + h.fuente.texto, h.fuente])).values()].map(f => `Fuente de las fiestas locales: <a href="${f.url}" rel="noopener">${esc(f.texto)}</a>.`).join(' ')}${fuera.length ? ` Todavía no ${fuera.length > 1 ? 'están' : 'está'} ${lista(fuera.map(esc))}: allí las fiestas cambian según la parroquia o la localidad, el ayuntamiento todavía no las ha comunicado o alguna fecha del boletín necesita confirmación.` : ''}</p>` : `<p>Todavía no hemos añadido municipios ${l.de}.</p>`}</section>`;
+${munis.length ? `${munis.length > 12 ? `<div class="filtra" data-filtra><label for="filtra-q">Busca tu municipio en la lista</label><input id="filtra-q" type="search" autocomplete="off" spellcheck="false" placeholder="Escribe el nombre"><p class="filtra-n" aria-live="polite"></p></div>` : ''}${tablas}<p class="nota">${[...new Map(munis.map(h => [h.fuente.url + h.fuente.texto, h.fuente])).values()].map(f => `Fuente de las fiestas locales: <a href="${f.url}" rel="noopener">${esc(f.texto)}</a>.`).join(' ')}${fuera.length ? ` Todavía no ${fuera.length > 1 ? 'están' : 'está'} ${lista(fuera.map(esc))}: allí las fiestas cambian según la parroquia o la localidad, el ayuntamiento todavía no las ha comunicado o alguna fecha del boletín necesita confirmación.` : ''}</p>` : `<p>Todavía no hemos añadido municipios ${l.de}.</p>`}</section>`;
   }
   const islas = l.kind === 'ccaa' && l.hijos.some(h => h.tipo === 'isla')
     ? `<section id="islas"><h2>La fiesta de cada isla</h2><div class="scroll"><table class="datos"><thead><tr><th scope="col">Isla</th><th scope="col">Fecha</th><th scope="col">Fiesta</th></tr></thead><tbody>${l.hijos.filter(h => h.tipo === 'isla').map(h => { const x = h.an.festivos.find(y => h.propios.includes(y.md)); return `<tr><td><a href="${h.path}">${esc(h.nombre)}</a></td><td class="nb">${cap(largo(x.i))}</td><td>${esc(x.fest.nombre)}</td></tr>`; }).join('')}</tbody></table></div></section>` : '';
@@ -747,7 +763,7 @@ ${CCAAS.map(l => `<tr><td><a href="${l.path}">${esc(l.nombre)}</a></td><td>${l.a
 <h2>Cuánto descansas con 5 días de vacaciones en cada comunidad</h2>
 <p>Así queda el mejor reparto de 5 días de vacaciones en ${YEAR} con los festivos de cada comunidad, sin contar las fiestas locales. ${esc(top.c.nombre)} es donde más rinden: ${top.p5.total} días de descanso. Con 10 días y pocos viajes largos, la columna de la derecha muestra el viaje más largo que se puede hacer.</p>
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Descanso con 5 días</th><th scope="col">Escapadas</th><th scope="col">El viaje más largo con 10 días</th></tr></thead><tbody>
-${filas.map(({ c, p5, p10 }) => { const m = mejor(p10); return `<tr><td><a href="${RUTA_PLAN}?l=${c.id}">${esc(c.nombre)}</a></td><td class="c">${p5.total} días</td><td>${p5.es.length}</td><td>${m ? `${m.len} días, ${rango(m.a, m.b)}` : '—'}</td></tr>`; }).join('\n')}
+${filas.map(({ c, p5, p10 }) => { const m = mejor(p10); return `<tr><td><a href="${RUTA_PLAN}?l=${c.id}">${esc(c.nombre)}</a></td><td class="c">${p5.total} días</td><td>${p5.es.length}</td><td>${m ? `<span class="sa">${m.len} días, ${rango(m.a, m.b)}</span><span class="sm">${m.len} días: ${DAYS[m.a].d} ${MESES[DAYS[m.a].m].slice(0, 3)}–${DAYS[m.b].d} ${MESES[DAYS[m.b].m].slice(0, 3)}</span>` : '—'}</td></tr>`; }).join('\n')}
 </tbody></table></div>
 <p>En Canarias falta sumar la fiesta de cada isla. El calendario de cada comunidad y de cada municipio tiene su propio plan con 5 días: en las páginas de los municipios ya cuenta sus fiestas locales.</p>
 </section>
@@ -878,6 +894,8 @@ escribir('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: ${u
 escribir('ads.txt', `google.com, ${ADSENSE}, DIRECT, f08c47fec0942fa0\n`);
 escribir('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/estilos.css\n  Cache-Control: public, max-age=3600\n/app.js\n  Cache-Control: public, max-age=3600\n/ics/*\n  Content-Type: text/calendar; charset=utf-8\n/src/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-store\n`);
 escribir('_redirects', `${SITE !== NETLIFY_APP ? `${NETLIFY_APP}/* ${SITE}/:splat 301!\n` : ''}${BASE} / 301\n`);
+// En GitHub Pages no hay _redirects: la carpeta de los calendarios lleva a la portada.
+if (!paginas.some(x => x.ruta === BASE)) escribir(BASE.slice(1) + 'index.html', `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${url('/')}"><meta http-equiv="refresh" content="0; url=/"><title>${MARCA}</title></head><body><p><a href="/">Ir al calendario laboral ${YEAR}</a></p></body></html>\n`);
 // Copia del código en /src/: la siguiente publicación solo manda los archivos que cambian (herramientas/publicar.js).
 const FUENTES = ['build.js', 'netlify.toml'].concat(...['data', 'static', 'herramientas'].map(d => fs.readdirSync(path.join(__dirname, d)).sort().map(f => `${d}/${f}`)));
 for (const f of FUENTES) { const d = path.join(OUT, 'src', f); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.copyFileSync(path.join(__dirname, f), d); }
