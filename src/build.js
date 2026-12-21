@@ -387,8 +387,8 @@ const comprobadoTxt = f => { const [a, m, d] = f.split('-'); return `${+d} de ${
 <div class="ancho">
 <h1>Calendario laboral ${YEAR}</h1>
 <p class="entrada">Los festivos de cada comunidad, los puentes y los días laborables de ${YEAR}, sacados del BOE. Elige tu comunidad y verás su calendario completo.</p>
+<div class="cuenta"><div class="taco" id="taco" aria-hidden="true" title="Toca para verlo otra vez" hidden></div><p id="prox" class="prox" hidden></p></div>
 ${selector(null)}
-<p id="prox" class="prox" hidden></p>
 <div class="mi" data-mi data-src="${RUTA_DATOS}">
 <p class="mi-t">¿Cuándo es tu próximo festivo?</p>
 ${busca('mi', 'Escribe tu municipio o tu comunidad')}
@@ -496,8 +496,8 @@ ${munis.length ? `${munis.length > 12 ? `<div class="filtra" data-filtra><label 
 <div class="ancho">
 <h1>Calendario laboral ${YEAR} ${l.de}</h1>
 <p class="entrada">${entrada}</p>
+<div class="cuenta"><div class="taco" id="taco" aria-hidden="true" title="Toca para verlo otra vez" hidden></div><p id="prox" class="prox" hidden></p></div>
 ${selector(l)}
-<p id="prox" class="prox" hidden></p>
 </div>
 </section>
 <div class="ancho">

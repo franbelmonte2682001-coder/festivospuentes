@@ -352,3 +352,52 @@ select,input[type=date]{font:inherit;color:var(--tinta);background:#fff;border:2
   .busca-l{max-height:min(50vh,22rem)}
 }
 @media print{.cab .nav,.pie-inst{display:none!important}body{padding-bottom:0}}
+
+/* cuenta atrás: taco de calendario que se arranca hasta el próximo festivo */
+.cuenta{display:flex;align-items:center;gap:1.1rem;margin:1.4rem 0 0}
+.cuenta .prox{margin:0}
+.cuenta:not(:has(.taco:not([hidden]))):not(:has(.prox:not([hidden]))){display:none}
+.taco[hidden]{display:none}
+.taco{flex:0 0 auto;width:6.4rem;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.tc-pila{position:relative;height:7.3rem;margin-top:.5rem;perspective:650px}
+.tc-pila::before,.tc-pila::after{content:"";position:absolute;top:-.5rem;width:.4rem;height:1.05rem;background:#fff;z-index:200;box-shadow:0 0 0 2px var(--tinta)}
+.tc-pila::before{left:26%}.tc-pila::after{right:26%}
+.tc-h{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#fff;color:var(--tinta);transform-origin:50% 0;backface-visibility:hidden;box-shadow:0 2px 0 -1px #dfe4ec,0 4px 0 -2px #c2cad7,0 6px 0 -3px #a9b3c3;transition:transform .6s cubic-bezier(.5,.05,.6,.95),opacity .4s ease .16s}
+.tc-m{align-self:stretch;text-align:center;background:var(--tinta-2);color:#fff;font:600 .7rem/1 var(--txt);padding:.42rem 0 .34rem}
+.tc-d{font:700 3.5rem/1 var(--num);font-stretch:85%;margin-top:.3rem;font-variant-numeric:tabular-nums}
+.tc-s{font:600 .72rem/1.15 var(--txt);color:var(--tinta-2);text-align:center;padding:0 .35rem}
+.tc-r{background:var(--rojo);color:#fff}
+.tc-r .tc-m{background:var(--rojo-osc)}
+.tc-r .tc-s{color:#fff;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tc-fuera{transform:rotateX(-115deg) translateY(-4%);opacity:0;box-shadow:none}
+.tc-llega .tc-r{animation:tc-llega .65s cubic-bezier(.2,1.6,.4,1)}
+@keyframes tc-llega{0%{transform:scale(.9)}50%{transform:scale(1.08) rotate(-2.5deg)}100%{transform:none}}
+@media(min-width:52rem){
+  .portada:has(.cuenta) .ancho{display:grid;grid-template-columns:minmax(0,1fr) 13.5rem;column-gap:4rem;align-items:start}
+  .portada:has(.cuenta) .ancho>*{grid-column:1}
+  .portada:has(.cuenta) .ancho>.cuenta{grid-column:2;grid-row:1/span 9;flex-direction:column;align-items:stretch;gap:1.2rem;margin:.6rem 0 0}
+  .taco{width:100%}
+  .tc-pila{height:13rem;margin-top:.8rem}
+  .tc-pila::before,.tc-pila::after{width:.6rem;height:1.6rem;top:-.8rem}
+  .tc-m{font-size:.95rem;padding:.6rem 0 .5rem}
+  .tc-d{font-size:7rem;margin-top:.45rem}
+  .tc-s{font-size:.95rem;padding:0 .7rem}
+  .cuenta .prox:not([hidden]){display:block}
+}
+
+/* calendarios: festivos que se sellan y días de puente con rotulador */
+@media(prefers-reduced-motion:no-preference){
+  .sellos .mes td.f,.sellos .mes td.fp{animation:sello .5s cubic-bezier(.2,1.5,.45,1) both;animation-play-state:paused}
+  .sellos .mes td.p{animation:rotulador .45s ease-out backwards;animation-play-state:paused}
+  .sellos.ve .mes td{animation-play-state:running}
+}
+@keyframes sello{0%{transform:scale(2.2) rotate(-16deg);opacity:0}55%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes rotulador{from{background-color:transparent;box-shadow:inset 0 0 0 var(--rotu)}to{background-color:transparent;box-shadow:inset 3rem 0 0 var(--rotu)}}
+
+/* tocar un día: bocadillo con el nombre de la fiesta */
+.mes td[title]{cursor:pointer}
+.burbuja{position:absolute;z-index:45;max-width:16rem;background:var(--tinta);color:#fff;font:600 .86rem/1.3 var(--txt);padding:.45rem .65rem;transform:translate(-50%,calc(-100% - .5rem));pointer-events:none;box-shadow:0 10px 22px -12px rgba(0,0,0,.6);animation:burbuja .18s ease-out}
+.burbuja::after{content:"";position:absolute;left:calc(50% + var(--flecha,0px));bottom:-.4rem;margin-left:-.4rem;border:.4rem solid transparent;border-bottom:0;border-top-color:var(--tinta)}
+@keyframes burbuja{from{opacity:0;transform:translate(-50%,calc(-100% - .1rem))}}
+@media(prefers-reduced-motion:reduce){.burbuja{animation:none}}
+@media print{.taco,.burbuja{display:none!important}}

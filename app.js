@@ -8,6 +8,23 @@
   var norm = function (s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); };
   var guarda = function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } };
   var lee = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  var quieto = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  // La web es de 2027, pero hasta fin de año aún queda la Navidad de 2026 (fiesta nacional, viernes 25 de diciembre).
+  var ANTES = [['2026-12-25', 'Natividad del Señor', 'viernes 25 de diciembre']];
+  var utcDe = function (iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); };
+  // cifra que sube (o baja) hasta su valor
+  function cuentaNum(nodo, a, b) {
+    nodo.textContent = String(b);
+    if (quieto || a === b || !window.requestAnimationFrame) return;
+    var t0 = null, ms = Math.min(950, 300 + Math.abs(b - a) * 22);
+    var paso = function (t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+      nodo.textContent = String(Math.round(a + (b - a) * e));
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  }
 
   // ---------- datos de todos los lugares (un solo archivo, se pide una vez) ----------
   var cache = {};
@@ -98,22 +115,62 @@
     inp.addEventListener('blur', function () { setTimeout(cierra, 120); });
   }
 
+  // ---------- taco de calendario: se arrancan las hojas desde hoy hasta el próximo festivo ----------
+  var hoyUTC = (function () { var n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); })();
+  function Taco(box) {
+    var relojes = [], meta = null;
+    var para = function () { relojes.forEach(clearTimeout); relojes = []; };
+    var hojaDe = function (t, roja, nombre) {
+      var d = new Date(t), h = el('div', null, 'tc-h' + (roja ? ' tc-r' : ''));
+      h.appendChild(el('span', MESES[d.getUTCMonth()], 'tc-m'));
+      h.appendChild(el('span', String(d.getUTCDate()), 'tc-d'));
+      h.appendChild(el('span', roja ? nombre : DIAS[d.getUTCDay()], 'tc-s'));
+      return h;
+    };
+    function ir(t, nombre) {
+      para(); meta = [t, nombre]; box.textContent = ''; box.classList.remove('tc-llega');
+      var n = Math.round((t - hoyUTC) / 864e5);
+      if (n < 0) { box.hidden = true; return; }
+      var fechas = [];
+      if (n <= 24) for (var k = 0; k <= n; k++) fechas.push(hoyUTC + k * 864e5);
+      else { for (var j = 0; j < 24; j++) fechas.push(hoyUTC + Math.round(j * n / 24) * 864e5); fechas.push(t); }
+      var pila = el('div', null, 'tc-pila');
+      var hojas = fechas.map(function (f, k) { var h = hojaDe(f, k === fechas.length - 1, nombre); h.style.zIndex = String(fechas.length - k); pila.appendChild(h); return h; });
+      box.appendChild(pila); box.hidden = false;
+      if (quieto || hojas.length === 1) { hojas.slice(0, -1).forEach(function (h) { h.remove(); }); box.classList.add('tc-llega'); return; }
+      var paso = 0, espera = 430;
+      var arranca = function () {
+        var h = hojas[paso]; h.classList.add('tc-fuera');
+        relojes.push(setTimeout(function () { h.remove(); }, 750));
+        paso++;
+        if (paso < hojas.length - 1) { espera = Math.max(75, espera * 0.8); relojes.push(setTimeout(arranca, espera)); }
+        else relojes.push(setTimeout(function () { box.classList.add('tc-llega'); }, 280));
+      };
+      relojes.push(setTimeout(arranca, 900));
+    }
+    box.addEventListener('click', function () { if (meta) ir(meta[0], meta[1]); });
+    return { ir: ir };
+  }
+  var tacoBox = document.getElementById('taco'), taco = tacoBox ? Taco(tacoBox) : null, tacoNac = null;
+
   // ---------- próximo festivo (portada y páginas de cada lugar) ----------
   var fx = document.getElementById('fx'), prox = document.getElementById('prox');
-  var hoyUTC = (function () { var n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()); })();
   if (fx && prox) {
     try {
-      var L = JSON.parse(fx.textContent);
+      var L = ANTES.concat(JSON.parse(fx.textContent));
       for (var i = 0; i < L.length; i++) {
-        var p = L[i][0].split('-'), f = Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - hoyUTC) / 864e5);
+        var tF = utcDe(L[i][0]), f = Math.round((tF - hoyUTC) / 864e5);
         if (f < 0) continue;
         prox.textContent = f === 0 ? 'Hoy es festivo: ' + L[i][1] + '.'
           : 'Próximo festivo: ' + L[i][2] + ', ' + L[i][1] + '. ' + (f === 1 ? 'Falta 1 día.' : 'Faltan ' + f + ' días.');
         prox.hidden = false;
+        tacoNac = [tF, L[i][1]];
         break;
       }
     } catch (e) { /* sin aviso */ }
   }
+  var tacoGuardado = !!(document.querySelector('[data-mi]') && lee('dr-lugar')); // en la portada, si hay un lugar guardado, el taco espera a sus festivos
+  if (taco && tacoNac && !tacoGuardado) taco.ir(tacoNac[0], tacoNac[1]);
 
   // ---------- portada: «¿Cuándo es tu próximo festivo?» ----------
   var mi = document.querySelector('[data-mi]');
@@ -122,20 +179,26 @@
     var pinta = function (D, l) {
       miRes.textContent = '';
       var f = festivosDe(D, l), dias = anioDe(D, f), hoy = null, sig = null;
-      for (var i = 0; i < dias.length; i++) {
+      for (var a0 = 0; a0 < ANTES.length && !sig; a0++) {
+        var t0 = utcDe(ANTES[a0][0]), d0 = Math.round((t0 - hoyUTC) / 864e5), x0 = new Date(t0);
+        var px = { w: x0.getUTCDay(), d: x0.getUTCDate(), m: x0.getUTCMonth(), f: ANTES[a0][1] };
+        if (d0 === 0) hoy = px;
+        if (d0 > 0) sig = { x: px, dt: d0, t: t0 };
+      }
+      for (var i = 0; i < dias.length && !sig; i++) {
         if (!dias[i].f) continue;
         var dt = Math.round((Date.UTC(D.y, 0, 1 + i) - hoyUTC) / 864e5);
         if (dt === 0) hoy = dias[i];
-        if (dt > 0) { sig = { x: dias[i], dt: dt }; break; }
+        if (dt > 0) { sig = { x: dias[i], dt: dt, t: Date.UTC(D.y, 0, 1 + i) }; break; }
       }
       var cab = el('p', null, 'mi-donde'); cab.appendChild(el('strong', l.n)); if (l.c) cab.appendChild(document.createTextNode(' · ' + l.c));
       var otro = el('button', 'Cambiar', 'mi-cambia'); otro.type = 'button';
-      otro.addEventListener('click', function () { guarda('dr-lugar', null); miRes.textContent = ''; mi.classList.remove('mi-con'); if (prox) prox.hidden = false; mi.querySelector('input').focus(); });
+      otro.addEventListener('click', function () { guarda('dr-lugar', null); miRes.textContent = ''; mi.classList.remove('mi-con'); if (prox) prox.hidden = false; if (taco && tacoNac) taco.ir(tacoNac[0], tacoNac[1]); mi.querySelector('input').focus(); });
       cab.appendChild(otro); miRes.appendChild(cab);
       if (hoy) miRes.appendChild(el('p', 'Hoy es festivo: ' + hoy.f + '.', 'mi-hoy'));
       if (sig) {
         var c = el('p', null, 'mi-cuenta');
-        c.appendChild(el('span', String(sig.dt), 'mi-n'));
+        var miN = el('span', String(sig.dt), 'mi-n'); c.appendChild(miN); cuentaNum(miN, 0, sig.dt);
         c.appendChild(el('span', sig.dt === 1 ? 'día para tu próximo festivo' : 'días para tu próximo festivo', 'mi-u'));
         miRes.appendChild(c);
         miRes.appendChild(el('p', cap(largo(sig.x)) + ': ' + sig.x.f + '.', 'mi-cual'));
@@ -145,6 +208,7 @@
       var a2 = el('a', 'Planificar mis vacaciones', 'boton boton-2'); a2.href = '/planificador-vacaciones-' + D.y + '/?l=' + encodeURIComponent(l.id);
       acc.appendChild(a1); acc.appendChild(a2); miRes.appendChild(acc);
       mi.classList.add('mi-con'); if (prox) prox.hidden = true;
+      if (taco) { if (sig) taco.ir(sig.t, sig.x.f); else if (hoy) taco.ir(hoyUTC, hoy.f); }
     };
     var listo = null;
     var prepara = function () {
@@ -153,7 +217,7 @@
     };
     mi.querySelector('input').addEventListener('focus', prepara, { once: true });
     var guardado = lee('dr-lugar');
-    if (guardado) prepara().then(function (D) { if (D.porId[guardado]) pinta(D, D.porId[guardado]); }).catch(function () {});
+    if (guardado) prepara().then(function (D) { if (D.porId[guardado]) pinta(D, D.porId[guardado]); else if (taco && tacoNac) taco.ir(tacoNac[0], tacoNac[1]); }).catch(function () { if (taco && tacoNac) taco.ir(tacoNac[0], tacoNac[1]); });
   }
 
   // ---------- selector de comunidad ----------
@@ -185,7 +249,7 @@
         if (descanso) finde++;
         if (!f && !descanso) lab++;
       }
-      out.appendChild(el('span', String(lab), 'gr'));
+      var gr = el('span', String(lab), 'gr'); out.appendChild(gr); cuentaNum(gr, calc.prev || 0, lab); calc.prev = lab;
       out.appendChild(el('p', (lab === 1 ? 'día laborable' : 'días laborables') + ' en ' + nat + (nat === 1 ? ' día natural' : ' días naturales') + ', contando ' + finde + (sab.checked ? ' domingos' : ' sábados y domingos') + ' y ' + fest.length + (fest.length === 1 ? ' festivo.' : ' festivos.')));
       if (fest.length) { var ul = el('ul'); for (var k = 0; k < fest.length; k++) ul.appendChild(el('li', cap(fest[k]))); out.appendChild(ul); }
     };
@@ -217,7 +281,7 @@
     sab.addEventListener('change', function () { st.s = sab.checked; st.v = null; pinta(); });
     [].forEach.call(form.querySelectorAll('input[name=m]'), function (r) { r.addEventListener('change', function () { st.m = r.value; st.v = null; st.anim = true; pinta(); }); });
 
-    var ultimo = null;
+    var ultimo = null, prevTotal = 0;
     function enlace() {
       var u = new URLSearchParams();
       u.set('l', st.l.id); u.set('d', st.d); if (st.m !== 'escapadas') u.set('m', st.m); if (st.s) u.set('s', '1');
@@ -281,7 +345,8 @@
       out.textContent = '';
 
       var cifra = el('div', null, 'pl-cifra');
-      cifra.appendChild(el('span', String(total), 'pl-n'));
+      var plN = el('span', String(total), 'pl-n'); plN.setAttribute('aria-hidden', 'true'); cifra.appendChild(plN);
+      cifra.appendChild(el('span', String(total) + ' ', 'salto-l')); cuentaNum(plN, prevTotal, total); prevTotal = total;
       var txt = el('p');
       txt.appendChild(el('strong', total === 1 ? 'día de descanso' : 'días de descanso'));
       txt.appendChild(document.createTextNode(' en ' + es.length + (es.length === 1 ? ' escapada' : ' escapadas') + ', pidiendo ' + usados + (usados === 1 ? ' día' : ' días') + ' de vacaciones en ' + l.n + '.'));
@@ -350,6 +415,13 @@
         else prompt('Copia este enlace:', u);
       });
       if (es.length) acc.appendChild(bIcs);
+      if (navigator.share) {
+        var bSh = el('button', 'Compartir el plan', 'boton boton-2'); bSh.type = 'button';
+        bSh.addEventListener('click', function () {
+          navigator.share({ title: document.title, text: total + ' días de descanso pidiendo ' + usados + ' días de vacaciones en ' + l.n + ' (' + D.y + ')', url: location.origin + enlace() }).catch(function () {});
+        });
+        acc.appendChild(bSh);
+      }
       acc.appendChild(bLink);
       if (st.v || st.x.length) { var bRe = el('button', 'Volver al plan automático', 'boton boton-2'); bRe.type = 'button'; bRe.addEventListener('click', function () { st.v = null; st.x = []; st.anim = true; pinta(); }); acc.appendChild(bRe); }
       out.appendChild(acc);
@@ -392,6 +464,39 @@
     };
     inp.addEventListener('input', function () { clearTimeout(t0); t0 = setTimeout(aplica, 120); });
   })();
+
+  // ---------- calendarios: los festivos se sellan en rojo al llegar a ellos ----------
+  if (!quieto && 'IntersectionObserver' in window) {
+    var hojasCal = [].slice.call(document.querySelectorAll('.hoja')).filter(function (h) { return !h.closest('[data-plan]'); });
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ve'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    hojasCal.forEach(function (h) {
+      var cs = h.querySelectorAll('.mes td.f, .mes td.fp, .mes td.p');
+      if (!cs.length) return;
+      var hueco = Math.min(70, 2200 / cs.length);
+      for (var k = 0; k < cs.length; k++) cs[k].style.animationDelay = Math.round(150 + k * hueco) + 'ms';
+      h.classList.add('sellos'); obs.observe(h);
+    });
+  }
+
+  // ---------- tocar un día del calendario enseña qué fiesta es ----------
+  var burbuja = null, burbujaT = null;
+  var quitaBurbuja = function () { if (burbuja) { burbuja.remove(); burbuja = null; } clearTimeout(burbujaT); };
+  document.addEventListener('click', function (e) {
+    var td = e.target.closest && e.target.closest('.mes td[title]');
+    quitaBurbuja();
+    if (!td) return;
+    var r = td.getBoundingClientRect();
+    burbuja = el('div', td.getAttribute('title'), 'burbuja'); burbuja.setAttribute('role', 'status');
+    document.body.appendChild(burbuja);
+    var w = burbuja.offsetWidth, x = r.left + r.width / 2 + window.scrollX, min = window.scrollX + 8 + w / 2, max = window.scrollX + document.documentElement.clientWidth - 8 - w / 2;
+    var xc = Math.max(min, Math.min(max, x));
+    burbuja.style.left = xc + 'px'; burbuja.style.top = (r.top + window.scrollY) + 'px';
+    burbuja.style.setProperty('--flecha', (x - xc) + 'px');
+    burbujaT = setTimeout(quitaBurbuja, 4000);
+  });
+  window.addEventListener('resize', quitaBurbuja);
 
   // ---------- añadir la web a la pantalla de inicio (solo si el navegador lo ofrece) ----------
   var aviso = null, cajaInst = document.querySelector('.pie-inst');
