@@ -1,0 +1,186 @@
+# parent: MAD
+# comprobado: 2026-12-21
+# fuente: Resolución de 2 de diciembre de 2026, de la Dirección General de Trabajo (BOCM núm. 299, de 14 de diciembre de 2026, páginas 105 a 108)
+# url: https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF
+Ajalvir|02-03|05-17
+Alameda del Valle|07-26|09-10
+Alcalá de Henares|08-06|10-09
+Alcobendas|01-25|05-15
+Alcorcón|03-29|09-08
+Aldea del Fresno|01-18|06-29
+Algete|09-10|09-13
+Alpedrete|05-21|05-24
+Ambite|05-03|09-13
+Anchuelo|04-29|04-30
+Aranjuez|05-28|09-06
+Arganda del Rey|09-10|09-13
+Arroyomolinos|05-27|05-28
+Batres|02-15|08-30
+Becerril de la Sierra|08-17|09-14
+Belmonte de Tajo|05-14|09-08
+Berzosa de Lozoya|08-17|10-11
+Boadilla del Monte|05-17|10-04
+Braojos de la Sierra|01-22|09-08
+Brea de Tajo|10-04|10-05
+Brunete|09-13|09-14
+Buitrago de Lozoya|08-13|09-14
+Bustarviejo|05-14|09-14
+Cabanillas de la Sierra|05-28|12-07
+Cadalso de los Vidrios|03-29|09-14
+Camarma de Esteruelas|09-02|09-03
+Campo Real|05-14|09-14
+Canencia|03-29|10-11
+Casarrubuelos|05-10|07-23
+Cenicientos|08-17|12-27
+Cervera de Buitrago|08-02|12-20
+Chinchón|08-13|08-17
+Ciempozuelos|09-13|09-14
+Cobeña|05-07|10-01
+Collado Mediano|01-22|01-25
+Collado Villalba|06-11|07-23
+Colmenar Viejo|08-30|08-31
+Colmenar de Oreja|05-07|09-10
+Colmenar del Arroyo|01-22|09-10
+Colmenarejo|04-30|07-26
+Corpa|05-14|09-14
+Coslada|05-15|06-14
+Cubas de la Sagra|02-03|09-13
+Daganzo de Arriba|06-11|09-06
+El Atazar|05-03|11-26
+El Berrueco|05-10|05-11
+El Boalo|01-20|05-15
+> Cerceda|05-03|09-14
+> Mataelpino|02-05|08-24
+El Escorial|06-11|09-06
+El Molar|05-06|05-07
+El Vellón|10-08|10-11
+> El Espartal|03-18|10-15
+Estremera|10-11|10-15
+Fresnedillas de la Oliva|01-20|08-24
+Fresno de Torote|08-12|08-13
+Fuenlabrada|03-09|09-14
+Fuente el Saz de Jarama|09-07|09-08
+Fuentidueña de Tajo|09-13|09-14
+Galapagar|09-13|09-14
+Garganta de los Montes|05-17|10-04
+Gascones|08-02|10-04
+Getafe|05-06|05-17
+Griñón|06-17|08-13
+Guadalix de la Sierra|09-08|09-09
+Guadarrama|09-29|10-04
+Horcajo de la Sierra-Aoslos|05-17|08-13
+Horcajuelo de la Sierra|06-14|12-07
+Hoyo de Manzanares|09-08|09-09
+Humanes de Madrid|08-09|09-20
+La Acebeda|01-20|09-29
+La Cabrera|06-14|10-18
+La Hiruela|05-03|09-27
+La Serna del Monte|08-27|08-30
+Las Rozas de Madrid|05-03|09-29
+Leganés|08-14|10-11
+Loeches|09-09|09-10
+Los Molinos|01-20|09-14
+Los Santos de la Humosa|05-14|09-08
+Lozoya|08-06|10-05
+Lozoyuela-Navas-Sieteiglesias|09-20|12-07
+Madarcos|03-01|07-26
+Madrid capital|05-15 S San Isidro Labrador|11-09 M Nuestra Señora de la Almudena
+Majadahonda|09-14|11-25
+Manzanares el Real|05-17|09-14
+Meco|09-09|09-10
+Mejorada del Campo|09-20|09-21
+Miraflores de la Sierra|02-03|05-15
+Montejo de la Sierra|09-03|09-06
+Moraleja de Enmedio|09-06|09-07
+Moralzarzal|05-03|09-23
+Morata de Tajuña|05-15|09-08
+Móstoles|05-15|09-13
+Navacerrada|06-14|09-08
+Navalafuente|02-03|08-24
+Navalagamella|05-10|09-14
+Navalcarnero|05-15|09-08
+Navarredonda y San Mamés|08-17|09-29
+Navas del Rey|09-06|09-07
+Nuevo Baztán|05-10|12-03
+Olmeda de las Fuentes|03-29|08-23
+Orusco de Tajuña|09-13|12-27
+Paracuellos de Jarama|05-17|05-18
+Parla|06-14|09-13
+Patones|02-02|06-24
+Pedrezuela|09-29|09-30
+Pelayos de la Presa|02-03|08-17
+Perales de Tajuña|02-03|05-15
+Pinilla del Valle|09-29|09-30
+Pinto|05-15|12-20
+Piñuécar-Gandullas|01-25|10-07
+Pozuelo de Alarcón|07-16|09-06
+Pozuelo del Rey|05-14|09-27
+Prádena del Rincón|07-16|10-08
+Puebla de la Sierra|04-26|05-17
+Puentes Viejas|07-12|08-17
+Quijorna|05-17|12-27
+Rascafría|08-17|11-30
+Redueña|09-14|12-13
+Ribatejada|05-28|08-27
+Rivas-Vaciamadrid|05-13|05-14
+Robledillo de la Jara|08-09|10-04
+Robledo de Chavela|08-26|08-30
+Robregordo|08-17|10-11
+Rozas de Puerto Real|02-05|06-24
+San Agustín del Guadalix|09-17|09-20
+San Fernando de Henares|05-28|05-31
+San Lorenzo de El Escorial|08-10|09-13
+San Martín de Valdeiglesias|09-08|11-11
+San Martín de la Vega|04-26|04-27
+San Sebastián de los Reyes|01-20|08-28
+Santa María de la Alameda|08-31|09-08
+Santorcaz|05-14|09-14
+Serranillos del Valle|08-17|09-03
+Sevilla la Nueva|05-15|09-14
+Somosierra|07-30|08-02
+Soto del Real|08-02|10-07
+Talamanca de Jarama|02-03|04-05
+Tielmes|05-15|08-06
+Titulcia|08-30|08-31
+Torrejón de Ardoz|06-21|06-22
+Torrejón de Velasco|05-14|10-11
+Torrejón de la Calzada|01-20|09-08
+Torrelodones|07-16|08-13
+Torremocha de Jarama|05-14|12-07
+Torres de la Alameda|10-04|10-05
+Tres Cantos|03-22|06-24
+Valdaracete|05-03|09-13
+Valdeavero|09-13|09-14
+Valdelaguna|04-19|07-16
+Valdemanco|07-16|08-17
+Valdemaqueda|02-10|08-13
+Valdemorillo|02-03|09-08
+Valdemoro|05-10|09-08
+Valdepiélagos|05-14|08-17
+Valdetorres de Jarama|05-03|09-14
+Valdilecha|09-08|11-11
+Valverde de Alcalá|05-14|09-03
+Velilla de San Antonio|09-27|09-28
+Venturada|06-24|12-07
+Villa del Prado|03-29|09-08
+Villaconejos|05-03|07-26
+Villalbilla|05-03|09-24
+Villamanrique de Tajo|04-23|09-14
+Villamanta|02-05|05-14
+Villamantilla|09-29|12-31
+Villanueva de Perales|05-03|12-07
+Villanueva de la Cañada|05-14|07-23
+Villanueva del Pardillo|10-15|10-18
+Villar del Olmo|05-15|09-20
+Villarejo de Salvanés|08-31|10-07
+Villaviciosa de Odón|01-20|09-20
+Villavieja del Lozoya|08-23|12-07
+Zarzalejo|06-29|09-08
+! Carabaña
+! Cercedilla
+! Chapinería
+! El Álamo
+! Gargantilla del Lozoya y Pinilla de Buitrago
+! Pezuela de las Torres
+! Torrelaguna
+! Valdeolmos-Alalpardo

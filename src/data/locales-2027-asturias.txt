@@ -1,0 +1,82 @@
+# parent: AST
+# comprobado: 2026-12-17
+# fuente: Resolución de 22 de mayo de 2026 de la Consejería de Ciencia, Industria y Empleo del Principado de Asturias (BOPA núm. 110, de 10 de junio de 2026)
+# url: https://www.asturias.es/bopa/2026/06/10/2026-04656.pdf
+Oviedo|05-18 Martes de Campo|09-21 San Mateo
+Allande|09-09|09-10
+Aller|11-11 San Martín|11-26 Mercaón de Cabañaquinta
+Amieva|06-14 San Antonio en Sames (día posterior)|07-26 Santiago en Vis (día posterior)
+Avilés|03-29 Lunes de Pascua|08-28 San Agustín
+Belmonte de Miranda|05-14 San Isidro|08-30 La Gira
+Bimenes|10-18 Feries de San Julián|12-04 Santa Bárbara
+Boal|02-09 Martes de Carnaval|07-26 Santiago
+Cabrales|09-17 Nuestra Señora de la O|11-29 San Andrés
+Cabranes|05-10 San Francisco y Festival del Arroz con Leche|08-30 Carmen de Torazu y Jira de Incós
+Candamo|02-01 Las Candelas|06-14 Lunes siguiente al Festival de la Fresa
+Cangas de Onís|06-14 San Antonio (lunes siguiente)|09-24 La Salud de Caño
+Cangas del Narcea|07-16 El Carmen|07-22 La Magdalena
+Caravia|08-02 Santiago Apóstol|09-06 Nuestra Señora de la Consolación
+Carreño|08-02 San Félix|09-14 Santísimo Cristo de Candás
+Caso|06-24 San Juan|10-08 Ferias Ganaderas
+Castrillón|03-29 Lunes de Pascua|07-05 Día de Castrillón
+Castropol|10-11 Día previo a la Fiesta Nacional|12-07 Día previo a la Inmaculada Concepción
+Coaña|03-19 San José|07-26 Santa Ana
+Colunga|07-12 Virgen de Loreto en Colunga|08-24 Martes de San Roque en Lastres
+Corvera de Asturias|06-24 San Juan|09-10 Fiestas Populares de Corvera de Asturias
+Cudillero|06-29 San Pedro|07-26 Santa Ana
+Degaña|07-26 Santiago Apóstol|08-17 San Roque
+El Franco|09-09 Día siguiente a la fiesta de Los Remedios|09-29 San Miguel
+Gijón|02-09 Carnaval (Antroxu)|06-29 San Pedro
+Gozón|02-05 Cristo del Socorro|07-16 Virgen del Carmen
+Grado|07-23 Santiago (viernes anterior)|07-26 Santa Ana
+Grandas de Salime|08-02|10-11
+Ibias|08-17 San Donato|09-06 Santo Antolín
+Illano|02-09 Martes de Carnaval|07-16 El Carmen
+Illas|03-29 Lunes de Pascua|08-30
+Langreo|02-09 Martes de Carnaval|06-29 San Pedro
+Las Regueras|02-09 Martes de Carnaval|06-14 San Antonio
+Laviana|02-09 Martes de Carnaval|06-24 San Juan
+Lena|04-05 Festividad de la Flor|10-11 Las Ferias
+Llanera|02-09 Antroxu|05-15 San Isidro Labrador
+! Llanes
+! Mieres
+Morcín|01-18 San Antón (lunes posterior)|06-14 San Antonio (lunes posterior)
+Muros de Nalón|06-14 San Antonio (lunes posterior)|07-16 Nuestra Señora del Carmen
+Nava|07-12 Festival de la Sidra|08-23 San Bartolomé
+Navia|08-17 Jira de Navia|09-10 Jira de Puerto de Vega
+Noreña|04-26 San Marcos|09-20 Ecce Homo
+Onís|03-19 San José|06-14 San Antonio (día posterior)
+Parres|05-21 Santa Rita de Casia|07-26 El Bolín
+Peñamellera Alta|06-14 San Antonio (día posterior)|07-23 La Magdalena (día posterior)
+Peñamellera Baja|08-17 Día siguiente a San Roque|09-20 Lunes siguiente a San Cipriano
+Pesoz|08-02|12-07
+! Piloña
+Ponga|08-17 Nuestra Señora de la Asunción|10-11
+Pravia|05-27 El Corpus|09-06 El Cristo
+Proaza|06-24 San Juan|09-15 Remedios
+Quirós|03-19 San José|09-29 San Miguel
+! Ribadedeva
+Ribadesella|02-08 Lunes de Carnaval|06-24 San Juan
+Ribera de Arriba|05-18 Día de los Mayores|12-13 Santa Lucía
+Riosa|06-14 San Antonio|10-01 Nuestra Señora del Rosario
+! Salas
+San Martín de Oscos|02-09 Martes de Carnaval|11-11 San Martín
+! San Martín del Rey Aurelio
+San Tirso de Abres|02-09 Martes de Carnaval|06-24 San Juan
+Santa Eulalia de Oscos|02-09 Martes de Carnaval|10-11
+Santo Adriano|06-14 San Antonio|07-16 El Carmen
+Sariego|07-26|08-17
+! Siero
+Sobrescobio|08-30 San Ginés|10-11 Víspera de la Fiesta Nacional
+Somiedo|04-30 Feria|09-09 Nuestra Señora
+Soto del Barco|06-24 San Juan|06-29 San Pedro
+Tapia de Casariego|06-29 San Pedro|07-16 Virgen del Carmen
+Taramundi|02-09 Martes de Carnaval|11-11 San Martín
+Teverga|06-29 San Pedro|11-22 Día posterior a La Feriona
+! Tineo
+! Valdés
+Vegadeo|06-14 Lunes de Feria|08-17 Día posterior a las fiestas patronales
+Villanueva de Oscos|02-09 Martes de Carnaval|07-26 Santa Ana
+Villaviciosa|09-13 Nuestra Señora del Portal|09-15 Nuestra Señora del Portal
+Villayón|07-26 Santa Ana|09-09 Santa María de Oneta
+! Yernes y Tameza

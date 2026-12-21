@@ -1,0 +1,82 @@
+# parent: AND
+# grupo: Córdoba
+# comprobado: 2026-12-20
+# fuente: Resolución de 23 de octubre de 2026 de la Dirección General de Trabajo, Seguridad y Salud Laboral (BOJA núm. 210, de 29 de octubre de 2026), modificada por la Resolución de 9 de diciembre de 2026 (BOJA núm. 241, de 16 de diciembre de 2026)
+# url: https://www.juntadeandalucia.es/boja/2026/210/25
+Adamuz|04-19|11-30
+Aguilar de la Frontera|08-09|09-08
+Alcaracejos|02-24|07-19
+Almedinilla|06-24|09-14
+Almodóvar del Río|10-01|10-04
+Añora|05-03|11-11
+Baena|03-19|09-14
+Belalcázar|04-26|09-08
+Belmez|05-15|09-08
+Benamejí|02-03|09-13
+Los Blázquez|08-06|10-07
+Bujalance|03-29|09-14
+Cabra|06-24|09-08
+Cañete de las Torres|09-09|10-04
+Carcabuey|03-29|09-08
+Cardeña|05-14|06-14
+La Carlota|05-15|09-17
+El Carpio|05-03|09-17
+Castro del Río|04-26|09-17
+Conquista|05-07|07-26
+Córdoba|09-08|10-25
+Doña Mencía|04-29|09-14
+Dos Torres|03-29|05-03
+Encinas Reales|04-26|09-27
+Espejo|08-24|09-08
+Espiel|04-26|08-06
+Fuente Carreteros|03-08|12-28
+Fuente la Lancha|05-03|07-30
+Fuente Obejuna|01-20|08-06
+Fuente Palmera|07-05|08-20
+Fuente-Tójar|05-14|10-07
+La Granjuela|05-17|09-02
+Guadalcázar|05-17|08-13
+La Guijarrosa|07-30|10-07
+El Guijo|03-29|07-26
+Hinojosa del Duque|04-12|07-16
+Hornachuelos|07-12|08-02
+Iznájar|06-21|09-08
+Lucena|05-03|09-10
+Luque|08-24|10-07
+Montalbán de Córdoba|05-15|08-06
+Montemayor|05-17|06-22
+Montilla|07-14|09-06
+Montoro|08-24|10-07
+Monturque|08-28|09-14
+Moriles|07-16|10-07
+Nueva Carteya|06-29|10-07
+Obejo|07-09|12-03
+Palenciana|08-17|12-03
+Palma del Rio|05-17|09-08
+Pedro Abad|05-18|09-14
+Pedroche|03-29|09-08
+Peñarroya-Pueblonuevo|10-07|12-04
+Posadas|05-03|09-08
+Pozoblanco|02-01|05-07
+Priego de Córdoba|05-27|09-06
+Puente Genil|04-26|05-03
+La Rambla|05-15|08-10
+Rute|05-10|08-23
+San Sebastián de los Ballesteros|01-25|07-23
+Santa Eufemia|03-29|06-29
+Santaella|05-15|09-08
+Torrecampo|01-20|05-03
+Valenzuela|04-26|05-31
+Valsequillo|05-10|08-20
+La Victoria|02-08|06-25
+Villa del Río|05-15|09-08
+Villafranca de Córdoba|05-14|09-08
+Villaharta|07-16|10-25
+Villanueva de Córdoba|05-17|09-29
+Villanueva del Duque|03-29|12-13
+Villanueva del Rey|05-17|08-20
+Villaralto|05-03|08-06
+Villaviciosa de Córdoba|03-19|09-08
+El Viso|03-29|07-26
+Zuheros|03-29|09-14
+! Fernán-Núñez

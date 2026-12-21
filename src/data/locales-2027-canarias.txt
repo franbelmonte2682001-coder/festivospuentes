@@ -1,0 +1,99 @@
+# parent: CAN
+# comprobado: 2026-12-17
+# fuente: Orden de 7 de agosto de 2026 de la Consejería de Turismo y Empleo (BOC núm. 168, de 21 de agosto de 2026), con los cambios de los BOC núm. 234, 248 y 249
+# url: https://www.gobiernodecanarias.org/boc/2026/168/3035.html
+@ tenerife
+Adeje|01-20 San Sebastián|10-11 Santa Úrsula
+Arafo|02-23 Martes de Carnaval|08-30 San Bernardo
+Arico|02-23 Martes de Carnaval|09-08 Nuestra Señora de Abona
+Arona|02-23 Martes de Carnaval|10-04 Santísimo Cristo de la Salud
+Buenavista del Norte|08-24 San Bartolomé|10-25 Nuestra Señora de los Remedios
+Candelaria|02-23 Martes de Carnaval|07-26 Santa Ana
+Fasnia|02-09 Martes de Carnaval|08-23 Fiestas Patronales
+Garachico|06-24 San Juan|07-26 Santa Ana
+Granadilla de Abona|02-09 Martes de Carnaval|06-14 San Antonio de Padua
+La Guancha|01-18 Festividad del XVIII de enero en honor de la Virgen de la Esperanza|02-09 Martes de Carnaval
+Guía de Isora|06-24 San Juan Bautista|09-20 Santísimo Cristo de la Dulce Muerte
+Güímar|06-29 San Pedro Apóstol|09-07 Nuestra Señora del Socorro
+Icod de los Vinos|02-23 Martes de Carnaval|04-26 Lunes posterior a San Marcos Evangelista
+La Matanza de Acentejo|02-09 Martes de Carnaval|08-06 El Salvador
+La Orotava|02-09 Martes de Carnaval|06-03 Infraoctava del Corpus Christi
+Puerto de la Cruz|05-03 Exaltación de la Santa Cruz|07-13 Virgen del Carmen
+Los Realejos|01-22 San Vicente|05-03 Exaltación de la Santa Cruz
+El Rosario|02-23 Festividad local de Santa Cruz de Tenerife|08-02 Nuestra Señora de La Esperanza
+San Cristóbal de La Laguna|02-23 Martes de Carnaval|09-14 Santísimo Cristo de La Laguna
+San Juan de la Rambla|06-24 San Juan Bautista|09-13 San José
+San Miguel de Abona|02-09 Martes de Carnaval|09-29 San Miguel Arcángel
+Santa Cruz de Tenerife|02-23 Martes de Carnaval|05-03 Día de la Cruz
+Santa Úrsula|02-23 Martes de Carnaval|10-21 Santa Úrsula
+Santiago del Teide|07-16 Nuestra Señora del Carmen|07-26 Santa Ana
+El Sauzal|02-23 Martes de Carnaval|06-29 San Pedro Apóstol
+Los Silos|06-24 San Juan|09-08 Nuestra Señora de la Luz
+Tacoronte|02-23 Martes de Carnaval|11-25 Santa Catalina
+El Tanque|08-31 Nuestra Señora de Buen Viaje|10-18 Santísimo Cristo del Calvario
+Tegueste|04-26 San Marcos Evangelista|09-08 Nuestra Señora de los Remedios
+La Victoria de Acentejo|02-23 Martes de Carnaval|08-30 Día posterior a Nuestra Señora de la Encarnación
+Vilaflor de Chasna|04-23 Santo Hermano Pedro|08-30 San Roque y San Agustín
+@ gran-canaria
+Agaete|06-29 San Pedro Apóstol|08-05 Nuestra Señora de las Nieves
+Agüimes|01-20 San Sebastián|02-11 Jueves de Carnaval
+La Aldea de San Nicolás|09-10 San Nicolás de Tolentino|09-11 Día del Charco
+Artenara|08-30 Virgen de la Cuevita|09-14 Cristo de Acusa
+Arucas|02-09 Martes de Carnaval|06-24 San Juan Bautista
+! Firgas
+Gáldar|05-15 San Isidro Labrador|07-26 Santa Ana
+Ingenio|02-02 Nuestra Señora de la Candelaria|06-29 San Pedro Apóstol
+Mogán|06-14 San Antonio de Padua|07-16 Virgen del Carmen
+Moya|02-09 Martes de Carnaval|06-14 San Antonio de Padua
+Las Palmas de Gran Canaria|02-09 Martes de Carnaval|06-24 Fundación de la Ciudad
+San Bartolomé de Tirajana|03-12 Día del Turista|08-24 San Bartolomé
+Santa Brígida|02-09 Martes de Carnaval|06-14 Lunes siguiente a San Antonio de Padua
+Santa Lucía de Tirajana|02-09 Martes de Carnaval|12-13 Santa Lucía
+Santa María de Guía de Gran Canaria|03-19 San José|09-20 Lunes posterior a Las Marías
+Tejeda|02-09 Martes de Carnaval|09-13 Virgen del Socorro
+Telde|06-24 San Juan Bautista|11-17 San Gregorio Taumaturgo
+Teror|02-09 Martes de Carnaval|06-04 Sagrado Corazón de Jesús
+Valleseco|02-09 Martes de Carnaval|05-17 Fiesta del Patrón del Municipio
+Valsequillo de Gran Canaria|06-24 San Juan Bautista|09-29 San Miguel
+Vega de San Mateo|02-09 Martes de Carnaval|09-21 Apóstol San Mateo
+@ lanzarote
+Arrecife|02-09 Martes de Carnaval|08-25 San Ginés
+Haría|02-09 Martes de Carnaval|06-24 San Juan
+San Bartolomé|02-09 Martes de Carnaval|08-24 San Bartolomé
+Teguise|07-16 Nuestra Señora del Carmen|08-05 Nuestra Señora de las Nieves
+Tías|02-02 Nuestra Señora de la Candelaria|02-09 Martes de Carnaval
+Tinajo|02-09 Martes de Carnaval|06-24 San Juan Bautista
+Yaiza|07-07 San Marcial del Rubicón|09-08 Nuestra Señora de los Remedios
+@ fuerteventura
+Antigua|02-01 Carnavales|09-08 Nuestra Señora de Antigua
+Betancuria|07-14 San Buenaventura|08-24 San Bartolomé
+La Oliva|02-02 Nuestra Señora de la Candelaria|07-16 Nuestra Señora del Carmen
+Pájara|07-02 Nuestra Señora de Regla|07-16 Nuestra Señora del Carmen
+Puerto del Rosario|02-16 Martes de Carnaval|10-07 Nuestra Señora del Rosario
+Tuineje|10-13 Fiestas juradas en honor a San Miguel Arcángel|11-13 San Diego
+@ la-palma
+Barlovento|02-09 Martes de Carnaval|10-07 Nuestra Señora del Rosario
+Breña Alta|05-03 Santa Cruz|06-29 San Pedro Apóstol
+Breña Baja|05-03 Día de la Cruz|07-26 Santa Ana
+Fuencaliente de La Palma|02-09 Martes de Carnaval|02-19 Día del Municipio
+Garafía|06-14 San Antonio del Monte|08-20 Nuestra Señora de la Luz
+Los Llanos de Aridane|02-09 Martes de Carnaval|07-02 Nuestra Señora de los Remedios
+El Paso|08-21 Romería de la bajada de Nuestra Señora del Pino|09-03 Viernes anterior a la Festividad del Pino
+Puntagorda|01-15 San Mauro Abad|02-09 Martes de Carnaval
+Puntallana|02-09 Martes de Carnaval|06-24 San Juan Bautista
+San Andrés y Sauces|04-27 Nuestra Señora de Montserrat|11-30 San Andrés
+Santa Cruz de La Palma|02-09 Martes de Carnaval|05-03 Santa Cruz
+Tazacorte|07-16 Nuestra Señora del Carmen|09-29 San Miguel Arcángel
+Tijarafe|02-02 Presentación de Jesús en el Templo|09-08 Natividad de la Virgen
+Villa de Mazo|05-03 Día de la Cruz|05-27 Corpus Christi
+@ la-gomera
+Agulo|04-26 San Marcos Evangelista|09-24 Nuestra Señora de las Mercedes
+Alajeró|07-16 Nuestra Señora del Carmen|09-15 Nuestra Señora la Virgen de El Paso
+Hermigua|08-09 Santo Domingo de Guzmán|09-08 Nuestra Señora de la Encarnación
+San Sebastián de La Gomera|01-20 San Sebastián|02-09 Martes de Carnaval
+Valle Gran Rey|01-07 Día posterior a Nuestra Señora Virgen de Los Reyes|06-24 San Juan Bautista
+Vallehermoso|06-24 San Juan Bautista|07-23 Virgen del Carmen
+@ el-hierro
+La Frontera|02-09 Martes de Carnaval|08-10 San Lorenzo
+El Pinar de El Hierro|05-03 Festividad de la Cruz|07-16 Nuestra Señora del Carmen
+Valverde|05-15 San Isidro Labrador|06-29 San Pedro

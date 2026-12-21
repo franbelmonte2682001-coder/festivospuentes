@@ -1,0 +1,106 @@
+# parent: CNT
+# comprobado: 2026-12-17
+# fuente: Resolución de 16 de noviembre de 2026 de la Dirección General de Trabajo, Economía Social y Empleo Autónomo de Cantabria (BOC núm. 224, de 20 de noviembre de 2026)
+# url: https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=443286
+Alfoz de Lloredo|05-15|08-30
+Ampuero|09-08|09-21
+Anievas|08-05|08-19
+Arenas de Iguña|07-16|09-08
+Argoños|08-03|08-16
+Arnuero|03-29|08-16
+Arredondo|06-01|06-24
+El Astillero|03-19|06-29
+Bárcena de Cicero|05-27|07-26
+Bárcena de Pie de Concha|06-29|08-10
+Bareyo|07-16|09-03
+Cabezón de Liébana|09-08|11-02
+Cabezón de la Sal|08-13|11-11
+Cabuérniga|07-16|10-22
+Camaleño|07-02|09-14
+Camargo|06-24|07-16
+Campoo de Enmedio|09-21|09-29
+Campoo de Yuso|06-29|08-05
+Cartes|08-16|09-16
+Castañeda|05-03|07-16
+Castro-Urdiales|06-24|11-30
+Cieza|03-29|07-16
+Cillorigo de Liébana|09-14|11-02
+Colindres|06-24|08-25
+Comillas|06-29|07-16
+Los Corrales de Buelna|06-24|08-05
+Corvera de Toranzo|07-26|08-16
+Entrambasaguas|09-01|10-19
+Escalante|08-24|09-14
+Guriezo|08-05|08-06
+Hazas de Cesto|08-16|09-16
+Hermandad de Campoo de Suso|08-05|08-16
+Herrerías|08-09|09-14
+Lamasón|08-24|09-29
+Laredo|08-27|09-17
+Liendo|03-29|08-30
+Liérganes|07-27|08-10
+Limpias|06-29|09-14
+Luena|09-08|11-30
+Marina de Cudeyo|05-15|08-24
+Mazcuerras|02-08|07-26
+Medio Cudeyo|01-22|08-16
+Meruelo|08-24|09-29
+Miengo|08-24|09-29
+Miera|09-21|11-18
+Molledo|05-03|09-08
+Noja|06-29|08-30
+Penagos|07-16|08-16
+Peñarrubia|08-16|10-11
+Pesaguero|08-16|11-02
+Pesquera|08-16|09-29
+Piélagos|07-16|09-08
+Polaciones|09-02|10-14
+Polanco|06-11|08-02
+Potes|01-22|09-14
+Puente Viesgo|03-01|05-24
+Ramales de la Victoria|06-29|06-30
+Rasines|07-26|09-27
+Reinosa|01-20|09-21
+Reocín|08-16|09-29
+Ribamontán al Mar|08-16|09-08
+Ribamontán al Monte|07-23|08-09
+Rionansa|07-16|09-29
+Riotuerto|06-24|09-16
+Las Rozas de Valdearroyo|03-29|12-07
+Ruente|07-22|08-16
+Ruesga|07-26|09-03
+Ruiloba|07-02|09-09
+San Felices de Buelna|05-28|07-16
+San Miguel de Aguayo|05-27|09-29
+San Pedro del Romeral|06-29|08-30
+San Roque de Riomiera|05-14|08-16
+! Santa Cruz de Bezana
+Santa María de Cayón|07-26|08-16
+Santander|05-17|08-30
+Santillana del Mar|06-28|08-06
+! Santiurde de Reinosa
+! Santiurde de Toranzo
+Santoña|02-05|09-08
+San Vicente de la Barquera|01-22|09-08
+Saro|07-27|09-13
+Selaya|06-24|08-16
+Soba|05-17|09-08
+Solórzano|08-16|09-08
+Suances|05-15|07-16
+Los Tojos|07-16|10-04
+Torrelavega|08-16|09-16
+Tresviso|06-29|11-30
+Tudanca|08-05|08-16
+Udías|08-03|09-08
+Valdáliga|08-16|11-11
+Valdeolea|02-12|07-16
+Valdeprado del Río|05-14|09-21
+Valderredible|05-15|09-08
+Val de San Vicente|08-02|08-31
+Valle de Villaverde|06-30|09-17
+Vega de Liébana|03-29|11-02
+Vega de Pas|05-06|09-08
+Villacarriedo|06-29|07-26
+Villaescusa|08-30|09-08
+Villafufre|07-02|08-16
+Voto|05-14|09-24

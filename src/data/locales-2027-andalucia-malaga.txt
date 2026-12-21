@@ -1,0 +1,108 @@
+# parent: AND
+# grupo: Málaga
+# comprobado: 2026-12-20
+# fuente: Resolución de 23 de octubre de 2026 de la Dirección General de Trabajo, Seguridad y Salud Laboral (BOJA núm. 210, de 29 de octubre de 2026), modificada por la Resolución de 9 de diciembre de 2026 (BOJA núm. 241, de 16 de diciembre de 2026)
+# url: https://www.juntadeandalucia.es/boja/2026/210/25
+Alameda|05-15|08-06
+Alcaucín|01-20|08-09
+Alfarnate|06-14|09-13
+Alfarnatejo|09-29|12-07
+Algarrobo|01-20|08-02
+Algatocin|10-04|10-07
+Alhaurín de la Torre|01-20|06-24
+Alhaurín el Grande|05-03|05-28
+Almáchar|05-03|07-26
+Almargen|08-09|09-27
+Almogía|03-29|05-17
+Álora|08-06|09-08
+Alozaina|07-26|09-13
+Alpandeire|06-24|08-17
+Antequera|08-20|09-08
+Árchez|02-08|07-12
+Archidona|05-15|08-18
+Ardales|05-15|09-08
+Arenas|08-09|10-11
+Arriate|02-15|06-29
+Atajate|10-11|12-07
+Benadalid|04-26|10-08
+Benahavís|08-13|10-07
+Benalauría|08-05|10-08
+Benalmádena|06-24|07-16
+Benamargosa|01-20|08-02
+Benamocarra|05-17|10-18
+Benaoján|04-26|10-07
+Benarrabá|01-20|09-29
+El Borge|03-29|04-26
+El Burgo|03-29|08-30
+Campillos|07-12|11-08
+Canillas de Aceituno|04-26|08-09
+Canillas de Albaida|08-02|10-07
+Cañete la Real|01-20|09-20
+Carratraca|08-13|09-13
+Cartajima|08-17|10-07
+Cártama|04-23|05-15
+Casabermeja|01-25|05-28
+Casarabonela|08-02|12-13
+Casares|08-02|09-13
+Coín|05-03|06-07
+Colmenar|02-08|08-09
+Comares|01-18|05-17
+Cómpeta|03-29|07-26
+Cortes de la Frontera|08-20|08-23
+Cuevas Bajas|06-24|08-23
+Cuevas de San Marcos|04-26|07-16
+Cuevas del Becerro|01-18|08-30
+Cútar|05-28|08-13
+Estepona|05-15|07-16
+Faraján|08-09|12-09
+Frigiliana|01-20|06-14
+Fuengirola|07-16|10-07
+Fuente de Piedra|07-23|09-08
+Gaucín|08-09|09-08
+Genalguacil|04-29|04-30
+Guaro|05-17|08-30
+Humilladero|06-24|10-07
+Igualeja|03-12|08-24
+Istán|09-29|10-01
+Iznate|03-19|06-14
+Jimera de Líbar|08-06|08-09
+Jubrique|10-01|10-04
+Júzcar|03-19|03-29
+Macharaviaya|08-20|10-07
+Málaga|08-19|09-08
+Manilva|07-16|09-06
+Marbella|06-11|10-19
+Mijas|09-08|10-15
+Moclinejo|07-26|08-23
+Mollina|05-10|09-13
+Monda|08-13|08-17
+Montecorto|07-16|10-18
+Montejaque|05-17|08-13
+Nerja|06-24|07-16
+Ojén|10-11|10-13
+Parauta|07-30|10-07
+Periana|05-14|05-17
+Pizarra|01-19|08-19
+Rincón de la Victoria|07-16|10-07
+Riogordo|05-31|08-17
+Ronda|01-25|09-02
+Salares|01-25|07-26
+Sayalonga|07-19|10-07
+Sedella|01-18|08-02
+Serrato|03-19|10-07
+Sierra de Yeguas|03-29|08-24
+Teba|08-10|10-07
+Tolox|02-09|08-13
+Torremolinos|07-16|09-29
+Torrox|08-05|10-01
+Totalán|05-17|10-07
+Valle de Abdalajis|03-19|08-10
+Vélez-Málaga|07-26|10-01
+Villanueva de Algaidas|04-26|08-06
+Villanueva de la Concepción|05-17|11-03
+Villanueva de Tapia|06-14|10-11
+Villanueva del Rosario|04-26|10-07
+Villanueva del Trabuco|08-27|09-15
+La Viñuela|05-31|08-02
+Yunquera|05-27|10-07
+! Pujerra

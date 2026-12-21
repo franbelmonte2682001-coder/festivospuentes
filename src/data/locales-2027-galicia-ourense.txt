@@ -1,0 +1,97 @@
+# parent: GAL
+# grupo: Ourense
+# comprobado: 2026-12-19
+# fuente: Resolución de 15 de octubre de 2026 de la Secretaría General de Empleo y Relaciones Laborales (DOG núm. 204, de 26 de octubre de 2026)
+# url: https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html
+Allariz|02-09 Martes de Carnaval|05-28 Viernes, fiesta del Buey
+Amoeiro|02-09 Martes de Carnaval|11-11 San Martín
+A Arnoia|01-15 San Amaro|07-30 Fiesta del Pimiento
+Avión|02-09 Martes de Carnaval|08-09 Lunes de San Roque
+Baltar|02-09 Martes de Carnaval|05-06
+Bande|02-09 Martes de Carnaval|08-23 Fiestas de San Roque
+Baños de Molgas|08-06 San Salvador|09-08 Virgen de los Milagros
+Barbadás|02-09 Martes de Carnaval|11-11 San Martín
+O Barco de Valdeorras|05-24 Santa Rita|09-14 Día del Cristo
+Beade|07-02 Santa Isabel|08-16 San Roque
+Beariz|02-08 Lunes de Carnaval|08-16 San Roque
+Os Blancos|02-09 Martes de Carnaval|09-15 Virgen de los Dolores
+Boborás|02-09 Martes de Carnaval|08-24 San Bartolomé
+A Bola|02-09 Martes de Carnaval|05-03 Santa Cruz en Veiga
+O Bolo|08-16|12-13
+Calvos de Randín|02-09 Martes de Carnaval|08-02
+Carballeda de Avia|02-09 Martes de Carnaval|05-18 Lodairo
+Carballeda de Valdeorras|02-09 Martes de Carnaval|04-05 Nuestra Señora de la Encarnación
+O Carballiño|02-09 Martes de Carnaval|09-17 San Cibrán
+Cartelle|02-09 Martes de Carnaval|08-23 Nuestra Señora del Mundil
+Castrelo de Miño|02-09 Martes de Carnaval|08-05 Virgen de las Nieves
+Castrelo do Val|02-10 Miércoles de Ceniza|09-08 Nuestra Señora de los Remedios
+Castro Caldelas|01-20 San Sebastián|09-08 Nuestra Señora de los Remedios
+Celanova|03-01 San Rosendo|08-16 San Roque
+Cenlle|02-09 Martes de Carnaval|07-16 Virgen del Carmen
+Chandrexa de Queixa|02-09 Martes de Carnaval|09-06 Lunes posterior a la fiesta del Cordero
+Coles|02-09 Martes de Carnaval|11-11 San Martín
+Cortegada|07-09 Previo a la romería de San Benito|07-26 Santa Ana
+Cualedro|02-09 Martes de Carnaval|02-10 Miércoles de Ceniza
+Entrimo|02-09 Martes de Carnaval|08-02 San Félix
+Esgos|02-09 Martes de Carnaval|11-11 San Martín
+Gomesende|05-06 La Guía|08-16 San Roque
+A Gudiña|02-25 Beato Sebastián de Aparicio|08-24 San Bartolomé
+O Irixo|02-09 Martes de Carnaval|08-16 San Roque
+Larouco|09-08|12-13
+Laza|02-10 Miércoles de Ceniza|05-03 Santo Cristo
+Leiro|05-03 Santa Cruz|06-29 San Pedro
+Lobeira|01-22 San Vicente|09-08 El Viso Pequeño
+Lobios|02-09 Martes de Carnaval|08-12 Fiesta del verano
+Maceda|02-09 Martes de Carnaval|08-10 Fiestas patronales de Maceda
+Manzaneda|02-09 Martes de Carnaval|08-09 Virgen de las Nieves
+Maside|02-09 Martes de Carnaval|08-27 San Victorio
+Melón|02-09 Martes de Carnaval|05-03 Santa Cruz
+A Merca|05-24 Fiesta del Espíritu Santo|11-11 San Martín
+A Mezquita|08-05 Virgen de las Nieves|11-11 San Martín
+Montederramo|02-09 Martes de Carnaval|08-16 San Roque
+Monterrei|07-26|08-16
+Muíños|02-09 Martes de Carnaval|11-11 San Martín
+Nogueira de Ramuín|08-16 San Roque|11-11 San Martín
+Oímbra|02-10 Miércoles de Ceniza|07-26 Santa Ana
+Ourense|02-09 Martes de Carnaval|11-11 San Martín
+Paderne de Allariz|02-09 Martes de Carnaval|11-11 San Martín
+Padrenda|01-15 San Amaro|06-24 San Juan
+Parada de Sil|02-09 Martes de Carnaval|08-31 San Ramón
+O Pereiro de Aguiar|02-09 Martes de Carnaval|11-11 San Martín
+A Peroxa|02-09 Martes de Carnaval|11-11 San Martín
+Petín|01-18 San Antonio|07-26 Santa Ana
+Piñor|02-09 Martes de Carnaval|11-11 San Martín
+A Pobra de Trives|08-24 San Bartolomé|09-14 Santo Cristo de la Misericordia
+Pontedeva|02-09 Martes de Carnaval|07-22 Santa María de Magdalena
+Porqueira|02-09 Martes de Carnaval|07-16 Virgen del Carmen
+Punxín|02-09 Martes de Carnaval|04-05 San Wintila
+Quintela de Leirado|02-09 Martes de Carnaval|06-29 San Pedro y San Pablo
+Rairiz de Veiga|06-24 San Juan|09-24 Nuestra Señora de la Merced-Romería de la Saínza
+Ramirás|02-09 Martes de Carnaval|11-11 San Martín
+Ribadavia|02-09 Martes de Carnaval|09-08 Virgen del Portal
+Riós|08-16 San Roque|09-15 Romería de los Dolores
+A Rúa de Valdeorras|06-14|08-23
+Rubiá|05-06 La Ascensión|08-24 San Bartolomé
+San Amaro|02-09 Martes de Carnaval|07-15
+San Cibrao das Viñas|02-09 Martes de Carnaval|11-11 San Martín
+San Cristovo de Cea|02-09 Martes de Carnaval|09-27 Fiestas de la Saleta
+San Xoán de Río|02-09 Martes de Carnaval|06-24 San Juan
+Sandiás|02-09 Martes de Carnaval|03-29 Lunes de Pascua
+Sarreaus|02-08 Lunes de Carnaval|09-13
+Taboadela|02-09 Martes de Carnaval|11-11 San Martín de Tours
+A Teixeira|03-18|05-18
+Toén|02-09 Martes de Carnaval|11-11 San Martín
+Trasmiras|02-09 Martes de Carnaval|06-24 San Juan
+A Veiga|02-09 Martes de Carnaval|09-08
+Verea|02-09 Martes de Carnaval|12-07
+Verín|02-10 Miércoles de Ceniza|09-08 Nuestra Señora de los Remedios
+Viana do Bolo|02-10 Miércoles de Ceniza|08-16
+Vilamarín|02-09 Martes de Carnaval|11-11 San Martín
+Vilamartín de Valdeorras|04-23 San Jorge|07-22 Santa María Magdalena
+Vilar de Barrio|06-14|08-02
+Vilar de Santos|03-29 Lunes de Pascua|08-05 Virgen de las Nieves
+Vilardevós|02-10 Miércoles de Ceniza|08-16 San Roque
+Vilariño de Conso|02-08 Lunes de Carnaval|11-11 San Martín
+Xinzo de Limia|02-09 Martes de Carnaval|07-19 Fiestas de Santa Marina
+Xunqueira de Ambía|04-29 San Pedro|08-16 San Roque
+Xunqueira de Espadañedo|02-09 Martes de Carnaval|07-05 Lunes de las fiestas patronales en la honra de Santa Isabel

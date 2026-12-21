@@ -1,0 +1,177 @@
+# parent: AND
+# grupo: Granada
+# comprobado: 2026-12-20
+# fuente: Resolución de 23 de octubre de 2026 de la Dirección General de Trabajo, Seguridad y Salud Laboral (BOJA núm. 210, de 29 de octubre de 2026), modificada por la Resolución de 9 de diciembre de 2026 (BOJA núm. 241, de 16 de diciembre de 2026)
+# url: https://www.juntadeandalucia.es/boja/2026/210/25
+Agrón|02-01|05-03
+Albolote|05-27|07-30
+Albondón|08-25|08-26
+Albuñán|02-02|10-04
+Albuñol|03-17|09-08
+Albuñuelas|01-20|08-13
+Aldeire|05-31|10-04
+Alfacar|01-20|05-27
+Algarinejo|05-14|08-06
+Alhama de Granada|02-15|03-19
+Alhendín|05-27|08-23
+Almegíjar|08-23|09-13
+Almuñécar|03-19|06-24
+Alpujarra de la Sierra|01-04|09-29
+Alquife|05-03|12-07
+Arenas del Rey|01-20|05-17
+Armilla|05-27|09-29
+Atarfe|07-23|07-26
+Baza|09-08|12-04
+Beas de Granada|05-27|08-23
+Beas de Guadix|01-22|08-09
+Benalúa|03-19|07-16
+Benalúa de las Villas|01-20|05-03
+Benamaurel|04-26|04-27
+Bérchules|07-27|10-11
+Bubión|01-18|08-23
+Busquístar|05-03|05-04
+Cacín|01-22|10-04
+Cádiar|10-08|10-11
+Cájar|05-27|10-01
+La Calahorra|05-10|08-13
+Calicasas|05-03|10-07
+Campotéjar|04-26|08-30
+Caniles|01-20|06-14
+Cáñar|07-26|12-28
+Capileira|04-26|08-09
+Carataunas|04-26|10-11
+Cástaras|08-23|10-01
+Castilléjar|02-01|08-10
+Castril|10-04|10-11
+Cenes de la Vega|05-27|08-24
+Chauchina|04-09|09-10
+Chimeneas|01-25|10-07
+Churriana de la Vega|02-04|09-08
+Cijuela|09-17|10-07
+Cogollos de Guadix|04-26|12-30
+Cogollos de la Vega|05-03|06-14
+Colomera|04-22|09-15
+Cortes de Baza|05-03|09-27
+Cortes y Graena|08-10|09-14
+Cuevas del Campo|05-17|10-02
+Cúllar|03-19|04-26
+Cúllar Vega|05-03|09-29
+Darro|10-01|10-04
+Dehesas de Guadix|05-20|08-09
+Dehesas Viejas|05-03|10-07
+Deifontes|05-14|08-13
+Diezma|02-08|08-17
+Dílar|01-20|08-13
+Dólar|07-16|11-30
+Domingo Pérez|03-17|10-07
+Dúdar|02-03|05-27
+Dúrcal|02-03|08-31
+Escúzar|04-26|08-20
+Ferreira|04-30|10-04
+Fonelas|03-19|10-04
+Fornes|03-19|10-01
+Freila|04-23|09-15
+Fuente Vaqueros|09-02|09-03
+Las Gabias|05-03|08-05
+Galera|02-04|05-03
+Gobernador|08-13|10-07
+Gójar|05-27|08-30
+Gor|02-03|08-07
+Gorafe|02-03|04-23
+Granada|05-03|05-27
+Guadahortuna|03-09|09-10
+Guadix|05-15|09-09
+Los Guájares|05-03|08-10
+Gualchos|07-16|09-29
+Güéjar Sierra|05-27|08-13
+Güevéjar|05-27|06-24
+Huélago|04-26|06-24
+Huéneja|05-27|11-22
+Huéscar|05-17|10-22
+Huétor Santillán|01-20|05-27
+Huétor Tájar|05-17|09-13
+Huétor Vega|05-03|05-28
+Íllora|09-16|10-11
+Ítrabo|02-05|08-27
+Iznalloz|05-14|08-20
+Játar|05-03|10-15
+Jayena|06-14|08-20
+Jérez del Marquesado|02-02|09-09
+Jete|01-04|06-14
+Jun|05-27|09-06
+Juviles|01-18|08-09
+Lanjarón|06-24|06-25
+Lanteira|09-14|09-16
+Lecrín|05-03|10-11
+Lentegí|03-19|10-07
+Lobras|05-07|08-27
+Loja|04-26|08-30
+Lugros|04-26|09-10
+Lújar|05-13|09-14
+La Malahá|05-13|05-14
+Maracena|03-19|08-13
+Marchal|01-29|06-04
+Moclín|01-18|10-05
+Molvízar|07-26|10-07
+Monachil|01-18|04-12
+Montefrío|03-08|09-20
+Montejícar|02-26|10-11
+Montillana|05-03|10-08
+Moraleda de Zafayona|04-26|10-04
+Morelábor|03-19|05-03
+Motril|05-03|06-24
+Murtas|05-03|09-27
+Nevada|01-25|09-20
+Nigüelas|04-26|09-20
+Nívar|05-03|09-14
+Ogíjares|05-27|09-13
+Orce|01-15|02-04
+Órgiva|03-12|10-01
+Otívar|03-19|12-07
+Padul|01-20|09-24
+Pampaneira|05-03|08-02
+Pedro Martínez|05-14|08-06
+Peligros|01-25|05-25
+La Peza|10-08|10-11
+El Pinar|05-03|08-17
+Pinos Genil|05-03|05-27
+Pinos Puente|05-17|08-20
+Píñar|05-04|06-14
+Polícar|04-26|06-14
+Polopos – la Mamola|02-02|05-03
+Puebla de Don Fadrique|05-17|12-28
+Pulianas|02-04|05-27
+Purullena|08-20|11-11
+Quéntar|01-20|09-13
+Rubite|08-23|10-07
+Salar|07-26|10-15
+Salobreña|06-24|10-07
+Santa Cruz del Comercio|05-03|06-14
+Santa Fe|04-16|11-25
+Soportújar|01-18|08-09
+Sorvilán|04-26|08-09
+La Taha|03-12|08-17
+Torre-Cardela|05-14|08-09
+Torrenueva Costa|07-16|10-09
+Torvizcón|01-18|08-02
+Trevélez|06-14|10-25
+Turón|04-26|08-23
+Ugíjar|10-14|10-15
+Valderrubio|09-08|12-20
+Valle del Zalabí|04-26|09-13
+El Valle|07-26|10-07
+Válor|09-14|09-15
+Vegas del Genil|03-19|04-23
+Vélez de Benaudalla|05-03|06-14
+Ventas de Huelma|05-14|07-23
+Villa de Otura|05-27|09-08
+Villamena|03-29|08-09
+Villanueva de las Torres|02-03|08-02
+Villanueva Mesía|07-26|10-18
+Víznar|02-03|05-27
+Zafarraya|05-03|09-17
+Zagra|03-29|08-10
+La Zubia|05-17|05-27
+Zújar|04-26|04-27
+! Alamedilla
+! Pórtugos

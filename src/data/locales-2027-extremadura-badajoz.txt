@@ -1,0 +1,206 @@
+# parent: EXT
+# grupo: Badajoz
+# comprobado: 2026-12-21
+# fuente: Resolución de 15 de octubre de 2026 de la Dirección General de Trabajo (DOE núm. 207, de 27 de octubre de 2026, página 44615)
+# url: https://doe.juntaex.es/pdfs/doe/2026/2070o/2070o.pdf
+Badajoz|02-09|06-24
+Aceuchal|03-29|09-09
+Ahillones|03-29|09-14
+Alange|02-03|05-15
+La Albuera|08-16|08-17
+Alburquerque|05-21|09-09
+Alconchel|05-17|08-13
+Alconera|04-29|04-30
+Aljucén|08-23|11-30
+Almendral|01-15|04-30
+Almendralejo|03-19|08-16
+Almorchón|08-16|09-27
+Arroyo de San Serván|04-05|05-03
+Atalaya|05-10|08-05
+Azuaga|03-29|05-15
+Barbaño|05-15|08-06
+Barcarrota|04-19|09-10
+Baterno|08-20|11-30
+Benquerencia de la Serena|02-02|03-19
+Berlanga|05-14|07-26
+Bienvenida|05-14|08-09
+Bodonal de la Sierra|02-03|09-10
+Burguillos del Cerro|05-14|09-14
+Cabeza del Buey|08-16|09-27
+Cabeza la Vaca|05-03|07-09
+Calamonte|03-19|08-16
+Calera de León|05-14|09-10
+Calzadilla de los Barros|05-14|08-05
+Campanario|03-29|04-30
+Campillo de Llerena|05-17|08-09
+Capilla|07-26|08-16
+Carmonita|07-22|09-14
+El Carrascalejo|05-17|08-02
+Casas de Don Pedro|06-24|12-07
+Casas de Reina|05-04|08-10
+Castilblanco|08-02|09-14
+Castuera|02-02|06-24
+Cheles|09-13|09-14
+La Codosera|06-24|08-06
+Cordobilla de Lácara|05-03|08-06
+La Coronada|03-29|08-24
+Corte de Peleas|03-19|05-04
+Cortegana|05-17|05-24
+Cristina|01-20|07-23
+Don Álvaro|05-03|06-11
+Don Benito|03-29|09-10
+Entrerríos|05-14|10-08
+Entrín Bajo|05-14|05-17
+Entrín Alto|05-14|05-17
+Esparragalejo|04-05|05-03
+Esparragosa de Lares|03-29|06-04
+Esparragosa de la Serena|02-08|08-24
+Feria|05-03|08-24
+Fregenal de la Sierra|04-05|04-12
+Fuenlabrada de los Montes|02-02|03-29
+Fuente del Arco|05-31|09-09
+Fuente de Cantos|05-14|05-17
+Fuente del Maestre|05-17|09-14
+Fuentes de León|05-27|08-02
+Garbayuela|02-03|06-29
+Gargáligas|03-29|09-09
+Garlitos|01-18|09-09
+La Garrovilla|03-29|09-14
+Granja de Torrehermosa|03-29|09-14
+Guadajira|04-30|05-03
+Los Guadalperales|01-15|05-14
+Guadiana|03-29|09-15
+Guareña|05-15|09-14
+La Haba|03-29|08-16
+Helechal|02-02|08-16
+Helechosa de los Montes|07-05|08-06
+Hernán Cortés|03-29|09-07
+Herrera del Duque|01-18|05-14
+Higuera de la Serena|03-29|08-10
+Higuera de Llerena|03-29|05-03
+Higuera de Vargas|02-12|09-03
+Higuera la Real|09-14|09-15
+Hinojosa del Valle|09-14|09-15
+Hornachos|02-09|09-10
+Jerez de los Caballeros|05-07|08-24
+La Lapa|05-14|06-14
+Llera|03-29|08-24
+Llerena|03-29|09-24
+Lobón|05-14|08-27
+Magacela|03-29|07-09
+Maguilla|05-17|08-06
+Malcocinado|06-14|10-07
+Malpartida de la Serena|08-13|09-10
+Manchita|03-29|09-10
+Medellín|03-29|09-14
+Medina de las Torres|05-14|09-14
+Mengabril|03-29|07-20
+Mérida|05-13|12-10
+Mirandilla|07-22|08-16
+Monesterio|05-13|09-10
+Montemolín|02-03|05-14
+Monterrubio de la Serena|05-17|08-27
+Montijo|05-15|09-09
+La Morera|08-10|09-14
+La Nava|02-02|06-04
+La Nava de Santiago|05-21|05-24
+Navalvillar de Pela|01-18|03-29
+Nogales|07-12|12-07
+Obando|03-19|03-29
+Oliva de la Frontera|04-23|09-17
+Oliva de Mérida|02-02|05-17
+Olivenza|08-13|09-09
+Orellana de la Sierra|05-03|05-04
+Orellana la Vieja|05-14|09-14
+Palazuelo|03-29|10-15
+Palomas|05-03|05-14
+Pallares|03-29|09-03
+La Parra|06-24|09-14
+Peñalsordo|05-27|08-24
+Peraleda del Zaucejo|05-13|08-09
+Puebla de Alcocer|04-30|12-07
+Puebla de Alcollarín|06-24|09-15
+Puebla de la Calzada|06-28|06-29
+Puebla de la Reina|03-19|09-09
+Puebla de Obando|01-25|09-14
+Puebla de Sancho Pérez|05-14|09-09
+Puebla del Maestre|09-14|09-15
+Puebla del Prior|04-05|08-06
+Pueblonuevo del Guadiana|02-09|10-07
+Puerto Hurraco|01-20|08-16
+Quintana de la Serena|01-28|02-09
+Reina|05-14|08-05
+Rena|03-29|08-02
+Retamal de Llerena|05-14|06-29
+Retamar|05-17|09-09
+Risco|02-03|08-23
+Ribera del Fresno|05-14|09-14
+La Roca de la Sierra|05-17|06-24
+Ruecas|03-29|08-20
+Salvaleón|07-26|10-29
+Salvatierra de los Barros|08-06|09-14
+San Benito de la Contienda|07-09|09-09
+San Francisco de Olivenza|09-09|10-04
+San Jorge de Alor|04-23|09-09
+San Pedro de Mérida|03-29|03-30
+San Rafael de Olivenza|08-27|09-09
+San Vicente de Alcántara|01-22|10-01
+Sancti-Spíritus|09-14|10-07
+Santa Amalia|03-31|09-29
+Santa María de Navas|03-29|05-31
+Santa Marta|05-15|07-29
+Santo Domingo de Guzmán|08-06|09-09
+Los Santos de Maimona|05-14|09-09
+Segura de León|08-16|09-14
+Siruela|06-04|08-16
+Solana de los Barros|05-17|07-22
+Talarrubias|05-07|08-24
+Talavera la Real|03-19|09-17
+Táliga|04-23|09-24
+Tamurejo|08-09|10-04
+Torre de Miguel Sesmero|02-02|09-14
+Torrefresneda|03-29|10-13
+Torremayor|09-13|09-14
+Torremejía|05-14|08-23
+El Torviscal|08-13|10-13
+Trasierra|06-14|07-29
+Trujillanos|02-09|05-24
+Usagre|05-14|09-14
+Valdecaballeros|06-14|09-29
+Valdehornillos|06-29|09-24
+Valdelacalzada|05-14|10-01
+Valdetorres|01-25|01-26
+Valdivia|03-29|05-15
+Valencia del Mombuey|05-17|09-14
+Valencia de las Torres|05-14|09-14
+Valencia del Ventoso|02-03|09-13
+Valle de Matamoros|08-13|08-16
+Valle de Santa Ana|06-11|07-26
+Valle de la Serena|02-09|08-17
+Valverde de Burguillos|05-14|09-09
+Valverde de Leganés|08-27|09-14
+Valverde de Llerena|03-30|09-14
+Valverde de Mérida|02-09|07-19
+Vegas Altas|03-29|08-06
+Villafranca de los Barros|05-14|07-16
+Villagarcía de la Torre|05-17|09-20
+Villagonzalo|09-14|09-15
+Villalba de los Barros|05-03|08-20
+Villanueva del Fresno|08-25|09-14
+Villanueva de la Serena|03-29|07-26
+Villar de Rena|05-08|05-10
+Villar del Rey|02-09|08-13
+Villarreal|07-30|09-09
+Villarta de los Montes|01-19|02-09
+Vivares|06-28|09-24
+Yelbes|03-29|05-03
+Zafra|05-15|10-05
+Zahínos|05-03|08-06
+Zalamea de la Serena|05-03|09-14
+La Zarza|04-30|11-11
+Zarza-Capilla|02-04|08-24
+Zurbarán|03-29|08-27
+! Acedera
+! La Bazana
+! Brovales
+! Valuengo

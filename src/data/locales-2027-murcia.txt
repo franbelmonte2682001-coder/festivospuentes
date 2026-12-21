@@ -1,0 +1,49 @@
+# parent: MUR
+# comprobado: 2026-12-17
+# fuente: Resolución de 13 de julio de 2026 de la Dirección General de Trabajo de la Región de Murcia (BORM núm. 171, de 27 de julio de 2026)
+# url: https://www.borm.es/services/anuncio/844400/pdf
+Abanilla|05-03 L|09-14 M
+Abarán|03-30 M|09-27 L
+Águilas|02-09 M|04-30 V
+Albudeite|08-30 L|09-08 X
+Alcantarilla|05-14 V|09-14 M
+Los Alcázares|03-29 L|10-13 X
+Aledo|08-26 J|08-27 V
+Alguazas|03-30 M|07-16 V
+Alhama de Murcia|02-02 M|10-07 J
+Archena|05-27 J|09-01 X
+Beniel|02-02 M|08-24 M
+Blanca|04-02 V|08-16 L
+Bullas|10-04 L|10-05 M
+Calasparra|07-30 V|09-08 X
+Campos del Río|06-24 J|06-25 V
+Caravaca de la Cruz|05-03 L|05-04 M
+Cartagena|01-07 J|09-24 V
+Cehegín|09-10 V|09-14 M
+Ceutí|07-22 J|08-16 L
+Cieza|05-03 L|08-24 M
+Fortuna|03-29 L|08-16 L
+Fuente Álamo|07-20 M|08-28 S
+Jumilla|03-29 L|07-26 L
+Librilla|08-24 M|08-25 X
+Lorca|09-08 X|11-23 M
+Lorquí|01-18 L|07-23 V
+Mazarrón|06-14 L|11-17 X
+Molina de Segura|01-22 V|09-20 L
+Moratalla|04-19 L|06-15 M
+Mula|09-21 M|09-23 J
+Murcia capital|03-30 M|09-14 M
+Ojós|08-27 V|08-28 S
+Pliego|02-02 M|09-08 X
+Puerto Lumbreras|07-07 X|10-07 J
+Ricote|01-20 X|01-22 V
+San Javier|02-03 X|12-03 V
+San Pedro del Pinatar|06-29 M|07-16 V
+Santomera|09-29 X|10-07 J
+Torre Pacheco|10-07 J|12-27 L
+Las Torres de Cotillas|03-30 M|08-27 V
+Totana|01-07 J|12-10 V
+Ulea|05-03 L|08-24 M
+La Unión|07-26 L|10-07 J
+Villanueva del Río Segura|07-16 V|08-16 L
+Yecla|09-13 L|12-07 M

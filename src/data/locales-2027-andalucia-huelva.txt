@@ -1,0 +1,83 @@
+# parent: AND
+# grupo: Huelva
+# comprobado: 2026-12-20
+# fuente: Resolución de 23 de octubre de 2026 de la Dirección General de Trabajo, Seguridad y Salud Laboral (BOJA núm. 210, de 29 de octubre de 2026), modificada por la Resolución de 9 de diciembre de 2026 (BOJA núm. 241, de 16 de diciembre de 2026)
+# url: https://www.juntadeandalucia.es/boja/2026/210/25
+Alájar|09-07|09-08
+Aljaraque|05-03|06-07
+El Almendro|03-30|08-13
+Almonaster la Real|05-03|05-17
+Almonte|05-17|07-05
+Alosno|05-10|06-24
+Aracena|02-03|08-23
+Aroche|05-31|08-23
+Arroyomolinos de León|05-17|06-14
+Ayamonte|02-10|09-08
+Beas|08-14|08-24
+Berrocal|05-03|08-09
+Bollullos Par del Condado|01-23|09-17
+Bonares|05-21|10-22
+Cabezas Rubias|05-10|08-13
+Cala|09-08|09-10
+Calañas|03-29|08-02
+El Campillo|05-03|07-26
+Campofrío|05-24|07-26
+Cañaveral de León|07-19|07-20
+Cartaya|09-30|10-01
+Castaño del Robledo|06-29|09-08
+El Cerro de Andévalo|05-03|08-09
+Chucena|04-30|08-17
+Corteconcepción|08-09|09-06
+Cortegana|06-14|09-08
+Cortelazor la Real|05-10|08-17
+Cumbres de Enmedio|07-05|10-11
+Cumbres de San Bartolomé|08-24|09-08
+Cumbres Mayores|04-05|05-27
+Encinasola|04-05|11-30
+Escacena del Campo|05-10|08-17
+Fuenteheridos|08-17|09-08
+Galaroza|03-29|09-06
+Gibraleón|05-10|10-18
+La Granada de Rio Tinto|04-23|12-07
+El Granado|05-03|11-29
+Higuera de la Sierra|08-17|09-13
+Hinojales|05-03|05-04
+Hinojos|05-31|09-10
+Huelva|08-03|09-08
+Isla Cristina|07-16|10-07
+Jabugo|06-24|09-29
+Lepe|05-10|08-17
+Linares de la Sierra|06-24|09-08
+Lucena del Puerto|01-22|01-25
+Minas de Riotinto|08-13|10-07
+Moguer|05-10|09-08
+La Nava|05-31|10-11
+Nerva|08-06|08-24
+Niebla|06-07|09-08
+La Palma del Condado|09-17|09-20
+Palos de la Frontera|03-15|08-13
+Paymogo|05-03|08-13
+Puebla de Guzmán|04-27|08-10
+Puerto Moral|04-05|07-26
+Punta Umbría|05-31|07-16
+Rociana del Condado|08-24|09-08
+Rosal de la Frontera|05-17|08-13
+San Bartolomé de la Torre|08-24|08-25
+San Juan del Puerto|06-24|07-16
+San Silvestre de Guzmán|04-05|12-31
+Sanlúcar de Guadiana|04-05|05-03
+Santa Ana la Real|05-27|07-26
+Santa Bárbara de Casa|04-19|08-09
+Santa Olalla del Cala|08-23|12-10
+Trigueros|01-25|09-03
+Valdelarco|08-06|08-09
+Valverde del Camino|08-13|09-11
+Villablanca|05-17|08-30
+Villalba del Alcor|02-05|07-12
+Villanueva de las Cruces|01-25|05-03
+Villanueva de los Castillejos|03-30|07-26
+Villarrasa|08-23|12-18
+Zalamea la Real|09-02|09-03
+La Zarza-Perrunal|03-29|07-19
+Zufre|09-03|09-06
+! Manzanilla

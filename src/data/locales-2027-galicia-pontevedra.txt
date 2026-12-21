@@ -1,0 +1,66 @@
+# parent: GAL
+# grupo: Pontevedra
+# comprobado: 2026-12-19
+# fuente: Resolución de 15 de octubre de 2026 de la Secretaría General de Empleo y Relaciones Laborales (DOG núm. 204, de 26 de octubre de 2026)
+# url: https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html
+Agolada|06-29|06-30
+Arbo|02-03 San Blas|08-16 San Roque
+Baiona|07-16 Día de la festividad de la Virgen del Carmen|09-27 Festividad de San Cosme y San Damián
+Barro|06-18 Fiesta del Vino|10-01 Romería de San Breixo
+Bueu|07-16 Día de la festividad de la Virgen del Carmen|11-11 Festividad de San Martín
+Caldas de Reis|06-24|08-16
+Cambados|02-09 Martes de Carnaval|07-16 Festividad de la Virgen del Carmen
+Campo Lameiro|06-14 San Antonio|09-29 San Miguel
+A Caniza|09-21 Romería de Peña de Francia|10-15 Santa Teresa
+Catoira|08-02|08-09
+Cerdedo Cotobade|07-26 Festividad del Ecce-Homo|08-23 San Roque
+Covelo|06-24|10-11 Fiesta de las Pascuillas
+Crecente|05-13 Nuestra Señora de Fátima|06-29 San Pedro
+Cuntis|06-24 San Juan|08-17 Día de la Virgen del Carmen
+Dozón|07-19 Lunes de la Virgen del Carmen|09-06 Lunes de la Pena de Francia
+A Estrada|06-24 Fiestas patronales de San Paio|06-25 Fiestas patronales de San Paio
+Forcarei|08-30 Lunes de los Dolores|11-11 San Martín
+Fornelos de Montes|03-29 Lunes de Pascua|08-10 Fiestas de San Lorenzo
+Gondomar|02-09 Martes de Carnaval|08-16 San Roque
+O Grove|07-16 Festividad del Carmen|11-11 San Martín
+A Guarda|07-16 Virgen del Carmen|09-23 Santa Tecla
+Illa de Arousa|01-07 Día de San Julián|02-09 Martes de Carnaval
+Lalín|09-20 Fiestas patronales de la Virgen de los Dolores|09-21 Fiestas patronales de la Virgen de los Dolores
+A Lama|07-27 San Joaquín y Santa Ana|08-05 Fiesta de las Ermitas
+Marín|07-16 Festividad de la Virgen del Carmen|09-08 Festividad de la Virgen del Puerto
+Meaño|03-29 Lunes de Pascua|12-13 Santa Lucía
+Meis|02-09 Martes de Carnaval|03-29 Lunes de Pascua (Nuestra Señora de las Cabezas)
+Moaña|07-16 Festividad del Carmen|11-11 San Martín
+Mondariz|05-18 Día después de la festividad de A Franqueira|08-16 Fiestas Mondariz
+Mondariz Balneario|02-11 Día de la festividad Nuestra Señora de Lourdes|07-16 Festividad de la Virgen del Carmen
+Moraña|07-19 Santa Justa|12-13 Santa Lucía
+Mos|06-14 Fiesta de la Rosa|08-09 San Mamede
+As Neves|07-29 Festividad de Santa Marta|08-05 Festividad de Nuestra Señora de las Nieves
+Nigrán|06-24 San Juan|06-29 San Pedro
+Oia|09-29 Festividad de San Miguel|12-27 Festividad de Santa Uxía
+Pazos de Borbén|01-15 San Amaro|03-29 Lunes de Pascua
+Poio|06-24 San Juan|09-24 Día de la Virgen de la Merced
+Ponteareas|05-31 Lunes siguiente a la festividad del Corpus Christi|09-29 Festividad de San Miguel Arcángel
+Ponte Caldelas|03-29 Lunes de Pascua|09-01 Miércoles de la fiesta de los Dolores
+Pontecesures|01-07 Fiesta de San Julián|07-05 Lunes del Carmen
+Pontevedra|02-10 Miércoles de Ceniza|03-29 San Cibrán
+O Porriño|07-12 San Benito|09-27 Fiesta del Cristo
+Portas|02-03 San Blas|03-29 Lunes de Pascua
+Redondela|04-05 Lunes del Cristo|05-27 Jueves de la Coca
+Ribadumia|03-29 Lunes de Pascua|06-04 Fiesta del Vino Tinto
+Rodeiro|06-14 San Antonio|09-08 Nuestra Señora del Faro
+O Rosal|02-09 Martes de Carnaval|07-26 Santa Ana
+Salceda de Caselas|02-09 Martes de Carnaval|07-19 Lunes del Cristo
+Salvaterra de Miño|06-14 Festividad Santísimo Cristo de la Victoria|08-10 Festividad de San Lorenzo
+Sanxenxo|03-29 Romería del Con|08-16 San Roque
+Silleda|07-09 Fiesta del Lacón|08-23 Fiesta de la Empanada
+Soutomaior|03-29 Lunes de Pascua|08-06 Fiesta del Patrón
+Tomillo|02-09 Martes de Carnaval|09-13 Lunes del Alivio
+Tui|02-09 Martes de Carnaval|04-05 Lunes de San Telmo
+Valga|07-26 Festividad de Santa Ana|08-16 Festividad de San Roque
+Vigo|03-29|08-16
+Vilaboa|02-09 Martes de Carnaval|11-11 San Martín
+Vila de Cruces|08-09 Festividad de Nuestra Señora de la Piedad|08-10 Festividad de Nuestra Señora de la Piedad
+Vilagarcía de Arousa|05-22 Festividad de Santa Rita|08-16 Festividad de San Roque
+Vilanova de Arousa|01-15 San Mauro|09-16 San Cibrán
+! Cangas de Morrazo

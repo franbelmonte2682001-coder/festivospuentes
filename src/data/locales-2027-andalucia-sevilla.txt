@@ -1,0 +1,106 @@
+# parent: AND
+# grupo: Sevilla
+# comprobado: 2026-12-20
+# fuente: Resolución de 23 de octubre de 2026 de la Dirección General de Trabajo, Seguridad y Salud Laboral (BOJA núm. 210, de 29 de octubre de 2026), modificada por la Resolución de 9 de diciembre de 2026 (BOJA núm. 241, de 16 de diciembre de 2026)
+# url: https://www.juntadeandalucia.es/boja/2026/210/25
+Alanís de la Sierra|05-31|09-08
+Albaida del Aljarafe|01-20|05-27
+Alcalá de Guadaíra|06-04|09-21
+Alcalá del Río|09-09|09-10
+Alcolea del Río|05-10|09-08
+La Algaba|06-07|09-17
+Almadén de la Plata|05-17|08-13
+Almensilla|06-28|10-04
+Arahal|07-22|09-06
+Aznalcázar|05-17|05-27
+Badolatosa|08-06|09-08
+Benacazón|08-05|08-06
+Bollullos de la Mitación|09-17|10-25
+Bormujos|05-12|08-27
+Brenes|05-27|10-08
+Burguillos|06-11|10-01
+Las Cabezas de San Juan|06-24|09-13
+Camas|03-19|09-10
+La Campana|05-10|09-10
+Cantillana|03-19|09-08
+Cañada Rosal|07-26|08-27
+Carmona|05-14|09-08
+Carrión de los Céspedes|05-27|10-04
+Casariche|03-29|07-26
+Castilblanco de los Arroyos|08-30|09-13
+Castilleja de Guzmán|06-28|10-07
+Castilleja de la Cuesta|03-29|09-17
+Castilleja del Campo|05-27|08-09
+El Castillo de las Guardas|06-24|08-09
+Cazalla de la Sierra|02-05|08-09
+Constantina|05-28|08-27
+Coria del Río|09-08|09-20
+Coripe|05-10|06-29
+El Coronil|08-12|08-13
+Los Corrales|05-03|08-02
+El Cuervo de Sevilla|05-31|10-07
+Dos Hermanas|04-29|07-26
+Écija|09-08|09-17
+Espartinas|05-12|09-03
+Estepa|05-17|09-03
+Fuentes de Andalucía|02-08|08-23
+El Garrobo|08-23|10-11
+Gelves|04-16|08-30
+Gerena|05-28|05-31
+Gilena|10-07|12-29
+Gines|05-12|05-27
+Guadalcanal|03-29|08-30
+Guillena|03-29|09-08
+Herrera|06-25|08-06
+Huevar del Aljarafe|01-20|05-17
+Isla Mayor|07-16|09-29
+Lantejuela|05-31|10-07
+Lebrija|09-09|09-10
+Lora de Estepa|09-29|10-01
+Lora del Río|05-27|09-08
+La Luisiana|05-03|08-13
+El Madroño|02-08|05-28
+Mairena del Alcor|04-12|09-08
+Mairena del Aljarafe|01-23|06-25
+Marchena|01-20|05-27
+Martín de la Jara|07-26|10-07
+Los Molares|05-10|07-29
+Montellano|05-17|08-09
+Morón de la Frontera|09-17|09-20
+Las Navas de la Concepción|06-29|09-08
+Olivares|05-27|08-05
+Osuna|05-17|09-08
+Los Palacios y Villafranca|08-05|09-23
+El Palmar de Troya|07-16|10-02
+Palomares del Río|05-17|09-06
+Paradas|05-10|07-15
+Pedrera|02-11|06-14
+El Pedroso|08-02|09-08
+Peñaflor|09-08|11-02
+Pilas|03-29|06-28
+Pruna|05-03|08-23
+La Puebla de Cazalla|01-05|09-13
+La Puebla de los Infantes|06-07|08-19
+La Puebla del Río|01-20|05-27
+El Real de la Jara|08-23|08-24
+La Rinconada|06-04|09-15
+La Roda de Andalucía|07-02|09-08
+El Ronquillo|08-06|09-08
+El Rubio|05-03|08-02
+Salteras|02-02|02-08
+San Juan de Aznalfarache|05-27|06-24
+Sanlúcar la Mayor|04-30|05-27
+Santiponce|10-01|10-04
+El Saucejo|04-26|10-07
+Sevilla|04-14|05-27
+Tocina|05-13|09-14
+Tomares|05-27|09-03
+Umbrete|05-17|08-24
+Utrera|06-24|09-08
+Valencina de la Concepción|05-27|10-11
+Villamanrique de la Condesa|05-17|09-13
+Villanueva de San Juan|03-29|06-24
+Villanueva del Río y Minas|05-31|12-04
+Villanueva del Ariscal|03-19|07-26
+Villaverde del Río|05-03|09-08
+El Viso del Alcor|05-03|09-13

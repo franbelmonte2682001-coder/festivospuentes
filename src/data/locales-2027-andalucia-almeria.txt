@@ -1,0 +1,105 @@
+# parent: AND
+# grupo: Almería
+# comprobado: 2026-12-20
+# fuente: Resolución de 23 de octubre de 2026 de la Dirección General de Trabajo, Seguridad y Salud Laboral (BOJA núm. 210, de 29 de octubre de 2026), modificada por la Resolución de 9 de diciembre de 2026 (BOJA núm. 241, de 16 de diciembre de 2026)
+# url: https://www.juntadeandalucia.es/boja/2026/210/25
+Abla|04-20|04-21
+Abrucena|03-19|05-10
+Adra|09-08|09-10
+Albánchez|08-17|08-18
+Alboloduy|08-17|09-13
+Albox|09-08|10-29
+Alcolea|01-20|09-03
+Alcóntar|06-14|10-08
+Alcudia de Monteagud|08-17|12-10
+Alhabia|02-04|07-02
+Alhama de Almería|07-23|12-07
+Alicún|01-20|08-26
+Almería|06-24|08-28
+Almócita|02-03|02-08
+Alsodux|02-04|08-17
+Antas|08-17|09-08
+Arboleas|03-29|08-23
+Armuña de Almanzora|08-02|10-07
+Bacares|02-02|09-14
+Balanegra|06-02|07-26
+Bayárcal|12-03|12-09
+Bayarque|06-14|10-07
+Bédar|09-24|09-27
+Beires|08-13|08-17
+Benahadux|02-04|03-12
+Benitagla|06-24|08-23
+Benizalón|06-24|08-09
+Bentarique|02-04|07-08
+Berja|07-30|09-08
+Canjáyar|04-19|04-20
+Cantoria|01-18|03-29
+Carboneras|06-12|06-14
+Castro de Filabres|10-11|12-07
+Chercos|05-14|08-09
+Chirivel|04-30|08-23
+Cóbdar|01-25|08-09
+Cuevas del Almanzora|07-16|11-13
+Dalías|09-20|09-27
+El Ejido|04-26|06-28
+Enix|10-07|10-15
+Félix|04-26|08-17
+Fines|03-29|08-02
+Fiñana|01-20|05-27
+Gádor|02-04|10-11
+Los Gallardos|07-16|07-19
+Garrucha|06-24|07-16
+Gérgal|01-25|08-17
+Huécija|02-03|07-16
+Huércal de Almería|05-03|07-16
+Huércal-Overa|10-15|10-19
+Íllar|03-04|07-26
+Instinción|01-20|09-03
+Laroya|04-26|08-31
+Láujar de Andarax|01-22|09-20
+Líjar|02-03|09-29
+Lubrín|01-20|10-11
+Lúcar|01-20|01-21
+Macael|04-26|10-07
+Maria|04-26|08-13
+Mojácar|06-11|08-27
+La Mojonera|06-29|09-13
+Nacimiento|03-19|09-29
+Níjar|01-20|05-15
+Olula de Castro|08-23|11-22
+Olula del Río|01-20|09-17
+Oria|05-10|08-23
+Padules|01-18|08-09
+Partaloa|06-14|09-29
+Paterna del Rio|05-10|08-23
+Pechina|05-14|05-17
+Pulpí|03-04|09-29
+Purchena|07-16|08-25
+Rágol|08-18|08-19
+Rioja|02-04|09-27
+Roquetas de Mar|07-26|10-07
+Santa Cruz de Marchena|05-03|08-28
+Santa Fé de Mondújar|02-04|10-04
+Senés|08-09|09-14
+Serón|04-26|08-13
+Sierro|01-20|09-06
+Somontín|01-20|10-07
+Sorbas|08-17|08-18
+Sufli|08-17|12-07
+Tabernas|01-20|08-13
+Taberno|03-29|08-09
+Tahal|09-14|09-15
+Terque|02-04|10-11
+Tíjola|01-20|09-15
+Las Tres Villas|08-20|10-15
+Turre|10-04|10-05
+Turrillas|06-14|12-27
+Uleila del Campo|09-13|09-14
+Urrácal|02-03|02-04
+Velefique|08-17|08-18
+Vélez Rubio|03-29|08-06
+Vera|06-10|09-25
+Viator|10-29|11-02
+Vícar|06-21|09-20
+Zurgena|07-16|08-30
+! Ohanes

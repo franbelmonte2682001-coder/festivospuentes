@@ -1,0 +1,102 @@
+# parent: AND
+# grupo: Jaén
+# comprobado: 2026-12-20
+# fuente: Resolución de 23 de octubre de 2026 de la Dirección General de Trabajo, Seguridad y Salud Laboral (BOJA núm. 210, de 29 de octubre de 2026), modificada por la Resolución de 9 de diciembre de 2026 (BOJA núm. 241, de 16 de diciembre de 2026)
+# url: https://www.juntadeandalucia.es/boja/2026/210/25
+Albanchez de Mágina|04-30|08-13
+Alcalá la Real|09-17|12-20
+Alcaudete|09-16|09-17
+Aldeaquemada|09-29|10-01
+Andújar|04-26|09-13
+Arjona|03-19|08-21
+Arjonilla|04-26|10-11
+Arquillos|01-18|09-08
+Arroyo del Ojanco|04-23|10-04
+Baeza|08-13|11-30
+Bailen|07-19|08-05
+Baños de la Encina|05-10|10-29
+Beas de Segura|04-23|09-20
+Bedmar y Garcíez|04-26|09-27
+Begíjar|07-26|09-27
+Bélmez de la Moraleda|08-20|11-30
+Cabra del Santo Cristo|01-20|09-14
+Cambil|02-26|05-21
+Campillo de Arenas|04-22|06-04
+Canena|04-26|05-15
+Carboneros|05-17|08-06
+Carcheles|01-15|08-13
+La Carolina|05-14|11-24
+Castellar|05-03|09-08
+Castillo de Locubín|06-18|09-10
+Cazalilla|02-03|05-03
+Cazorla|05-15|09-17
+Chiclana de Segura|05-17|09-08
+Chilluevar|01-25|12-14
+Escañuela|08-02|09-13
+Espeluy|05-03|09-29
+Frailes|06-29|12-13
+Fuensanta de Martos|06-24|09-24
+Fuerte del Rey|05-14|10-07
+Génave|08-06|09-08
+La Guardia de Jaen|01-20|08-10
+Guarromán|06-04|07-23
+Higuera de Calatrava|01-20|08-17
+Hinojares|02-02|12-13
+Hornos de Segura|01-18|08-17
+Huelma|05-03|08-27
+Huesa|04-26|08-10
+Ibros|05-03|05-04
+La Iruela|02-03|12-20
+Iznatoraf|05-03|09-03
+Jabalquinto|05-15|07-26
+Jaén|06-11|10-18
+Jamilena|05-10|09-14
+Jimena|05-03|09-08
+Jódar|05-03|09-14
+Lahiguera|06-24|08-11
+Larva|04-26|08-09
+Linares|08-05|08-28
+Lopera|05-17|08-25
+Lupión|03-05|06-24
+Mancha Real|04-26|10-07
+Marmolejo|01-25|09-06
+Martos|05-05|07-29
+Mengíbar|05-03|07-22
+Montizón|06-24|09-14
+Navas de San Juan|05-03|06-24
+Noalejo|05-14|09-13
+Orcera|02-02|09-14
+Peal de Becerro|04-10|08-18
+Pegalajar|05-10|08-05
+Porcuna|03-13|09-04
+Pozo Alcón|05-10|07-26
+Puente de Génave|05-13|05-14
+La Puerta de Segura|02-03|07-16
+Quesada|01-20|08-30
+Rus|02-03|09-22
+Sabiote|05-15|08-25
+Santa Elena|08-17|08-18
+Santiago de Calatrava|01-20|05-10
+Santiago-Pontones|08-09|08-17
+Santisteban del Puerto|05-14|05-17
+Santo Tomé|05-14|09-24
+Segura de la Sierra|05-14|10-07
+Siles|03-29|09-29
+Sorihuela del Guadalimar|02-05|08-24
+Torreblascopedro|04-30|05-14
+Torredelcampo|06-10|07-26
+Torredonjimeno|06-29|09-08
+Torreperogil|02-08|09-08
+Torres|04-26|09-21
+Torres de Albánchez|05-07|09-08
+Úbeda|09-08|09-29
+Valdepeñas de Jaén|06-24|09-02
+Vilches|05-10|09-08
+Villacarrillo|05-03|10-07
+Villanueva de la Reina|05-07|08-06
+Villanueva del Arzobispo|05-03|09-08
+Villardompardo|05-31|10-04
+Los Villares|06-24|10-07
+Villarrodrigo|08-24|09-24
+Villatorres|04-26|05-31
+! Benatae

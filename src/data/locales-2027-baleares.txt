@@ -1,0 +1,108 @@
+# parent: BAL
+# comprobado: 2026-12-18
+# fuente: Resolución de 25 de septiembre de 2026 de la consejera de Trabajo, Función Pública y Diálogo Social (BOIB núm. 122, de 29 de septiembre de 2026), con la corrección del BOIB núm. 142, de 7 de noviembre de 2026
+# url: https://www.caib.es/sites/calendarilaboral/es/aao_2027/
+Alaró|06-29 San Pedro|08-16 San Roque
+Alcúdia|06-29 San Pedro|07-02 Virgen de la Victoria
+Algaida|01-16 San Honorato|07-26 Santa Anneta
+> Pina|01-18|09-27
+Andratx|06-29|08-02
+> Port d'Andratx|07-16|08-02
+> s'Arracó|08-02|08-28
+Ariany|08-30 Segunda fiesta patronal|12-07 Puente de la Inmaculada
+Artà|01-18 Lunes de San Antonio|08-06 San Salvador
+> la Colònia de Sant Pere|01-18|06-29
+Banyalbufar|09-08|12-07
+> el Port des Canonge|07-26|12-07
+Binissalem|07-26 Lunes de San Jaime|09-24 Viernes de Sa Vermada
+Búger|06-29 San Pedro|06-30 San Marcial
+Bunyola|09-21 San Mateo|11-25 Santa Catalina
+> Orient|04-23|09-21
+> Palmanyola|01-20|09-21
+Calvià|06-24 San Juan|07-16 Virgen del Carmen
+> Es Capdellà|01-20|07-16
+Campanet|03-30 Pancaritat de Martes de Pascua|09-29 San Miguel
+Campos|01-09 San Julián y Santa Basilisa|10-21 Sa Fira
+Capdepera|07-16 Virgen del Carmen|08-24 San Bartolomé
+Consell|08-24|12-07
+Costitx|01-20 San Sebastián|09-08 Virgen de Gracia
+Deià|01-20 San Sebastián|06-24 San Juan
+Escorca|06-29 San Pedro|08-10 San Lorenzo
+Esporles|06-29 San Pedro|12-07
+Estellencs|08-27 San Juan Bautista|12-07
+Felanitx|07-20 Santa Margarita|08-28 San Agustín
+> Cala Ferrera|01-18|05-15
+> Cas Concos|01-18|09-10
+> Portocolom|07-16|07-26
+> s'Horta|05-15|05-17
+Fornalutx|02-26|09-08 Virgen de Gracia
+Inca|07-30 San Abdón y San Senén|11-19 Viernes después del Dijous Bo
+Lloret de Vistalegre|08-09 Santo Domingo|12-10 Virgen de Loreto
+Lloseta|03-31 Romería del Cocó|09-08 Natividad de Nuestra Señora
+Llubí|03-30|11-30
+Llucmajor|09-29 San Miguel|10-18 Firó
+Manacor|03-30|12-07
+> Porto Cristo|07-16|12-07
+Mancor de la Vall|06-24 San Juan|11-18 Dijous Bo
+Maria de la Salut|09-08|09-09
+Marratxí|06-30 San Marcial|10-11
+Montuïri|03-30 Tercera fiesta de Pascua|08-24 San Bartolomé
+Muro|06-24 San Juan|12-07
+Palma de Mallorca|01-20 San Sebastián|06-24 San Juan
+Petra|03-30 Tercera fiesta de Pascua|07-21 Santa Práxedes
+Pollença|06-29 San Pedro|08-02 Virgen de los Ángeles
+Porreres|06-24 San Juan|08-16 San Roque
+Puigpunyent|08-16|12-31
+> Galilea|09-08|12-31
+Sa Pobla|03-30 Día de Crestatx|07-20 Santa Margarita
+Sant Joan|06-24 San Juan|08-30 Día siguiente a la fiesta patronal de San Juan Degollado
+Sant Llorenç des Cardassar|08-10 San Lorenzo|09-08 Virgen Encontrada
+> Cala Millor, sa Coma y s'Illot|01-18|09-10
+> Son Carrió|05-07|09-29
+Santa Eugènia|04-19 Día del Firó|08-02 Fiestas patronales
+Santa Margalida|07-20 Santa Margarita|09-06 Lunes de la Beata
+> Can Picafort|09-06|12-07
+Santa Maria del Camí|04-26 Firó|07-20 Santa Margarita
+Santanyí|03-02|11-30 San Andrés
+> Cala d'Or|03-02|06-24
+> Calonge|03-02|09-29
+> Es Llombards|03-02|08-06
+> Portopetro|03-19|06-24
+> s'Alqueria Blanca|03-19|08-16
+Selva|05-03 Festividad de la Creu|08-10 San Lorenzo
+> Biniamar|09-23|11-18
+> Caimari|11-18|11-19
+> Moscari|07-26|11-18
+Sencelles|02-05 Santa Águeda|02-27 Beata Francinaina Cirer
+> Biniali|02-27|07-10
+Ses Salines|01-18 Lunes de San Antonio|08-24 San Bartolomé
+> la Colònia de Sant Jordi|01-18|04-23
+Sineu|04-26|10-11
+Sóller|05-10 Firó|08-24 San Bartolomé
+Son Servera|02-01 San Ignacio|06-24 San Juan
+Valldemossa|07-28 Santa Catalina Tomás|08-24 San Bartolomé
+Vilafranca de Bonany|10-11|12-07
+Alaior|02-09 Martes de Carnaval|04-29 Día de la fundación de Alaior
+Ciutadella|06-24 San Juan|06-25 Sant Joanet
+Es Castell|07-26|09-08
+Es Mercadal|02-09 Martes de Carnaval|11-11 San Martín de invierno
+> Fornells|02-09|07-16
+Es Migjorn Gran|01-18 Día después de San Antonio|02-09 Martes de Carnaval
+Ferreries|05-17 Lunes de Pentecostés|08-24 San Bartolomé
+Mahón (Maó)|09-08 Virgen de Gracia|09-09 Segunda fiesta de la Virgen de Gracia
+Sant Lluís|01-07|09-08 Virgen de Gracia
+Ibiza (Eivissa)|05-07|08-05
+Sant Antoni de Portmany|08-05 Santa María de las Nieves|08-24 San Bartolomé
+> Sant Mateu|08-05|09-21
+> Santa Agnès|01-21|08-05
+Sant Joan de Labritja|06-24 San Juan|08-05 Santa María de las Nieves
+> Sant Llorenç de Balàfia|08-05|08-10
+> Sant Miquel de Balansat|08-05|09-29
+> Sant Vicent de sa Cala|04-05|08-05
+Sant Josep de sa Talaia|03-19 San José|08-05 Santa María de las Nieves
+> Sant Jordi de ses Salines y Sant Francesc de s'Estany|04-23|08-05
+Santa Eulària des Riu|02-12 Santa Eulalia|08-05 Santa María de las Nieves
+> Jesús|02-12|09-08
+> Sant Carles de Peralta|02-12|11-04
+> Santa Gertrudis de Fruitera|02-12|11-16
+Formentera|08-05 Santa María|12-03 San Francisco Javier

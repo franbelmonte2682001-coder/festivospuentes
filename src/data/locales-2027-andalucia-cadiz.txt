@@ -1,0 +1,50 @@
+# parent: AND
+# grupo: Cádiz
+# comprobado: 2026-12-20
+# fuente: Resolución de 23 de octubre de 2026 de la Dirección General de Trabajo, Seguridad y Salud Laboral (BOJA núm. 210, de 29 de octubre de 2026), modificada por la Resolución de 9 de diciembre de 2026 (BOJA núm. 241, de 16 de diciembre de 2026)
+# url: https://www.juntadeandalucia.es/boja/2026/210/25
+Alcalá de los Gazules|04-23|09-13
+Alcalá del Valle|04-05|08-17
+Algar|06-07|09-08
+Algeciras|06-23|07-16
+Algodonales|06-07|07-26
+Arcos de la Frontera|08-05|09-29
+Barbate|04-30|07-16
+Los Barrios|05-14|07-16
+Benalup-Casas Viejas|03-22|07-26
+Benaocaz|02-03|08-13
+Bornos|02-15|09-20
+El Bosque|06-11|06-14
+Cádiz|02-08|10-07
+Castellar de la Frontera|02-15|05-03
+Chiclana de la Frontera|06-11|09-08
+Chipiona|02-15|09-08
+Conil de la Frontera|07-16|09-08
+Espera|05-03|09-13
+El Gastor|05-31|08-02
+Grazalema|07-19|09-08
+Jerez de la Frontera|04-26|09-24
+Jimena de la Frontera|05-10|07-05
+La Línea de la Concepción|07-20|07-26
+Medina Sidonia|01-25|05-31
+Olvera|04-05|08-30
+Paterna de Rivera|01-20|06-14
+Prado del Rey|05-17|07-16
+El Puerto de Santa María|06-07|09-08
+Puerto Real|02-11|05-10
+Puerto Serrano|02-22|07-19
+Rota|05-03|10-07
+San Fernando|07-16|09-24
+San José del Valle|03-19|05-24
+San Martín del Tesorillo|05-31|10-02
+San Roque|05-21|07-16
+Sanlúcar de Barrameda|05-31|10-18
+Setenil de las Bodegas|03-29|05-17
+Tarifa|07-16|09-08
+Torre Alháquime|06-21|08-17
+Trebujena|04-21|09-17
+Ubrique|05-31|09-08
+Vejer de la Frontera|04-09|05-07
+Villaluenga del Rosario|09-06|09-07
+Villamartin|09-08|09-27
+Zahara de la Sierra|05-31|10-28
