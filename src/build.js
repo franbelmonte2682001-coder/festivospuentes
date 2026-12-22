@@ -978,7 +978,10 @@ const DIAS_SUELTOS = [
   { ruta: `/23-de-abril-${YEAR}/`, md: '04-23', nombre: 'el 23 de abril', corto: '23 de abril', frase: `El 23 de abril de ${YEAR} cae en viernes.`, intro: 'Es fiesta en Aragón (San Jorge, Día de Aragón) y en Castilla y León (Fiesta de Castilla y León).' },
   { ruta: `/17-de-mayo-${YEAR}/`, md: '05-17', nombre: 'el 17 de mayo', corto: '17 de mayo', frase: `El 17 de mayo de ${YEAR} cae en lunes.`, intro: `Es el Día de las Letras Gallegas en Galicia y, en ${YEAR}, la Fiesta del Sacrificio en Ceuta y Melilla. En otras comunidades es fiesta local en muchos municipios, como Barcelona.` },
   { ruta: `/16-de-agosto-${YEAR}/`, md: '08-16', nombre: 'el 16 de agosto', corto: '16 de agosto', frase: `El 16 de agosto de ${YEAR} cae en lunes.`, intro: `En ${YEAR} el 15 de agosto, la Asunción, cae en domingo. Seis comunidades pasan la fiesta al lunes 16; en el resto, el 16 solo es festivo en los municipios que lo tienen como fiesta local.` },
+  { ruta: `/corpus-christi-${YEAR}/`, md: '05-27', nombre: 'el Corpus Christi', corto: 'Corpus Christi', frase: `El Corpus Christi de ${YEAR} es el jueves 27 de mayo.`, intro: 'Es fiesta en Castilla-La Mancha y, en otras comunidades, en los municipios que lo tienen como fiesta local.' },
+  { ruta: `/9-de-junio-${YEAR}/`, md: '06-09', nombre: 'el 9 de junio', corto: '9 de junio', frase: `El 9 de junio de ${YEAR} cae en miércoles.`, intro: 'Es el Día de la Región de Murcia y el Día de La Rioja.' },
   { ruta: `/8-de-septiembre-${YEAR}/`, md: '09-08', nombre: 'el 8 de septiembre', corto: '8 de septiembre', frase: `El 8 de septiembre de ${YEAR} cae en miércoles.`, intro: 'Es el Día de Asturias y el Día de Extremadura. En otras comunidades muchos municipios lo tienen como fiesta local.' },
+  { ruta: `/11-de-octubre-${YEAR}/`, md: '10-11', nombre: 'el 11 de octubre', corto: '11 de octubre', frase: `El 11 de octubre de ${YEAR} cae en lunes.`, intro: 'Es fiesta en Extremadura, que pasa a este día la fiesta del 15 de agosto (en 2027 cae en domingo). Con el 12 de octubre, allí sale un puente de 4 días.' },
   { ruta: `/7-de-octubre-${YEAR}/`, md: '10-07', nombre: 'el 7 de octubre', corto: '7 de octubre', frase: `El 7 de octubre de ${YEAR} cae en jueves.`, intro: `En ${YEAR} es fiesta en el País Vasco: el aniversario del primer Gobierno de Euskadi.` },
 ];
 for (const D of DIAS_SUELTOS) {
@@ -989,13 +992,16 @@ for (const D of DIAS_SUELTOS) {
   const zonas = LUGARES.filter(z => z.kind === 'zona' && z.fm.has(D.md) && !z.parent.fm.has(D.md));
   const fecha = `${DIAS[d.w]} ${d.d} de ${MESES[d.m]} de ${YEAR}`;
   const frase = D.frase || `${cap(D.nombre)} de ${YEAR} es el ${DIAS[d.w]} ${d.d} de ${MESES[d.m]}.`;
-  const puente = d.w === 5 || d.w === 1 ? `Cae en ${DIAS[d.w]}, así que donde es festivo hay un fin de semana largo de 3 días, ${rango(d.w === 5 ? i : i - 2, d.w === 5 ? i + 2 : i)}, sin pedir nada.`
+  const libres = reg[0] ? reg[0].an.days : null;
+  const tramo = (() => { if (!libres) return null; let a = i, b = i; while (a > 0 && libres[a - 1].free) a--; while (b < N_DIAS - 1 && libres[b + 1].free) b++; return { a, b, len: b - a + 1 }; })();
+  const puente = tramo && tramo.len >= 3 ? `Cae en ${DIAS[d.w]}: ${reg.length > 1 ? 'donde es festivo ' : reg[0].en + ' '}hay ${tramo.len} días seguidos sin trabajar, ${rango(tramo.a, tramo.b)}, sin pedir nada.`
+    : d.w === 5 || d.w === 1 ? `Cae en ${DIAS[d.w]}, así que donde es festivo hay un fin de semana largo de 3 días, ${rango(d.w === 5 ? i : i - 2, d.w === 5 ? i + 2 : i)}, sin pedir nada.`
     : d.w === 4 ? `Cae en jueves: pidiendo el viernes ${DAYS[i + 1].d} descansas 4 días seguidos, ${rango(i, i + 3)}.`
     : d.w === 2 ? `Cae en martes: pidiendo el lunes ${DAYS[i - 1].d} descansas 4 días seguidos, ${rango(i - 3, i)}.`
     : d.w === 3 ? `Cae en miércoles: pidiendo dos días (el lunes y el martes, o el jueves y el viernes) descansas 5 días seguidos.` : `Cae en fin de semana.`;
   const esRegional = reg.length === 1 ? `Es festivo <a href="${reg[0].path}">${esc(reg[0].en)}</a>, en toda la comunidad.` : reg.length ? `Es festivo en ${lista(reg.map(l => `<a href="${l.path}">${esc(l.nombre)}</a>`))}.` : `No es festivo en ninguna comunidad entera.`;
   const preguntas = [
-    [`¿Es festivo ${D.nombre} en ${YEAR}?`, `${frase} ${sinEtiquetas(esRegional)}${munis.length ? ` Además, es fiesta local en ${munis.length} municipios de otras comunidades que tenemos comprobados.` : ''}`],
+    [`¿Es festivo ${D.nombre} en ${YEAR}?`, `${frase} ${sinEtiquetas(esRegional)}${munis.length ? ` Además, es fiesta local en ${plural(munis.length, 'municipio', 'municipios')} de otras comunidades que tenemos comprobados.` : ''}`],
     [`¿Hay puente ${D.corto === '16 de agosto' ? 'el 16 de agosto' : 'en ' + D.corto} de ${YEAR}?`, puente],
     [`¿Dónde no es festivo?`, `En las comunidades que no aparecen arriba, ${D.nombre} es laborable, salvo en los municipios que lo tienen como fiesta local. Mira el calendario de tu municipio para salir de dudas.`],
   ];
@@ -1011,7 +1017,7 @@ ${zonas.length ? `<p>También en ${lista(zonas.map(z => `<a href="${z.path}">${e
 <p class="acciones"><a class="boton" href="${RUTA_PLAN}">Planificar mis vacaciones</a> <a class="boton boton-2" href="/puentes-${YEAR}/">Todos los puentes de ${YEAR}</a></p>
 </section>
 ${munis.length ? `<section><h2>Municipios donde es fiesta local</h2>
-<p>${munis.length} municipios de los que tenemos comprobados en su boletín oficial tienen ${D.nombre} como una de sus dos fiestas locales.</p>
+<p>${munis.length === 1 ? 'Un municipio de los que tenemos comprobados en su boletín oficial tiene' : `${munis.length} municipios de los que tenemos comprobados en su boletín oficial tienen`} ${D.nombre} como una de sus dos fiestas locales.</p>
 ${[...porCom].sort((a, b) => b[1].length - a[1].length).map(([c, xs]) => `<h3>${esc(c.nombre)} <span class="cuantos">${plural(xs.length, 'municipio', 'municipios')}</span></h3>
 <p>${xs.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).map(m => `<a href="${m.path}">${esc(m.nombre)}</a>`).join(', ')}.</p>`).join('\n')}
 </section>` : ''}
