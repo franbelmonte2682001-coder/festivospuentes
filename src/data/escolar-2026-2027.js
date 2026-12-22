@@ -168,10 +168,11 @@ module.exports = {
     fuentes: [
       { texto: 'Resolución de 17 de marzo de 2026, que establece el calendario escolar del curso 2026-2027 (BOC núm. 61, de 30 de marzo de 2026)', url: 'https://www.gobiernodecanarias.org/boc/2026/061/1025.html' },
       { texto: 'Resolución de 10 de abril de 2026, que corrige las fechas de Navidad (BOC núm. 75, de 20 de abril de 2026)', url: 'https://www.gobiernodecanarias.org/boc/2026/075/1240.html' },
+      { texto: 'Calendario escolar 2026/2027 de la Consejería de Educación (gráfico orientativo)', url: 'https://www.gobiernodecanarias.org/cmsgob1/export/sites/educacion/web/_galerias/descargas/otros/calendario_escolar_26_27.pdf' },
     ],
     aplica: 'En los colegios e institutos de todas las islas.',
     etapas: [
-      ['Infantil, Primaria y Educación Especial', null, '2027-06-22'],
+      ['Infantil, Primaria, ESO y 1.º de Bachillerato', null, '2027-06-22'],
     ],
     sinClase: [
       ['2026-12-07', '2026-12-08', 'Día del Enseñante y del Estudiante (7) e Inmaculada (8)'],

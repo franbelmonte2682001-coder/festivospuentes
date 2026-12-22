@@ -1366,6 +1366,9 @@ escribir('404.html', paginas.find(p => p.ruta === '/fuentes/').html
 escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(p => `<url><loc>${url(p.ruta)}</loc><lastmod>${HOY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 escribir('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /imprimir/\n\nSitemap: ${url('/sitemap.xml')}\n`);
 escribir('ads.txt', `google.com, ${ADSENSE}, DIRECT, f08c47fec0942fa0\n`);
+// Clave de IndexNow (Bing y otros buscadores): el archivo debe estar en la raíz con la clave dentro.
+const INDEXNOW = '8439c60864db50fff2c14624ba8fed85';
+escribir(`${INDEXNOW}.txt`, INDEXNOW);
 escribir('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n/estilos.css\n  Cache-Control: public, max-age=3600\n/app.js\n  Cache-Control: public, max-age=3600\n/ics/*\n  Content-Type: text/calendar; charset=utf-8\n/src/*\n  X-Robots-Tag: noindex\n  Cache-Control: no-store\n`);
 escribir('_redirects', `${SITE !== NETLIFY_APP ? `${NETLIFY_APP}/* ${SITE}/:splat 301!\n` : ''}${BASE} / 301\n`);
 // En GitHub Pages no hay _redirects: la carpeta de los calendarios lleva a la portada.
