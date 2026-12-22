@@ -1,0 +1,54 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Segarra
+# rotulo: comarca
+# grupode: de la Segarra
+Biosca|07-29|07-30
+> Lloberola|09-28|09-29
+Cervera|02-06|09-27
+> La Cardosa|01-02|10-16
+> Castellnou d'Oluges|05-17|08-21
+> Malgrat|01-23|08-14
+> La Prenyanosa|08-07|10-02
+> Vergós|05-15|08-07
+Estaràs|01-11|08-23
+> Alta-riba|04-23|07-07
+> Ferran|05-17|12-28
+> Gàver|05-12|08-23
+> Vergós Guerrejat|07-22|08-09
+Granyanella|07-31|08-02
+> La Curullada|01-23|09-10
+> Fonolleres|08-28|08-30
+> La Móra|07-23|07-24
+> Tordera|09-04|09-06
+Granyena de Segarra|09-09|09-10
+Guissona|05-17|09-08
+Ivorra|04-23|10-16
+Massoteres|05-17|08-20
+Montoliu de Segarra|03-08|10-01
+Montornès de Segarra|08-27|08-28
+> El Mas de Bondia|08-24|08-25
+Les Oluges|01-20|04-03
+> Montfalcó Murallat|01-20|05-15
+> Santa Fe|01-20|05-29
+Els Plans de Sió|03-09|05-17
+Ribera d'Ondara|04-23|08-23
+Sanaüja|09-08|09-22
+Sant Guim de Freixenet|06-04|08-09
+Sant Guim de la Plana|08-13|08-16
+> Comabella|05-07|05-10
+> Vicfred|10-01|10-04
+Sant Ramon|07-26|08-31
+> Gospí|09-27|10-04
+> Portell|05-03|08-31
+> Viver de Segarra|01-20|09-24
+Talavera|05-28|05-31
+> Bellmunt|05-07|05-10
+> Civit|04-30|05-03
+> Pallerols|07-23|07-26
+> Pavia|09-10|09-13
+Tarroja de Segarra|04-23|08-06
+Torà|05-17|09-01
+! Torrefeta i Florejacs

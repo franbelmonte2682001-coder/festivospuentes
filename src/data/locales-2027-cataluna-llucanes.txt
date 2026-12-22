@@ -1,0 +1,16 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Lluçanès
+# rotulo: comarca
+# grupode: del Lluçanès
+Alpens|02-09|09-27
+Lluçà|05-17|12-10
+Olost|05-17|08-16
+> Santa Creu de Jotglar|05-17|09-14
+Oristà|01-20|11-30
+! Perafita
+Prats de Lluçanès|01-22|06-25
+Sant Martí d'Albars|03-25|11-11
+Sobremunt|11-11|12-13

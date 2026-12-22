@@ -1,0 +1,40 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Alt Penedès
+# rotulo: comarca
+# grupode: de l'Alt Penedès
+Avinyonet del Penedès|03-25|08-23
+> L'Arboçar|03-25|07-26
+> Cantallops|03-25|10-18
+> Les Gunyoles|03-25|08-09
+> Sant Sebastià dels Gorgs|03-25|08-02
+Les Cabanyes|02-15|08-03
+! Castellet i la Gornal
+Castellví de la Marca|03-25|08-16
+Font-rubí|01-22|08-16
+Gelida|08-23|12-13
+La Granada|07-12|08-30
+! Mediona
+Olèrdola|08-30|08-31
+Olesa de Bonesvalls|01-20|07-19
+Pacs del Penedès|08-02|08-30
+El Pla del Penedès|01-20|07-26
+Pontons|01-22|07-26
+! Puigdàlber
+Sant Cugat Sesgarrigues|07-23|07-26
+Sant Llorenç d'Hortons|01-20|08-10
+Sant Martí Sarroca|07-19|11-11
+> La Bleda|07-02|11-11
+> La Rovira Roja|08-09|11-11
+Sant Pere de Riudebitlles|03-25|06-29
+Sant Quintí de Mediona|05-03|10-29
+Sant Sadurní d'Anoia|09-08|11-29
+Santa Fe del Penedès|08-30|10-18
+Santa Margarida i els Monjos|03-25|08-02
+! Subirats
+Torrelavit|02-01|03-25
+Torrelles de Foix|08-25|09-08
+Vilafranca del Penedès|08-30|08-31
+Vilobí del Penedès|03-25|08-23

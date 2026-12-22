@@ -1,0 +1,31 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Vallès Occidental
+# rotulo: comarca
+# grupode: del Vallès Occidental
+Badia del Vallès|04-14|05-17
+Barberà del Vallès|05-17|07-05
+Castellar del Vallès|03-19|09-13
+Castellbisbal|01-22|08-20
+Cerdanyola del Vallès|05-03|11-11
+! Gallifa
+Matadepera|01-25|10-01
+Montcada i Reixac|05-17|09-24
+Palau-solità i Plegamans|05-17|08-30
+! Polinyà
+Rellinars|03-25|07-26
+Ripollet|05-17|08-30
+Rubí|06-28|06-29
+Sabadell|05-10|09-06
+Sant Cugat del Vallès|03-03|06-29
+> Valldoreix|03-03|09-16
+Sant Llorenç Savall|08-27|11-19
+Sant Quirze del Vallès|05-10|09-06
+Santa Perpètua de Mogoda|03-08|09-06
+Sentmenat|09-06|11-11
+Terrassa|03-25|07-05
+Ullastrell|03-03|03-25
+Vacarisses|03-25|05-28
+Viladecavalls|07-12|11-11

@@ -465,3 +465,4 @@ select,input[type=date],input[type=number]{font:inherit;color:var(--tinta);backg
 .plazo .p-n span{display:flex;gap:.5rem}.plazo .p-n input{width:5.5rem}.plazo .p-n select{flex:1}
 .res .p-lab{margin:0 0 .2rem;font-weight:600}
 .res .gr-f{font-size:clamp(1.45rem,5.4vw,2.1rem);line-height:1.15}
+.calc .p-busca{max-width:none}.calc .p-busca label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.2rem}

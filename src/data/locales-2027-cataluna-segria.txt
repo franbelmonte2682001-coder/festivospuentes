@@ -1,0 +1,47 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Segrià
+# rotulo: comarca
+# grupode: del Segrià
+Aitona|05-21|09-02
+Els Alamús|01-20|11-12
+Albatàrrec|05-10|10-11
+Alcanó|02-03|03-19
+Alcarràs|01-22|08-27
+Alcoletge|05-07|09-17
+Alfarràs|01-20|06-29
+Alfés|01-20|08-06
+Alguaire|05-28|09-24
+Almacelles|03-02|09-24
+Almatret|02-03|09-29
+Almenar|01-20|09-20
+Alpicat|01-23|08-20
+Artesa de Lleida|08-31|09-29
+Aspa|03-19|09-06
+Benavent de Segrià|02-01|08-30
+Corbins|05-21|10-01
+Gimenells i el Pla de la Font|05-03|10-25
+La Granja d'Escarp|01-20|07-26
+Llardecans|04-23|12-10
+Lleida|05-11|09-29
+> Raimat|04-27|07-23
+> Sucs|05-14|08-13
+Maials|01-20|08-16
+Massalcoreig|01-15|08-24
+Montoliu de Lleida|05-15|09-08
+La Portella|03-05|04-29
+Puigverd de Lleida|04-23|07-23
+Rosselló|09-02|10-11
+Sarroca de Lleida|01-18|05-14
+Seròs|04-02|09-08
+Soses|05-07|09-03
+Sudanell|10-01|10-04
+Sunyer|04-26|12-13
+Torrebesses|01-20|08-06
+Torrefarrera|01-22|09-13
+Torres de Segre|05-10|12-04
+Torre-serona|05-03|11-08
+Vilanova de la Barca|08-16|10-04
+Vilanova de Segrià|01-18|07-19

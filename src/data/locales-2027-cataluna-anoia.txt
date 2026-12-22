@@ -1,0 +1,40 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Anoia
+# rotulo: comarca
+# grupode: de l'Anoia
+! Argençola
+! Bellprat
+El Bruc|05-07|08-16
+Cabrera d'Anoia|01-18|08-09
+Calaf|02-05|09-06
+Calonge de Segarra|09-27|10-04
+! Capellades
+Carme|07-16|11-11
+Castellfollit de Riubregós|01-22|08-16
+! Castellolí
+! Copons
+Els Hostalets de Pierola|07-23|07-26
+Igualada|03-30|08-30
+Jorba|03-30|07-26
+La Llacuna|03-30|08-02
+Masquefa|07-22|07-23
+Montmaneu|03-30|09-06
+Òdena|03-30|04-30
+! Orpí
+Piera|04-28|09-08
+La Pobla de Claramunt|02-02|07-05
+Els Prats de Rei|03-25|08-16
+! Pujalt
+! Rubió
+Sant Martí de Tous|03-30|11-12
+Sant Martí Sesgueioles|08-23|11-11
+Sant Pere Sallavinera|04-23|06-29
+Santa Margarida de Montbui|03-30|07-19
+Santa Maria de Miralles|03-30|08-13
+La Torre de Claramunt|03-30|06-25
+Vallbona d'Anoia|05-17|08-24
+Veciana|05-15|08-21
+Vilanova del Camí|03-30|09-06

@@ -1,0 +1,30 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Pallars Sobirà
+# rotulo: comarca
+# grupode: del Pallars Sobirà
+Alins|01-22|06-23
+> Ainet de Besan|01-05|10-01
+> Araós|08-27|12-24
+> Àreu|01-20|07-30
+! Alt Àneu
+Baix Pallars|01-20|12-07
+Espot|09-22|12-07
+Esterri d'Àneu|01-22|02-09
+Esterri de Cardós|02-09|10-11
+Farrera|02-09|08-13
+La Guingueta d'Àneu|02-10|12-07
+> Escaló|08-18|02-03
+Lladorre|07-26|11-11
+> Aineto|08-12|11-11
+> Boldís Jussà|06-30|07-12
+> Boldís Sobirà|01-20|09-29
+> Lleret|09-16|11-11
+> Tavascan|08-05|08-24
+Llavorsí|02-09|07-26
+Rialp|02-09|09-27
+Soriguera|02-09|08-16
+Sort|02-09|08-02
+Tírvia|01-18|08-02

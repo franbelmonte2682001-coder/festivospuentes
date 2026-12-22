@@ -1,0 +1,12 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Barcelonès
+# rotulo: comarca
+# grupode: del Barcelonès
+Badalona|05-11|05-17
+Barcelona|05-17|09-24
+L'Hospitalet de Llobregat|05-17|09-24
+Sant Adrià de Besòs|05-17|09-08
+Santa Coloma de Gramenet|05-17|09-24

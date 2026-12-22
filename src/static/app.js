@@ -263,13 +263,15 @@
   if (fp) cargar(fp.getAttribute('data-src')).then(function (D) {
     var ter = document.getElementById('p-ter'), ini = document.getElementById('p-ini'), num = document.getElementById('p-n'),
       uni = document.getElementById('p-u'), out = document.getElementById('p-out');
-    var DIA = 864e5, MIN = Date.UTC(D.y - 1, 11, 9), MAX = Date.UTC(D.y, 11, 31);
+    var DIA = 864e5, MIN = Date.UTC(D.y - 1, 11, 9), MAX = Date.UTC(D.y, 11, 31), muni = null;
+    var caja = fp.querySelector('[data-busca]');
+    if (caja) buscador(caja, D, function (l) { muni = l; var dentro = (function (x) { while (x && x.p && x.id !== x.p) x = D.porId[x.p]; return x; })(l); if (ter.querySelector('option[value="' + (l.p || l.id) + '"]')) ter.value = l.p || l.id; else if (dentro) ter.value = dentro.id; caja.querySelector('input').placeholder = l.n; calc(); });
     var EXTRA = {}; EXTRA[(D.y - 1) + '-12-25'] = 'Natividad del Señor'; // del calendario de días inhábiles del año anterior
     var parse = function (v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
     var txt = function (t) { var d = new Date(t); return DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] + ' de ' + d.getUTCFullYear(); };
     var calc = function () {
       out.textContent = '';
-      var l = D.porId[ter.value], a = parse(ini.value), n = parseInt(num.value, 10), u = uni.value;
+      var l = muni || D.porId[ter.value], a = parse(ini.value), n = parseInt(num.value, 10), u = uni.value;
       if (!l || isNaN(a)) { out.appendChild(el('p', 'Elige la fecha de la notificación.')); return; }
       if (a < MIN || a > MAX) { out.appendChild(el('p', 'La fecha tiene que estar entre el 9 de diciembre de ' + (D.y - 1) + ' y el 31 de diciembre de ' + D.y + '.')); return; }
       if (!(n >= 1 && n <= 365)) { out.appendChild(el('p', 'Escribe un plazo de 1 a 365.')); return; }
@@ -297,7 +299,8 @@
       ul.appendChild(el('li', 'Lugar: ' + nombreDe(l) + (l.p ? ', con sus fiestas locales.' : '.')));
       out.appendChild(ul);
     };
-    [ter, ini, num, uni].forEach(function (x) { x.addEventListener('input', calc); x.addEventListener('change', calc); });
+    [ini, num, uni].forEach(function (x) { x.addEventListener('input', calc); x.addEventListener('change', calc); });
+    ter.addEventListener('change', function () { muni = null; if (caja) caja.querySelector('input').placeholder = 'Escribe tu municipio'; calc(); });
     fp.addEventListener('submit', function (e) { e.preventDefault(); });
     var hoyIso = new Date(hoyUTC).toISOString().slice(0, 10);
     if (hoyUTC >= MIN && hoyUTC <= MAX) ini.value = hoyIso;

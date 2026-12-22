@@ -1,0 +1,37 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Maresme
+# rotulo: comarca
+# grupode: del Maresme
+Alella|05-17|10-01
+Arenys de Mar|07-09|08-16
+Arenys de Munt|11-11|11-12
+Argentona|05-17|08-04
+! Cabrera de Mar
+Cabrils|05-03|05-17
+Caldes d'Estrac|09-08|12-13
+Calella|06-16|09-23
+Canet de Mar|06-29|09-08
+Dosrius|05-17|08-27
+! Malgrat de Mar
+El Masnou|05-17|06-29
+Mataró|05-17|07-27
+Montgat|04-23|05-17
+! Òrrius
+Palafolls|08-25|09-08
+Pineda de Mar|08-27|08-28
+Premià de Dalt|05-17|06-29
+Premià de Mar|02-08|07-12
+Sant Andreu de Llavaneres|07-19|11-30
+Sant Cebrià de Vallalta|09-16|09-24
+Sant Iscle de Vallalta|04-23|05-17
+Sant Pol de Mar|01-25|05-17
+! Sant Vicenç de Montalt
+Santa Susanna|08-10|08-11
+! Teià
+Tiana|05-17|09-16
+Tordera|05-11|08-24
+Vilassar de Dalt|04-29|05-17
+Vilassar de Mar|06-25|11-22

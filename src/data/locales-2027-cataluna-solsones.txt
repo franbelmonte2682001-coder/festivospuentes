@@ -1,0 +1,32 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Solsonès
+# rotulo: comarca
+# grupode: del Solsonès
+! Castellar de la Ribera
+Clariana de Cardener|02-05|05-03
+> Hortoneda|05-03|06-29
+> Sant Just i Joval|05-03|05-21
+> Sant Ponç|02-02|05-03
+La Coma i la Pedra|05-17|08-16
+Guixers|05-07|05-17
+Lladurs|05-14|09-09
+> La Llena|05-14|11-29
+> Montpol|05-14|09-29
+> Timoneda|05-14|12-10
+> Torrents|01-09|05-14
+Llobera|02-08|04-23
+La Molsosa|01-20|05-14
+Navès|04-23|07-20
+Odèn|10-04|11-22
+Olius|09-08|09-09
+Pinell de Solsonès|02-05|05-14
+Pinós|01-22|09-01
+> Ardèvol|01-15|09-01
+> Sant Just d'Ardèvol|08-16|09-01
+> Vallmanya|09-01|09-25
+Riner|07-09|09-27
+Sant Llorenç de Morunys|05-17|08-10
+Solsona|09-08|09-09

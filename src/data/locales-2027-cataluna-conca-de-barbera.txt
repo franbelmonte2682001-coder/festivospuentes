@@ -1,0 +1,44 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Conca de Barberà
+# rotulo: comarca
+# grupode: de la Conca de Barberà
+Barberà de la Conca|04-23|08-23
+Blancafort|04-23|05-17
+Conesa|05-20|11-17
+L'Espluga de Francolí|07-30|08-02
+Forès|09-03|12-07
+Llorac|08-27|08-28
+> Albió|09-03|09-04
+> La Cirera|04-24|08-14
+> Rauric|10-01|10-02
+Montblanc|09-08|09-09
+Les Piles|11-10|12-13
+> Biure|05-03|09-02
+> Guialmons|05-14|05-15
+> Sant Gallard|09-02|09-09
+Pira|08-06|08-09
+Pontils|07-23|07-24
+> Sant Magí de Brufaganya|08-19|09-16
+> Santa Perpètua de Gaià|08-06|08-07
+> Seguer|08-13|08-14
+> Vallespinosa|07-30|07-31
+Rocafort de Queralt|08-06|08-16
+Santa Coloma de Queralt|11-08|12-31
+> Aguiló|01-22|09-25
+> La Pobla de Carivenys|06-23|08-28
+> Les Roques|05-12|06-29
+Sarral|07-23|09-27
+> Montbrió de la Marca|01-20|08-10
+> Vallverd|04-30|08-13
+Savallà del Comtat|10-01|10-02
+> Segura|05-21|05-22
+Senan|08-16|12-07
+Solivella|09-09|09-10
+Vallclara|08-20|08-23
+Vallfogona de Riucorb|07-10|12-04
+Vilanova de Prades|08-06|08-16
+Vilaverd|07-09|11-12
+Vimbodí i Poblet|01-18|08-06

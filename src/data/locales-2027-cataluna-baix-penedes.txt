@@ -1,0 +1,22 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Baix Penedès
+# rotulo: comarca
+# grupode: del Baix Penedès
+Albinyana|07-16|08-24
+L'Arboç|01-11|08-23
+Banyeres del Penedès|02-12|07-12
+Bellvei|05-17|08-16
+La Bisbal del Penedès|04-24|08-16
+Bonastre|05-24|07-22
+Calafell|06-29|07-16
+> Segur de Calafell|07-16|09-29
+Cunit|01-20|07-12
+Llorenç del Penedès|08-10|08-11
+Masllorenç|01-07|08-02
+El Montmell|05-17|10-11
+Sant Jaume dels Domenys|07-23|07-26
+Santa Oliva|01-25|08-26
+El Vendrell|07-26|07-27

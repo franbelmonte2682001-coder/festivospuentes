@@ -1,0 +1,25 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Pla d'Urgell
+# rotulo: comarca
+# grupode: del Pla d'Urgell
+Barbens|08-13|11-08
+Bell-lloc d'Urgell|09-28|09-29
+Bellvís|01-20|10-26
+> Els Arcs|01-18|10-04
+Castellnou de Seana|02-05|09-13
+Fondarella|01-20|09-06
+Golmés|05-18|08-06
+Ivars d'Urgell|06-07|11-30
+> Vallverd|03-19|10-01
+Linyola|05-31|08-16
+Miralcamp|01-20|08-30
+Mollerussa|03-19|05-21
+El Palau d'Anglesola|02-03|08-27
+El Poal|03-19|08-20
+Sidamon|02-03|08-24
+Torregrossa|01-22|08-13
+Vilanova de Bellpuig|06-29|09-03
+Vila-sana|03-19|09-27

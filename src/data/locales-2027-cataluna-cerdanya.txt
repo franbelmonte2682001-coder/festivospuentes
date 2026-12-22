@@ -1,0 +1,33 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Cerdanya
+# rotulo: comarca
+# grupode: de la Cerdanya
+Alp|02-08|06-29
+> Masella|06-29|06-30
+> La Molina|02-08|08-06
+Bellver de Cerdanya|06-14|12-07
+Bolvir|05-15|11-23
+Das|04-30|10-29
+Fontanals de Cerdanya|06-25|12-07
+Ger|09-06|12-31
+> Gréixer|06-07|11-23
+> Saga|05-24|12-29
+Guils de Cerdanya|05-17|12-27
+Isòvol|09-23|09-24
+> All|08-16|08-17
+> Olopte|06-23|06-25
+Lles de Cerdanya|06-28|10-11
+Llívia|04-05|05-17
+Meranges|06-16|11-30
+! Montellà i Martinet
+Prats i Sansor|08-06|09-29
+Prullans|01-18|05-31
+Puigcerdà|07-19|09-08
+> Age|01-07|06-12
+> Ventajola|07-03|12-21
+> Vilallobent|09-04|11-30
+Riu de Cerdanya|01-20|06-25
+Urús|08-20|11-23

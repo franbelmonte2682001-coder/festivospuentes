@@ -1,0 +1,18 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Arán
+# rotulo: comarca
+# grupode: del Valle de Arán
+@ valle-de-aran
+Arres|01-20|08-30
+! Bausen
+Es Bòrdes|09-08|10-08
+> Arró|08-28|11-11
+> Begós|05-03|08-16
+> Benós|06-25|06-29
+Bossòst|08-16|12-07
+Canejan|08-27|09-08
+Les|06-29|10-06
+Vilamòs|04-07|10-20

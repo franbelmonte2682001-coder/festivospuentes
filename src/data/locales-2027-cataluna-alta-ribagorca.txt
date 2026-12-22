@@ -1,0 +1,14 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Alta Ribagorça
+# rotulo: comarca
+# grupode: de l'Alta Ribagorça
+El Pont de Suert|01-20|08-06
+> Llesp|01-20|02-03
+> Malpàs|01-20|06-29
+> Viu de Llevata|01-20|08-14
+La Vall de Boí|08-16|09-08
+Vilaller|08-16|11-22
+> Senet|05-14|06-23

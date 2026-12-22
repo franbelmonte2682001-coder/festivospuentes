@@ -166,7 +166,7 @@ for (const g of MUNIS) {
       if (comunes.has(md)) throw new Error(`${n.nombre} (${mu.nombre}): el ${md} ya es festivo de la comunidad`);
     }
     if (p.hijos.some(h => h.slug === slug)) throw new Error('Municipio repetido: ' + slug);
-    const l = { kind: 'muni', tipo: 'municipio', id: p.slug + '-' + slug, slug, nombre: mu.nombre, de: mu.de || 'de ' + mu.nombre, en: mu.en || 'en ' + mu.nombre, parent: p, path: p.path + slug + '/', fm: ordenar(fm), propios: mu.locales.map(a => a[0]), quita: [], fuente: g.fuente, comprobado: g.comprobado, base, nucleos: mu.nucleos, grupo: g.grupo || null };
+    const l = { kind: 'muni', tipo: 'municipio', id: p.slug + '-' + slug, slug, nombre: mu.nombre, de: mu.de || 'de ' + mu.nombre, en: mu.en || 'en ' + mu.nombre, parent: p, path: p.path + slug + '/', fm: ordenar(fm), propios: mu.locales.map(a => a[0]), quita: [], fuente: g.fuente, comprobado: g.comprobado, base, nucleos: mu.nucleos, grupo: g.grupo || null, rotulo: g.rotulo || 'provincia', grupoDe: g.grupode || null };
     p.hijos.push(l); LUGARES.push(l); grupo.lugares.push(l);
   }
 }
@@ -492,7 +492,7 @@ for (const l of LUGARES) {
   let entrada;
   if (l.kind === 'ccaa' && l.code === 'CAN') entrada = `En ${YEAR} hay 11 festivos comunes a todas las islas Canarias y uno más propio de cada isla. De los 11 comunes, ${an.entreSemana} caen entre semana y ${an.enSabado} en sábado. A ellos se suman las 2 fiestas locales de cada municipio.`;
   else if (l.kind === 'ccaa') entrada = `En ${YEAR} hay ${l.fm.size} festivos ${l.en}: ${nNac} nacionales y ${plural(nAut, 'autonómico', 'autonómicos')}. ${an.entreSemana} caen entre semana y ${an.enSabado} en sábado. A ellos se suman las 2 fiestas locales de cada municipio.`;
-  else if (l.kind === 'muni') entrada = `${l.nombre}${l.grupo && l.grupo !== l.nombre ? `, en la provincia de ${esc(l.grupo)},` : ''} tiene 14 festivos en ${YEAR}: los 12 ${(l.base || p).de} y 2 fiestas locales, ${lista(propios.map(x => x.fest.sinNombre ? `el ${largo(x.i)}` : `${esc(x.fest.nombre)} (${largo(x.i)})`))}. ${an.entreSemana} de los 14 caen entre semana.${l.nucleos.length ? ' ' + l.nucleos.map((n, k) => `${k ? 'en' : 'En'} ${esc(n.nombre)}${k ? ',' : ', las fiestas locales son'} el ${n.fechas.map(md => largo(IDX.get(md))).join(' y el ')}`).join('; ') + '.' : ''}`;
+  else if (l.kind === 'muni') entrada = `${l.nombre}${l.grupo && l.grupo !== l.nombre ? (l.rotulo === 'comarca' ? `, en la comarca ${esc(l.grupoDe)},` : `, en la provincia de ${esc(l.grupo)},`) : ''} tiene 14 festivos en ${YEAR}: los 12 ${(l.base || p).de} y 2 fiestas locales, ${lista(propios.map(x => x.fest.sinNombre ? `el ${largo(x.i)}` : `${esc(x.fest.nombre)} (${largo(x.i)})`))}. ${an.entreSemana} de los 14 caen entre semana.${l.nucleos.length ? ' ' + l.nucleos.map((n, k) => `${k ? 'en' : 'En'} ${esc(n.nombre)}${k ? ',' : ', las fiestas locales son'} el ${n.fechas.map(md => largo(IDX.get(md))).join(' y el ')}`).join('; ') + '.' : ''}`;
   else if (l.tipo === 'isla') entrada = `${l.nombre} tiene 12 festivos en ${YEAR}: los 11 comunes a toda Canarias y la fiesta insular, ${esc(propios[0].fest.nombre)}, el ${largo(propios[0].i)}. A ellos se suman las 2 fiestas locales de cada municipio.`;
   else entrada = `El ${l.nombre} tiene 12 festivos en ${YEAR}. Son los de Cataluña con un cambio: el Lunes de Pascua (29 de marzo) se sustituye por la ${esc(propios[0].fest.nombre)}, el ${largo(propios[0].i)}. A ellos se suman las 2 fiestas locales de cada municipio.`;
 
@@ -513,7 +513,8 @@ for (const l of LUGARES) {
     const fechaFl = x => `<span class="fl-l">${cap(largo(x.i))}</span><span class="fl-c" aria-hidden="true">${DIAS[DAYS[x.i].w].slice(0, 3)} ${DAYS[x.i].d} ${MESES[DAYS[x.i].m].slice(0, 3)}</span>${x.fest.sinNombre ? '' : `<span class="fl-n">, ${esc(x.fest.nombre)}</span>`}`;
     const tablaMunis = ms => `<div class="scroll"><table class="datos locales"><thead><tr><th scope="col">Municipio</th><th scope="col">Primera fiesta local</th><th scope="col">Segunda fiesta local</th></tr></thead><tbody>${ms.map(h => `<tr><td><a href="${h.path}">${esc(h.nombre)}</a>${h.base && l.kind === 'ccaa' ? ` (${esc(h.base.nombre)})` : ''}</td>${h.an.festivos.filter(x => h.propios.includes(x.md)).map(x => `<td>${fechaFl(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     const provs = [...new Set(munis.map(h => h.grupo).filter(Boolean))];
-    const tablas = provs.length > 1 ? `<p>Por provincia: ${lista(provs.map(g => `<a href="#prov-${slugify(g)}">${esc(g)}</a>`))}.</p>${provs.map(g => `<h3 id="prov-${slugify(g)}">Provincia de ${esc(g)}</h3>${tablaMunis(munis.filter(h => h.grupo === g))}`).join('')}` : tablaMunis(munis);
+    const porComarca = munis.some(h => h.rotulo === 'comarca');
+    const tablas = provs.length > 1 ? `<p>Por ${porComarca ? 'comarca' : 'provincia'}: ${lista(provs.map(g => `<a href="#prov-${slugify(g)}">${esc(g)}</a>`))}.</p>${provs.map(g => `<h3 id="prov-${slugify(g)}">${porComarca ? '' : 'Provincia de '}${esc(g)}</h3>${tablaMunis(munis.filter(h => h.grupo === g))}`).join('')}` : tablaMunis(munis);
     locales = `<section id="locales"><h2>Fiestas locales ${l.en}</h2>
 <p>Cada ayuntamiento fija 2 fiestas locales, que se publican en el boletín oficial de la comunidad o de la provincia. ${munis.length ? `De momento tenemos comprobado${munis.length > 1 ? 's' : ''} ${plural(munis.length, 'municipio', 'municipios')} ${l.de}. Pulsa en el tuyo para ver su calendario completo, con sus puentes y sus días laborables.` : 'No están en este calendario hasta que las comprobamos una a una en su boletín.'}</p>
 ${munis.length ? `${munis.length > 12 ? `<div class="filtra" data-filtra><label for="filtra-q">Busca tu municipio en la lista</label><input id="filtra-q" type="search" autocomplete="off" spellcheck="false" placeholder="Escribe el nombre"><p class="filtra-n" aria-live="polite"></p></div>` : ''}${tablas}<p class="nota">${[...new Map(munis.map(h => [h.fuente.url + h.fuente.texto, h.fuente])).values()].map(f => `Fuente de las fiestas locales: <a href="${f.url}" rel="noopener">${esc(f.texto)}</a>.`).join(' ')}${fuera.length ? ` Todavía no ${fuera.length > 1 ? 'están' : 'está'} ${lista(fuera.map(esc))}: allí las fiestas cambian según la parroquia o la localidad, el ayuntamiento todavía no las ha comunicado o alguna fecha del boletín necesita confirmación.` : ''}</p>` : `<p>Todavía no hemos añadido municipios ${l.de}.</p>`}</section>`;
@@ -938,7 +939,7 @@ ${faqHtml([
     [`¿Es festivo el martes de Carnaval?`, `No en toda España. Es fiesta local en los municipios que lo eligen como una de sus dos fiestas locales: en ${YEAR}, ${n9} de los municipios que tenemos comprobados, sobre todo en Galicia, Canarias y Asturias.`],
     ['¿Por qué el Carnaval cambia de fecha cada año?', 'Porque depende de la Semana Santa: el Carnaval termina justo antes del Miércoles de Ceniza, 46 días antes del Domingo de Resurrección, y la Pascua cambia cada año según la luna.'],
   ])}
-<p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Solo están los municipios que ya hemos añadido; faltan, entre otros, los de Cataluña, Aragón, las dos Castillas, Navarra y el País Vasco.</p>
+<p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Solo están los municipios que ya hemos añadido; faltan, entre otros, los de Aragón, las dos Castillas, Navarra y el País Vasco.</p>
 </div>`;
   pagina({ ruta: RUTA_CARNAVAL, titulo: `Carnaval ${YEAR}: fechas y dónde es festivo`, desc: `En ${YEAR} el martes de Carnaval es el ${corto(mar)}. Las fechas del Carnaval de ${YEAR} y los ${con.length} municipios donde es fiesta local, con su puente.`, cuerpo, migas: [[`Carnaval ${YEAR}`, RUTA_CARNAVAL]], ldExtra: [faqLd([[`¿Cuándo es el Carnaval de ${YEAR}?`, `El martes de Carnaval de ${YEAR} es el ${largo(mar)} y el Miércoles de Ceniza, el ${largo(mie)}.`]])] });
 })();
@@ -1291,6 +1292,7 @@ ${CCAAS.map(l => `<tr><td><a href="${l.path}">${esc(l.nombre)}</a></td><td>${l.a
 // ---------- días inhábiles (plazos administrativos) ----------
 const { INHABILES, FUENTE_INHABILES, NOTAS_INHABILES } = require('./data/inhabiles-2027.js');
 const RUTA_INH = `/dias-inhabiles-${YEAR}/`;
+const opcionesCcaa = (id, def) => `<select id="${id}">${CCAAS.map(c => { const zs = c.hijos.filter(h => h.kind === 'zona'); const o = `<option value="${c.id}"${c.id === def ? ' selected' : ''}>${esc(c.nombre)}</option>`; return zs.length ? `<optgroup label="${esc(c.nombre)}">${o}${zs.map(h => `<option value="${h.id}">${esc(h.nombre)}</option>`).join('')}</optgroup>` : o; }).join('')}</select>`;
 const opcionesTer = (id, def) => `<select id="${id}">${CCAAS.map(c => { const o = `<option value="${c.id}"${c.id === def ? ' selected' : ''}>${esc(c.nombre)}${c.hijos.some(h => h.kind === 'muni') ? ' (sin fiestas locales)' : ''}</option>`; return c.hijos.length ? `<optgroup label="${esc(c.nombre)}">${o}${c.hijos.map(h => `<option value="${h.id}">${esc(h.nombre)}</option>`).join('')}</optgroup>` : o; }).join('')}</select>`;
 (function inhabiles() {
   // los días del anexo del BOE tienen que ser los festivos entre semana de cada comunidad (dos boletines que se comprueban entre sí)
@@ -1304,7 +1306,8 @@ const opcionesTer = (id, def) => `<select id="${id}">${CCAAS.map(c => { const o 
   const minLab = Math.min(...CCAAS.map(l => l.an.labTotal)), maxLab = Math.max(...CCAAS.map(l => l.an.labTotal));
   const calc = def => `<section id="calculadora" class="calc-wrap"><h2>Calculadora de plazos administrativos</h2>
 <form class="calc plazo" data-plazo data-src="${RUTA_DATOS}">
-<p><label for="p-ter">Dónde vives o dónde está el organismo</label>${opcionesTer('p-ter', def)}</p>
+<p><label for="p-ter">Comunidad</label>${opcionesCcaa('p-ter', def)}</p>
+<div class="busca p-busca" data-busca><label for="p-q">Municipio (opcional, suma sus fiestas locales)</label><input id="p-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="p-q-lista" aria-autocomplete="list" placeholder="Escribe tu municipio"><ul id="p-q-lista" class="busca-l" role="listbox" hidden></ul></div>
 <p><label for="p-ini">Día en que te notifican o se publica</label><input type="date" id="p-ini" min="2026-12-09" max="${YEAR}-12-31" value="${HOY >= '2026-12-09' && HOY <= `${YEAR}-12-31` ? HOY : `${YEAR}-01-04`}"></p>
 <p class="p-n"><label for="p-n">Plazo</label><span><input type="number" id="p-n" min="1" max="365" value="10" inputmode="numeric"> <select id="p-u" aria-label="Unidad del plazo"><option value="h" selected>días hábiles</option><option value="n">días naturales</option><option value="m">meses</option></select></span></p>
 <div class="res" id="p-out" aria-live="polite"><noscript><p>La calculadora necesita JavaScript.</p></noscript></div>

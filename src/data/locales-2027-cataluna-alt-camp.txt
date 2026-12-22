@@ -1,0 +1,34 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Alt Camp
+# rotulo: comarca
+# grupode: de l'Alt Camp
+Aiguamúrcia|08-16|12-13
+> El Pla de Manlleu|05-03|09-29
+> Les Pobles|05-10|12-13
+> Santes Creus|08-23|12-13
+Alcover|08-16|10-18
+Alió|01-18|08-24
+Bràfim|07-26|12-10
+Cabra del Camp|08-20|08-23
+Figuerola del Camp|03-25|07-26
+Els Garidells|01-18|07-26
+La Masó|01-18|07-26
+El Milà|05-17|10-25
+Montferri|01-20|08-23
+Mont-ral|08-20|08-27
+Nulles|01-20|07-30
+El Pla de Santa Maria|01-07|03-25
+El Pont d'Armentera|01-04|07-22
+Puigpelat|03-25|12-31
+Querol|03-25|12-07
+La Riba|08-06|11-26
+Rodonyà|01-25|08-30
+El Rourell|05-17|07-05
+Vallmoll|03-25|12-07
+Valls|02-02|06-25
+> Picamoixons|03-19|08-06
+Vilabella|07-30|08-21
+Vila-rodona|01-20|08-10

@@ -1,0 +1,77 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Alt Empordà
+# rotulo: comarca
+# grupode: de l'Alt Empordà
+Agullana|03-30|08-16
+Albanyà|06-29|11-30
+L'Armentera|11-11|07-24
+Avinyonet de Puigventós|05-03|06-29
+Bàscara|04-19|11-19
+Biure|02-16|03-30
+Borrassà|05-03|11-29
+Cabanelles|05-03|06-29
+Cabanes|01-22|05-03
+Cadaqués|01-20|02-10
+Cantallops|05-10|08-02
+Capmany|02-09|05-17
+Castelló d'Empúries|02-02|08-10
+Cistella|04-30|06-30
+Colera|05-14|09-29
+Darnius|05-03|08-16
+L'Escala|07-16|09-02
+Espolla|01-20|07-26
+El Far d'Empordà|05-03|11-11
+Figueres|05-03|06-29
+Fortià|05-03|06-29
+Garrigàs|06-29|09-27
+> Arenys d'Empordà|06-29|11-29
+> Tonyà|06-29|12-13
+> Vilajoan|06-29|07-22
+Garriguella|08-23|12-07
+La Jonquera|05-17|09-08
+Lladó|05-18|07-12
+Llançà|01-22|07-16
+Llers|05-03|06-29
+Maçanet de Cabrenys|07-05|11-15
+Masarac|07-01|11-16
+> Vilarnadal|04-20|06-29
+Mollet de Peralada|04-03|08-09
+Navata|05-03|06-29
+Ordis|02-01|05-03
+Palau de Santa Eulàlia|04-30|12-10
+Palau-saverdera|02-01|08-30
+Pau|02-08|04-30
+Pedret i Marzà|05-10|08-09
+Peralada|10-11|12-07
+Pont de Molins|01-20|09-08
+Pontós|07-26|11-11
+El Port de la Selva|05-20|08-05
+Portbou|01-07|07-23
+Rabós|05-03|06-29
+Riumors|05-03|08-17
+Roses|02-05|02-08
+Sant Climent Sescebes|08-30|11-23
+Sant Llorenç de la Muga|08-09|08-10
+Sant Miquel de Fluvià|05-03|09-29
+Sant Mori|01-18|09-24
+Sant Pere Pescador|06-29|01-20
+Santa Llogaia d'Àlguema|05-03|06-29
+La Selva de Mar|01-20|08-03
+Siurana|05-03|06-29
+Terrades|05-15|11-22
+Torroella de Fluvià|11-25|12-21
+La Vajol|12-24|12-31
+Ventalló|05-10|09-27
+Vilabertran|05-03|06-29
+Viladamat|12-07|07-30
+Vilafant|05-03|09-16
+Vilajuïga|01-18|07-26
+Vilamacolum|02-15|05-03
+Vilamalla|05-03|06-29
+Vilamaniscle|05-03|09-01
+Vilanant|05-03|06-29
+Vila-sacra|05-03|06-29
+Vilaür|07-23|07-26

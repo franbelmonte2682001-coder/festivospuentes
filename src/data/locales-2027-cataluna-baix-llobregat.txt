@@ -1,0 +1,37 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Baix Llobregat
+# rotulo: comarca
+# grupode: del Baix Llobregat
+! Abrera
+Begues|01-20|07-26
+! Castelldefels
+Castellví de Rosanes|05-21|09-27
+Cervelló|05-17|08-03
+Collbató|05-17|09-16
+Corbera de Llobregat|01-18|07-22
+Cornellà de Llobregat|05-17|05-28
+Esparreguera|02-12|07-12
+Esplugues de Llobregat|05-17|09-21
+Gavà|06-29|12-14
+Martorell|04-26|08-16
+Molins de Rei|05-17|09-29
+Olesa de Montserrat|06-10|06-25
+Pallejà|02-12|07-12
+La Palma de Cervelló|05-15|09-24
+El Papiol|05-17|07-23
+El Prat de Llobregat|05-17|09-27
+Sant Andreu de la Barca|09-06|11-30
+Sant Boi de Llobregat|05-20|12-07
+Sant Climent de Llobregat|08-10|11-23
+Sant Esteve Sesrovires|03-25|07-30
+Sant Feliu de Llobregat|05-17|10-08
+Sant Joan Despí|05-17|09-24
+Sant Just Desvern|05-17|08-06
+Sant Vicenç dels Horts|01-22|07-26
+Santa Coloma de Cervelló|08-16|12-31
+! Torrelles de Llobregat
+Vallirana|01-20|09-21
+Viladecans|05-17|09-08

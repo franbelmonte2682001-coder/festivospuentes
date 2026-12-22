@@ -1,0 +1,27 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Ripollès
+# rotulo: comarca
+# grupode: del Ripollès
+Campdevànol|09-20|09-21
+Campelles|05-17|11-12
+Camprodon|06-21|06-22
+Gombrèn|09-06|09-07
+Llanars|09-27|09-28
+Les Llosses|10-11|12-07
+Molló|07-12|11-22
+> Espinavell|08-05|10-13
+Ogassa|12-02|12-03
+Pardines|08-02|08-04
+Planoles|02-03|08-24
+Queralbs|07-24|07-26
+Ribes de Freser|02-12|06-11
+Ripoll|05-11|05-12
+Sant Joan de les Abadesses|09-13|09-14
+Sant Pau de Segúries|09-06|09-07
+Setcases|05-10|09-29
+Toses|07-23|10-11
+Vallfogona de Ripollès|05-14|08-27
+Vilallonga de Ter|11-15|11-16

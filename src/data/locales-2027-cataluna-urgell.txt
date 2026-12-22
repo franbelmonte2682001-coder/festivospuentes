@@ -1,0 +1,42 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Urgell
+# rotulo: comarca
+# grupode: de l'Urgell
+Agramunt|09-03|09-06
+> Almenara Alta|08-02|07-31
+> Donzell d'Urgell|08-13|08-14
+> Mafet|10-01|10-02
+> Montclar|07-23|07-24
+> Les Puelles|08-06|08-07
+Anglesola|05-03|09-14
+Belianes|01-20|07-26
+Bellpuig|03-19|09-27
+Castellserà|01-20|07-16
+Ciutadilla|05-03|09-29
+La Fuliola|07-26|12-13
+Guimerà|01-16|04-24
+Maldà|01-02|08-23
+Nalec|01-08|07-23
+Els Omells de na Gaia|03-19|05-24
+Ossó de Sió|08-06|10-11
+Preixana|03-30|08-10
+Puigverd d'Agramunt|09-18|09-20
+Sant Martí de Riucorb|05-10|11-11
+Tàrrega|05-14|09-10
+> Altet|05-14|08-28
+> Claravalls|08-06|09-08
+> La Figuerosa|08-14|09-10
+> Riudovelles|07-10|08-28
+> Santa Maria de Montmagastrell|08-21|09-13
+> El Talladell|09-04|09-18
+Tornabous|05-14|10-04
+> La Guàrdia d'Urgell|01-20|06-14
+> El Tarròs|06-07|11-19
+Vallbona de les Monges|05-17|09-20
+> Montblanquet|08-02|08-09
+> Rocallaura|08-02|12-07
+Verdú|01-29|09-09
+Vilagrassa|01-20|12-07

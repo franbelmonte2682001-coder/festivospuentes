@@ -1,0 +1,31 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Garrigues
+# rotulo: comarca
+# grupode: de les Garrigues
+L'Albagés|01-20|08-30
+! L'Albi
+Arbeca|07-26|08-16
+Bellaguarda|01-18|04-26
+Les Borges Blanques|09-06|09-07
+Bovera|05-24|09-06
+Castelldans|09-09|09-10
+Cervià de les Garrigues|05-14|09-29
+El Cogul|01-20|05-03
+L'Espluga Calba|02-08|08-23
+La Floresta|02-03|08-23
+Fulleda|08-27|08-30
+La Granadella|01-18|09-14
+Granyena de les Garrigues|03-19|10-04
+Juncosa|04-23|09-08
+Juneda|08-30|08-31
+Els Omellons|01-20|09-27
+La Pobla de Cérvoles|08-09|11-22
+Puiggròs|07-23|07-26
+El Soleràs|08-04|08-16
+Tarrés|05-14|08-13
+Els Torms|03-18|05-10
+El Vilosell|01-20|05-08
+Vinaixa|03-22|08-30

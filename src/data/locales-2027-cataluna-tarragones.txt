@@ -1,0 +1,32 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Tarragonès
+# rotulo: comarca
+# grupode: del Tarragonès
+Altafulla|03-30|11-11
+La Canonja|01-20|04-15
+El Catllar|08-20|12-13
+Constantí|01-20|08-02
+Creixell|07-26|09-20
+El Morell|08-02|11-15
+La Nou de Gaià|07-22|08-05
+Els Pallaresos|01-20|08-06
+Perafort|01-19|06-29
+La Pobla de Mafumet|02-02|06-25
+La Pobla de Montornès|09-08|10-14
+Renau|12-10|12-14
+La Riera de Gaià|07-20|09-14
+Roda de Berà|08-24|12-07
+Salomó|05-03|08-16
+Salou|01-29|10-30
+La Secuita|07-09|08-16
+> L'Argilaga|01-25|08-16
+> Les Gunyoles|01-20|07-26
+> Vistabella|01-05|08-24
+Tarragona|08-19|09-23
+Torredembarra|07-15|09-04
+Vespella de Gaià|01-20|09-29
+Vilallonga del Camp|07-26|11-15
+Vila-seca|01-18|08-03

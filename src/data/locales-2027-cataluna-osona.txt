@@ -1,0 +1,51 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Osona
+# rotulo: comarca
+# grupode: de Osona
+Balenyà|01-21|08-24
+El Brull|10-01|11-11
+Calldetenes|05-17|09-24
+Centelles|09-01|12-31
+Espinelves|01-22|05-17
+L'Esquirol|03-25|05-17
+Folgueroles|05-17|09-13
+Gurb|05-17|11-30
+Malla|01-22|05-17
+! Manlleu
+Les Masies de Roda|07-15|09-29
+Les Masies de Voltregà|09-06|09-08
+> Vinyoles i Conangell|07-12|09-08
+Montesquiu|05-17|12-07
+Muntanyola|05-17|06-16
+Orís|08-25|09-20
+Roda de Ter|05-17|09-23
+Rupit i Pruit|09-29|11-30
+Sant Agustí de Lluçanès|08-25|09-28
+Sant Bartomeu del Grau|05-17|08-24
+Sant Boi de Lluçanès|05-20|09-28
+Sant Hipòlit de Voltregà|09-06|09-08
+Sant Julià de Vilatorta|05-17|07-26
+Sant Martí de Centelles|05-17|11-11
+Sant Pere de Torelló|06-29|09-27
+Sant Quirze de Besora|05-17|06-16
+Sant Sadurní d'Osormort|05-17|09-06
+Sant Vicenç de Torelló|01-22|09-06
+Santa Cecília de Voltregà|03-25|11-22
+Santa Eugènia de Berga|05-17|09-06
+! Santa Eulàlia de Riuprimer
+Santa Maria de Besora|05-17|12-07
+Seva|05-17|10-01
+> Sant Miquel de Balenyà|05-17|07-26
+! Sora
+Taradell|01-20|08-25
+Tavèrnoles|05-17|08-02
+Tavertet|04-01|07-09
+Tona|05-17|11-30
+Torelló|05-17|09-20
+! Vic
+Vidrà|01-15|09-27
+! Viladrau
+Vilanova de Sau|06-25|10-11

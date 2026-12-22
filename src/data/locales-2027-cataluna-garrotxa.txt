@@ -1,0 +1,28 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Garrotxa
+# rotulo: comarca
+# grupode: de la Garrotxa
+Argelaguer|05-10|12-13
+Besalú|03-19|09-17
+Beuda|03-19|09-17
+Castellfollit de la Roca|05-17|09-20
+Maià de Montcal|01-18|05-17
+> Dosquers|05-17|07-26
+Mieres|03-19|08-23
+Montagut i Oix|05-03|06-29
+Olot|09-07|09-08
+Les Planes d'Hostoles|07-26|09-27
+Les Preses|09-08|10-11
+Riudaura|01-20|05-17
+Sales de Llierca|04-23|11-11
+Sant Aniol de Finestres|08-02|12-13
+Sant Feliu de Pallerols|04-23|05-17
+Sant Ferriol|03-19|09-17
+Sant Jaume de Llierca|07-22|07-23
+Sant Joan les Fonts|06-25|09-27
+Santa Pau|08-13|08-16
+Tortellà|04-26|08-16
+La Vall de Bianya|05-17|09-08

@@ -1,0 +1,38 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Berguedà
+# rotulo: comarca
+# grupode: del Berguedà
+Avià|05-27|08-30
+Bagà|05-17|08-03
+! Berga
+Borredà|05-17|08-23
+Capolat|05-27|09-08
+Casserres|04-19|08-30
+! Castell de l'Areny
+Castellar de n'Hug|04-23|09-29
+! Castellar del Riu
+Cercs|04-23|05-27
+L'Espunyola|05-27|08-09
+Fígols|10-16|11-22
+! Gironella
+! Gisclareny
+Gósol|05-24|10-29
+Guardiola de Berguedà|05-28|08-10
+Montclar|05-26|08-02
+Montmajor|05-27|09-06
+! La Nou de Berguedà
+! Olvan
+La Pobla de Lillet|05-17|10-04
+! Puig-reig
+! La Quar
+Sagàs|10-16|11-30
+> La Guàrdia|10-07|10-16
+Saldes|08-26|09-08
+! Sant Jaume de Frontanyà
+! Sant Julià de Cerdanyola
+Santa Maria de Merlès|08-16|11-11
+! Vallcebre
+Vilada|05-27|11-02

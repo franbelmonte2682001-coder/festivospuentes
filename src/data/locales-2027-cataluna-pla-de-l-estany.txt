@@ -1,0 +1,19 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Pla de l'Estany
+# rotulo: comarca
+# grupode: del Pla de l'Estany
+Banyoles|08-16|10-25
+Camós|08-16|10-25
+! Cornellà del Terri
+Crespià|03-01|12-13
+Esponellà|02-08|10-25
+Fontcoberta|07-30|10-25
+Palol de Revardit|10-25|10-29
+Porqueres|05-17|12-07
+Sant Miquel de Campmajor|05-22|09-29
+> Falgons|01-22|09-18
+Serinyà|05-10|11-29
+Vilademuls|02-01|10-25

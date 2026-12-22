@@ -1,0 +1,42 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Bages
+# rotulo: comarca
+# grupode: del Bages
+! Aguilar de Segarra
+Artés|09-06|09-07
+Avinyó|09-20|09-21
+Balsareny|02-22|04-26
+Callús|06-28|10-11
+Cardona|09-13|09-14
+Castellbell i el Vilar|02-08|08-16
+Castellfollit del Boix|02-22|03-31
+Castellgalí|05-03|08-02
+Castellnou de Bages|04-01|08-16
+Fonollosa|02-22|08-23
+Gaià|09-03|09-06
+> Galera|07-02|07-05
+Manresa|02-22|08-30
+Marganell|05-10|11-22
+Monistrol de Montserrat|01-20|07-26
+Mura|03-25|11-11
+Navarcles|02-15|05-17
+Navàs|08-23|08-24
+> Palà de Torroella|07-19|08-23
+> Valldeperes|08-23|10-06
+El Pont de Vilomara i Rocafort|03-15|07-26
+Rajadell|06-25|12-07
+Sallent|05-27|09-13
+> Cabrianes|09-13|09-20
+Sant Feliu Sasserra|05-17|09-13
+Sant Fruitós de Bages|01-21|07-05
+Sant Joan de Vilatorrada|02-22|06-25
+> Sant Martí de Torroella|06-25|11-11
+! Sant Mateu de Bages
+! Sant Salvador de Guardiola
+! Sant Vicenç de Castellet
+Santpedor|06-14|07-26
+Súria|01-20|07-12
+Talamanca|03-25|08-16

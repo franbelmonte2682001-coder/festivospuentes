@@ -1,0 +1,50 @@
+# parent: CAT
+# comprobado: 2026-12-22
+# fuente: Orden EMT/252/2026, de 14 de diciembre, por la que se establece el calendario de fiestas locales en Cataluña para el año 2027 (DOGC núm. 9816, de 16 de diciembre de 2026)
+# url: https://dogc.gencat.cat/es/document-del-dogc/?documentId=1061695
+# grupo: Baix Empordà
+# rotulo: comarca
+# grupode: del Baix Empordà
+Albons|02-09|07-23
+Begur|05-17|06-29
+Bellcaire d'Empordà|04-23|11-25
+La Bisbal d'Empordà|05-17|08-16
+Calonge|07-12|11-11
+> Sant Antoni de Calonge|06-14|09-01
+Castell-Platja d'Aro|02-04|09-08
+Colomers|01-19|09-09
+Corçà|05-17|09-27
+Foixà|06-25|08-28
+> La Sala|06-25|08-14
+> Sant Llorenç de les Arenes|06-25|08-10
+Fontanilles|07-02|07-03
+> Llabià|05-28|05-29
+Garrigoles|01-22|11-29
+Gualta|05-17|07-30
+Jafre|09-08|11-11
+Mont-ras|06-07|12-07
+Palafrugell|06-07|07-20
+Palamós|06-23|06-25
+Palau-sator|01-18|06-29
+> Fontclara|01-15|09-10
+> Sant Feliu de Boada|07-31|08-02
+> Sant Julià de Boada|01-09|07-31
+Pals|08-06|09-06
+Parlavà|05-17|08-02
+> Fonolleres|05-17|07-10
+La Pera|05-17|10-29
+Regencós|01-22|04-30
+Rupià|01-22|07-20
+Sant Feliu de Guíxols|02-05|08-02
+Santa Cristina d'Aro|02-08|07-24
+Serra de Daró|04-30|06-25
+La Tallada d'Empordà|03-25|06-25
+Torrent|08-28|12-11
+Torroella de Montgrí|08-25|11-30
+> L'Estartit|07-26|12-13
+Ullà|07-16|09-13
+Ullastret|05-17|08-10
+Ultramort|05-17|12-10
+Vall-llobrega|01-25|09-27
+Verges|02-09|03-25
+Vilopriu|06-29|09-27
