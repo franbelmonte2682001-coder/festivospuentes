@@ -1179,6 +1179,7 @@ ${FX_NAC}`;
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Calendario escolar 2026-2027 ${esc(N.de)}</h1>
 <p class="entrada">${esc(entrada)}</p>
+${(() => { if (id !== 'cataluna') return ''; const f = s => { const [, m, d] = s.split('-').map(Number); return `${d} ${CA_MESOS[m - 1]}`; }; const t = (a, b) => a.slice(5, 7) === b.slice(5, 7) ? `del ${+a.slice(8)} al ${f(b)}` : `del ${f(a)} al ${f(b)}`; return `<p class="ca" lang="ca">Calendari escolar 2026-2027 de Catalunya: les vacances de Nadal són ${t(nav[0], nav[1])}, i les de Setmana Santa, ${t(ss[0], ss[1])}. Les classes acaben el ${f(fin)} de ${fin.slice(0, 4)}.</p>`; })()}
 ${M ? '' : `<p class="quedan" data-quedan='${quedanJson}'>${E.finHasta ? '<span class="q-a">Al menos</span> ' : ''}<span class="q-n">${lectivosQuedan}</span> <span class="q-t">días de clase quedan hasta el fin de curso${P ? ` en la provincia de ${esc(P)}` : ''}, sin contar las fiestas locales. <a href="${RUTA_QUEDAN}">Ver otras comunidades</a>.</span></p>`}
 ${hayPdf ? `<p class="acciones"><a class="boton boton-pdf" href="${pdfEsc}" download>Descargar en PDF para imprimir</a></p>` : ''}
 </div></section>
