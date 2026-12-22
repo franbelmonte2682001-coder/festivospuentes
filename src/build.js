@@ -303,6 +303,7 @@ const RUTA_PLAN = `/planificador-vacaciones-${YEAR}/`;
 const RUTA_DATOS = `/datos/lugares-${YEAR}.json`;
 const RUTA_CAL = `/calendario-${YEAR}/`;
 const pdfDe = l => `/pdf/calendario-${YEAR}-${l ? l.slug : 'espana'}.pdf`;
+const RUTA_BLANCA = `/semana-blanca-${YEAR}/`;
 const RUTA_ESC = '/calendario-escolar-2026-2027/', RUTA_HOY = '/es-festivo-hoy/', RUTA_CARNAVAL = `/carnaval-${YEAR}/`, RUTA_ENTRE = '/dias-entre-fechas/', RUTA_FALTA = '/cuanto-falta/';
 // [ruta, nombre, nombre corto (barra de abajo en el móvil), icono, prefijos de las páginas que cuentan como esa sección]
 const NAV = [
@@ -318,6 +319,14 @@ const navItem = ruta => ([p, t, c, ico, pre]) => {
 };
 const paginas = [];
 
+// enlace al calendario escolar desde una página del calendario laboral: [ruta, «de …»] o null
+function enlaceEscolar(l) {
+  const cc = l.kind === 'ccaa' ? l : l.parent;
+  if (ESCOLAR[cc.id]) return [`${RUTA_ESC}${cc.slug}/`, cc.de];
+  const provs = Object.values(ESCOLAR).filter(e => e.ccaa === cc.id); if (!provs.length) return null;
+  const e = l.grupo && provs.find(x => x.provincia === l.grupo);
+  return e ? [`${RUTA_ESC}${cc.slug}/${e.slug}/`, 'de ' + e.provincia] : [`${RUTA_ESC}${cc.slug}/`, cc.de];
+}
 function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts, ldExtra }) {
   const canon = url(ruta);
   const ld = migas && migas.length ? `<script type="application/ld+json">${JSON.stringify({
@@ -414,6 +423,7 @@ ${leyenda('<li><span class="k fp">1</span> Festivo solo en algunas comunidades</
     [`/puentes-${YEAR}/`, `Puentes de ${YEAR}`, 'Reyes, el Pilar, Todos los Santos, diciembre…'],
     [`/dias-laborables-${YEAR}/`, `Días laborables ${YEAR}`, 'Por comunidad y calculadora entre dos fechas'],
     [RUTA_HOY, '¿Es festivo hoy?', 'Hoy y mañana en tu comunidad y tu municipio'],
+    [RUTA_ESC, 'Calendario escolar 2026-2027', 'Navidad, vuelta al cole y Semana Santa en los colegios'],
     [RUTA_CARNAVAL, `Carnaval ${YEAR}`, 'Fechas y municipios donde es fiesta'],
     [RUTA_FALTA, '¿Cuánto falta?', 'Para Navidad, Reyes, Semana Santa y el verano'],
     [RUTA_ENTRE, 'Días entre dos fechas', 'Calculadora para cualquier año'],
@@ -523,7 +533,7 @@ ${selector(l)}
 ${planificador(celdaLugar(l))}
 ${leyenda(an.festivos.some(x => x.fest.tipo === 'L' || x.fest.tipo === 'I') ? `<li><span class="k f fl">1</span> Fiesta ${l.kind === 'muni' ? 'local' : 'insular'}</li>` : '')}
 <p class="acciones"><button type="button" class="boton" data-imprimir>Imprimir el calendario</button>${l.kind === 'ccaa' ? ` <a class="boton boton-2" href="${pdfDe(l)}" download>Descargar en PDF</a>` : ''} <a class="boton boton-2" href="/ics/festivos-${YEAR}-${l.id}.ics" download>Añadir los festivos a mi calendario (.ics)</a></p>
-${(cc => ESCOLAR[cc.id] ? `<p class="aviso-esc">¿Hay niños en casa? Mira el <a href="${RUTA_ESC}${cc.slug}/">calendario escolar 2026-2027 ${esc(cc.de)}</a>: vacaciones de Navidad, Semana Santa y días sin clase.</p>` : '')(l.kind === 'ccaa' ? l : p)}
+${(e => e ? `<p class="aviso-esc">¿Hay niños en casa? Mira el <a href="${e[0]}">calendario escolar 2026-2027 ${esc(e[1])}</a>: vacaciones de Navidad, Semana Santa y días sin clase.</p>` : '')(enlaceEscolar(l))}
 
 <section id="festivos">
 <h2>Festivos de ${YEAR} ${l.en}</h2>
@@ -911,6 +921,9 @@ ${[...porCom].sort((a, b) => b[1].length - a[1].length).map(([c, xs]) => `<h3>${
 <ul class="carn">${xs.sort((a, b) => a.l.nombre.localeCompare(b.l.nombre, 'es')).map(x => `<li><a href="${x.l.path}">${esc(x.l.nombre)}</a> <span>${x.ds.map(md => { const i = IDX.get(md); return `${DIAS[DAYS[i].w]} ${DAYS[i].d} ${MESES[DAYS[i].m].slice(0, 3)}`; }).join(' y ')}</span></li>`).join('')}</ul>`).join('\n')}
 ${sinNombre9.length ? `<p>Además, ${plural(sinNombre9.length, 'municipio tiene', 'municipios tienen')} fiesta local el martes ${DAYS[mar].d} de febrero sin que el boletín diga de qué fiesta se trata: ${lista(sinNombre9.map(l => `<a href="${l.path}">${esc(l.nombre)}</a>`))}.</p>` : ''}
 </section>
+<section><h2>¿Hay clase en Carnaval?</h2>
+<p>Depende de la comunidad: en Galicia, Asturias, Castilla y León, Extremadura y Cantabria los colegios cierran algún día de febrero, y en Málaga hay una Semana Blanca entera. Lo tienes todo en <a href="${RUTA_BLANCA}">Semana Blanca ${YEAR} y días sin clase de febrero</a>.</p>
+</section>
 <section><h2>El puente de Carnaval</h2>
 <p>Si en tu municipio es festivo el martes ${DAYS[mar].d} de febrero, pidiendo el lunes ${DAYS[lun].d} descansas 4 días seguidos, ${rango(mar - 3, mar)}. Si también tienes libre el miércoles, pidiendo además el jueves y el viernes juntas 9 días, ${rango(mar - 3, mar + 5)}.</p>
 <p class="acciones"><a class="boton" href="${RUTA_PLAN}">Planificar mis vacaciones</a></p>
@@ -990,15 +1003,18 @@ ${FX_NAC}`;
   const tramo = (a, b) => a === b ? fTxt(a, true) : mismoMes(a, b) ? `del ${diaSemNum(a)} al ${fTxt(b, true)}` : `del ${fTxt(a, fUTC(a).getUTCFullYear() !== fUTC(b).getUTCFullYear())} al ${fTxt(b, true)}`;
   const tramoCorto = (a, b) => a === b ? fCorta(a) : mismoMes(a, b) ? `del ${fUTC(a).getUTCDate()} al ${fCorta(b)}` : `del ${fCorta(a)} al ${fCorta(b)}`;
   const enDe = l => l.en.replace(/^en /, '');
+  const ense = n => n.replace(/^(Segundo|Primer) ciclo/, m => m.toLowerCase()); // «en segundo ciclo de Infantil…» dentro de una frase
   const finde = iso => { const w = fUTC(iso).getUTCDay(); return w === 0 || w === 6; };
   const hoyUTC = fUTC(HOY);
   const datos = [];
   for (const [id, E] of Object.entries(ESCOLAR)) {
-    const l = CCAAS.find(c => c.id === id); if (!l) throw new Error('Calendario escolar: no existe ' + id);
+    const l = CCAAS.find(c => c.id === (E.ccaa || id)); if (!l) throw new Error('Calendario escolar: no existe ' + id);
+    const P = E.provincia || null;
+    const N = P ? { nombre: P, de: 'de ' + P, en: 'en la provincia de ' + P, corto: 'la provincia de ' + P } : { nombre: l.nombre, de: l.de, en: l.en, corto: enDe(l) };
     const nav = E.sinClase.find(x => x[3] === 'nav'), ss = E.sinClase.find(x => x[3] === 'ss');
     if (!nav || !ss) throw new Error('Calendario escolar: falta Navidad o Semana Santa en ' + id);
     for (const x of [...E.sinClase, ...(E.zonas || []).flatMap(z => z[1])]) if (fUTC(x[0]) > fUTC(x[1])) throw new Error('Calendario escolar: fechas al revés en ' + id + ' ' + x[0]);
-    const ruta = `${RUTA_ESC}${l.slug}/`;
+    const ruta = P ? `${RUTA_ESC}${l.slug}/${E.slug}/` : `${RUTA_ESC}${l.slug}/`;
     const fin = E.etapas[0][2];
     const festivos = new Set(l.an.festivos.map(x => iso(x.i)));
     const dentro = d => E.sinClase.some(([a, b]) => fUTC(d) >= fUTC(a) && fUTC(d) <= fUTC(b));
@@ -1014,23 +1030,23 @@ ${FX_NAC}`;
     const vNav = vuelta(nav[1]), vSs = vuelta(ss[1]), uNav = ultimo(nav[0]);
     const extra = q => /^Vacaciones de (Navidad|Semana Santa|Pascua)$/.test(q) ? '' : ` ${cap(q)}.`;
     const finGr = new Map(); for (const [n, , b] of E.etapas) { if (!finGr.has(b)) finGr.set(b, []); finGr.get(b).push(n); }
-    const finTxt = 'Las clases acaban ' + [...finGr.entries()].map(([b, ns]) => `el ${fTxt(b, true)} en ${lista(ns)}`).join('; ') + '.';
+    const finTxt = 'Las clases acaban ' + [...finGr.entries()].map(([b, ns]) => `el ${fTxt(b, true)} en ${ense(lista(ns))}`).join('; ') + '.';
     const qs = M ? [
-      [`¿Cuándo son las vacaciones de Navidad en los colegios ${l.de}?`, `Cada colegio fija las suyas, pero todos tienen que dar como mínimo estas: no hay clase ${tramo(nav[0], nav[1])}. Pregunta en tu centro qué día exacto se vuelve.`],
-      [`¿Cuándo son las vacaciones de Semana Santa de ${YEAR} ${l.en}?`, `Como mínimo, ${tramo(ss[0], ss[1])}. Cada colegio puede alargarlas.`],
-      [`¿Cuándo acaba el curso 2026-2027 ${l.en}?`, `Las clases de Infantil y Primaria acaban como tarde el ${fTxt(fin, true)}. Cada colegio fija su último día.`],
+      [`¿Cuándo son las vacaciones de Navidad en los colegios ${N.de}?`, `Cada colegio fija las suyas, pero todos tienen que dar como mínimo estas: no hay clase ${tramo(nav[0], nav[1])}. Pregunta en tu centro qué día exacto se vuelve.`],
+      [`¿Cuándo son las vacaciones de Semana Santa de ${YEAR} ${N.en}?`, `Como mínimo, ${tramo(ss[0], ss[1])}. Cada colegio puede alargarlas.`],
+      [`¿Cuándo acaba el curso 2026-2027 ${N.en}?`, `Las clases de Infantil y Primaria acaban como tarde el ${fTxt(fin, true)}. Cada colegio fija su último día.`],
     ] : [
-      [`¿Cuándo son las vacaciones de Navidad en los colegios ${l.de}?`, `El último día de clase es el ${fTxt(uNav, true)}. No hay clase ${tramo(nav[0], nav[1])}, ${nDias(nav[0], nav[1])} días seguidos, y se vuelve al colegio el ${fTxt(vNav, true)}.${extra(nav[2])}`],
-      [`¿Cuándo son las vacaciones de Semana Santa de ${YEAR} ${l.en}?`, `No hay clase ${tramo(ss[0], ss[1])}, ${nDias(ss[0], ss[1])} días seguidos, y se vuelve el ${fTxt(vSs, true)}.${extra(ss[2])}`],
-      [`¿Cuándo acaba el curso 2026-2027 ${l.en}?`, finTxt],
+      [`¿Cuándo son las vacaciones de Navidad en los colegios ${N.de}?`, `El último día de clase es el ${fTxt(uNav, true)}. No hay clase ${tramo(nav[0], nav[1])}, ${nDias(nav[0], nav[1])} días seguidos, y se vuelve al colegio el ${fTxt(vNav, true)}.${extra(nav[2])}`],
+      [`¿Cuándo son las vacaciones de Semana Santa de ${YEAR} ${N.en}?`, `No hay clase ${tramo(ss[0], ss[1])}, ${nDias(ss[0], ss[1])} días seguidos, y se vuelve el ${fTxt(vSs, true)}.${extra(ss[2])}`],
+      [`¿Cuándo acaba el curso 2026-2027 ${N.en}?`, finTxt],
     ];
     const conInicio = E.etapas.every(e => e[1]);
     const zonas = (E.zonas || []).map(([n, fs]) => [n, quedan(fs)]).filter(z => z[1].length);
     const entrada = M
-      ? `Cada colegio ${l.de} fija su propio calendario, pero todos deben respetar unos mínimos: las clases acaban como tarde el ${fTxt(fin, true)}, y como mínimo no hay clase ${tramo(nav[0], nav[1])} en Navidad y ${tramo(ss[0], ss[1])} en Semana Santa.`
-      : `Las clases acaban el ${fTxt(fin, true)} en ${E.etapas[0][0]}. En Navidad no hay clase ${tramo(nav[0], nav[1])} y se vuelve el ${fTxt(vNav)}; en Semana Santa, ${tramo(ss[0], ss[1])}.`;
+      ? `Cada colegio ${N.de} fija su propio calendario, pero todos deben respetar unos mínimos: las clases acaban como tarde el ${fTxt(fin, true)}, y como mínimo no hay clase ${tramo(nav[0], nav[1])} en Navidad y ${tramo(ss[0], ss[1])} en Semana Santa.`
+      : `Las clases acaban el ${fTxt(fin, true)} en ${ense(E.etapas[0][0])}. En Navidad no hay clase ${tramo(nav[0], nav[1])} y se vuelve el ${fTxt(vNav)}; en Semana Santa, ${tramo(ss[0], ss[1])}.`;
     const cuerpo = `<section class="portada"><div class="ancho">
-<h1>Calendario escolar 2026-2027 ${esc(l.de)}</h1>
+<h1>Calendario escolar 2026-2027 ${esc(N.de)}</h1>
 <p class="entrada">${esc(entrada)}</p>
 </div></section>
 <div class="ancho">
@@ -1047,23 +1063,48 @@ ${E.etapas.map(([n, a, b]) => `<tr><td>${esc(n)}</td>${conInicio ? `<td class="n
 </section>
 ${faqHtml(qs)}
 <p class="nota">Fuente: ${E.fuentes.map(f => `<a href="${f.url}" rel="noopener">${esc(f.texto)}</a>`).join('; ')}. Cada colegio puede tener días propios: confírmalos con tu centro antes de reservar un viaje.</p>
-<p><a href="${RUTA_ESC}">Calendario escolar 2026-2027 de otras comunidades</a></p>
+<p>${P ? `<a href="${RUTA_ESC}${l.slug}/">Calendario escolar de las otras provincias de ${esc(l.nombre)}</a>. ` : ''}<a href="${RUTA_ESC}">Calendario escolar 2026-2027 de otras comunidades</a>.</p>
 </div>`;
     const desc = M
-      ? `Calendario escolar 2026-2027 ${l.de}: mínimos de Navidad y Semana Santa y último día de clase. Cada colegio fija sus fechas; aquí tienes lo que obliga a todos.`
-      : `Calendario escolar 2026-2027 ${l.de}: Navidad ${tramoCorto(nav[0], nav[1])}, Semana Santa ${tramoCorto(ss[0], ss[1])} y fin de curso el ${fCorta(fin)}. Con la orden oficial.`;
-    pagina({ ruta, titulo: `Calendario escolar 2026-2027 ${l.de}: vacaciones y días sin clase`, desc, cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, ruta]], ldExtra: [faqLd(qs)] });
-    datos.push({ l, ruta, M, nav, ss, vNav, uNav, vSs, fin, sinNav: nDias(mas(uNav, 1), mas(vNav, -1)) });
+      ? `Calendario escolar 2026-2027 ${N.de}: mínimos de Navidad y Semana Santa y último día de clase. Cada colegio fija sus fechas; aquí tienes lo que obliga a todos.`
+      : `Calendario escolar 2026-2027 ${N.de}: Navidad ${tramoCorto(nav[0], nav[1])}, Semana Santa ${tramoCorto(ss[0], ss[1])} y fin de curso el ${fCorta(fin)}. Con la orden oficial.`;
+    pagina({ ruta, titulo: `Calendario escolar 2026-2027 ${N.de}: vacaciones y días sin clase`, desc, cuerpo, migas: P ? [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, `${RUTA_ESC}${l.slug}/`], [P, ruta]] : [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, ruta]], ldExtra: [faqLd(qs)] });
+    datos.push({ l, N, P, E, ruta, M, nav, ss, vNav, uNav, vSs, fin, sinNav: nDias(mas(uNav, 1), mas(vNav, -1)) });
+  }
+
+  // comunidades cuyo calendario va por provincias (Andalucía): página con la tabla de sus provincias
+  for (const l of CCAAS) {
+    const ps = datos.filter(d => d.P && d.l === l); if (!ps.length) continue;
+    const ruta = `${RUTA_ESC}${l.slug}/`;
+    const otros = d => d.E.sinClase.filter(x => !x[3] && fUTC(x[1]) >= hoyUTC).map(x => tramoCorto(x[0], x[1])).join(', ') || 'Ninguno';
+    const porV = new Map(); for (const d of ps) { if (!porV.has(d.vNav)) porV.set(d.vNav, []); porV.get(d.vNav).push(d.P); }
+    const qs = [
+      [`¿Cuándo se vuelve al colegio después de Navidad ${l.en}?`, [...porV.entries()].sort((x, y) => fUTC(x[0]) - fUTC(y[0])).map(([v, ns]) => `El ${fTxt(v, true)} en ${lista(ns)}`).join('. ') + '.'],
+      [`¿Por qué cambia el calendario escolar de una provincia a otra?`, `${cap(l.en.replace(/^en /, 'en '))} cada Delegación Territorial de Educación aprueba el calendario de su provincia, dentro de unas reglas comunes. Por eso cambian la Navidad, el último día de clase y algunos días sueltos.`],
+    ];
+    const cuerpo = `<section class="portada"><div class="ancho">
+<h1>Calendario escolar 2026-2027 ${esc(l.de)}</h1>
+<p class="entrada">${esc(cap(l.en))} cada provincia tiene su propio calendario escolar. Aquí tienes la Navidad, la vuelta al cole, Semana Santa y el último día de clase de las ${ps.length}, sacados de la resolución de cada Delegación Territorial.</p>
+</div></section>
+<div class="ancho">
+<div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Provincia</th><th scope="col">Navidad (sin clase)</th><th scope="col">Vuelta a clase</th><th scope="col">Semana Santa</th><th scope="col">Otros días sin clase</th><th scope="col">Fin de curso</th></tr></thead><tbody>
+${ps.map(d => `<tr><td><a href="${d.ruta}">${esc(d.P)}</a></td><td>${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${cap(fTxt(d.vNav))}</td><td>${tramoCorto(d.ss[0], d.ss[1])}</td><td>${esc(otros(d))}</td><td class="nb">${fCorta(d.fin)}</td></tr>`).join('\n')}
+</tbody></table></div>
+<p class="nota">El fin de curso es el de Infantil y Primaria. Además, cada municipio tiene sus fiestas locales y, según la provincia, algunos días no lectivos propios.</p>
+${faqHtml(qs)}
+<p><a href="${RUTA_ESC}">Calendario escolar 2026-2027 de otras comunidades</a>. Los festivos para el trabajo están en el <a href="${l.path}">calendario laboral ${YEAR} ${esc(l.de)}</a>.</p>
+</div>`;
+    pagina({ ruta, titulo: `Calendario escolar 2026-2027 ${l.de} por provincias`, desc: `Calendario escolar 2026-2027 ${l.de}: Navidad, vuelta al cole, Semana Santa y fin de curso en cada provincia, con la resolución de su Delegación Territorial.`, cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, ruta]], ldExtra: [faqLd(qs)] });
   }
   // portada del calendario escolar: tabla comparativa y vuelta al cole tras Navidad
   const exactas = datos.filter(d => !d.M);
   const porVuelta = new Map();
-  for (const d of exactas) { if (!porVuelta.has(d.vNav)) porVuelta.set(d.vNav, []); porVuelta.get(d.vNav).push(enDe(d.l)); }
+  for (const d of exactas) { if (!porVuelta.has(d.vNav)) porVuelta.set(d.vNav, []); porVuelta.get(d.vNav).push(d.N.corto); }
   const vueltas = [...porVuelta.entries()].sort((x, y) => fUTC(x[0]) - fUTC(y[0]));
-  const minimas = datos.filter(d => d.M).map(d => enDe(d.l));
+  const minimas = datos.filter(d => d.M).map(d => d.N.corto);
   const qs = [
     ['¿Cuándo se vuelve al colegio después de Navidad?', vueltas.map(([v, ns]) => `El ${fTxt(v, true)} en ${lista(ns)}`).join('. ') + '.' + (minimas.length ? ` En ${lista(minimas)} lo decide cada colegio.` : '')],
-    ['¿Dónde hay más días sin clase en Navidad?', (() => { const m = Math.max(...exactas.map(d => d.sinNav)), n = Math.min(...exactas.map(d => d.sinNav)); const de = v => lista(exactas.filter(d => d.sinNav === v).map(d => enDe(d.l))); return `Contando fines de semana y festivos, desde el último día de clase hasta la vuelta: ${m} días seguidos en ${de(m)}, y ${n} en ${de(n)}.`; })()],
+    ['¿Dónde hay más días sin clase en Navidad?', (() => { const m = Math.max(...exactas.map(d => d.sinNav)), n = Math.min(...exactas.map(d => d.sinNav)); const de = v => lista(exactas.filter(d => d.sinNav === v).map(d => d.N.corto)); return `Contando fines de semana y festivos, desde el último día de clase hasta la vuelta: ${m} días seguidos en ${de(m)}, y ${n} en ${de(n)}.`; })()],
   ];
   const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Calendario escolar 2026-2027</h1>
@@ -1071,13 +1112,57 @@ ${faqHtml(qs)}
 </div></section>
 <div class="ancho">
 <div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Comunidad</th><th scope="col">Navidad (sin clase)</th><th scope="col">Vuelta a clase</th><th scope="col">Semana Santa</th><th scope="col">Fin de curso</th></tr></thead><tbody>
-${datos.map(d => `<tr><td><a href="${d.ruta}">${esc(d.l.nombre)}</a></td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${d.M ? 'Según el colegio' : cap(fTxt(d.vNav))}</td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.ss[0], d.ss[1])}</td><td class="nb">${d.M ? 'Como tarde el ' : ''}${fCorta(d.fin)}</td></tr>`).join('\n')}
+${[...datos].sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es')).map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${d.M ? 'Según el colegio' : cap(fTxt(d.vNav))}</td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.ss[0], d.ss[1])}</td><td class="nb">${d.M ? 'Como tarde el ' : ''}${fCorta(d.fin)}</td></tr>`).join('\n')}
 </tbody></table></div>
-<p class="nota">El fin de curso es el de Infantil y Primaria. En la página de cada comunidad están las demás enseñanzas, los puentes y los días sin clase que quedan.</p>
+<p class="nota">¿Buscas los días libres de febrero? Están en <a href="${RUTA_BLANCA}">Semana Blanca ${YEAR}</a>. El fin de curso es el de Infantil y Primaria. En Andalucía cada provincia tiene su calendario. En la página de cada comunidad están las demás enseñanzas, los puentes y los días sin clase que quedan.</p>
 ${faqHtml(qs)}
-${(f => f.length ? `<p>Todavía nos faltan ${lista(f)}: las añadimos cuando comprobemos su orden oficial. ` : '<p>')(CCAAS.filter(c => !ESCOLAR[c.id]).map(c => c.nombre))}¿Buscas los días de fiesta para el trabajo? Están en el <a href="/">calendario laboral ${YEAR}</a>.</p>
+${(f => f.length ? `<p>Todavía nos faltan ${lista(f)}: las añadimos cuando comprobemos su orden oficial. ` : '<p>')(CCAAS.filter(c => !ESCOLAR[c.id] && !Object.values(ESCOLAR).some(e => e.ccaa === c.id)).map(c => c.nombre))}¿Buscas los días de fiesta para el trabajo? Están en el <a href="/">calendario laboral ${YEAR}</a>.</p>
 </div>`;
   pagina({ ruta: RUTA_ESC, titulo: 'Calendario escolar 2026-2027 por comunidades: Navidad, Semana Santa y fin de curso', desc: 'Calendario escolar 2026-2027: cuándo empiezan y acaban las vacaciones de Navidad, la vuelta al cole, Semana Santa y el fin de curso en cada comunidad.', cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC]], ldExtra: [faqLd(qs)] });
+
+  // Semana Blanca y días sin clase de febrero (del 1 de febrero al 1 de marzo de 2027)
+  (function semanaBlanca() {
+    const F0 = `${YEAR}-02-01`, F1 = `${YEAR}-03-01`;
+    const enV = x => x[1] >= F0 && x[0] <= F1;
+    const fila = (nombre, ruta, l, entradas) => {
+      const festF = l.an.festivos.map(x => [iso(x.i), x]).filter(([d, x]) => d >= F0 && d <= F1 && DAYS[x.i].w >= 1 && DAYS[x.i].w <= 5).map(([d, x]) => [d, d, x.fest.nombre]);
+      const items = [...entradas.filter(enV), ...festF.filter(f => !entradas.some(e => f[0] >= e[0] && f[0] <= e[1]))].sort((a, b) => fUTC(a[0]) - fUTC(b[0]));
+      if (!items.length) return null;
+      const libre = d => finde(d) || items.some(([a, b]) => d >= a && d <= b);
+      let mejor = null;
+      for (const [a0] of items) { let a = a0, b = a0; while (libre(mas(a, -1))) a = mas(a, -1); while (libre(mas(b, 1))) b = mas(b, 1); const n = nDias(a, b); if (!mejor || n > mejor[2]) mejor = [a, b, n]; }
+      return { nombre, ruta, items, mejor };
+    };
+    const filas = [], sinFeb = [];
+    for (const d of [...datos].sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es'))) {
+      if (d.M) continue;
+      const nombre = d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre;
+      const zs = (d.E.zonas || []).filter(([, fs]) => fs.some(enV));
+      if (zs.length) { for (const [zn, fs] of d.E.zonas) { const f = fila(`${zn.replace(/^Provincia de /, '')} (${d.l.nombre})`, d.ruta, d.l, [...d.E.sinClase, ...fs]); if (f) filas.push(f); else sinFeb.push(`${zn.replace(/^Provincia de /, '')} (${d.l.nombre})`); } continue; }
+      const f = fila(nombre, d.ruta, d.l, d.E.sinClase); if (f) filas.push(f); else sinFeb.push(nombre);
+    }
+    const blancas = filas.filter(f => f.items.some(x => /Semana Blanca/.test(x[2])));
+    const top = [...filas].sort((a, b) => b.mejor[2] - a.mejor[2]);
+    const qs = [
+      [`¿Cuándo es la Semana Blanca de ${YEAR}?`, blancas.length ? `${lista(blancas.map(f => f.nombre))}: no hay clase ${lista(blancas.map(f => tramo(...f.items.find(x => /Semana Blanca/.test(x[2])).slice(0, 2))))}. Con el fin de semana y los festivos que quedan pegados se juntan ${blancas[0].mejor[2]} días seguidos sin colegio, ${tramo(blancas[0].mejor[0], blancas[0].mejor[1])}.` : 'Este curso ninguna comunidad tiene una semana entera sin clase en febrero.'],
+      [`¿Qué comunidades tienen días sin clase en febrero de ${YEAR}?`, `De las que hemos comprobado: ${lista(filas.map(f => f.nombre))}. ${sinFeb.length ? `En ${lista(sinFeb)} no hay ningún día sin clase común en febrero, aunque cada colegio o municipio puede tener los suyos.` : ''}`],
+      [`¿Dónde es más largo el descanso de febrero?`, `${top[0].nombre}, con ${top[0].mejor[2]} días seguidos sin clase (${tramo(top[0].mejor[0], top[0].mejor[1])}), contando el fin de semana.`],
+    ];
+    const cuerpo = `<section class="portada"><div class="ancho">
+<h1>Semana Blanca ${YEAR}</h1>
+<p class="entrada">${blancas.length ? `La única Semana Blanca completa de este curso es la de ${lista(blancas.map(f => f.nombre))}: ${tramo(...blancas[0].items.find(x => /Semana Blanca/.test(x[2])).slice(0, 2))}.` : ''} Aquí tienes también los días sin clase de febrero y el 1 de marzo en cada comunidad, sacados de su calendario escolar oficial.</p>
+</div></section>
+<div class="ancho">
+<div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Dónde</th><th scope="col">Días sin clase</th><th scope="col">Descanso más largo</th></tr></thead><tbody>
+${filas.map(f => `<tr><td><a href="${f.ruta}">${esc(f.nombre)}</a></td><td>${f.items.map(([a, b, q]) => `${esc(cap(tramoCorto(a, b)))}: ${esc(q)}`).join('<br>')}</td><td class="nb">${f.mejor[2]} días (${tramoCorto(f.mejor[0], f.mejor[1])})</td></tr>`).join('\n')}
+</tbody></table></div>
+<p class="nota">El descanso más largo cuenta los sábados y domingos que quedan pegados. Además, cada municipio tiene sus fiestas locales: en muchos de Galicia, Canarias y Asturias el martes de Carnaval, 9 de febrero, es fiesta local (lo tienes en <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a>).</p>
+${sinFeb.length ? `<p>Sin días sin clase comunes en febrero: ${esc(lista(sinFeb))}.</p>` : ''}
+${faqHtml(qs)}
+<p><a href="${RUTA_ESC}">Calendario escolar 2026-2027 completo de cada comunidad</a>.</p>
+</div>`;
+    pagina({ ruta: RUTA_BLANCA, titulo: `Semana Blanca ${YEAR}: fechas y días sin clase de febrero por comunidad`, desc: `Semana Blanca ${YEAR}: fechas oficiales, días sin clase de febrero en cada comunidad y provincia y el descanso más largo que se puede hacer.`, cuerpo, migas: [[`Semana Blanca ${YEAR}`, RUTA_BLANCA]], ldExtra: [faqLd(qs)] });
+  })();
 })();
 
 // ---------- días laborables ----------

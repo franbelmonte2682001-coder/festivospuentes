@@ -297,4 +297,137 @@ module.exports = {
     ],
     notas: 'Es el calendario de los centros sostenidos con fondos públicos de Melilla.',
   },
+
+  // Andalucía: cada Delegación Territorial aprueba el calendario de su provincia (Decreto 301/2009).
+  'andalucia-almeria': {
+    ccaa: 'andalucia', provincia: 'Almería', slug: 'almeria',
+    fuentes: [{ texto: 'Resolución de la Delegación Territorial de Desarrollo Educativo y Formación Profesional en Almería por la que se aprueba el calendario escolar del curso 2026-2027', url: 'https://www.juntadeandalucia.es/educacion/portales/documents/1183913/3343033/Resoluci%C3%B3n_calendario_escolar_26_27_Almer%C3%ADa(F).pdf/fb0a8b29-7d79-13a6-dd6d-caf9340047ef' }],
+    aplica: 'En Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP de la provincia.',
+    etapas: [
+      ['Segundo ciclo de Infantil, Primaria y Educación Especial', '2026-09-10', '2027-06-22'],
+      ['ESO y 1.º de Bachillerato', '2026-09-15', '2027-06-22'],
+      ['2.º de Bachillerato', '2026-09-15', '2027-05-24'],
+    ],
+    sinClase: [
+      ['2026-10-09', '2026-10-09', 'Día no lectivo provincial'],
+      ['2026-10-30', '2026-10-30', 'Día no lectivo provincial'],
+      ['2026-12-23', '2027-01-06', 'Vacaciones de Navidad (del 24 de diciembre al 6 de enero) y día no lectivo 23 de diciembre', 'nav'],
+      ['2027-02-26', '2027-02-26', 'Día de la Comunidad Educativa'],
+      ['2027-03-22', '2027-03-29', 'Vacaciones de Semana Santa (del 21 al 28 de marzo) y día no lectivo 29 de marzo', 'ss'],
+      ['2027-04-30', '2027-04-30', 'Día no lectivo provincial'],
+    ],
+    notas: 'Las fiestas locales de cada municipio tampoco son lectivas. Si una cae en día de clase, el colegio puede pedir cambiarla por uno de los días no lectivos provinciales (9 y 30 de octubre, 23 de diciembre, 26 de febrero, 29 de marzo y 30 de abril), así que esos días pueden variar en tu municipio.',
+  },
+  'andalucia-cadiz': {
+    ccaa: 'andalucia', provincia: 'Cádiz', slug: 'cadiz',
+    fuentes: [{ texto: 'Calendario escolar 2026-2027 de la provincia de Cádiz, anexo a la resolución de la Delegación Territorial de Desarrollo Educativo y Formación Profesional en Cádiz (29 de mayo de 2026)', url: 'https://www.juntadeandalucia.es/educacion/portales/documents/1197071/0/CALENDARIO%20ESCOLAR%202026_2027.pdf/a55f8427-74f2-8211-eca1-20044826ba52?version=1.0' }],
+    aplica: 'En Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP de la provincia.',
+    etapas: [
+      ['Segundo ciclo de Infantil, Primaria y Educación Especial', '2026-09-10', '2027-06-23'],
+      ['ESO, Bachillerato y FP', '2026-09-15', '2027-06-23'],
+    ],
+    sinClase: [
+      ['2026-12-23', '2027-01-08', 'Vacaciones de Navidad', 'nav'],
+      ['2027-03-22', '2027-03-28', 'Vacaciones de Semana Santa', 'ss'],
+      ['2027-04-30', '2027-04-30', 'Día de la Comunidad Educativa'],
+    ],
+    notas: 'Además, no hay clase en las fiestas locales y cada localidad puede tener sus propios días no lectivos, que pide su Ayuntamiento.',
+  },
+  'andalucia-cordoba': {
+    ccaa: 'andalucia', provincia: 'Córdoba', slug: 'cordoba',
+    fuentes: [{ texto: 'Resolución de la Delegación Territorial de Desarrollo Educativo y Formación Profesional en Córdoba por la que se aprueban el calendario y la jornada escolar del curso 2026-2027 (firmada el 21 de mayo de 2026)', url: 'https://www.juntadeandalucia.es/educacion/portales/documents/1197067/4486666/Resoluci%C3%B3n%20Calendario%20Escolar%202026_2027(F).pdf/92aee8f6-6e23-e2c8-0f0e-a118ecf2e271?version=1.0' }],
+    aplica: 'En Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP de la provincia.',
+    etapas: [
+      ['Segundo ciclo de Infantil, Primaria y Educación Especial', '2026-09-10', '2027-06-22'],
+      ['ESO, 1.º de Bachillerato y FP', '2026-09-15', '2027-06-22'],
+      ['2.º de Bachillerato', '2026-09-15', '2027-05-21'],
+    ],
+    sinClase: [
+      ['2026-12-23', '2027-01-07', 'Vacaciones de Navidad (del 23 de diciembre al 6 de enero) y día no lectivo provincial 7 de enero', 'nav'],
+      ['2027-02-26', '2027-02-26', 'Día de la Comunidad Educativa'],
+      ['2027-03-22', '2027-03-28', 'Vacaciones de Semana Santa', 'ss'],
+    ],
+    notas: 'Además, no hay clase en las fiestas locales y cada Ayuntamiento puede pedir hasta 3 días no lectivos.',
+  },
+  'andalucia-granada': {
+    ccaa: 'andalucia', provincia: 'Granada', slug: 'granada',
+    fuentes: [{ texto: 'Resolución de 27 de mayo de 2026 de la Delegación Territorial de Desarrollo Educativo y Formación Profesional en Granada (calendario escolar 2026-2027)', url: 'https://www.juntadeandalucia.es/educacion/portales/documents/1197087/4286700/Resoluci%C3%B3n%2027%20mayo%202026%20calendario%20escolar%20curso%202026-2027%20Granada%20-%20con%20anexos.pdf/f7a1efc3-e16c-b891-4179-8c29ab1288cf?version=1.0' }],
+    aplica: 'En Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP de la provincia.',
+    etapas: [
+      ['Segundo ciclo de Infantil, Primaria y Educación Especial', '2026-09-10', '2027-06-22'],
+      ['ESO y 1.º de Bachillerato', '2026-09-15', '2027-06-22'],
+      ['2.º de Bachillerato', '2026-09-15', '2027-05-24'],
+    ],
+    sinClase: [
+      ['2026-12-23', '2027-01-06', 'Vacaciones de Navidad', 'nav'],
+      ['2027-02-26', '2027-02-26', 'Día de la Comunidad Educativa'],
+      ['2027-03-22', '2027-03-28', 'Vacaciones de Semana Santa', 'ss'],
+      ['2027-05-28', '2027-05-28', 'Día no lectivo provincial'],
+    ],
+    notas: 'Además, no hay clase en las fiestas locales y cada municipio puede fijar hasta 3 días no lectivos.',
+  },
+  'andalucia-huelva': {
+    ccaa: 'andalucia', provincia: 'Huelva', slug: 'huelva',
+    fuentes: [{ texto: 'Resolución de 29 de mayo de 2026 de la Delegación Territorial en Huelva por la que se aprueba el calendario escolar del curso 2026/2027', url: 'https://www.juntadeandalucia.es/educacion/portales/documents/1197074/4609198/Resoluci%C3%B3n%20calendario%20Huelva%2026-27.pdf/4338f98f-b951-7f3a-7921-052dcc0a1ffb?version=1.0' }],
+    aplica: 'En Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP de la provincia.',
+    etapas: [
+      ['Segundo ciclo de Infantil, Primaria y Educación Especial', '2026-09-10', '2027-06-22'],
+      ['ESO y 1.º de Bachillerato', '2026-09-15', '2027-06-22'],
+      ['2.º de Bachillerato', '2026-09-15', '2027-05-21'],
+    ],
+    sinClase: [
+      ['2026-12-23', '2027-01-07', 'Vacaciones de Navidad', 'nav'],
+      ['2027-02-26', '2027-02-26', 'Día de la Comunidad Educativa'],
+      ['2027-03-22', '2027-03-28', 'Vacaciones de Semana Santa', 'ss'],
+    ],
+    notas: 'Además, cada Consejo Escolar Municipal puede fijar hasta 5 días vacacionales locales, contando las 2 fiestas locales.',
+  },
+  'andalucia-jaen': {
+    ccaa: 'andalucia', provincia: 'Jaén', slug: 'jaen',
+    fuentes: [{ texto: 'Resolución de la Delegación Territorial de Desarrollo Educativo y Formación Profesional en Jaén sobre el calendario escolar 2026/2027 (firmada el 27 de mayo de 2026). Copia publicada por FeUSO Andalucía', url: 'https://feusoandalucia.es/wp-content/uploads/2026/06/Resolucion_Calendario_escolar-26_27F.pdf' }],
+    aplica: 'En Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP de la provincia.',
+    etapas: [
+      ['Segundo ciclo de Infantil, Primaria y Educación Especial', '2026-09-10', '2027-06-22'],
+      ['ESO, 1.º de Bachillerato y FP', '2026-09-15', '2027-06-22'],
+      ['2.º de Bachillerato', '2026-09-15', '2027-05-21'],
+    ],
+    sinClase: [
+      ['2026-12-23', '2027-01-07', 'Vacaciones de Navidad', 'nav'],
+      ['2027-02-26', '2027-02-26', 'Día de la Comunidad Educativa'],
+      ['2027-03-22', '2027-03-26', 'Vacaciones de Semana Santa', 'ss'],
+    ],
+    notas: 'Además, cada municipio tiene 3 días de libre disposición, y entre ellos se cuentan las fiestas locales que caigan en día de clase.',
+  },
+  'andalucia-malaga': {
+    ccaa: 'andalucia', provincia: 'Málaga', slug: 'malaga',
+    fuentes: [{ texto: 'Resolución de 20 de mayo de 2026 de la Delegación Territorial de Desarrollo Educativo y Formación Profesional en Málaga (calendario escolar 2026/2027)', url: 'https://www.juntadeandalucia.es/educacion/portales/documents/2854624/4501041/RESOLUCION%20CALENDARIO%20ESCOLAR%202026_27%20MALAGA.pdf/6f0af8f4-b17b-3b67-2797-e53eb85376e9' }],
+    aplica: 'En Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP de la provincia.',
+    etapas: [
+      ['Segundo ciclo de Infantil, Primaria y Educación Especial', '2026-09-10', '2027-06-24'],
+      ['ESO y 1.º de Bachillerato', '2026-09-15', '2027-06-24'],
+      ['2.º de Bachillerato', '2026-09-15', '2027-05-24'],
+    ],
+    sinClase: [
+      ['2026-12-23', '2027-01-06', 'Vacaciones de Navidad', 'nav'],
+      ['2027-02-22', '2027-02-26', 'Semana Blanca (el 26 es el Día de la Comunidad Educativa)'],
+      ['2027-03-22', '2027-03-28', 'Vacaciones de Semana Santa', 'ss'],
+    ],
+    notas: 'Además, no hay clase en las fiestas locales de cada municipio, hasta un máximo de 2 días.',
+  },
+  'andalucia-sevilla': {
+    ccaa: 'andalucia', provincia: 'Sevilla', slug: 'sevilla',
+    fuentes: [{ texto: 'Resolución del Delegado Territorial de Desarrollo Educativo y Formación Profesional en Sevilla por la que se aprueban el calendario y la jornada escolar del curso 2026/2027 (firmada el 28 de mayo de 2026)', url: 'https://www.juntadeandalucia.es/educacion/portales/documents/1176698/3340178/RESOL%20CALEND%2026_27(F).pdf/8c2fd440-3e04-a1c5-d497-2170af36e265' }],
+    aplica: 'En Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP de la provincia.',
+    etapas: [
+      ['Segundo ciclo de Infantil, Primaria y Educación Especial', '2026-09-10', '2027-06-23'],
+      ['ESO y 1.º de Bachillerato', '2026-09-15', '2027-06-23'],
+      ['2.º de Bachillerato', '2026-09-15', '2027-05-24'],
+    ],
+    sinClase: [
+      ['2026-12-24', '2027-01-08', 'Vacaciones de Navidad (del 24 de diciembre al 7 de enero) y día no lectivo provincial 8 de enero', 'nav'],
+      ['2027-02-26', '2027-02-26', 'Día de la Comunidad Educativa'],
+      ['2027-03-22', '2027-03-28', 'Vacaciones de Semana Santa', 'ss'],
+    ],
+    notas: 'Además, no hay clase en las fiestas locales y cada Consejo Escolar Municipal puede acordar hasta 2 días de libre disposición.',
+  },
 };
