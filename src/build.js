@@ -373,7 +373,7 @@ ${cuerpo}
 <p class="pie-t">Calendario laboral ${YEAR} por comunidad</p>
 <ul class="pie-l">${CCAAS.map(l => `<li><a href="${l.path}">${esc(l.nombre)}</a></li>`).join('')}</ul>
 <p class="pie-n">${MARCA} es una web independiente: no es una página oficial ni depende de ninguna administración. Los festivos salen del Boletín Oficial del Estado y de los boletines autonómicos y municipales. Antes de reservar un viaje o pedir vacaciones, confirma el calendario de tu empresa.</p>
-<p class="pie-n pie-mas">Lo más buscado: <a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a></p>
+<p class="pie-n pie-mas">Lo más buscado: <a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
@@ -427,6 +427,7 @@ ${leyenda('<li><span class="k fp">1</span> Festivo solo en algunas comunidades</
     [RUTA_CARNAVAL, `Carnaval ${YEAR}`, 'Fechas y municipios donde es fiesta'],
     [RUTA_FALTA, '¿Cuánto falta?', 'Para Navidad, Reyes, Semana Santa y el verano'],
     [RUTA_ENTRE, 'Días entre dos fechas', 'Calculadora para cualquier año'],
+    [`/dias-inhabiles-${YEAR}/`, `Días inhábiles ${YEAR}`, 'Calendario del BOE y calculadora de plazos'],
   ].map(([h, t, d]) => `<li><a href="${h}"><span class="mo-n">${esc(t)}</span><span class="mo-d">${esc(d)}</span></a></li>`).join('')}</ul>
 </section>
 
@@ -552,7 +553,7 @@ ${(pl => `<h3>Si tienes 5 días de vacaciones</h3>
 
 <section id="laborables">
 <h2>Días laborables de ${YEAR} ${l.en}</h2>
-<p>De lunes a viernes, sin contar festivos, ${YEAR} tiene <strong>${an.labTotal} días laborables</strong> ${l.en}${l.kind === 'muni' ? '' : l.code === 'CAN' ? ', antes de restar la fiesta de cada isla y las 2 fiestas locales' : `, antes de restar las 2 fiestas locales (${an.labTotal - 2} si las dos caen entre semana)`}. Si en tu empresa se trabaja los sábados, usa la <a href="/dias-laborables-${YEAR}/#calculadora">calculadora de días laborables</a>.</p>
+<p>De lunes a viernes, sin contar festivos, ${YEAR} tiene <strong>${an.labTotal} días laborables</strong> ${l.en}${l.kind === 'muni' ? '' : l.code === 'CAN' ? ', antes de restar la fiesta de cada isla y las 2 fiestas locales' : `, antes de restar las 2 fiestas locales (${an.labTotal - 2} si las dos caen entre semana)`}. Si en tu empresa se trabaja los sábados, usa la <a href="/dias-laborables-${YEAR}/#calculadora">calculadora de días laborables</a>. Para los plazos de un trámite con la Administración, mira los <a href="/dias-inhabiles-${YEAR}/${(l.kind === 'ccaa' ? l : (function up(x) { return x.kind === 'ccaa' ? x : up(x.parent); })(l)).slug}/">días inhábiles ${YEAR} ${esc((l.kind === 'ccaa' ? l : (function up(x) { return x.kind === 'ccaa' ? x : up(x.parent); })(l)).en)}</a>.</p>
 ${tablaLaborables(l)}
 </section>
 ${locales}
@@ -1272,7 +1273,7 @@ const DATOS_LUGARES = { y: YEAR, l: CCAAS.flatMap(c => [c, ...c.hijos]).map(l =>
 <p class="chk"><input type="checkbox" id="c-sab"><label for="c-sab">En mi empresa el sábado es laborable</label></p>
 <div class="res" id="c-out" aria-live="polite"></div>
 </form>
-<p>Cuenta los dos días que eliges, el primero y el último. No incluye las fiestas locales salvo que elijas un municipio de la lista.</p>
+<p>Cuenta los dos días que eliges, el primero y el último. No incluye las fiestas locales salvo que elijas un municipio de la lista. Para saber hasta cuándo tienes para un trámite con la Administración, usa la <a href="/dias-inhabiles-${YEAR}/#calculadora">calculadora de plazos en días hábiles</a>.</p>
 </section>
 <section><h2>Días laborables de ${YEAR} por comunidad</h2>
 <p>${YEAR} tiene 261 días de lunes a viernes. La tabla resta los festivos nacionales y autonómicos que caen entre semana. A cada municipio le faltan por restar sus 2 fiestas locales, si no caen en fin de semana.</p>
@@ -1285,6 +1286,100 @@ ${CCAAS.map(l => `<tr><td><a href="${l.path}">${esc(l.nombre)}</a></td><td>${l.a
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>.</p>
 </div>`;
   pagina({ ruta: `/dias-laborables-${YEAR}/`, titulo: `Días laborables ${YEAR}: calculadora y tabla por comunidad`, desc: `Cuántos días laborables tiene ${YEAR} en cada comunidad autónoma, mes a mes, y calculadora para contar los días laborables entre dos fechas con los festivos del BOE.`, cuerpo, migas: [[`Días laborables ${YEAR}`, `/dias-laborables-${YEAR}/`]] });
+})();
+
+// ---------- días inhábiles (plazos administrativos) ----------
+const { INHABILES, FUENTE_INHABILES, NOTAS_INHABILES } = require('./data/inhabiles-2027.js');
+const RUTA_INH = `/dias-inhabiles-${YEAR}/`;
+const opcionesTer = (id, def) => `<select id="${id}">${CCAAS.map(c => { const o = `<option value="${c.id}"${c.id === def ? ' selected' : ''}>${esc(c.nombre)}${c.hijos.some(h => h.kind === 'muni') ? ' (sin fiestas locales)' : ''}</option>`; return c.hijos.length ? `<optgroup label="${esc(c.nombre)}">${o}${c.hijos.map(h => `<option value="${h.id}">${esc(h.nombre)}</option>`).join('')}</optgroup>` : o; }).join('')}</select>`;
+(function inhabiles() {
+  // los días del anexo del BOE tienen que ser los festivos entre semana de cada comunidad (dos boletines que se comprueban entre sí)
+  const inhDe = l => INHABILES.filter(([, cs]) => cs === 'todas' || cs.includes(l.code)).map(([md]) => IDX.get(md));
+  for (const l of CCAAS) {
+    const a = inhDe(l).join(','), b = l.an.festivos.filter(x => x.w >= 1 && x.w <= 5).map(x => x.i).join(',');
+    if (a !== b) throw new Error(`Días inhábiles distintos de los festivos en ${l.nombre}: ${a} / ${b}`);
+  }
+  const nac = INHABILES.filter(([, cs]) => cs === 'todas').map(([md]) => IDX.get(md));
+  const fechaCorta = i => `${DAYS[i].d} ${MESES[DAYS[i].m].slice(0, 3)}`;
+  const minLab = Math.min(...CCAAS.map(l => l.an.labTotal)), maxLab = Math.max(...CCAAS.map(l => l.an.labTotal));
+  const calc = def => `<section id="calculadora" class="calc-wrap"><h2>Calculadora de plazos administrativos</h2>
+<form class="calc plazo" data-plazo data-src="${RUTA_DATOS}">
+<p><label for="p-ter">Dónde vives o dónde está el organismo</label>${opcionesTer('p-ter', def)}</p>
+<p><label for="p-ini">Día en que te notifican o se publica</label><input type="date" id="p-ini" min="2026-12-09" max="${YEAR}-12-31" value="${HOY >= '2026-12-09' && HOY <= `${YEAR}-12-31` ? HOY : `${YEAR}-01-04`}"></p>
+<p class="p-n"><label for="p-n">Plazo</label><span><input type="number" id="p-n" min="1" max="365" value="10" inputmode="numeric"> <select id="p-u" aria-label="Unidad del plazo"><option value="h" selected>días hábiles</option><option value="n">días naturales</option><option value="m">meses</option></select></span></p>
+<div class="res" id="p-out" aria-live="polite"><noscript><p>La calculadora necesita JavaScript.</p></noscript></div>
+</form>
+<p>Cuenta como dice el artículo 30 de la Ley 39/2015: empieza el día siguiente a la notificación y se salta los sábados, los domingos y los festivos del lugar que elijas. Si eliges un municipio, también sus 2 fiestas locales. Comprueba siempre lo que dice tu notificación: algunos plazos tienen reglas propias, como los de los juzgados.</p>
+</section>`;
+  const reglas = [
+    ['¿Qué es un día inhábil?', 'Es un día que no cuenta para los plazos que te da la Administración: para presentar un recurso, unas alegaciones, una solicitud o un documento que te piden. Son inhábiles todos los sábados, los domingos y los festivos.'],
+    ['¿Cómo se cuenta un plazo de 10 días hábiles?', 'Se empieza a contar el día siguiente a la notificación o la publicación, y se cuentan solo los días de lunes a viernes que no son festivo. El último de esos días es el último para presentar. La calculadora lo hace por ti.'],
+    ['¿Y un plazo de un mes?', 'Se cuenta de fecha a fecha: si te notifican el 15 de marzo, acaba el 15 de abril. Si ese mes no tiene ese día (un 31, por ejemplo), acaba el último día del mes. Si el último día es inhábil, el plazo pasa al primer día hábil siguiente.'],
+    ['¿Son inhábiles los sábados?', 'Sí. Desde el 2 de octubre de 2016, con la Ley 39/2015, los sábados ya no cuentan en los plazos por días hábiles.'],
+    ['¿Agosto es inhábil?', `No para los trámites con la Administración: en ${YEAR} solo son inhábiles sus sábados, sus domingos y los festivos de agosto (el 16 en seis comunidades y el 5 en Ceuta). En los juzgados las reglas son otras.`],
+    [`¿Son inhábiles el 24 y el 31 de diciembre de ${YEAR}?`, `No. Caen en viernes y no aparecen en el calendario del BOE, así que cuentan como hábiles para los plazos. El 25 de diciembre de ${YEAR} cae en sábado.`],
+    ['¿Cuentan las fiestas locales?', 'Sí, en ese municipio. Cada comunidad fija en su propio calendario los días inhábiles de sus ayuntamientos. Además, si un día es inhábil donde vives y hábil donde está el organismo, o al revés, se toma como inhábil (artículo 30.6 de la Ley 39/2015). Elige tu municipio en la calculadora para contarlas.'],
+    ['¿Y si presento por internet en un día inhábil?', 'El registro electrónico está abierto todos los días a todas horas. Pero, para los plazos por días hábiles, lo que presentas un día inhábil cuenta como presentado a primera hora del siguiente día hábil (artículo 31 de la Ley 39/2015). En el registro electrónico vale el calendario de la sede del organismo.'],
+  ];
+  const tablaCcaa = `<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Inhábiles entre semana</th><th scope="col">Días propios de la comunidad</th><th scope="col">Días hábiles</th></tr></thead><tbody>
+${CCAAS.map(l => { const propios = inhDe(l).filter(i => !nac.includes(i)); return `<tr><td><a href="${RUTA_INH}${l.slug}/">${esc(l.nombre)}</a></td><td class="nb">${inhDe(l).length}</td><td>${propios.map(fechaCorta).join(', ')}</td><td class="nb"><strong>${l.an.labTotal}</strong></td></tr>`; }).join('\n')}
+</tbody></table></div>`;
+  const cuerpo = `<section class="portada"><div class="ancho">
+<h1>Días inhábiles ${YEAR}</h1>
+<p class="entrada">El calendario oficial de días inhábiles de ${YEAR} para contar los plazos administrativos: los de toda España, los de cada comunidad y una calculadora que te dice el último día de tu plazo.</p>
+</div></section>
+<div class="ancho">
+${calc('madrid')}
+<section><h2>Días inhábiles en toda España en ${YEAR}</h2>
+<p>Todos los sábados y domingos del año y estos ${nac.length} días:</p>
+<ul class="largos">${nac.map(i => `<li><time datetime="${iso(i)}">${cap(largo(i))}</time>: ${esc(DAYS[i] && F.find(f => f[0] === DAYS[i].md)[1])}</li>`).join('')}</ul>
+<p>El 1 de mayo y el 25 de diciembre de ${YEAR} caen en sábado, que ya es inhábil. A estos días se suman los festivos de cada comunidad.</p>
+</section>
+<section><h2>Días inhábiles de cada comunidad en ${YEAR}</h2>
+<p>Días de lunes a viernes que no cuentan para los plazos en cada comunidad, contando los de toda España, y los días hábiles que quedan en el año. Toca tu comunidad para ver su calendario.</p>
+${tablaCcaa}
+<p>${NOTAS_INHABILES.CAN} ${NOTAS_INHABILES.CAT} En cada municipio hay que sumar sus fiestas locales.</p>
+</section>
+${faqHtml(reglas, 'Cómo se cuentan los plazos')}
+<p class="nota">Fuente: <a href="${FUENTE_INHABILES.url}" rel="noopener">${esc(FUENTE_INHABILES.texto)}</a>, comprobada con las fiestas laborales de ${YEAR} del BOE. Las reglas de los plazos son las del artículo 30 de la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a30" rel="noopener">Ley 39/2015</a>. Esta página es informativa: ante la duda, pregunta al organismo que lleva tu trámite.</p>
+</div>`;
+  pagina({ ruta: RUTA_INH, titulo: `Días inhábiles ${YEAR}: calendario oficial y calculadora de plazos`, desc: `Calendario de días inhábiles de ${YEAR} del BOE para plazos administrativos: los de toda España, los de cada comunidad y calculadora de plazos en días hábiles.`, cuerpo, migas: [[`Días inhábiles ${YEAR}`, RUTA_INH]], ldExtra: [faqLd(reglas)] });
+
+  for (const l of CCAAS) {
+    const ids = inhDe(l), propios = ids.filter(i => !nac.includes(i));
+    const celda = x => { const f = l.fm.get(x.md); return f && x.w >= 1 && x.w <= 5 ? { cls: 'f', title: `Inhábil: ${f.nombre}` } : null; };
+    const hijosMuni = l.hijos.some(h => h.kind === 'muni');
+    const preguntas = [
+      [`¿Qué días son inhábiles en ${YEAR} ${l.en}?`, `Todos los sábados y domingos y ${plural(ids.length, 'día', 'días')} entre semana: ${lista(ids.map(i => `el ${largo(i)}`))}.${NOTAS_INHABILES[l.code] ? ' ' + NOTAS_INHABILES[l.code] : ''}`],
+      [`¿Cuántos días hábiles tiene ${YEAR} ${l.en}?`, `${l.an.labTotal} días, de lunes a viernes y sin festivos. En cada municipio hay que restar además sus fiestas locales que caigan entre semana.`],
+      ['¿Cómo se cuenta un plazo de días hábiles?', 'Desde el día siguiente a la notificación, saltando sábados, domingos y festivos. El último día hábil de la cuenta es el último para presentar. Usa la calculadora de esta página.'],
+    ];
+    const cuerpoC = `<section class="portada"><div class="ancho">
+<h1>Días inhábiles ${YEAR} ${esc(l.en)}</h1>
+<p class="entrada">${cap(l.en)}, en ${YEAR} no cuentan para los plazos administrativos los sábados, los domingos y ${plural(ids.length, 'día', 'días')} entre semana${propios.length ? `, ${plural(propios.length, 'propio', 'propios')} de la comunidad` : ''}. Quedan ${l.an.labTotal} días hábiles en el año.</p>
+</div></section>
+<div class="ancho">
+${planificador(celda)}
+<ul class="leyenda"><li><span class="k f">1</span> Inhábil por festivo</li><li><span class="k w">1</span> Sábado y domingo, también inhábiles</li></ul>
+<section><h2>Los días inhábiles entre semana</h2>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Fiesta</th><th scope="col">Dónde</th></tr></thead><tbody>
+${ids.map(i => `<tr><td><time datetime="${iso(i)}">${cap(largo(i))}</time></td><td>${esc(l.fm.get(DAYS[i].md).nombre)}</td><td>${nac.includes(i) ? 'Toda España' : esc(l.nombre)}</td></tr>`).join('\n')}
+</tbody></table></div>
+${NOTAS_INHABILES[l.code] ? `<p>${NOTAS_INHABILES[l.code]}</p>` : ''}
+<p>Las fiestas locales también son inhábiles en su municipio.${hijosMuni ? ` Las de cada municipio están en el <a href="${l.path}">calendario laboral ${YEAR} ${esc(l.de)}</a>.` : ` Míralas en el <a href="${l.path}">calendario laboral ${YEAR} ${esc(l.de)}</a>.`}</p>
+</section>
+${calc(l.id)}
+<section><h2>Días hábiles por mes</h2>
+<div class="scroll"><table class="datos num"><thead><tr><th scope="col">Mes</th><th scope="col">Días hábiles</th><th scope="col">Inhábiles entre semana</th></tr></thead><tbody>
+${MESES.map((m, k) => `<tr><td>${cap(m)}</td><td>${l.an.labMes[k]}</td><td>${ids.filter(i => DAYS[i].m === k).length}</td></tr>`).join('\n')}
+</tbody></table></div>
+</section>
+${faqHtml(preguntas)}
+<p>Días inhábiles de otras comunidades: ${CCAAS.filter(c => c !== l).map(c => `<a href="${RUTA_INH}${c.slug}/">${esc(c.nombre)}</a>`).join(', ')}.</p>
+<p class="nota">Fuente: <a href="${FUENTE_INHABILES.url}" rel="noopener">${esc(FUENTE_INHABILES.texto)}</a>. Las reglas de los plazos son las del artículo 30 de la Ley 39/2015. Esta página es informativa: ante la duda, pregunta al organismo que lleva tu trámite.</p>
+</div>`;
+    pagina({ ruta: `${RUTA_INH}${l.slug}/`, titulo: `Días inhábiles ${YEAR} ${l.en}: calendario y plazos`, desc: `Días inhábiles de ${YEAR} ${l.en} para plazos administrativos según el BOE: ${ids.length} entre semana más sábados y domingos, ${l.an.labTotal} días hábiles y calculadora de plazos.`, cuerpo: cuerpoC, migas: [[`Días inhábiles ${YEAR}`, RUTA_INH], [l.nombre, `${RUTA_INH}${l.slug}/`]], ldExtra: [faqLd(preguntas)] });
+  }
 })();
 
 // ---------- planificador de vacaciones ----------

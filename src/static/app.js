@@ -258,6 +258,52 @@
     calc();
   }).catch(function () { var o = document.getElementById('c-out'); if (o) o.textContent = 'No se han podido cargar los festivos. Recarga la página.'; });
 
+  // ---------- calculadora de plazos administrativos (artículo 30 de la Ley 39/2015) ----------
+  var fp = document.querySelector('[data-plazo]');
+  if (fp) cargar(fp.getAttribute('data-src')).then(function (D) {
+    var ter = document.getElementById('p-ter'), ini = document.getElementById('p-ini'), num = document.getElementById('p-n'),
+      uni = document.getElementById('p-u'), out = document.getElementById('p-out');
+    var DIA = 864e5, MIN = Date.UTC(D.y - 1, 11, 9), MAX = Date.UTC(D.y, 11, 31);
+    var EXTRA = {}; EXTRA[(D.y - 1) + '-12-25'] = 'Natividad del Señor'; // del calendario de días inhábiles del año anterior
+    var parse = function (v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
+    var txt = function (t) { var d = new Date(t); return DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] + ' de ' + d.getUTCFullYear(); };
+    var calc = function () {
+      out.textContent = '';
+      var l = D.porId[ter.value], a = parse(ini.value), n = parseInt(num.value, 10), u = uni.value;
+      if (!l || isNaN(a)) { out.appendChild(el('p', 'Elige la fecha de la notificación.')); return; }
+      if (a < MIN || a > MAX) { out.appendChild(el('p', 'La fecha tiene que estar entre el 9 de diciembre de ' + (D.y - 1) + ' y el 31 de diciembre de ' + D.y + '.')); return; }
+      if (!(n >= 1 && n <= 365)) { out.appendChild(el('p', 'Escribe un plazo de 1 a 365.')); return; }
+      if (u === 'm' && n > 12) { out.appendChild(el('p', 'Para meses, escribe un plazo de 1 a 12.')); return; }
+      var fm = festivosDe(D, l);
+      var fiesta = function (t) { var d = new Date(t); if (d.getUTCFullYear() === D.y) return fm[pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate())] || null; return EXTRA[d.toISOString().slice(0, 10)] || null; };
+      var inhabil = function (t) { var w = new Date(t).getUTCDay(); return w === 0 || w === 6 || !!fiesta(t); };
+      var fin, saltados = [], findes = 0, nota = '';
+      if (u === 'h') {
+        var c = 0; fin = a;
+        while (c < n) { fin += DIA; if (fin > MAX) break; if (inhabil(fin)) { if (fiesta(fin) && new Date(fin).getUTCDay() % 6) saltados.push(fin); else findes++; } else c++; }
+      } else {
+        if (u === 'n') fin = a + n * DIA;
+        else { var d0 = new Date(a), y = d0.getUTCFullYear(), m = d0.getUTCMonth() + n, dd = d0.getUTCDate(); var ult = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(); fin = Date.UTC(y, m, Math.min(dd, ult)); if (dd > ult) nota = 'Ese mes no tiene día ' + dd + ', así que vence el último día del mes. '; }
+        if (fin <= MAX && inhabil(fin)) { var f0 = fin; while (fin <= MAX && inhabil(fin)) fin += DIA; nota += 'El ' + txt(f0) + ' es inhábil' + (fiesta(f0) ? ' (' + fiesta(f0) + ')' : '') + ', así que el plazo pasa al siguiente día hábil.'; }
+      }
+      if (fin > MAX) { out.appendChild(el('p', 'El plazo acaba en ' + (D.y + 1) + ' y todavía no tenemos su calendario de días inhábiles.')); return; }
+      out.appendChild(el('p', 'Último día del plazo:', 'p-lab'));
+      var gr = el('span', cap(txt(fin)), 'gr gr-f'); out.appendChild(gr);
+      var ul = el('ul');
+      ul.appendChild(el('li', 'Empieza a contar el ' + txt(a + DIA) + '.'));
+      if (u === 'h') ul.appendChild(el('li', 'Se saltan ' + findes + (findes === 1 ? ' día de fin de semana' : ' días de fin de semana') + (saltados.length ? ' y ' + saltados.length + (saltados.length === 1 ? ' festivo: ' : ' festivos: ') + lista(saltados.map(function (t) { return 'el ' + txt(t).replace(/ de \d{4}$/, '') + ' (' + fiesta(t) + ')'; })) : ' y ningún festivo') + '.'));
+      else ul.appendChild(el('li', u === 'n' ? 'Los días naturales cuentan todos, también sábados, domingos y festivos.' : 'Los meses se cuentan de fecha a fecha.'));
+      if (nota) ul.appendChild(el('li', nota));
+      ul.appendChild(el('li', 'Lugar: ' + nombreDe(l) + (l.p ? ', con sus fiestas locales.' : '.')));
+      out.appendChild(ul);
+    };
+    [ter, ini, num, uni].forEach(function (x) { x.addEventListener('input', calc); x.addEventListener('change', calc); });
+    fp.addEventListener('submit', function (e) { e.preventDefault(); });
+    var hoyIso = new Date(hoyUTC).toISOString().slice(0, 10);
+    if (hoyUTC >= MIN && hoyUTC <= MAX) ini.value = hoyIso;
+    calc();
+  }).catch(function () { var o = document.getElementById('p-out'); if (o) o.textContent = 'No se han podido cargar los festivos. Recarga la página.'; });
+
   // ---------- planificador de vacaciones ----------
   var pl = document.querySelector('[data-plan]');
   if (pl && window.DiasPlan) cargar(pl.getAttribute('data-src')).then(function (D) {
