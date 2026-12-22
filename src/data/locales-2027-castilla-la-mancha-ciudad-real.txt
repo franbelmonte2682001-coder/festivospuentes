@@ -1,0 +1,107 @@
+# parent: CLM
+# comprobado: 2026-12-22
+# fuente: Resolución de 19 de octubre de 2026 de la Delegación Provincial de Economía, Empresas y Empleo en Ciudad Real: Fiestas Locales para el año 2027 (BOP de Ciudad Real núm. 202, de 20 de octubre de 2026, anuncio 3389), con la corrección de 10 de noviembre de 2026 (BOP núm. 218, de 11 de noviembre de 2026, anuncio 3679: Abenójar, Almuradiel y Anchuras)
+# url: https://se1.dipucr.es:4443/SIGEM_BuscadorDocsWeb/getDocument.do?entidad=005&doc=7828286
+# grupo: Ciudad Real
+Abenójar|03-15|06-24
+Agudo|06-11|09-08
+Alamillo|06-12|08-21
+Albaladejo|05-14|10-11
+Alcázar de San Juan|05-15|09-08
+Alcoba|05-21|09-14
+Alcolea de Calatrava|02-10|08-16
+Alcubillas|05-03|10-07
+Aldea del Rey|04-23|09-08
+Alhambra|06-04|08-24
+Almadén|07-27|09-14
+Almadenejos|03-29|10-04
+Almagro|08-05|08-24
+Almedina|10-07|10-08
+Almodóvar del Campo|05-10|07-16
+Almuradiel|05-14|12-07
+Anchuras|06-14|09-29
+Arenales de San Gregorio|05-07|05-10
+Arenas de San Juan|06-11|07-16
+Argamasilla de Alba|05-14|09-06
+Argamasilla de Calatrava|05-15|09-08
+Arroba de los Montes|02-02|05-03
+Ballesteros de Calatrava|07-05|08-30
+Bolaños de Calatrava|04-26|09-14
+Brazatortas|05-14|09-14
+Cabezarados|05-15|07-27
+Cabezarrubias del Puerto|01-25|07-27
+Calzada de Calatrava|08-02|09-08
+Campo de Criptana|03-29|08-24
+Cañada de Calatrava|09-13|12-09
+Caracuel de Calatrava|02-05|05-06
+Carrión de Calatrava|03-29|07-23
+Carrizosa|03-29|05-03
+Castellar de Santiago|09-13|09-14
+Chillón|08-12|09-08
+Ciudad Real|05-17|07-31
+Corral de Calatrava|01-25|08-13
+Cózar|05-03|09-14
+Daimiel|09-01|09-03
+El Robledo|09-03|12-31
+Fernán Caballero|01-20|08-28
+Fontanarejo|04-30|07-26
+Fuencaliente|05-03|09-08
+Fuenllana|05-21|09-17
+Fuente el Fresno|05-21|12-13
+Granátula de Calatrava|09-08|09-14
+Guadalmez|05-14|09-13
+Herencia|02-09|09-24
+Hinojosas de Calatrava|02-03|08-20
+Horcajo de los Montes|06-24|09-08
+La Solana|01-25|07-26
+Las Labores|08-16|11-04
+Llanos del Caudillo|05-14|09-08
+Los Cortijos|09-24|09-27
+Los Pozuelos de Calatrava|05-24|08-23
+Luciana|02-02|09-08
+Malagón|09-14|10-15
+Manzanares|07-09|09-14
+Membrilla|07-26|08-23
+Mestanza|05-24|07-27
+Miguelturra|02-10|09-08
+Montiel|05-07|09-14
+Moral de Calatrava|08-16|09-14
+Navalpino|05-17|08-24
+Navas de Estena|06-01|09-20
+Pedro Muñoz|04-30|08-02
+Picón|05-03|05-04
+Piedrabuena|05-03|09-14
+Poblete|05-17|07-22
+Porzuna|05-03|07-27
+Pozuelo de Calatrava|07-16|08-06
+Puebla de Don Rodrigo|05-03|12-07
+Puebla del Príncipe|06-07|09-08
+Puerto Lápice|01-18|09-08
+Puertollano|05-13|09-08
+Retuerta del Bullaque|05-17|08-24
+Ruidera|02-02|09-21
+Saceruela|05-03|09-14
+San Carlos del Valle|08-18|09-14
+San Lorenzo de Calatrava|04-09|08-10
+Santa Cruz de los Cáñamos|08-24|10-07
+Santa Cruz de Mudela|08-06|09-08
+Socuéllamos|08-10|09-08
+Solana del Pino|05-10|07-27
+Terrinches|05-14|08-16
+Tomelloso|08-25|08-31
+Torralba de Calatrava|09-14|12-07
+Torre de Juan Abad|05-28|12-07
+Torrenueva|02-09|03-29
+Valdemanco del Esteras|01-20|09-08
+Valdepeñas|08-02|09-08
+Valenzuela de Calatrava|05-15|10-05
+Villahermosa|08-30|09-13
+Villamanrique|05-14|09-29
+Villamayor de Calatrava|03-01|09-14
+Villanueva de la Fuente|05-10|09-01
+Villanueva de los Infantes|05-03|09-08
+Villanueva de San Carlos|05-14|10-07
+Villar del Pozo|02-03|06-24
+Villarrubia de los Ojos|03-29|09-08
+Villarta de San Juan|01-25|06-24
+Viso del Marqués|07-23|11-30
