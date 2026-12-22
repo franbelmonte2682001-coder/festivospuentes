@@ -233,10 +233,13 @@
   if (form) cargar(form.getAttribute('data-src')).then(function (D) {
     var ter = document.getElementById('c-ter'), ini = document.getElementById('c-ini'),
       fin = document.getElementById('c-fin'), sab = document.getElementById('c-sab'), out = document.getElementById('c-out');
+    var muni = null, caja = form.querySelector('[data-busca]');
+    if (caja) buscador(caja, D, function (l) { muni = l; var dentro = (function (x) { while (x && x.p && x.id !== x.p) x = D.porId[x.p]; return x; })(l); if (ter.querySelector('option[value="' + (l.p || l.id) + '"]')) ter.value = l.p || l.id; else if (dentro) ter.value = dentro.id; caja.querySelector('input').placeholder = l.n; calc(); });
+    ter.addEventListener('change', function () { muni = null; if (caja) { var q = caja.querySelector('input'); q.value = ''; q.placeholder = 'Escribe tu municipio'; } });
     var parse = function (v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
     var calc = function () {
       out.textContent = '';
-      var a = parse(ini.value), z = parse(fin.value), l = D.porId[ter.value];
+      var a = parse(ini.value), z = parse(fin.value), l = muni || D.porId[ter.value];
       if (!l || isNaN(a) || isNaN(z)) { out.appendChild(el('p', 'Elige las dos fechas.')); return; }
       if (new Date(a).getUTCFullYear() !== D.y || new Date(z).getUTCFullYear() !== D.y) { out.appendChild(el('p', 'Las dos fechas tienen que ser de ' + D.y + '.')); return; }
       if (z < a) { out.appendChild(el('p', 'La fecha final es anterior a la inicial. Cámbialas de orden.')); return; }
@@ -498,8 +501,10 @@
   var fil = document.querySelector('[data-filtra]');
   if (fil) (function () {
     var inp = fil.querySelector('input'), cuenta = fil.querySelector('.filtra-n'), sec = fil.parentNode;
-    var filas = [].slice.call(sec.querySelectorAll('table.locales tbody tr')).map(function (tr) { return { tr: tr, t: norm(tr.cells[0].textContent) }; });
+    var filas = [].slice.call(sec.querySelectorAll('table.locales tbody tr')).map(function (tr) { return { tr: tr, t: norm(tr.cells[0].textContent) }; })
+      .concat([].slice.call(sec.querySelectorAll('ul.munis-l li')).map(function (li) { return { tr: li, t: norm(li.textContent) }; }));
     var tablas = [].slice.call(sec.querySelectorAll('table.locales'));
+    var listas = [].slice.call(sec.querySelectorAll('ul.munis-l'));
     var t0;
     var aplica = function () {
       var q = norm(inp.value.trim()), n = 0;
@@ -508,6 +513,12 @@
         var hay = !!tb.querySelector('tbody tr:not(.oculto)'), caja = tb.closest('.scroll'), h3 = caja && caja.previousElementSibling;
         if (caja) caja.classList.toggle('oculto', !hay);
         if (h3 && h3.tagName === 'H3') h3.classList.toggle('oculto', !hay);
+      });
+      listas.forEach(function (ul) {
+        var hay = !!ul.querySelector('li:not(.oculto)'), prev = ul.previousElementSibling;
+        ul.classList.toggle('oculto', !hay);
+        while (prev && prev.tagName !== 'H3') { if (prev.classList.contains('prov-n')) prev.classList.toggle('oculto', !hay); prev = prev.previousElementSibling; }
+        if (prev) prev.classList.toggle('oculto', !hay);
       });
       cuenta.textContent = q ? (n ? (n === 1 ? '1 municipio' : n + ' municipios') : 'Ningún municipio con ese nombre en la lista. Puede que todavía no lo hayamos añadido.') : '';
     };

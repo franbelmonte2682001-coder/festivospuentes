@@ -304,6 +304,9 @@ const RUTA_DATOS = `/datos/lugares-${YEAR}.json`;
 const RUTA_CAL = `/calendario-${YEAR}/`;
 const pdfDe = l => `/pdf/calendario-${YEAR}-${l ? l.slug : 'espana'}.pdf`;
 const RUTA_BLANCA = `/semana-blanca-${YEAR}/`, RUTA_QUEDAN = '/cuantos-dias-de-clase-quedan/';
+const RUTA_FL = `/fiestas-locales-${YEAR}/`;
+const gruposProv = () => GRUPOS.filter(g => g.nombre && g.lugares.length && g.lugares[0].rotulo !== 'comarca');
+const rutaProv = nombre => `${RUTA_FL}${slugify(nombre)}/`;
 const RUTA_ESC = '/calendario-escolar-2026-2027/', RUTA_HOY = '/es-festivo-hoy/', RUTA_CARNAVAL = `/carnaval-${YEAR}/`, RUTA_ENTRE = '/dias-entre-fechas/', RUTA_FALTA = '/cuanto-falta/';
 // [ruta, nombre, nombre corto (barra de abajo en el móvil), icono, prefijos de las páginas que cuentan como esa sección]
 const NAV = [
@@ -348,6 +351,11 @@ function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts, ldExtra }) 
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canon}">
+<meta property="og:image" content="${url('/compartir.png')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Días en rojo: calendario laboral 2027 con festivos, puentes y fiestas locales">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1b2a41">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icono-180.png">
@@ -373,7 +381,7 @@ ${cuerpo}
 <p class="pie-t">Calendario laboral ${YEAR} por comunidad</p>
 <ul class="pie-l">${CCAAS.map(l => `<li><a href="${l.path}">${esc(l.nombre)}</a></li>`).join('')}</ul>
 <p class="pie-n">${MARCA} es una web independiente: no es una página oficial ni depende de ninguna administración. Los festivos salen del Boletín Oficial del Estado y de los boletines autonómicos y municipales. Antes de reservar un viaje o pedir vacaciones, confirma el calendario de tu empresa.</p>
-<p class="pie-n pie-mas">Lo más buscado: <a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
+<p class="pie-n pie-mas">Lo más buscado: <a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_FL}">Fiestas locales ${YEAR}</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
@@ -386,6 +394,36 @@ ${(scripts || []).map(x => `<script src="${x}" defer></script>`).join('')}<scrip
 }
 
 const selector = actual => `<form class="elige" action="/" method="get"><label for="ir">Ver el calendario de</label> <select id="ir" data-ir><option value="/"${!actual ? ' selected' : ''}>Toda España</option>${CCAAS.map(l => `<option value="${l.path}"${actual === l ? ' selected' : ''}>${esc(l.nombre)}</option>${l.hijos.filter(h => h.kind === 'zona' || h === actual).map(h => `<option value="${h.path}"${actual === h ? ' selected' : ''}>&nbsp;&nbsp;${esc(h.nombre)}</option>`).join('')}`).join('')}</select></form>`;
+const opcionesCcaa = (id, def) => `<select id="${id}">${CCAAS.map(c => { const zs = c.hijos.filter(h => h.kind === 'zona'); const o = `<option value="${c.id}"${c.id === def ? ' selected' : ''}>${esc(c.nombre)}</option>`; return zs.length ? `<optgroup label="${esc(c.nombre)}">${o}${zs.map(h => `<option value="${h.id}">${esc(h.nombre)}</option>`).join('')}</optgroup>` : o; }).join('')}</select>`;
+const opcionesTer = (id, def) => `<select id="${id}">${CCAAS.map(c => { const o = `<option value="${c.id}"${c.id === def ? ' selected' : ''}>${esc(c.nombre)}${c.hijos.some(h => h.kind === 'muni') ? ' (sin fiestas locales)' : ''}</option>`; return c.hijos.length ? `<optgroup label="${esc(c.nombre)}">${o}${c.hijos.map(h => `<option value="${h.id}">${esc(h.nombre)}</option>`).join('')}</optgroup>` : o; }).join('')}</select>`;
+// títulos y descripciones para el buscador: cortos, sin repetirse y con las fechas de las fiestas locales
+let NOMBRES_REP = null;
+const deUnico = l => {
+  if (!NOMBRES_REP) { const c = new Map(); for (const x of LUGARES) if (x.kind === 'muni') c.set(x.nombre, (c.get(x.nombre) || 0) + 1); NOMBRES_REP = new Set([...c].filter(([, n]) => n > 1).map(([k]) => k)); }
+  return l.kind === 'muni' && NOMBRES_REP.has(l.nombre) ? `${l.de} (${l.grupo || l.parent.nombre})` : l.de;
+};
+const enUnico = l => l.kind === 'muni' && deUnico(l) !== l.de ? `${l.en} (${l.grupo || l.parent.nombre})` : l.en;
+const tituloLugar = l => {
+  const de = deUnico(l);
+  for (const t of [`Calendario laboral ${YEAR} ${de}: festivos y puentes`, `Calendario laboral ${YEAR} ${de}`, `Festivos ${YEAR} ${de}`]) if (t.length <= 62) return t;
+  return `Festivos ${YEAR} ${de}`;
+};
+const descLugar = (l, an) => {
+  const pu = plural(an.puentes.length, 'puente', 'puentes');
+  if (l.kind !== 'muni') {
+    const d = `Los ${l.fm.size} festivos de ${YEAR} ${l.en}, ${pu} y ${an.labTotal} días laborables, con el calendario mes a mes. Datos del BOE.`;
+    return d.length <= 158 ? d : `Los ${l.fm.size} festivos de ${YEAR} ${l.en}, ${pu} y ${an.labTotal} días laborables. Datos del BOE.`;
+  }
+  const fl = an.festivos.filter(x => l.propios.includes(x.md));
+  const fechas = n => lista(fl.map(x => corto(x.i) + (n && !x.fest.sinNombre ? ` (${x.fest.nombre})` : '')));
+  const en = enUnico(l);
+  const ops = [
+    `Fiestas locales ${YEAR} ${en}: ${fechas(true)}. Sus ${l.fm.size} festivos, ${pu} y ${an.labTotal} días laborables, con calendario mes a mes.`,
+    `Fiestas locales ${YEAR} ${en}: ${fechas(false)}. Sus ${l.fm.size} festivos, ${pu} y ${an.labTotal} días laborables, con calendario mes a mes.`,
+    `Fiestas locales ${YEAR} ${en}: ${fechas(false)}. Sus ${l.fm.size} festivos, ${pu} y ${an.labTotal} días laborables.`,
+  ];
+  return ops.find(d => d.length <= 158) || ops[2];
+};
 const busca = (id, ph) => `<div class="busca" data-busca><label class="salto-l" for="${id}-q">Municipio, isla o comunidad</label><input id="${id}-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="${id}-lista" aria-autocomplete="list" placeholder="${esc(ph)}"><ul id="${id}-lista" class="busca-l" role="listbox" hidden></ul></div>`;
 const comprobadoTxt = f => { const [a, m, d] = f.split('-'); return `${+d} de ${MESES[+m - 1]} de ${a}`; };
 
@@ -421,6 +459,7 @@ ${leyenda('<li><span class="k fp">1</span> Festivo solo en algunas comunidades</
     [RUTA_CAL, `Calendario ${YEAR} en PDF`, 'Para imprimir, de España y de cada comunidad'],
     [RUTA_PLAN, 'Planificador de vacaciones', 'Qué días pedir para descansar más'],
     [`/puentes-${YEAR}/`, `Puentes de ${YEAR}`, 'Reyes, el Pilar, Todos los Santos, diciembre…'],
+    [RUTA_FL, `Fiestas locales ${YEAR}`, 'Las 2 fiestas de cada municipio, por provincias'],
     [`/dias-laborables-${YEAR}/`, `Días laborables ${YEAR}`, 'Por comunidad y calculadora entre dos fechas'],
     [RUTA_HOY, '¿Es festivo hoy?', 'Hoy y mañana en tu comunidad y tu municipio'],
     [RUTA_ESC, 'Calendario escolar 2026-2027', 'Navidad, vuelta al cole y Semana Santa en los colegios'],
@@ -518,7 +557,8 @@ for (const l of LUGARES) {
   let munisRel = [];
   if (l.kind === 'muni') { const k = munisP.indexOf(l); for (let j = 1; j < munisP.length && munisRel.length < 8; j++) munisRel.push(munisP[(k + j) % munisP.length]); }
   const otros = zonasRel.concat(munisRel);
-  const todosMunis = l.kind === 'muni' && munisP.length > munisRel.length + 1 ? `<p><a href="${p.path}#locales">Ver los ${munisP.length} municipios ${p.de} con sus fiestas locales</a></p>` : '';
+  const provPag = l.kind === 'muni' && l.grupo && l.rotulo !== 'comarca' && gruposProv().some(x => x.nombre === l.grupo) ? `<p><a href="${rutaProv(l.grupo)}">Fiestas locales ${YEAR} de todos los municipios de la provincia de ${esc(l.grupo)}</a></p>` : '';
+  const todosMunis = (l.kind === 'muni' && munisP.length > munisRel.length + 1 ? `<p><a href="${p.path}#locales">Ver los ${munisP.length} municipios ${p.de} con sus fiestas locales</a></p>` : '') + provPag;
   const fuenteLocal = l.kind === 'muni' ? ` Fiestas locales: <a href="${l.fuente.url}" rel="noopener">${esc(l.fuente.texto)}</a>.` : '';
   let locales;
   if (l.kind === 'muni') locales = '';
@@ -529,7 +569,10 @@ for (const l of LUGARES) {
     const tablaMunis = ms => `<div class="scroll"><table class="datos locales"><thead><tr><th scope="col">Municipio</th><th scope="col">Primera fiesta local</th><th scope="col">Segunda fiesta local</th></tr></thead><tbody>${ms.map(h => `<tr><td><a href="${h.path}">${esc(h.nombre)}</a>${h.base && l.kind === 'ccaa' ? ` (${esc(h.base.nombre)})` : ''}</td>${h.an.festivos.filter(x => h.propios.includes(x.md)).map(x => `<td>${fechaFl(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     const provs = [...new Set(munis.map(h => h.grupo).filter(Boolean))];
     const porComarca = munis.some(h => h.rotulo === 'comarca');
-    const tablas = provs.length > 1 ? `<p>Por ${porComarca ? 'comarca' : 'provincia'}: ${lista(provs.map(g => `<a href="#prov-${slugify(g)}">${esc(g)}</a>`))}.</p>${provs.map(g => `<h3 id="prov-${slugify(g)}">${porComarca ? '' : 'Provincia de '}${esc(g)}</h3>${tablaMunis(munis.filter(h => h.grupo === g))}`).join('')}` : tablaMunis(munis);
+    const compacto = !porComarca && munis.length > 400;
+    const conPagina = new Set(gruposProv().map(x => x.nombre));
+    const bloqueProv = g => { const ms = munis.filter(h => h.grupo === g); const enl = !porComarca && conPagina.has(g) ? `<p class="prov-n">${plural(ms.length, 'municipio', 'municipios')}. <a href="${rutaProv(g)}">Fiestas locales de la provincia de ${esc(g)}</a>${compacto ? ', con las fechas de cada uno' : ''}.</p>` : ''; return `<h3 id="prov-${slugify(g)}">${porComarca ? '' : 'Provincia de '}${esc(g)}</h3>${enl}${compacto ? `<ul class="munis-l">${ms.map(h => `<li><a href="${h.path}">${esc(h.nombre)}</a></li>`).join('')}</ul>` : tablaMunis(ms)}`; };
+    const tablas = provs.length > 1 ? `<p>Por ${porComarca ? 'comarca' : 'provincia'}: ${lista(provs.map(g => `<a href="#prov-${slugify(g)}">${esc(g)}</a>`))}.</p>${provs.map(bloqueProv).join('')}` : tablaMunis(munis);
     locales = `<section id="locales"><h2>Fiestas locales ${l.en}</h2>
 <p>Cada ayuntamiento fija 2 fiestas locales, que se publican en el boletín oficial de la comunidad o de la provincia. ${munis.length ? `De momento tenemos comprobado${munis.length > 1 ? 's' : ''} ${plural(munis.length, 'municipio', 'municipios')} ${l.de}. Pulsa en el tuyo para ver su calendario completo, con sus puentes y sus días laborables.` : 'No están en este calendario hasta que las comprobamos una a una en su boletín.'}</p>
 ${munis.length ? `${munis.length > 12 ? `<div class="filtra" data-filtra><label for="filtra-q">Busca tu municipio en la lista</label><input id="filtra-q" type="search" autocomplete="off" spellcheck="false" placeholder="Escribe el nombre"><p class="filtra-n" aria-live="polite"></p></div>` : ''}${tablas}<p class="nota">${[...new Map(munis.map(h => [h.fuente.url + h.fuente.texto, h.fuente])).values()].map(f => `Fuente de las fiestas locales: <a href="${f.url}" rel="noopener">${esc(f.texto)}</a>.`).join(' ')}${fuera.length ? ` Todavía no ${fuera.length > 1 ? 'están' : 'está'} ${lista(fuera.map(esc))}: allí las fiestas cambian según la parroquia o la localidad, el ayuntamiento todavía no las ha comunicado o alguna fecha del boletín necesita confirmación.` : ''}</p>` : `<p>Todavía no hemos añadido municipios ${l.de}.</p>`}</section>`;
@@ -588,8 +631,8 @@ ${otros.length ? `<section><h2>${l.kind === 'ccaa' ? (l.code === 'CAN' ? 'Calend
 ${fxJson(l)}`;
   pagina({
     ruta: l.path,
-    titulo: `Calendario laboral ${YEAR} ${l.de}: festivos y puentes`,
-    desc: `Los ${l.fm.size} festivos de ${YEAR} ${l.en}, con el calendario mes a mes, ${plural(an.puentes.length, 'puente', 'puentes')} y los ${an.labTotal} días laborables del año. ${l.kind === 'muni' ? 'Con sus 2 fiestas locales, comprobadas en el boletín oficial.' : 'Datos del BOE.'}`,
+    titulo: tituloLugar(l),
+    desc: descLugar(l, an),
     cuerpo,
     migas: l.kind === 'ccaa' ? [[l.nombre, l.path]] : [[p.nombre, p.path], [l.nombre, l.path]],
   });
@@ -696,6 +739,87 @@ ${consejos}
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>. Los puentes se calculan para una jornada de lunes a viernes.</p>
 </div>`;
   pagina({ ruta: `/puentes-${YEAR}/`, titulo: `Puentes ${YEAR}: qué días pedir en cada comunidad`, desc: `Todos los puentes de ${YEAR} en España y en cada comunidad autónoma: qué día pedir, cuántos días seguidos descansas y dónde. Con los festivos del BOE.`, cuerpo, migas: [[`Puentes ${YEAR}`, `/puentes-${YEAR}/`]] });
+})();
+
+// ---------- fiestas locales por provincia ----------
+(function fiestasLocales() {
+  const flDe = h => h.an.festivos.filter(x => h.propios.includes(x.md));
+  const repetidas = (munis, tope) => {
+    const m = new Map();
+    for (const h of munis) for (const x of flDe(h)) {
+      if (!m.has(x.md)) m.set(x.md, { i: x.i, n: 0, nombres: new Map() });
+      const e = m.get(x.md); e.n++;
+      if (!x.fest.sinNombre) e.nombres.set(x.fest.nombre, (e.nombres.get(x.fest.nombre) || 0) + 1);
+    }
+    return [...m.values()].sort((a, b) => b.n - a.n || a.i - b.i).slice(0, tope).map(e => {
+      const top = [...e.nombres].sort((a, b) => b[1] - a[1])[0];
+      return { ...e, nombre: top && top[1] * 3 >= e.n ? top[0] : '' };
+    });
+  };
+  const fecha = x => `<span class="fl-l">${cap(largo(x.i))}</span>${x.fest.sinNombre ? '' : `<span class="fl-n">, ${esc(x.fest.nombre)}</span>`}`;
+  const tabla = ms => `<div class="scroll"><table class="datos locales"><thead><tr><th scope="col">Municipio</th><th scope="col">Primera fiesta local</th><th scope="col">Segunda fiesta local</th></tr></thead><tbody>${ms.map(h => `<tr><td><a href="${h.path}">${esc(h.nombre)}</a></td>${flDe(h).map(x => `<td>${fecha(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const filtro = `<div class="filtra" data-filtra><label for="filtra-q">Busca tu municipio</label><input id="filtra-q" type="search" autocomplete="off" spellcheck="false" placeholder="Escribe el nombre"><p class="filtra-n" aria-live="polite"></p></div>`;
+  const listaRep = rs => `<ol class="rep">${rs.map(e => `<li><b>${cap(largo(e.i))}</b>${e.nombre ? ` (${esc(e.nombre)})` : ''}: fiesta local en ${plural(e.n, 'municipio', 'municipios')}</li>`).join('')}</ol>`;
+  const porMes = munis => { const c = Array(12).fill(0); for (const h of munis) for (const x of flDe(h)) c[DAYS[x.i].m]++; return c; };
+  const puenteLV = munis => munis.filter(h => flDe(h).some(x => DAYS[x.i].w === 1 || DAYS[x.i].w === 5)).length;
+  const grupos = new Map();
+  for (const g of gruposProv()) { if (!grupos.has(g.nombre)) grupos.set(g.nombre, { nombre: g.nombre, parent: g.parent, gs: [] }); grupos.get(g.nombre).gs.push(g); }
+  const provs = [...grupos.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+  for (const pr of provs) {
+    const munis = pr.gs.flatMap(g => g.lugares).filter(h => h.kind === 'muni').sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+    if (!munis.length) continue;
+    pr.munis = munis; pr.ruta = rutaProv(pr.nombre);
+    const rs = repetidas(munis, 6), mes = porMes(munis), lv = puenteLV(munis);
+    const total = mes.reduce((a, b) => a + b, 0);
+    const mesTop = mes.map((n, k) => [k, n]).sort((a, b) => b[1] - a[1]);
+    const fuentes = [...new Map(pr.gs.map(g => [g.fuente.url + g.fuente.texto, g.fuente])).values()];
+    const fuera = pr.gs.flatMap(g => g.fuera);
+    const hermanas = provs.filter(o => o.parent === pr.parent && o !== pr && o.gs.some(g => g.lugares.length));
+    const cuerpo = `<section class="portada"><div class="ancho">
+<h1>Fiestas locales ${YEAR} en la provincia de ${esc(pr.nombre)}</h1>
+<p class="entrada">Las dos fiestas locales de ${YEAR} de ${plural(munis.length, 'municipio', 'municipios')} de la provincia de ${esc(pr.nombre)}, tal como las publica el boletín oficial. Busca el tuyo en la tabla.</p>
+</div></section>
+<div class="ancho">
+<section><h2>Las fechas que más se repiten</h2>
+<p>En la provincia de ${esc(pr.nombre)} la fiesta local más repetida es el ${largo(rs[0].i)}${rs[0].nombre ? `, ${esc(rs[0].nombre)}` : ''}: la celebran ${plural(rs[0].n, 'municipio', 'municipios')}. ${cap(MESES[mesTop[0][0]])} es el mes con más fiestas locales (${mesTop[0][1]} de ${total}), seguido de ${MESES[mesTop[1][0]]} (${mesTop[1][1]}).</p>
+${listaRep(rs)}
+<p>${plural(lv, 'municipio tiene', 'municipios tienen')} al menos una fiesta local en lunes o en viernes, así que allí hay un fin de semana largo sin pedir ningún día.</p></section>
+<section id="locales"><h2>Fiestas locales de cada municipio</h2>
+${munis.length > 12 ? filtro : ''}${tabla(munis)}
+<p class="nota">${fuentes.map(f => `Fuente: <a href="${f.url}" rel="noopener">${esc(f.texto)}</a>.`).join(' ')}${fuera.length ? ` Faltan ${lista(fuera.map(esc))}: el ayuntamiento no las ha comunicado o alguna fecha del boletín necesita confirmación.` : ''} Pulsa en un municipio para ver su calendario laboral completo, con sus puentes y sus días laborables.</p></section>
+<section><h2>Más calendarios</h2><ul class="enl">
+<li><a href="${pr.parent.path}">Calendario laboral ${YEAR} ${pr.parent.de}</a></li>
+${hermanas.map(o => `<li><a href="${rutaProv(o.nombre)}">Fiestas locales de la provincia de ${esc(o.nombre)}</a></li>`).join('')}
+<li><a href="${RUTA_FL}">Fiestas locales ${YEAR} en toda España</a></li>
+<li><a href="/puentes-${YEAR}/">Puentes de ${YEAR}</a></li></ul></section>
+</div>`;
+    const t1 = `Fiestas locales ${YEAR} en la provincia de ${pr.nombre}`;
+    const d1 = `Las 2 fiestas locales de ${YEAR} de ${plural(munis.length, 'municipio', 'municipios')} de la provincia de ${pr.nombre}, del boletín oficial. La más repetida: ${corto(rs[0].i)}${rs[0].nombre ? ` (${rs[0].nombre})` : ''}.`;
+    pagina({ ruta: pr.ruta, titulo: t1.length <= 62 ? t1 : `Fiestas locales ${YEAR}: provincia de ${pr.nombre}`, desc: d1.length <= 158 ? d1 : `Las 2 fiestas locales de ${YEAR} de ${plural(munis.length, 'municipio', 'municipios')} de la provincia de ${pr.nombre}, sacadas del boletín oficial.`, cuerpo, migas: [[`Fiestas locales ${YEAR}`, RUTA_FL], [`Provincia de ${pr.nombre}`, pr.ruta]] });
+  }
+  // portada de las fiestas locales
+  const conPag = provs.filter(p => p.ruta);
+  const todos = LUGARES.filter(l => l.kind === 'muni');
+  const rsE = repetidas(todos, 10), lvE = puenteLV(todos);
+  const sinProv = CCAAS.filter(c => c.hijos.some(h => h.kind === 'muni') && !conPag.some(p => p.parent === c));
+  const cuerpo = `<section class="portada"><div class="ancho">
+<h1>Fiestas locales ${YEAR}</h1>
+<p class="entrada">Las dos fiestas locales de ${YEAR} de ${todos.length.toLocaleString('es-ES')} municipios de España, comprobadas una a una en el boletín oficial de cada provincia o comunidad.</p>
+</div></section>
+<div class="ancho">
+<section><h2>Fiestas locales por provincia</h2>
+${CCAAS.filter(c => conPag.some(p => p.parent === c)).map(c => `<h3>${esc(c.nombre)}</h3><ul class="enl">${conPag.filter(p => p.parent === c).map(p => `<li><a href="${p.ruta}">Provincia de ${esc(p.nombre)}</a> (${p.munis.length})</li>`).join('')}</ul>`).join('\n')}
+${sinProv.length ? `<h3>Comunidades de una provincia y comarcas</h3><ul class="enl">${sinProv.map(c => `<li><a href="${c.path}#locales">${esc(c.nombre)}</a> (${c.hijos.filter(h => h.kind === 'muni').length})</li>`).join('')}</ul>` : ''}
+<p>Todavía faltan, entre otros, los de Navarra y los de la provincia de León: los añadimos en cuanto salen y los comprobamos en el boletín.</p></section>
+<section><h2>Las fiestas locales más repetidas de España en ${YEAR}</h2>
+${listaRep(rsE)}
+<p>${plural(lvE, 'municipio tiene', 'municipios tienen')} al menos una fiesta local en lunes o en viernes en ${YEAR}: un fin de semana largo sin gastar vacaciones.</p></section>
+<section><h2>Qué es una fiesta local</h2>
+<p>En España hay como máximo 14 fiestas laborales al año, retribuidas y no recuperables, y dos de ellas son locales (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37" rel="noopener">artículo 37.2 del Estatuto de los Trabajadores</a>). Las propone el pleno de cada ayuntamiento, las aprueba la autoridad laboral de la comunidad autónoma y se publican en el boletín oficial de la comunidad o de la provincia.</p>
+<p>Las fiestas locales valen para quien trabaja en ese municipio, aunque viva en otro. Por eso en una misma empresa puede haber centros con festivos distintos.</p></section>
+<p class="nota">Fuente: los boletines oficiales de cada provincia y comunidad, citados en la página de cada provincia y de cada municipio.</p>
+</div>`;
+  pagina({ ruta: RUTA_FL, titulo: `Fiestas locales ${YEAR}: todas las provincias de España`, desc: `Las 2 fiestas locales de ${YEAR} de ${todos.length.toLocaleString('es-ES')} municipios de España, por provincias, sacadas del boletín oficial. Las fechas que más se repiten y qué es una fiesta local.`, cuerpo, migas: [[`Fiestas locales ${YEAR}`, RUTA_FL]] });
 })();
 
 
@@ -1361,7 +1485,8 @@ const DATOS_LUGARES = { y: YEAR, l: CCAAS.flatMap(c => [c, ...c.hijos]).map(l =>
 <div class="ancho">
 <section id="calculadora"><h2>Calculadora de días laborables entre dos fechas</h2>
 <form class="calc" data-calc data-src="${RUTA_DATOS}">
-<p><label for="c-ter">Comunidad, isla o municipio</label><select id="c-ter">${CCAAS.map(c => { const o = `<option value="${c.id}"${c.id === 'madrid' ? ' selected' : ''}>${esc(c.nombre)}${c.hijos.some(h => h.kind === 'muni') ? ' (sin fiestas locales)' : ''}</option>`; return c.hijos.length ? `<optgroup label="${esc(c.nombre)}">${o}${c.hijos.map(h => `<option value="${h.id}">${esc(h.nombre)}</option>`).join('')}</optgroup>` : o; }).join('')}</select></p>
+<p><label for="c-ter">Comunidad</label>${opcionesCcaa('c-ter', 'madrid')}</p>
+<div class="busca p-busca" data-busca><label for="c-q">Municipio (opcional, suma sus fiestas locales)</label><input id="c-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="c-q-lista" aria-autocomplete="list" placeholder="Escribe tu municipio"><ul id="c-q-lista" class="busca-l" role="listbox" hidden></ul></div>
 <p><label for="c-ini">Desde</label><input type="date" id="c-ini" min="${YEAR}-01-01" max="${YEAR}-12-31" value="${YEAR}-01-01"></p>
 <p><label for="c-fin">Hasta</label><input type="date" id="c-fin" min="${YEAR}-01-01" max="${YEAR}-12-31" value="${YEAR}-01-31"></p>
 <p class="chk"><input type="checkbox" id="c-sab"><label for="c-sab">En mi empresa el sábado es laborable</label></p>
@@ -1385,8 +1510,6 @@ ${CCAAS.map(l => `<tr><td><a href="${l.path}">${esc(l.nombre)}</a></td><td>${l.a
 // ---------- días inhábiles (plazos administrativos) ----------
 const { INHABILES, FUENTE_INHABILES, NOTAS_INHABILES } = require('./data/inhabiles-2027.js');
 const RUTA_INH = `/dias-inhabiles-${YEAR}/`;
-const opcionesCcaa = (id, def) => `<select id="${id}">${CCAAS.map(c => { const zs = c.hijos.filter(h => h.kind === 'zona'); const o = `<option value="${c.id}"${c.id === def ? ' selected' : ''}>${esc(c.nombre)}</option>`; return zs.length ? `<optgroup label="${esc(c.nombre)}">${o}${zs.map(h => `<option value="${h.id}">${esc(h.nombre)}</option>`).join('')}</optgroup>` : o; }).join('')}</select>`;
-const opcionesTer = (id, def) => `<select id="${id}">${CCAAS.map(c => { const o = `<option value="${c.id}"${c.id === def ? ' selected' : ''}>${esc(c.nombre)}${c.hijos.some(h => h.kind === 'muni') ? ' (sin fiestas locales)' : ''}</option>`; return c.hijos.length ? `<optgroup label="${esc(c.nombre)}">${o}${c.hijos.map(h => `<option value="${h.id}">${esc(h.nombre)}</option>`).join('')}</optgroup>` : o; }).join('')}</select>`;
 (function inhabiles() {
   // los días del anexo del BOE tienen que ser los festivos entre semana de cada comunidad (dos boletines que se comprueban entre sí)
   const inhDe = l => INHABILES.filter(([, cs]) => cs === 'todas' || cs.includes(l.code)).map(([md]) => IDX.get(md));
