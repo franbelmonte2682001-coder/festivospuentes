@@ -303,7 +303,7 @@ const RUTA_PLAN = `/planificador-vacaciones-${YEAR}/`;
 const RUTA_DATOS = `/datos/lugares-${YEAR}.json`;
 const RUTA_CAL = `/calendario-${YEAR}/`;
 const pdfDe = l => `/pdf/calendario-${YEAR}-${l ? l.slug : 'espana'}.pdf`;
-const RUTA_BLANCA = `/semana-blanca-${YEAR}/`;
+const RUTA_BLANCA = `/semana-blanca-${YEAR}/`, RUTA_QUEDAN = '/cuantos-dias-de-clase-quedan/';
 const RUTA_ESC = '/calendario-escolar-2026-2027/', RUTA_HOY = '/es-festivo-hoy/', RUTA_CARNAVAL = `/carnaval-${YEAR}/`, RUTA_ENTRE = '/dias-entre-fechas/', RUTA_FALTA = '/cuanto-falta/';
 // [ruta, nombre, nombre corto (barra de abajo en el móvil), icono, prefijos de las páginas que cuentan como esa sección]
 const NAV = [
@@ -1083,7 +1083,7 @@ ${FX_NAC}`;
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Calendario escolar 2026-2027 ${esc(N.de)}</h1>
 <p class="entrada">${esc(entrada)}</p>
-${M ? '' : `<p class="quedan" data-quedan='${quedanJson}'><span class="q-n">${lectivosQuedan}</span> <span class="q-t">días de clase quedan hasta el fin de curso${P ? ` en la provincia de ${esc(P)}` : ''}, sin contar las fiestas locales.</span></p>`}
+${M ? '' : `<p class="quedan" data-quedan='${quedanJson}'><span class="q-n">${lectivosQuedan}</span> <span class="q-t">días de clase quedan hasta el fin de curso${P ? ` en la provincia de ${esc(P)}` : ''}, sin contar las fiestas locales. <a href="${RUTA_QUEDAN}">Ver otras comunidades</a>.</span></p>`}
 ${hayPdf ? `<p class="acciones"><a class="boton boton-pdf" href="${pdfEsc}" download>Descargar en PDF para imprimir</a></p>` : ''}
 </div></section>
 <div class="ancho">
@@ -1112,7 +1112,7 @@ ${faqHtml(qs)}
       ? `Calendario escolar 2026-2027 ${N.de}: mínimos de Navidad y Semana Santa y último día de clase. Cada colegio fija sus fechas; aquí tienes lo que obliga a todos.`
       : `Calendario escolar 2026-2027 ${N.de}: Navidad ${tramoCorto(nav[0], nav[1])}, Semana Santa ${tramoCorto(ss[0], ss[1])} y fin de curso el ${fCorta(fin)}. Con la orden oficial.`;
     pagina({ ruta, titulo: `Calendario escolar 2026-2027 ${N.de}: vacaciones y días sin clase`, desc, cuerpo, migas: P ? [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, `${RUTA_ESC}${l.slug}/`], [P, ruta]] : [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, ruta]], ldExtra: [faqLd(qs)] });
-    datos.push({ l, N, P, E, ruta, M, nav, ss, vNav, uNav, vSs, fin, sinNav: nDias(mas(uNav, 1), mas(vNav, -1)), pdf: hayPdf ? pdfEsc : null });
+    datos.push({ l, N, P, E, ruta, M, nav, ss, vNav, uNav, vSs, fin, sinNav: nDias(mas(uNav, 1), mas(vNav, -1)), pdf: hayPdf ? pdfEsc : null, quedanJson, lectivosQuedan });
   }
 
   // comunidades cuyo calendario va por provincias (Andalucía): página con la tabla de sus provincias
@@ -1157,7 +1157,7 @@ ${faqHtml(qs)}
 <div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Comunidad</th><th scope="col">Navidad (sin clase)</th><th scope="col">Vuelta a clase</th><th scope="col">Semana Santa</th><th scope="col">Fin de curso</th></tr></thead><tbody>
 ${[...datos].sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es')).map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${d.M ? 'Según el colegio' : cap(fTxt(d.vNav))}</td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.ss[0], d.ss[1])}</td><td class="nb">${d.M ? 'Como tarde el ' : ''}${fCorta(d.fin)}</td></tr>`).join('\n')}
 </tbody></table></div>
-<p class="nota">¿Buscas los días libres de febrero? Están en <a href="${RUTA_BLANCA}">Semana Blanca ${YEAR}</a>. El fin de curso es el de Infantil y Primaria. En Andalucía cada provincia tiene su calendario. En la página de cada comunidad están las demás enseñanzas, los puentes y los días sin clase que quedan.</p>
+<p class="nota">¿Cuántos días de clase quedan? Míralo en la <a href="${RUTA_QUEDAN}">cuenta atrás del fin de curso</a>. ¿Buscas los días libres de febrero? Están en <a href="${RUTA_BLANCA}">Semana Blanca ${YEAR}</a>. El fin de curso es el de Infantil y Primaria. En Andalucía cada provincia tiene su calendario. En la página de cada comunidad están las demás enseñanzas, los puentes y los días sin clase que quedan.</p>
 ${(ps => ps.length ? `<section id="pdf"><h2>Calendario escolar 2026-2027 en PDF</h2>
 <p>Una hoja A4 apaisada de enero a junio, con los días sin clase en rojo, lista para imprimir y poner en la nevera.</p>
 <ul class="pdfs">${ps.map(d => `<li><a href="${d.pdf}" download>${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></li>`).join('')}</ul>
@@ -1167,6 +1167,29 @@ ${(f => f.length ? `<p>Todavía nos faltan ${lista(f)}: las añadimos cuando com
 </div>`;
   pagina({ ruta: RUTA_ESC, titulo: 'Calendario escolar 2026-2027 por comunidades: Navidad, Semana Santa y PDF', desc: 'Calendario escolar 2026-2027: vacaciones de Navidad, vuelta al cole, Semana Santa y fin de curso en cada comunidad, con PDF para imprimir.', cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC]], ldExtra: [faqLd(qs)] });
 
+
+  // ¿Cuántos días de clase quedan? Cuenta atrás del fin de curso en cada comunidad (se actualiza con la fecha del visitante)
+  (function diasDeClase() {
+    const ds = [...datos].filter(d => !d.M).sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es'));
+    const primero = [...ds].sort((x, y) => fUTC(x.fin) - fUTC(y.fin))[0], ultimo = [...ds].sort((x, y) => fUTC(y.fin) - fUTC(x.fin))[0];
+    const qs = [
+      ['¿Cuándo acaba el curso 2026-2027?', `Depende de la comunidad. En Infantil y Primaria, lo más pronto es el ${fTxt(primero.fin, true)} (${lista(ds.filter(d => d.fin === primero.fin).map(d => d.N.corto))}) y lo más tarde, el ${fTxt(ultimo.fin, true)} (${lista(ds.filter(d => d.fin === ultimo.fin).map(d => d.N.corto))}).`],
+      ['¿Cómo se cuentan los días de clase que quedan?', 'Contamos de lunes a viernes desde hoy hasta el último día de clase de Infantil y Primaria, y quitamos las vacaciones, los días no lectivos y los festivos de la comunidad. No están descontadas las fiestas locales de cada municipio ni los días propios que, en algunas comunidades, fija cada provincia o cada colegio: resta los que te toquen.'],
+    ];
+    const cuerpo = `<section class="portada"><div class="ancho">
+<h1>¿Cuántos días de clase quedan?</h1>
+<p class="entrada">La cuenta atrás para el fin de curso 2026-2027 en cada comunidad: días de clase que quedan desde hoy, ya sin las vacaciones ni los festivos. Se actualiza solo cada día.</p>
+</div></section>
+<div class="ancho">
+<div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Dónde</th><th scope="col">Días de clase que quedan</th><th scope="col">Último día</th></tr></thead><tbody>
+${ds.map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></td><td class="nb" data-quedan='${d.quedanJson}'><strong class="q-n">${d.lectivosQuedan}</strong></td><td class="nb">${cap(fTxt(d.fin))}</td></tr>`).join('\n')}
+</tbody></table></div>
+<p class="nota">El último día es el de Infantil y Primaria. En ESO, Bachillerato y FP puede ser otro: míralo en la página de tu comunidad. En el País Vasco cada colegio fija su calendario.</p>
+${faqHtml(qs)}
+<p>Más cuentas atrás: <a href="${RUTA_FALTA}">¿cuánto falta para Navidad, Reyes o el verano?</a> Y todas las fechas del curso en el <a href="${RUTA_ESC}">calendario escolar 2026-2027</a>.</p>
+</div>`;
+    pagina({ ruta: RUTA_QUEDAN, titulo: '¿Cuántos días de clase quedan? Cuenta atrás del fin de curso 2027', desc: 'Cuántos días de clase quedan hasta el fin de curso 2026-2027 en cada comunidad y provincia, sin vacaciones ni festivos. Se actualiza cada día.', cuerpo, migas: [['¿Cuántos días de clase quedan?', RUTA_QUEDAN]], ldExtra: [faqLd(qs)] });
+  })();
   // Semana Blanca y días sin clase de febrero (del 1 de febrero al 1 de marzo de 2027)
   (function semanaBlanca() {
     const F0 = `${YEAR}-02-01`, F1 = `${YEAR}-03-01`;
