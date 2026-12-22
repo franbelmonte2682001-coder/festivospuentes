@@ -465,6 +465,24 @@
     inp.addEventListener('input', function () { clearTimeout(t0); t0 = setTimeout(aplica, 120); });
   })();
 
+  // ---------- días de clase que quedan (páginas del calendario escolar) ----------
+  [].forEach.call(document.querySelectorAll('[data-quedan]'), function (n) {
+    var o; try { o = JSON.parse(n.getAttribute('data-quedan')); } catch (e) { return; }
+    var fin = utcDe(o.fin), fest = {}, k = 0;
+    o.fest.forEach(function (f) { fest[utcDe(f)] = 1; });
+    var libres = o.libres.map(function (r) { return [utcDe(r[0]), utcDe(r[1])]; });
+    for (var t = Math.max(hoyUTC, utcDe('2026-09-01')); t <= fin; t += 864e5) {
+      var w = new Date(t).getUTCDay();
+      if (w === 0 || w === 6 || fest[t]) continue;
+      if (libres.some(function (r) { return t >= r[0] && t <= r[1]; })) continue;
+      k++;
+    }
+    var q = n.querySelector('.q-n'), tx = n.querySelector('.q-t');
+    if (q) cuentaNum(q, 0, k);
+    if (tx && k === 1) tx.textContent = tx.textContent.replace('días de clase quedan', 'día de clase queda');
+    if (tx && k === 0) { q.textContent = '¡0!'; tx.textContent = 'Se acabó el curso: felices vacaciones.'; }
+  });
+
   // ---------- cuentas atrás: «faltan N días» con la fecha del visitante ----------
   [].forEach.call(document.querySelectorAll('[data-falta]'), function (n) {
     var li = n.closest('li'), fin = n.getAttribute('data-falta-fin');

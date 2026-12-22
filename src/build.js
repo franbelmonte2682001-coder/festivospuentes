@@ -1032,6 +1032,21 @@ ${FX_NAC}`;
     const listaUl = fs => `<ul class="faltas esc">${fs.map(([a, b, q]) => `<li><span class="fa-n" data-falta="${a}" data-falta-fin="${b}">${Math.max(0, Math.round((fUTC(a) - hoyUTC) / 864e5))}</span><span class="fa-u" data-falta-u="${a}">${Math.round((fUTC(a) - hoyUTC) / 864e5) === 1 ? 'día' : 'días'}</span><span class="fa-t">${esc(cap(tramo(a, b)))}</span><span class="fa-f">${esc(q)}${a !== b ? ` · ${nDias(a, b)} días` : ''}</span></li>`).join('')}</ul>`;
     const M = !!E.minimos;
     const vNav = vuelta(nav[1]), vSs = vuelta(ss[1]), uNav = ultimo(nav[0]);
+    // días de clase que quedan y puentes escolares (bloques de 3 o más días sin clase)
+    const libreDia = d => finde(d) || dentro(d) || festivos.has(d);
+    const desde = HOY > '2026-09-01' ? HOY : '2026-09-01';
+    let lectivosQuedan = 0; for (let d = desde; d <= fin; d = mas(d, 1)) if (!libreDia(d)) lectivosQuedan++;
+    const puentes = [];
+    for (let d = desde; d <= fin; d = mas(d, 1)) {
+      if (!libreDia(d)) continue;
+      let a = d, b = d; while (libreDia(mas(b, 1)) && mas(b, 1) <= fin) b = mas(b, 1);
+      while (libreDia(mas(a, -1)) && mas(a, -1) >= '2026-09-01') a = mas(a, -1);
+      const n = nDias(a, b);
+      const motivos = [...new Set([...E.sinClase.filter(x => x[1] >= a && x[0] <= b).map(x => x[3] === 'nav' ? 'Navidad' : x[3] === 'ss' ? (/Pascua/.test(x[2]) ? 'Pascua' : 'Semana Santa') : x[2].replace(/ \(.*$/, '')), ...l.an.festivos.map(x => [iso(x.i), x]).filter(([f]) => f >= a && f <= b && !dentro(f)).map(([, x]) => x.fest.nombre)])];
+      if (n >= 3 && motivos.length) puentes.push([a, b, n, motivos]);
+      d = b;
+    }
+    const quedanJson = JSON.stringify({ fin, libres: E.sinClase.map(x => [x[0], x[1]]), fest: [...festivos].filter(f => f >= '2027-01-01') });
     // hoja A4 de enero a junio (lo que queda de curso) para el PDF
     const slugPdf = P ? `${l.slug}-${E.slug}` : l.slug;
     const pdfEsc = `/pdf/calendario-escolar-2026-2027-${slugPdf}.pdf`;
@@ -1068,6 +1083,7 @@ ${FX_NAC}`;
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Calendario escolar 2026-2027 ${esc(N.de)}</h1>
 <p class="entrada">${esc(entrada)}</p>
+${M ? '' : `<p class="quedan" data-quedan='${quedanJson}'><span class="q-n">${lectivosQuedan}</span> <span class="q-t">días de clase quedan hasta el fin de curso${P ? ` en la provincia de ${esc(P)}` : ''}, sin contar las fiestas locales.</span></p>`}
 ${hayPdf ? `<p class="acciones"><a class="boton boton-pdf" href="${pdfEsc}" download>Descargar en PDF para imprimir</a></p>` : ''}
 </div></section>
 <div class="ancho">
@@ -1077,6 +1093,12 @@ ${listaUl(filas)}
 ${zonas.length ? `<h3>Según la provincia</h3>${zonas.map(([n, fs]) => `<h4>${esc(n)}</h4>${listaUl(fs)}`).join('\n')}` : ''}
 <p>${esc(E.notas)} Mira las fiestas locales de tu municipio en el <a href="${l.path}">calendario laboral ${YEAR} ${esc(l.de)}</a>.</p>
 </section>
+${!M && puentes.length ? `<section><h2>Puentes y vacaciones que quedan</h2>
+<p>Días seguidos sin colegio, contando sábados, domingos y festivos. Sirven para planear una escapada en familia.</p>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Fechas</th><th scope="col">Días sin clase</th><th scope="col">Por qué</th></tr></thead><tbody>
+${puentes.map(([a, b, n, ms]) => `<tr><td>${esc(cap(tramoCorto(a, b)))}</td><td class="nb">${n} días</td><td>${esc(lista(ms))}</td></tr>`).join('\n')}
+</tbody></table></div>
+</section>` : ''}
 <section><h2>Inicio y final de las clases</h2>
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Enseñanza</th>${conInicio ? `<th scope="col">${M ? 'Empiezan como pronto' : 'Empezaron'}</th>` : ''}<th scope="col">${M ? 'Acaban como tarde' : 'Acaban'}</th></tr></thead><tbody>
 ${E.etapas.map(([n, a, b]) => `<tr><td>${esc(n)}</td>${conInicio ? `<td class="nb">${fTxt(a, true)}</td>` : ''}<td class="nb">${fTxt(b, true)}</td></tr>`).join('\n')}

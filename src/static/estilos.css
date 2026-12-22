@@ -455,3 +455,7 @@ select,input[type=date]{font:inherit;color:var(--tinta);background:#fff;border:2
 .fa-t{font:700 1.2rem/1.15 var(--num);font-stretch:85%}
 .fa-t a{text-decoration-thickness:1px}
 .fa-f{font-size:.86rem;color:var(--tinta-2)}
+/* días de clase que quedan */
+.quedan{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin:1.4rem 0 0;font-size:1.05rem}
+.quedan .q-n{font-family:var(--num);font-weight:700;font-size:clamp(2.8rem,9vw,4rem);line-height:1;color:var(--rotu);font-variant-numeric:tabular-nums}
+.quedan .q-t{max-width:28rem}
