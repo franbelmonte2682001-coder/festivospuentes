@@ -703,11 +703,16 @@ function extraSemanaSanta(mo) {
   const fila = l => { const n = cols.filter(([md]) => l.fm.has(md)).length; return `<tr><td><a href="${l.path}">${esc(l.nombre)}</a></td>${cols.map(([md]) => l.fm.has(md) ? '<td><span class="si">Festivo</span></td>' : '<td><span class="no">Laborable</span></td>').join('')}<td class="c">${n}</td></tr>`; };
   const js = con('03-25'), vs = con('03-26'), lp = con('03-29'), sj = con('03-19');
   const r = mo.record;
+  // municipios que tienen como fiesta local un día que en su comunidad es laborable
+  const locales = md => LUGARES.filter(m => m.kind === 'muni' && m.propios.includes(md)).sort((a, b) => a.parent.nombre.localeCompare(b.parent.nombre, 'es') || a.nombre.localeCompare(b.nombre, 'es'));
+  const ejemplos = (ms, n) => { const grandes = ['cataluna-terrassa', 'comunidad-valenciana-valencia', 'aragon-caspe', 'aragon-monzon', 'aragon-binefar']; const top = [...ms.filter(m => grandes.includes(m.id)), ...ms.filter(m => !grandes.includes(m.id))].slice(0, n); return lista(top.map(m => m.nombre)); };
+  const jsLoc = locales('03-25'), lpLoc = locales('03-29');
+  const listaLoc = ms => { const porCa = new Map(); for (const m of ms) { if (!porCa.has(m.parent)) porCa.set(m.parent, []); porCa.get(m.parent).push(m); } return [...porCa].map(([c, xs]) => `<p><strong>${esc(c.nombre)}</strong> (${xs.length}): ${xs.map(m => `<a href="${m.path}">${esc(m.nombre)}</a>`).join(', ')}.</p>`).join(''); };
   const qs = [
     [`¿Cuándo es la Semana Santa de ${YEAR}?`, `Va del domingo 21 de marzo, Domingo de Ramos, al domingo 28 de marzo, Domingo de Resurrección. El Jueves Santo es el 25 de marzo, el Viernes Santo el 26 y el Lunes de Pascua el 29.`],
-    [`¿Es festivo el Jueves Santo en ${YEAR}?`, js.length === ALL.length ? 'Sí, en toda España.' : `Sí, en ${esc(donde(js).replace(/^Toda/, 'toda'))}. En ${esc(lista(sin('03-25')))} es un día laborable.`],
+    [`¿Es festivo el Jueves Santo en ${YEAR}?`, js.length === ALL.length ? 'Sí, en toda España.' : `Sí, en ${esc(donde(js).replace(/^Toda/, 'toda'))}. En ${esc(lista(sin('03-25')))} es un día laborable${jsLoc.length ? `, salvo en ${jsLoc.length} municipios que lo tienen como fiesta local, como ${esc(ejemplos(jsLoc, 3))}` : ''}.`],
     [`¿Es festivo el Viernes Santo?`, vs.length === ALL.length ? `Sí. El viernes 26 de marzo es festivo en toda España.` : `Es festivo en ${esc(donde(vs))}.`],
-    [`¿Dónde es festivo el Lunes de Pascua de ${YEAR}?`, `El lunes 29 de marzo es festivo en ${esc(lista(lp.map(c => porCodigo.get(c).nombre)))}. En el resto de España es laborable, salvo en los municipios que lo tengan como fiesta local.`],
+    [`¿Dónde es festivo el Lunes de Pascua de ${YEAR}?`, `El lunes 29 de marzo es festivo en ${esc(lista(lp.map(c => porCodigo.get(c).nombre)))}. En el resto de España es laborable, salvo en los municipios que lo tienen como fiesta local${lpLoc.length ? ` (${lpLoc.length} en nuestra lista, como ${esc(ejemplos(lpLoc, 3))})` : ''}.`],
     [`¿Por qué la Semana Santa cambia de fecha cada año?`, `Porque depende de la luna. El Domingo de Resurrección es el primer domingo después de la primera luna llena de la primavera, así que puede caer entre el 22 de marzo y el 25 de abril. En ${YEAR} cae pronto, el 28 de marzo.`],
     [`¿Cuántos días seguidos puedo descansar en Semana Santa de ${YEAR}?`, (() => {
       const porK = new Map(), menos = [];
@@ -724,7 +729,12 @@ function extraSemanaSanta(mo) {
 <section><h2>Qué días son festivos en cada comunidad</h2>
 <p>El Viernes Santo es fiesta en toda España. El Jueves Santo y el Lunes de Pascua dependen de cada comunidad, y San José cae este año la semana anterior.</p>
 <div class="scroll"><table class="datos ss"><thead><tr><th scope="col">Comunidad</th>${cols.map(([md, n]) => `<th scope="col">${n} <span class="ss-f">${DAYS[IDX.get(md)].d} mar</span></th>`).join('')}<th scope="col">Días de fiesta</th></tr></thead><tbody>${CCAAS.map(fila).join('')}</tbody></table></div>
-</section>`;
+</section>${jsLoc.length || lpLoc.length ? `
+<section id="locales-ss"><h2>Municipios donde es fiesta local</h2>
+<p>Algunos municipios toman como fiesta local un día de Semana Santa que en su comunidad es laborable. Estos son los que tenemos comprobados en los boletines oficiales.</p>
+${jsLoc.length ? `<h3>Jueves Santo, 25 de marzo</h3>${listaLoc(jsLoc)}` : ''}
+${lpLoc.length ? `<h3>Lunes de Pascua, 29 de marzo</h3>${listaLoc(lpLoc)}` : ''}
+` : ''}</section>`;
   return { html, qs };
 }
 const EXTRAS = { 'semana-santa': extraSemanaSanta };
