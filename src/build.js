@@ -982,6 +982,7 @@ const DIAS_SUELTOS = [
   { ruta: `/9-de-junio-${YEAR}/`, md: '06-09', nombre: 'el 9 de junio', corto: '9 de junio', frase: `El 9 de junio de ${YEAR} cae en miércoles.`, intro: 'Es el Día de la Región de Murcia y el Día de La Rioja.' },
   { ruta: `/8-de-septiembre-${YEAR}/`, md: '09-08', nombre: 'el 8 de septiembre', corto: '8 de septiembre', frase: `El 8 de septiembre de ${YEAR} cae en miércoles.`, intro: 'Es el Día de Asturias y el Día de Extremadura. En otras comunidades muchos municipios lo tienen como fiesta local.' },
   { ruta: `/11-de-octubre-${YEAR}/`, md: '10-11', nombre: 'el 11 de octubre', corto: '11 de octubre', frase: `El 11 de octubre de ${YEAR} cae en lunes.`, intro: 'Es fiesta en Extremadura, que pasa a este día la fiesta del 15 de agosto (en 2027 cae en domingo). Con el 12 de octubre, allí sale un puente de 4 días.' },
+  { ruta: `/san-prudencio-${YEAR}/`, md: '04-28', nombre: 'San Prudencio', corto: 'San Prudencio', intro: 'San Prudencio, patrón de Álava, es fiesta local el 28 de abril en todos los municipios de Álava que tenemos comprobados y en algunos más de otras provincias.' },
   { ruta: `/7-de-octubre-${YEAR}/`, md: '10-07', nombre: 'el 7 de octubre', corto: '7 de octubre', frase: `El 7 de octubre de ${YEAR} cae en jueves.`, intro: `En ${YEAR} es fiesta en el País Vasco: el aniversario del primer Gobierno de Euskadi.` },
 ];
 for (const D of DIAS_SUELTOS) {
@@ -1001,7 +1002,7 @@ for (const D of DIAS_SUELTOS) {
     : d.w === 3 ? `Cae en miércoles: pidiendo dos días (el lunes y el martes, o el jueves y el viernes) descansas 5 días seguidos.` : `Cae en fin de semana.`;
   const esRegional = reg.length === 1 ? `Es festivo <a href="${reg[0].path}">${esc(reg[0].en)}</a>, en toda la comunidad.` : reg.length ? `Es festivo en ${lista(reg.map(l => `<a href="${l.path}">${esc(l.nombre)}</a>`))}.` : `No es festivo en ninguna comunidad entera.`;
   const preguntas = [
-    [`¿Es festivo ${D.nombre} en ${YEAR}?`, `${frase} ${sinEtiquetas(esRegional)}${munis.length ? ` Además, es fiesta local en ${plural(munis.length, 'municipio', 'municipios')} de otras comunidades que tenemos comprobados.` : ''}`],
+    [`¿Es festivo ${D.nombre} en ${YEAR}?`, `${frase} ${sinEtiquetas(esRegional)}${munis.length ? (reg.length ? ` Además, es fiesta local en ${plural(munis.length, 'municipio', 'municipios')} de otras comunidades que tenemos comprobados.` : ` Es fiesta local en ${plural(munis.length, 'municipio', 'municipios')} de los que tenemos comprobados.`) : ''}`],
     [`¿Hay puente ${D.corto === '16 de agosto' ? 'el 16 de agosto' : 'en ' + D.corto} de ${YEAR}?`, puente],
     [`¿Dónde no es festivo?`, `En las comunidades que no aparecen arriba, ${D.nombre} es laborable, salvo en los municipios que lo tienen como fiesta local. Mira el calendario de tu municipio para salir de dudas.`],
   ];
