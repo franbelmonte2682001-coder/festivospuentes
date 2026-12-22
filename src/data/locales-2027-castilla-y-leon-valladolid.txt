@@ -1,0 +1,230 @@
+# parent: CYL
+# comprobado: 2026-12-22
+# fuente: Resolución de 6 de julio de 2026 de la Oficina Territorial de Trabajo de Valladolid, fiestas locales 2027 (BOP de Valladolid núm. 2026/129, de 9 de julio de 2026), con la ampliación de 16 de octubre de 2026 (BOP núm. 2026/204, de 23 de octubre de 2026)
+# url: https://bop.sede.diputaciondevalladolid.es/boletines/2026/julio/09/BOPVA-A-2026-02051.pdf
+# grupo: Valladolid
+Adalia|05-06|08-28
+Aguasal|04-24|05-15
+Aguilar de Campos|09-28|09-29
+Alaejos|05-10|09-08
+Alcazarén|07-23|09-08
+Aldea de San Miguel|05-17|09-29
+Aldeamayor de San Martín|05-13|09-08
+Almenara de Adaja|05-15|07-10
+Amusquillo|05-14|11-12
+Arroyo de la Encomienda|05-06|06-14
+Ataquines|05-03|08-30
+Bahabón|05-17|08-17
+Barcial de la Loma|04-26|05-05
+Barruelo del Valle|03-29|06-02
+! Becilla de Valderaduey
+Benafarces|05-15|08-07
+Bercero|03-29|05-15
+Berceruelo|05-06|06-24
+Berrueces|06-29|09-20
+Bobadilla del Campo|02-24|09-29
+! Bocigas
+Bocos de Duero|08-05|09-29
+Boecillo|03-19|09-08
+Bolaños de Campos|05-31|10-04
+! Brahojos de Medina
+Bustillo de Chaves|01-20|08-27
+Cabezón de Pisuerga|04-30|08-17
+! Cabezón de Valderaduey
+Cabreros del Monte|05-17|08-28
+Campaspero|05-17|08-09
+! Camporredondo
+Canalejas de Peñafiel|08-26|08-27
+! Canillas de Esgueva
+Carpio|01-20|09-13
+Casasola de Arión|05-20|08-27
+Castrejón de Trabancos|04-05|05-15
+Castrillo de Duero|05-17|09-06
+Castrillo-Tejeriego|05-18|09-08
+! Castrobol
+Castrodeza|05-07|05-14
+Castromembibre|05-15|07-26
+Castromonte|08-13|11-23
+Castronuevo de Esgueva|05-17|07-02
+Castronuño|02-03|09-29
+Castroponce|05-29|05-31
+Castroverde de Cerrato|06-14|12-04
+Ceinos de Campos|05-11|05-12
+Cervillego de la Cruz|05-03|08-30
+Cigales|07-19|09-08
+Ciguñuela|05-14|08-25
+Cistérniga|01-23|07-16
+Cogeces de Íscar|05-15|11-11
+Cogeces del Monte|05-14|06-14
+Corcos|05-08|09-08
+Corrales de Duero|02-02|06-14
+Cubillas de Santa Marta|06-14|06-29
+Cuenca de Campos|05-20|08-17
+Curiel de Duero|05-03|05-15
+El Campillo|05-03|08-17
+Encinas de Esgueva|03-29|08-17
+Esguevillas de Esgueva|02-09|05-17
+Fombellida|05-25|09-02
+Fompedraza|08-23|08-24
+Fontihoyuelo|07-19|08-17
+Fresno el Viejo|02-03|08-28
+Fuensaldaña|05-15|09-16
+Fuente el Sol|05-15|06-24
+Fuente-Olmedo|02-01|12-27
+Gallegos de Hornija|08-23|11-11
+Gatón de Campos|08-05|08-06
+Geria|02-03|05-14
+Herrín de Campos|06-14|08-06
+Hornillos de Eresma|06-01|08-24
+Íscar|05-13|09-29
+La Mudarra|05-15|06-14
+La Parrilla|02-05|06-08
+La Pedraja de Portillo|06-14|10-07
+La Seca|01-25|06-14
+La Unión de Campos|02-02|05-11
+La Zarza|01-13|09-16
+Laguna de Duero|05-13|09-08
+Langayo|06-25|09-03
+! Llano de Olmedo
+Lomoviejo|10-04|12-28
+Manzanillo|08-07|08-17
+Marzales|05-07|05-10
+Matapozuelos|07-22|09-08
+Matilla de los Caños|07-02|12-10
+Mayorga|04-27|09-27
+Medina de Rioseco|06-24|09-08
+Medina del Campo|06-14|09-02
+Megeces|02-02|07-26
+Melgar de Abajo|07-02|12-27
+Melgar de Arriba|05-08|08-24
+Mojados|09-08|10-04
+Monasterio de Vega|05-14|11-30
+Montealegre de Campos|05-15|06-29
+Montemayor de Pililla|07-22|09-14
+Moral de la Reina|05-15|09-11
+Moraleja de las Panaderas|05-20|07-26
+Morales de Campos|05-17|07-26
+Mota del Marqués|02-09|09-08
+Mucientes|02-05|06-29
+Muriel|06-24|08-17
+Nava del Rey|04-05|09-08
+Nueva Villa de las Torres|07-02|09-14
+Olivares de Duero|05-14|06-25
+Olmedo|09-29|10-11
+Olmos de Esgueva|05-15|09-08
+Olmos de Peñafiel|04-16|08-30
+Palazuelo de Vedija|03-19|09-22
+Pedrajas de San Esteban|03-29|08-03
+Pedrosa del Rey|06-04|07-30
+Peñafiel|08-17|08-18
+Peñaflor de Hornija|05-27|09-20
+Pesquera de Duero|06-24|09-08
+Piña de Esgueva|06-14|12-07
+Piñel de Abajo|06-25|08-06
+Piñel de Arriba|05-06|08-20
+Pollos|08-17|08-18
+Portillo|09-08|12-27
+Pozal de Gallinas|05-08|09-08
+Pozaldez|05-20|05-21
+Pozuelo de la Orden|04-15|07-26
+! Puras
+Quintanilla de Arriba|05-15|10-04
+Quintanilla de Onésimo|08-17|11-12
+Quintanilla de Trigueros|04-30|08-13
+Quintanilla del Molar|01-28|05-15
+Rábano|08-17|08-18
+Ramiro|02-03|05-07
+Renedo de Esgueva|07-01|07-02
+Roales de Campos|05-17|12-13
+Robladillo|05-14|06-28
+Roturas|07-30|08-13
+Rubí de Bracamonte|06-14|08-05
+Rueda|01-20|08-17
+! Saelices de Mayorga
+Salvador de Zapardiel|05-03|06-25
+San Cebrián de Mazote|05-15|09-16
+San Llorente|05-15|06-29
+San Martín de Valvení|05-24|08-06
+San Miguel del Arroyo|05-08|09-08
+San Miguel del Pino|05-08|09-29
+San Pablo de la Moraleja|01-25|07-16
+San Pedro de Latarce|05-07|09-08
+San Pelayo|06-05|07-24
+San Román de Hornija|02-10|11-18
+San Salvador|05-10|08-06
+San Vicente del Palacio|01-22|05-15
+Santa Eufemia del Arroyo|05-10|09-16
+Santervás de Campos|05-15|06-19
+Santibáñez de Valcorba|08-30|12-27
+Santovenia de Pisuerga|02-05|06-24
+Sardón de Duero|06-24|06-25
+Serrada|05-10|08-23
+Siete Iglesias de Trabancos|01-20|06-26
+Simancas|08-06|09-08
+Tamariz de Campos|08-07|09-04
+! Tiedra
+Tordehumos|02-02|09-14
+Tordesillas|09-08|09-14
+Torre de Esgueva|06-14|11-11
+Torre de Peñafiel|08-06|08-07
+Torrecilla de la Abadesa|06-14|12-27
+Torrecilla de la Orden|05-17|08-25
+! Torrecilla de la Torre
+Torrelobatón|02-09|05-17
+Torrescárcela|08-06|08-07
+Traspinedo|07-02|11-12
+Trigueros del Valle|05-14|09-06
+Tudela de Duero|05-13|08-17
+Urones de Castroponce|01-18|05-20
+Urueña|03-24|09-08
+Valbuena de Duero|05-14|10-11
+Valdearcos de la Vega|05-15|08-20
+Valdenebro de los Valles|01-22|09-08
+Valdestillas|05-10|05-15
+Valdunquillo|01-28|05-14
+Valladolid|05-13|09-08
+Valoria la Buena|07-09|10-28
+Valverde de Campos|05-25|08-17
+Vega de Ruiponce|05-03|09-14
+Vega de Valdetronco|05-03|09-29
+Velascálvaro|07-02|12-27
+Velilla|02-03|05-15
+Velliza|09-08|11-12
+Ventosa de la Cuesta|05-15|07-24
+Viana de Cega|02-02|08-17
+Villabáñez|04-22|05-03
+Villabaruz de Campos|02-02|06-26
+Villabrágima|05-03|05-04
+Villacarralón|06-25|08-17
+Villacid de Campos|05-15|09-08
+Villaco|01-20|05-03
+Villafrades de Campos|05-15|12-27
+Villafranca de Duero|05-17|07-22
+Villafrechós|04-08|09-08
+Villafuerte|05-24|09-08
+Villagarcía de Campos|02-03|10-04
+Villagómez la Nueva|05-10|08-13
+Villalán de Campos|08-17|11-22
+Villalar de los Comuneros|08-13|08-17
+Villalba de la Loma|05-20|11-30
+Villalba de los Alcores|05-27|05-28
+Villalbarba|05-17|09-14
+Villalón de Campos|06-29|09-08
+Villamuriel de Campos|05-03|06-26
+Villán de Tordesillas|05-25|09-29
+Villanubla|09-08|09-09
+Villanueva de Duero|06-14|07-02
+Villanueva de la Condesa|05-14|06-14
+Villanueva de los Caballeros|05-14|08-20
+Villanueva de los Infantes|05-15|09-08
+Villanueva de San Mancio|05-31|08-13
+Villardefrades|05-28|09-17
+Villarmentero de Esgueva|02-16|05-15
+Villasexmir|02-03|08-09
+Villavaquerín|09-08|11-22
+Villavellid|04-24|08-14
+Villaverde de Medina|05-10|05-11
+Villavicencio de los Caballeros|09-14|09-15
+Viloria|05-31|08-06
+Wamba|08-17|09-08
+Zaratán|05-28|11-02

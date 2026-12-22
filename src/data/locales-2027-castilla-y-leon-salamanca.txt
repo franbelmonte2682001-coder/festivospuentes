@@ -1,0 +1,352 @@
+# parent: CYL
+# comprobado: 2026-12-22
+# fuente: Acuerdo de 1 de julio de 2026 de la Oficina Territorial de Trabajo de Salamanca, fiestas locales 2027 (BOP de Salamanca núm. 129, de 8 de julio de 2026), con el acuerdo complementario de 19 de octubre de 2026 (BOP núm. 206, de 23 de octubre de 2026)
+# url: https://sede.diputaciondesalamanca.gob.es/documentacion/bop/2026/20260708/BOP-SA-20260708-001.pdf
+# grupo: Salamanca
+Abusejo|01-23|05-03
+Ahigal de los Aceiteros|06-18|08-13
+Ahigal de Villarino|08-27|08-30
+Alaraz|08-05|09-14
+Alba de Tormes|08-27|10-15
+Alba de Yeltes|10-01|10-02
+Alconada|06-29|12-04
+Aldea del Obispo|01-20|07-26
+Aldeacipreste|03-19|08-17
+Aldeadávila de la Ribera|08-26|08-27
+Aldealengua|06-24|09-08
+Aldeanueva de Figueroa|02-09|11-23
+Aldeanueva de la Sierra|05-27|08-05
+Aldearrodrigo|05-07|05-11
+Aldearrubia|05-07|09-29
+Aldeaseca de Alba|02-03|11-30
+Aldeaseca de la Frontera|05-14|08-17
+Aldeatejada|05-27|12-04
+Aldeavieja de Tormes|09-08|09-09
+Aldehuela de la Bóveda|10-04|10-05
+Aldehuela de Yeltes|05-03|09-14
+Almenara de Tormes|02-03|05-27
+Almendra|05-15|09-29
+Anaya de Alba|09-13|09-14
+Añover de Tormes|05-03|08-17
+Arabayona de Mógica|02-03|11-02
+Arapiles|01-22|12-07
+Arcediano|07-17|09-29
+Armenteros|10-07|10-08
+Babilafuente|02-03|04-05
+Bañobárez|09-13|09-14
+Barbadillo|05-28|08-13
+Barbalos|05-27|05-28
+Barceo|05-15|07-22
+Barruecopardo|09-13|09-14
+Béjar|09-07|09-08
+Beleña|06-11|06-14
+Bermellar|07-22|09-08
+Berrocal de Huebra|05-15|05-17
+Berrocal de Salvatierra|07-02|07-03
+Boada|07-05|07-06
+Bóveda del Río Almar|07-30|09-20
+Brincones|02-03|08-25
+Buenavista|04-05|07-02
+Cabeza del Caballo|05-15|10-04
+Cabezabellosa de la Calzada|06-11|08-13
+Cabrerizos|01-22|05-31
+Cabrillas|01-18|05-15
+Calvarrasa de Abajo|05-27|09-14
+Calvarrasa de Arriba|05-17|06-29
+Calzada de Don Diego|01-18|06-24
+Calzada de Valdunciel|05-07|08-18
+Campillo de Azaba|01-20|06-14
+Candelario|02-02|07-26
+Canillas de Abajo|01-22|06-04
+Cantagallo|09-14|09-15
+Cantalapiedra|05-17|09-08
+Cantalpino|05-17|08-17
+Cantaracillo|05-03|08-17
+Carbajosa de la Sagrada|06-12|09-08
+Carpio de Azaba|05-15|05-17
+Carrascal de Barregas|06-12|09-08
+Carrascal del Obispo|01-21|07-02
+Casafranca|08-06|08-07
+Casillas de Flores|01-15|05-03
+Castellanos de Moriscos|02-03|09-08
+Castellanos de Villiquera|02-01|06-25
+Castillejo de Martín Viejo|05-06|09-14
+Castraz|06-24|06-25
+Cepeda|04-22|08-24
+Cereceda de la Sierra|01-15|04-24
+Cerezal de Peñahorcada|04-26|08-07
+Cerralbo|06-12|08-02
+Cespedosa de Tormes|09-08|09-09
+Chagarcía Medianero|07-30|10-07
+Cilleros de la Bastida|08-24|12-13
+Cipérez|08-20|08-23
+Ciudad Rodrigo|01-20|09-08
+Coca de Alba|10-07|12-27
+Colmenar de Montemayor|02-03|09-14
+Cordovilla|07-24|07-26
+Cristóbal|09-14|11-11
+Dios le Guarde|09-13|09-14
+Doñinos de Ledesma|02-03|06-24
+Doñinos de Salamanca|04-26|08-09
+Éjeme|08-09|08-27
+El Arco|06-01|08-10
+El Bodón|05-03|08-10
+El Campo de Peñaranda|05-31|12-28
+El Cerro|01-19|08-31
+El Cubo de Don Sancho|05-27|05-28
+El Manzano|01-07|10-02
+El Milano|06-11|06-14
+El Pedroso de la Armuña|07-16|08-27
+El Pino de Tormes|08-09|08-10
+El Sahugo|08-07|09-24
+El Tejado|06-14|07-22
+El Tornadizo|01-20|09-08
+Encina de San Silvestre|08-27|08-30
+Encinas de Abajo|01-22|08-09
+Encinas de Arriba|05-31|12-27
+Encinasola de los Comendadores|06-18|08-27
+Endrinal|04-05|06-29
+Escurial de la Sierra|05-03|07-19
+Espeja|09-23|09-24
+Espino de la Orbada|06-14|08-20
+Florida de Liébana|06-12|08-20
+Forfoleda|06-10|07-03
+Frades de la Sierra|07-30|07-31
+Fresnedoso|01-18|09-14
+Fresno Alhándiga|05-04|08-17
+Fuenteguinaldo|05-14|06-24
+Fuenteliante|09-07|09-08
+Fuenterroble de Salvatierra|03-29|09-29
+Fuentes de Béjar|02-03|06-14
+Fuentes de Oñoro|05-24|08-17
+Gajates|05-15|08-06
+Galindo y Perahuy|07-05|12-13
+Galinduste|07-26|09-29
+Galisancho|01-21|10-15
+Gallegos de Argañán|04-26|04-27
+Gallegos de Solmirón|09-08|09-09
+Garcibuey|09-13|11-29
+Garcihernández|02-03|06-24
+Garcirrey|06-12|06-14
+Gejuelo del Barro|08-20|08-23
+Golpejas|08-24|08-25
+Gomecello|08-20|08-23
+Guadramiro|07-09|07-12
+Guijo de Ávila|06-11|06-14
+Guijuelo|04-05|08-17
+Herguijuela de la Sierra|02-03|07-16
+Herguijuela del Campo|02-02|06-26
+Hinojosa de Duero|03-29|06-24
+Horcajo de Montemayor|05-15|06-29
+Horcajo Medianero|05-15|11-11
+Huerta|08-24|08-25
+Iruelos|05-22|08-13
+Ituero de Azaba|08-07|12-04
+Juzbado|09-29|09-30
+La Alameda de Gardón|05-03|08-13
+La Alamedilla|07-26|07-27
+La Alberca|03-29|08-17
+La Alberguería de Argañán|07-26|07-27
+La Atalaya|05-07|05-14
+La Bastida|01-20|08-19
+La Bouza|05-06|08-13
+La Cabeza de Béjar|04-05|08-17
+La Calzada de Béjar|08-31|09-14
+La Encina|05-19|08-18
+La Fregeneda|02-01|04-26
+La Fuente de San Esteban|05-27|05-28
+La Hoya|08-26|08-27
+! La Mata de Ledesma
+La Maya|02-03|07-26
+La Orbada|04-05|05-07
+La Peña|07-02|07-03
+La Redonda|05-03|08-13
+La Rinconada de la Sierra|02-02|07-26
+La Sagrada|05-15|05-29
+La Sierpe|05-29|08-07
+La Tala|06-11|06-14
+La Vellés|06-25|08-27
+La Vídola|08-06|08-07
+La Zarza de Pumareda|03-29|08-10
+Lagunilla|09-14|09-15
+Larrodrigo|02-03|06-29
+Las Casas del Conde|08-09|11-25
+Las Veguillas|06-18|10-04
+Ledesma|05-27|05-31
+Ledrada|06-11|08-17
+Linares de Riofrío|04-05|08-13
+Los Santos|04-05|08-24
+Lumbrales|05-15|08-23
+Machacón|05-06|05-15
+Macotera|08-17|09-08
+Madroñal|07-26|07-27
+Malpartida|06-11|08-27
+Mancera de Abajo|07-02|10-07
+Martiago|09-13|09-14
+Martín de Yeltes|06-14|11-11
+Masueco|05-03|08-20
+Matilla de los Caños del Río|02-08|07-26
+Membribe de la Sierra|08-13|08-17
+Mieza|01-20|09-08
+Miranda de Azán|05-10|07-09
+Miranda del Castañar|02-02|09-08
+Mogarraz|08-05|08-06
+Molinillo|05-04|08-24
+Monforte de la Sierra|05-10|09-14
+Monleón|02-03|07-05
+Monleras|05-31|08-14
+Monsagro|01-28|09-14
+Montejo|02-05|06-14
+Montemayor del Río|02-03|09-14
+Monterrubio de Armuña|06-12|09-08
+Monterrubio de la Sierra|06-24|09-29
+Morasverdes|06-12|08-24
+Morille|08-05|08-06
+Moríñigo|06-14|12-04
+Moriscos|06-29|08-02
+Moronta|05-08|05-15
+Mozárbez|02-03|07-23
+Narros de Matalayegua|06-03|06-04
+Nava de Béjar|05-03|08-04
+Nava de Francia|02-03|08-18
+Nava de Sotrobal|06-14|09-29
+Navacarros|07-26|07-27
+Navales|09-08|12-31
+Navalmoral de Béjar|08-23|08-24
+Navamorales|04-22|11-02
+Navarredonda de la Rinconada|05-29|11-27
+Navasfrías|06-24|06-25
+Negrilla de Palencia|05-15|08-21
+Olmedo de Camaces|04-22|04-26
+Pajares de la Laguna|08-20|08-21
+Palacios del Arzobispo|06-23|06-24
+Palaciosrubios|02-02|08-05
+Palencia de Negrilla|04-30|09-03
+Parada de Arriba|05-03|07-30
+Parada de Rubiales|02-03|06-16
+Paradinas de San Juan|04-05|06-29
+Pastores|04-05|10-19
+Pedraza de Alba|06-24|09-08
+Pedrosillo de Alba|06-29|08-31
+Pedrosillo de los Aires|03-19|05-27
+Pedrosillo el Ralo|07-16|11-29
+Pelabravo|06-24|12-13
+Pelarrodríguez|09-14|09-15
+Pelayos|05-14|06-29
+Peñacaballera|08-06|09-14
+Peñaparda|06-18|06-21
+Peñaranda de Bracamonte|02-10|09-29
+Peñarandilla|02-05|05-31
+Pereña de la Ribera|05-14|09-08
+Peromingo|08-04|08-05
+Pinedas|06-14|08-05
+Pitiegua|01-22|09-24
+Pizarral|10-05|12-04
+Poveda de las Cintas|07-30|10-04
+Puebla de Azaba|05-03|06-29
+Puebla de San Medel|07-02|08-27
+Puebla de Yeltes|09-01|09-02
+Puente del Congosto|08-17|08-18
+Puerto de Béjar|09-13|09-14
+Puerto Seguro|06-14|08-17
+Rágama|08-06|10-04
+Retortillo|02-03|06-03
+Robleda|06-24|08-13
+Robliza de Cojos|01-23|08-06
+Rollán|01-20|08-10
+Saelices el Chico|05-03|08-09
+Salamanca|06-12|09-08
+Saldeana|07-26|09-08
+Salmoral|08-17|09-14
+Salvatierra de Tormes|02-10|08-07
+San Cristóbal de la Cuesta|05-17|08-06
+San Esteban de la Sierra|02-05|09-14
+San Felices de los Gallegos|04-30|05-10
+San Martín del Castañar|10-11|11-11
+San Miguel de Valero|09-30|10-01
+San Miguel del Robledo|05-07|09-29
+San Morales|05-15|12-04
+San Muñoz|06-24|06-25
+San Pedro de Rozados|02-03|05-27
+San Pedro del Valle|06-29|09-07
+San Pelayo de Guareña|06-26|06-28
+Sanchón de la Ribera|05-03|09-02
+Sanchón de la Sagrada|05-08|09-24
+Sanchotello|08-13|09-14
+Sancti-Spíritus|05-31|06-01
+Sando|07-09|07-12
+Santa María de Sando|08-20|08-23
+Santa Marta de Tormes|02-03|07-29
+Santiago de la Puebla|04-22|07-26
+Santibáñez de Béjar|10-04|10-05
+Santibáñez de la Sierra|02-03|08-28
+Santiz|09-28|09-29
+Sardón de los Frailes|08-21|09-25
+Saucelle|03-29|08-10
+Sepulcro-Hilario|02-03|05-27
+Sequeros|05-03|08-13
+Serradilla del Arroyo|02-03|08-10
+Serradilla del Llano|08-06|11-25
+Sieteiglesias de Tormes|05-05|06-19
+Sobradillo|05-03|07-26
+Sorihuela|01-20|09-14
+Sotoserrano|08-31|09-14
+Tabera de Abajo|12-02|12-03
+Tamames|09-27|09-28
+Tarazona de Guareña|05-13|09-29
+Tardáguila|04-16|08-02
+Tejeda y Segoyuela|02-03|06-14
+Tenebrón|05-15|08-26
+Terradillos|01-25|09-03
+Topas|06-11|06-14
+Tordillos|08-05|09-08
+Torresmenudas|04-05|11-18
+Trabanca|07-16|09-13
+Tremedal de Tormes|08-14|09-18
+Valdecarros|01-22|08-17
+Valdefuentes de Sangusín|09-17|09-20
+Valdehijaderos|04-26|08-30
+Valdelacasa|09-16|09-17
+Valdelageve|01-20|06-14
+Valdelosa|08-13|08-17
+Valderrodrigo|10-01|10-04
+Valdunciel|08-05|08-06
+Valero|01-28|01-29
+Vallejera de Riofrío|08-17|08-18
+Valsalabroso|01-25|05-17
+Valverde de Valdelacasa|07-24|07-27
+Valverdón|06-15|06-24
+Vecinos|01-20|06-24
+Vega de Tirados|04-05|04-06
+Ventosa del Río Almar|05-18|08-27
+Villaflores|08-28|11-11
+Villagonzalo de Tormes|08-24|09-29
+Villalba de los Llanos|06-25|10-01
+Villamayor|02-02|05-10
+Villanueva del Conde|05-10|08-21
+Villar de Argañán|06-24|09-29
+Villar de Ciervo|08-26|08-27
+Villar de Gallimazo|05-17|08-02
+Villar de la Yegua|06-24|08-20
+Villar de Peralonso|06-28|06-29
+Villar de Samaniego|04-21|05-26
+Villares de la Reina|05-31|12-31
+Villarino de los Aires|08-14|08-17
+Villarmayor|01-22|08-05
+Villarmuerto|08-14|08-20
+Villasbuenas|06-24|07-16
+Villasdardo|05-17|06-14
+Villaseco de los Gamitos|01-22|08-30
+Villaseco de los Reyes|09-08|09-09
+Villasrubias|08-26|08-27
+Villaverde de Guareña|05-07|09-03
+Villavieja de Yeltes|02-05|08-30
+Villoria|04-05|09-08
+Villoruela|05-29|07-16
+Vilvestre|01-20|09-08
+Vitigudino|05-27|05-28
+Yecla de Yeltes|01-20|04-05
+Zamarra|01-20|05-03
+Zamayón|06-11|06-14
+Zarapicos|05-20|07-27
+Zorita de la Frontera|09-28|09-29
