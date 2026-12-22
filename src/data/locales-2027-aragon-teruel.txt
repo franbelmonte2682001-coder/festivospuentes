@@ -1,0 +1,144 @@
+# parent: ARA
+# comprobado: 2026-12-22
+# fuente: Resolución de 13 de noviembre de 2026, del Director General de Trabajo, por la que se determinan las fiestas laborales, de carácter retribuido, no recuperables e inhábiles, para el año 2027, en los municipios de las provincias de Huesca, Teruel y Zaragoza (BOA núm. 230, de 27 de noviembre de 2026)
+# url: https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808
+# grupo: Teruel
+Abejuela|07-20|08-26
+Alacón|08-17|09-29
+Alba|04-30|05-03
+Albentosa|08-02|08-03
+Alcaine|05-15|08-28
+Alcalá de la Selva|05-18|09-08
+Alcañiz|09-09|09-10
+Aliaga|06-24|09-08
+Almohaja|08-05|08-06
+Allueva|01-20|08-25
+Andorra|03-29|09-09
+Arcos de las Salinas|10-11|10-13
+Argente|01-18|05-03
+Ariño|04-05|08-13
+Azaila|07-23|07-26
+Bádenas|08-28|09-10
+Báguena|02-03|08-31
+Barrachina|01-20|07-26
+Beceite|03-29|08-24
+Belmonte de San José|03-29|08-09
+Berge|04-29|07-14
+Blancas|08-19|08-20
+Bordón|05-03|05-17
+Bueña|01-22|09-14
+Cabra de Mora|03-29|10-11
+Calaceite|05-17|10-11
+Calamocha|08-17|08-18
+Calanda|03-29|10-13
+Calomarde|08-19|08-20
+Camañas|12-03|05-17
+Camarena de la Sierra|08-17|09-20
+La Cañada de Verich|03-29|07-26
+Cañizar del Olivar|01-29|08-20
+Cascante del Río|05-24|08-09
+Castel de Cabra|02-03|08-13
+Castelnou|01-29|10-20
+Castelserás|01-20|05-17
+El Castellar|03-29|10-11
+Castellote|08-06|08-09
+> Las Cuevas de Cañart|02-05|05-03
+La Cerollera|03-29|08-23
+La Codoñera|09-27|12-10
+Corbalán|06-14|10-18
+Cortes de Aragón|05-15|08-24
+Cretas|06-24|10-08
+Cubla|05-21|06-18
+Cucalón|02-03|07-26
+Cuevas de Almudén|05-03|05-17
+! Cuevas Labradas
+Escucha|06-24|06-25
+Fonfría|09-14|09-15
+Formiche Alto|07-12|08-13
+La Fresneda|08-24|09-08
+Frías de Albarracín|08-17|08-18
+Fuentes Claras|09-03|09-08
+Fuentespalda|03-29|09-29
+Galve|07-12|08-17
+Gargallo|02-05|08-13
+Gea de Albarracín|07-16|08-20
+La Ginebrosa|03-29|08-24
+Griegos|06-29|07-22
+Gúdar|06-24|06-25
+Híjar|03-29|08-21
+Hinojosa de Jarque|10-28|10-29
+La Hoz de la Vieja|04-29|08-05
+Huesa del Común|05-24|09-29
+Jabaloyas|06-26|07-10
+Jarque de la Val|02-03|08-17
+Lagueruela|05-22|09-29
+Lanzuela|01-07|12-04
+Libros|03-29|07-06
+Manzanera|08-06|10-11
+Martín del Río|01-04|08-13
+Mas de las Matas|08-20|08-23
+La Mata de los Olmos|08-23|08-24
+Mazaleón|03-29|10-13
+Mezquita de Jarque|02-05|08-06
+Molinos|08-09|08-10
+Monreal del Campo|08-23|08-24
+Montalbán|05-17|09-13
+Monterde de Albarracín|05-15|08-05
+Mosqueruela|04-29|05-31
+Muniesa|05-15|08-10
+Noguera de Albarracín|01-20|09-29
+Nogueras|12-13|12-27
+Nogueruelas|02-01|05-03
+Obón|01-18|08-28
+Odón|05-14|09-24
+Olba|09-13|11-22
+Oliete|03-29|09-15
+Orihuela del Tremedal|10-11|11-12
+Peracense|02-03|08-25
+Peralejos|08-23|08-24
+Perales del Alfambra|02-03|05-03
+La Portellada|05-17|09-27
+Pozondón|08-02|11-25
+! Pozuel del Campo
+La Puebla de Híjar|03-29|07-23
+La Puebla de Valverde|09-13|09-14
+Puertomingalvo|03-19|06-14
+Rillo|05-14|12-07
+Riodeva|08-09|08-10
+Ródenas|06-19|11-25
+Salcedillo|09-28|09-29
+San Agustín|08-30|08-31
+Santa Cruz de Nogueras|05-03|08-24
+Santa Eulalia del Campo|02-12|08-23
+Sarrión|08-17|09-20
+Seno|01-29|08-17
+Singra|02-03|08-14
+Terriente|07-02|10-08
+Teruel|03-30|07-12
+Toril y Masegoso|08-06|08-13
+Torralba de los Sisones|04-22|05-14
+Torrecilla de Alcañiz|02-03|09-29
+Torrecilla del Rebollar|02-08|12-13
+Torre de las Arcas|03-29|08-20
+Torre del Compte|05-17|08-31
+Torre los Negros|03-01|05-15
+Torremocha de Jiloca|05-15|07-10
+Torres de Albarracín|07-16|09-29
+Torrevelilla|03-29|08-23
+Torrijas|10-11|12-07
+Torrijo del Campo|08-23|08-24
+Tramacastiel|01-20|04-30
+Urrea de Gaén|03-29|08-13
+Utrillas|09-06|09-08
+Valacloche|12-24|12-31
+Valbona|09-20|09-21
+Valdealgorfa|09-08|09-09
+Valdelinares|07-16|08-05
+Valdeltormo|01-18|08-17
+Valderrobres|03-29|05-17
+Valjunquera|09-29|10-01
+El Vallecillo|06-14|06-15
+Villafranca del Campo|09-08|09-09
+Villahermosa del Campo|04-29|06-19
+! Villar del Cobo
+Vinaceite|09-08|10-11

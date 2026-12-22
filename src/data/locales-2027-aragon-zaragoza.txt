@@ -1,0 +1,246 @@
+# parent: ARA
+# comprobado: 2026-12-22
+# fuente: Resolución de 13 de noviembre de 2026, del Director General de Trabajo, por la que se determinan las fiestas laborales, de carácter retribuido, no recuperables e inhábiles, para el año 2027, en los municipios de las provincias de Huesca, Teruel y Zaragoza (BOA núm. 230, de 27 de noviembre de 2026)
+# url: https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&MLKOB=1476882940808
+# grupo: Zaragoza
+Abanto|01-20|08-03
+Acered|05-07|10-01
+Agón|04-29|08-02
+Aguarón|03-29|07-09
+Ainzón|01-20|09-14
+Aladrén|02-03|08-05
+Alagón|06-11|09-08
+Alarba|09-08|11-30
+Albeta|07-26|10-04
+Alborge|08-10|04-29
+Alcalá de Ebro|05-10|12-07
+Alcalá de Moncayo|04-22|10-11
+! Alconchel de Ariza
+Aldehuela de Liestos|07-10|08-17
+Alfajarín|09-08|09-29
+Alfamén|05-14|08-17
+Alforque|01-20|05-19
+Almochuel|05-15|08-28
+La Almolda|05-24|05-25
+! Almonacid de la Cuba
+Almonacid de la Sierra|09-09|09-10
+La Almunia de Doña Godina|01-20|09-27
+Alpartir|06-17|06-18
+Ambel|01-20|08-30
+Aniñón|09-20|11-23
+Añón de Moncayo|07-26|10-04
+Aranda de Moncayo|01-18|05-15
+Arándiga|05-10|09-27
+Ardisa|01-22|07-26
+Ariza|09-13|09-14
+Atea|05-14|08-27
+Ateca|02-03|09-08
+Bagüés|01-08|09-29
+Balconchán|04-16|05-17
+Bárboles|05-24|10-04
+Bardallur|02-05|08-13
+Belchite|03-30|09-14
+Belmonte de Gracián|08-17|09-28
+Berdejo|08-20|08-21
+Berrueco|01-21|08-07
+Biel|05-10|07-26
+Bijuesca|08-13|09-29
+Biota|05-10|09-29
+Bisimbre|01-18|06-24
+Boquiñeni|05-24|10-01
+Bordalba|04-29|09-13
+Botorrita|05-07|08-27
+Brea de Aragón|02-05|07-23
+Bubierca|09-29|12-18
+Bujaraloz|08-05|08-28
+Bulbuente|06-04|08-24
+Bureta|09-08|10-25
+El Burgo de Ebro|03-05|08-17
+El Buste|08-14|08-17
+Cabañas de Ebro|01-23|09-14
+Cabolafuente|09-14|09-15
+Cadrete|05-03|09-14
+Calatayud|09-07|09-08
+Calatorao|08-24|09-14
+Calcena|05-29|08-07
+Campillo|04-29|09-14
+Carenas|01-20|07-26
+Cariñena|01-29|09-14
+Caspe|03-29|06-25
+Castejón de Alarba|01-20|12-20
+! Castejón de las Armas
+Castiliscar|05-07|05-14
+Cervera de la Cañada|05-10|09-23
+Cetina|05-19|10-19
+Chiprana|02-03|08-13
+Chodes|05-08|09-29
+Cinco Olivas|02-03|02-04
+Clarés de Ribota|08-23|12-03
+Codos|02-03|09-04
+Contamina|08-24|10-04
+Cuarte de Huerva|01-29|07-26
+Cubel|03-19|05-15
+Las Cuerlas|01-20|06-25
+Daroca|03-08|05-27
+Ejea de los Caballeros|01-14|06-24
+Encinacorba|09-03|10-11
+Épila|05-17|09-17
+Erla|01-20|05-10
+Escatrón|02-04|02-05
+Fabara|03-29|05-17
+Farlete|03-05|09-08
+Fayón|01-20|09-29
+Figueruelas|08-24|12-03
+Fombuena|01-22|08-24
+El Frago|03-29|09-14
+Fréscano|10-11|10-13
+Fuendejalón|05-24|06-24
+Fuendetodos|03-30|08-24
+Fuentes de Ebro|05-14|09-29
+Gallocanta|01-23|08-26
+Gallur|06-14|06-29
+Gelsa|04-29|09-08
+Godojos|05-07|08-06
+Gotor|07-26|12-03
+Grisel|08-17|09-24
+Grisén|09-29|11-11
+Herrera de los Navarros|02-03|09-08
+Ibdes|08-17|08-18
+Illueca|01-25|06-24
+Isuerre|08-24|12-27
+Jaraba|08-17|09-27
+Jarque de Moncayo|01-20|09-20
+Jaulín|02-02|06-02
+La Joyosa|09-08|10-04
+Lagata|02-05|09-14
+Layana|05-14|12-29
+Lécera|05-10|08-04
+Lechón|01-20|08-10
+Leciñena|03-15|09-08
+Litago|04-22|12-09
+Lituénigo|02-03|09-29
+Lobera de Onsella|06-24|08-31
+Longares|05-10|09-08
+Longás|01-22|07-23
+Lucena de Jalón|06-14|10-04
+Luceni|04-29|08-28
+Lumpiaque|10-04|10-05
+Luna|05-14|09-08
+Maella|03-29|08-10
+Magallón|01-20|09-14
+Mainar|04-22|06-07
+Malanquilla|04-30|08-13
+Maleján|12-03|05-17
+Mallén|02-03|09-10
+Malón|01-22|09-14
+Maluenda|07-16|12-07
+Mara|01-20|08-17
+María de Huerva|08-13|08-17
+Marracos|05-22|11-25
+Mediana de Aragón|03-29|07-26
+Mequinenza|02-05|09-17
+Mesones de Isuela|02-03|08-02
+Mezalocha|04-29|09-29
+Mianos|05-03|07-26
+Miedes de Aragón|02-03|05-12
+Monegrillo|03-29|07-26
+Moneva|09-24|09-25
+Monreal de Ariza|04-29|10-11
+Montón|08-19|08-20
+Morata de Jalón|08-17|12-07
+Morés|05-27|05-28
+Moros|08-02|12-10
+Moyuela|05-15|11-23
+Mozota|07-22|09-27
+Muel|07-09|09-08
+La Muela|06-14|11-23
+! Murero
+Navardún|05-10|08-17
+Nigüella|08-10|11-05
+Nonaspe|03-29|08-24
+Novallas|05-04|06-30
+Nuez de Ebro|10-04|11-11
+Olvés|01-29|08-19
+Ontinar de Salz|05-17|09-03
+Orcajo|02-05|05-08
+Orera|07-23|07-26
+Osera de Ebro|04-16|11-12
+Paniza|05-21|09-08
+Paracuellos de Jiloca|05-03|12-10
+Paracuellos de la Ribera|02-05|02-06
+Pastriz|06-29|07-26
+Las Pedrosas|08-24|12-07
+Perdiguera|03-19|07-29
+Piedratajada|01-20|08-31
+Pina de Ebro|05-07|08-17
+Pinseque|04-29|04-30
+Plasencia de Jalón|02-05|06-11
+Pleitas de Jalón|04-29|06-24
+Plenas|04-30|08-27
+Pradilla de Ebro|01-20|09-07
+La Puebla de Albortón|01-20|08-27
+La Puebla de Alfindén|03-29|08-17
+Purujosa|05-31|09-06
+Quinto|03-29|07-26
+Remolinos|06-14|09-14
+Retascón|02-03|08-24
+Ricla|05-21|07-22
+Ruesca|01-29|08-31
+Sabiñán|08-17|09-14
+Sádaba|03-19|05-03
+Salillas de Jalón|05-21|10-04
+Salvatierra de Esca|01-20|09-08
+Samper de Salz|05-10|07-30
+San Martín de la Virgen del Moncayo|05-03|11-15
+San Mateo de Gállego|01-20|09-21
+Santa Cruz de Grío|02-03|02-04
+Santa Cruz de Moncayo|05-03|12-03
+Santed|06-19|08-03
+Sástago|01-18|04-26
+Sediles|02-03|04-30
+Sestrica|07-16|08-24
+Sierra de Luna|02-05|07-30
+Sigüés|06-24|07-26
+Sisamón|05-18|09-14
+Sobradiel|04-26|06-14
+Sofuentes|03-19|10-11
+Sos del Rey Católico|05-17|12-27
+Tabuenca|01-20|09-08
+Talamantes|05-22|09-29
+Tarazona|08-28|10-05
+Tauste|04-21|09-21
+Terrer|05-10|12-04
+Tierga|05-03|08-30
+Tobed|05-15|09-08
+Torralba de los Frailes|06-24|12-18
+Torralba de Ribota|01-18|08-02
+Torrehermosa|02-05|05-17
+Torrelapaja|08-27|11-12
+Torres de Berrellén|05-07|07-22
+Torrijo de la Cañada|05-28|09-10
+Tosos|02-03|08-24
+Uncastillo|05-31|09-08
+Undués de Lerda|08-14|09-16
+Urriés|05-07|12-03
+Used|01-22|05-17
+Utebo|06-19|07-26
+Valdehorna|04-26|08-27
+Valpalmas|08-13|12-04
+Vera de Moncayo|05-14|11-15
+Vierlas|05-10|12-07
+Villadoz|07-26|11-11
+Villafeliche|08-05|08-06
+Villafranca de Ebro|04-29|12-04
+Villalba del Perejil|02-05|10-04
+Villalengua|06-18|06-21
+Villamayor de Gállego|03-12|09-08
+Villanueva de Gállego|05-14|08-02
+Villanueva de Huerva|02-03|07-26
+Villar de los Navarros|03-05|10-11
+Villarreal de Huerva|05-10|06-07
+Villarroya de la Sierra|01-25|09-10
+Villarroya del Campo|05-21|08-02
+Vistabella de Huerva|05-22|09-29
+! La Zaida
+Zaragoza|01-29|03-05
+Zuera|05-17|08-26

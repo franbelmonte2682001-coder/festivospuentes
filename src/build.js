@@ -939,7 +939,7 @@ ${faqHtml([
     [`¿Es festivo el martes de Carnaval?`, `No en toda España. Es fiesta local en los municipios que lo eligen como una de sus dos fiestas locales: en ${YEAR}, ${n9} de los municipios que tenemos comprobados, sobre todo en Galicia, Canarias y Asturias.`],
     ['¿Por qué el Carnaval cambia de fecha cada año?', 'Porque depende de la Semana Santa: el Carnaval termina justo antes del Miércoles de Ceniza, 46 días antes del Domingo de Resurrección, y la Pascua cambia cada año según la luna.'],
   ])}
-<p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Solo están los municipios que ya hemos añadido; faltan, entre otros, los de Aragón, las dos Castillas, Navarra y el País Vasco.</p>
+<p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Solo están los municipios que ya hemos añadido; faltan, entre otros, los de las dos Castillas, Navarra y el País Vasco.</p>
 </div>`;
   pagina({ ruta: RUTA_CARNAVAL, titulo: `Carnaval ${YEAR}: fechas y dónde es festivo`, desc: `En ${YEAR} el martes de Carnaval es el ${corto(mar)}. Las fechas del Carnaval de ${YEAR} y los ${con.length} municipios donde es fiesta local, con su puente.`, cuerpo, migas: [[`Carnaval ${YEAR}`, RUTA_CARNAVAL]], ldExtra: [faqLd([[`¿Cuándo es el Carnaval de ${YEAR}?`, `El martes de Carnaval de ${YEAR} es el ${largo(mar)} y el Miércoles de Ceniza, el ${largo(mie)}.`]])] });
 })();
