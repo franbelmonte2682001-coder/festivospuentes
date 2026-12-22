@@ -1,0 +1,92 @@
+# parent: CLM
+# comprobado: 2026-12-22
+# fuente: Resolución de la Delegación Provincial de la Consejería de Economía, Empresas y Empleo en Albacete que acuerda el calendario de fiestas laborales locales para el año 2027 en la provincia de Albacete (BOP de Albacete núm. 137, de 25 de noviembre de 2026, págs. 3-6), con las correcciones del BOP núm. 147, de 18 de diciembre de 2026 (Hellín y Casas de Juan Núñez)
+# url: https://bop.dipualba.es/servicesajax/descararchivopaginabop/300008
+# grupo: Albacete
+Abengibre|05-07|09-29
+Alatoz|06-24|10-05
+Albacete|06-24|09-08
+Albatana|05-28|12-07
+Alborea|09-06|09-08
+Alcadozo|05-14|12-07
+Alcalá del Júcar|06-24|08-10
+Alcaraz|02-01|09-06
+Almansa|05-06|08-30
+Alpera|05-03|09-14
+Aýna|09-06|09-08
+Balazote|02-03|05-04
+El Ballestero|08-10|09-27
+Balsa de Ves|01-18|05-03
+Barrax|05-28|08-16
+Bienservida|08-24|09-08
+Bogarra|01-20|08-20
+Bonete|03-29|10-04
+El Bonillo|03-04|09-14
+Carcelén|08-26|11-30
+Casas de Juan Núñez|01-18|05-17
+Casas de Lázaro|03-18|10-11
+Casas de Ves|02-04|03-19
+Casas-Ibáñez|04-26|08-25
+Caudete|04-05|09-08
+Cenizate|05-14|08-05
+Corral-Rubio|09-29|09-30
+Cotillas|05-03|06-24
+Chinchilla de Monte-Aragón|08-05|09-29
+Elche de la Sierra|02-03|09-15
+Férez|10-04|10-05
+Fuensanta|05-10|09-08
+Fuente-Álamo|04-26|10-11
+Fuentealbilla|05-14|08-20
+La Gineta|04-30|09-14
+Golosalvo|04-23|10-11
+Hellín|03-29|05-03
+La Herrera|05-14|10-11
+Higueruela|05-21|05-24
+Hoya-Gonzalo|04-29|09-24
+Jorquera|05-21|08-16
+Letur|08-17|08-19
+Lezuza|05-03|05-04
+Liétor|07-16|12-27
+Madrigueras|04-23|08-27
+Mahora|02-04|05-28
+Masegoso|05-14|10-07
+Minaya|02-12|09-07
+Molinicos|03-19|10-11
+Montalvos|04-26|05-17
+Montealegre del Castillo|03-19|04-26
+Motilleja|07-23|07-26
+Munera|07-23|09-21
+Navas de Jorquera|02-04|03-12
+Nerpio|08-23|08-24
+Ontur|03-18|03-19
+Ossa de Montiel|04-29|09-29
+Paterna del Madera|05-07|05-14
+Peñascosa|05-14|09-27
+Peñas de San Pedro|05-17|08-27
+Pétrola|05-21|06-11
+Povedilla|04-26|10-04
+Pozo Cañada|05-15|06-24
+Pozohondo|06-24|06-25
+Pozo-Lorente|05-03|07-26
+Pozuelo|05-14|08-24
+! La Recueja
+Riópar|05-03|06-24
+Robledo|10-08|10-11
+La Roda|05-15|08-06
+Salobre|08-16|08-17
+San Pedro|06-29|07-02
+Socovos|05-03|08-06
+Tarazona de la Mancha|02-03|08-24
+Tobarra|03-29|08-16
+Valdeganga|10-04|10-05
+Vianos|05-17|10-04
+Villa de Ves|05-10|09-14
+Villalgordo del Júcar|07-22|08-16
+Villamalea|02-04|05-15
+Villapalacios|09-13|09-14
+Villarrobledo|02-12|08-18
+Villatoya|04-26|05-14
+Villavaliente|01-22|05-14
+Villaverde de Guadalimar|09-20|09-21
+Viveros|05-04|08-24
+Yeste|05-03|08-24

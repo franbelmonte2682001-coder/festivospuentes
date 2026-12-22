@@ -152662,6 +152662,8004 @@
    ]
   },
   {
+   "id": "castilla-la-mancha-abengibre",
+   "nombre": "Abengibre",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/abengibre/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-07",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-29",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-alatoz",
+   "nombre": "Alatoz",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/alatoz/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-06-24",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-05",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-albacete",
+   "nombre": "Albacete",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/albacete/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-06-24",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-albatana",
+   "nombre": "Albatana",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/albatana/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-28",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-07",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-alborea",
+   "nombre": "Alborea",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/alborea/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-06",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-alcadozo",
+   "nombre": "Alcadozo",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/alcadozo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-14",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-07",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-alcala-del-jucar",
+   "nombre": "Alcalá del Júcar",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/alcala-del-jucar/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-06-24",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-08-10",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-alcaraz",
+   "nombre": "Alcaraz",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/alcaraz/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-01",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-06",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-almansa",
+   "nombre": "Almansa",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/almansa/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-06",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-30",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-alpera",
+   "nombre": "Alpera",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/alpera/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-03",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-14",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-ayna",
+   "nombre": "Aýna",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/ayna/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-06",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-balazote",
+   "nombre": "Balazote",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/balazote/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-03",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-04",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-el-ballestero",
+   "nombre": "El Ballestero",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/el-ballestero/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-10",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-27",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-balsa-de-ves",
+   "nombre": "Balsa de Ves",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/balsa-de-ves/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-18",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-03",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-barrax",
+   "nombre": "Barrax",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/barrax/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-28",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-bienservida",
+   "nombre": "Bienservida",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/bienservida/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-24",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-bogarra",
+   "nombre": "Bogarra",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/bogarra/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-20",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-20",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-bonete",
+   "nombre": "Bonete",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/bonete/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-29",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-04",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-el-bonillo",
+   "nombre": "El Bonillo",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/el-bonillo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-04",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-14",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-carcelen",
+   "nombre": "Carcelén",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/carcelen/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-26",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-30",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-casas-de-juan-nunez",
+   "nombre": "Casas de Juan Núñez",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/casas-de-juan-nunez/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-18",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-17",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-casas-de-lazaro",
+   "nombre": "Casas de Lázaro",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/casas-de-lazaro/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-18",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-11",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-casas-de-ves",
+   "nombre": "Casas de Ves",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/casas-de-ves/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-04",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-19",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-casas-ibanez",
+   "nombre": "Casas-Ibáñez",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/casas-ibanez/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-26",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-25",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-caudete",
+   "nombre": "Caudete",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/caudete/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-05",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-cenizate",
+   "nombre": "Cenizate",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/cenizate/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-14",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-05",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-corral-rubio",
+   "nombre": "Corral-Rubio",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/corral-rubio/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-29",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-30",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-cotillas",
+   "nombre": "Cotillas",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/cotillas/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-03",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-06-24",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-chinchilla-de-monte-aragon",
+   "nombre": "Chinchilla de Monte-Aragón",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/chinchilla-de-monte-aragon/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-05",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-29",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-elche-de-la-sierra",
+   "nombre": "Elche de la Sierra",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/elche-de-la-sierra/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-03",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-15",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-ferez",
+   "nombre": "Férez",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/ferez/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-04",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-05",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-fuensanta",
+   "nombre": "Fuensanta",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/fuensanta/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-10",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-fuente-alamo",
+   "nombre": "Fuente-Álamo",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/fuente-alamo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-26",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-11",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-fuentealbilla",
+   "nombre": "Fuentealbilla",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/fuentealbilla/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-14",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-20",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-la-gineta",
+   "nombre": "La Gineta",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/la-gineta/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-30",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-14",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-golosalvo",
+   "nombre": "Golosalvo",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/golosalvo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-23",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-11",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-hellin",
+   "nombre": "Hellín",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/hellin/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-29",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-03",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-la-herrera",
+   "nombre": "La Herrera",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/la-herrera/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-14",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-11",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-higueruela",
+   "nombre": "Higueruela",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/higueruela/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-21",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-24",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-hoya-gonzalo",
+   "nombre": "Hoya-Gonzalo",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/hoya-gonzalo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-29",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-24",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-jorquera",
+   "nombre": "Jorquera",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/jorquera/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-21",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-letur",
+   "nombre": "Letur",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/letur/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-17",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-08-19",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-lezuza",
+   "nombre": "Lezuza",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/lezuza/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-03",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-04",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-lietor",
+   "nombre": "Liétor",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/lietor/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-07-16",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-27",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-madrigueras",
+   "nombre": "Madrigueras",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/madrigueras/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-23",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-27",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-mahora",
+   "nombre": "Mahora",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/mahora/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-04",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-28",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-masegoso",
+   "nombre": "Masegoso",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/masegoso/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-14",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-07",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-minaya",
+   "nombre": "Minaya",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/minaya/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-12",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-07",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-molinicos",
+   "nombre": "Molinicos",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/molinicos/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-19",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-11",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-montalvos",
+   "nombre": "Montalvos",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/montalvos/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-26",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-17",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-montealegre-del-castillo",
+   "nombre": "Montealegre del Castillo",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/montealegre-del-castillo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-19",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-26",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-motilleja",
+   "nombre": "Motilleja",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/motilleja/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-07-23",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-07-26",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-munera",
+   "nombre": "Munera",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/munera/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-07-23",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-21",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-navas-de-jorquera",
+   "nombre": "Navas de Jorquera",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/navas-de-jorquera/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-04",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-12",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-nerpio",
+   "nombre": "Nerpio",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/nerpio/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-23",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-08-24",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-ontur",
+   "nombre": "Ontur",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/ontur/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-18",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-19",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-ossa-de-montiel",
+   "nombre": "Ossa de Montiel",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/ossa-de-montiel/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-29",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-29",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-paterna-del-madera",
+   "nombre": "Paterna del Madera",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/paterna-del-madera/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-07",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-14",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-penascosa",
+   "nombre": "Peñascosa",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/penascosa/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-14",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-27",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-penas-de-san-pedro",
+   "nombre": "Peñas de San Pedro",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/penas-de-san-pedro/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-17",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-27",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-petrola",
+   "nombre": "Pétrola",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/petrola/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-21",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-06-11",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-povedilla",
+   "nombre": "Povedilla",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/povedilla/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-26",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-04",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-pozo-canada",
+   "nombre": "Pozo Cañada",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/pozo-canada/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-15",
+     "dia": "sábado",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-06-24",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-pozohondo",
+   "nombre": "Pozohondo",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/pozohondo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-06-24",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-06-25",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-pozo-lorente",
+   "nombre": "Pozo-Lorente",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/pozo-lorente/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-03",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-07-26",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-pozuelo",
+   "nombre": "Pozuelo",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/pozuelo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-14",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-24",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-riopar",
+   "nombre": "Riópar",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/riopar/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-03",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-06-24",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-robledo",
+   "nombre": "Robledo",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/robledo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-08",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-11",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-la-roda",
+   "nombre": "La Roda",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/la-roda/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-15",
+     "dia": "sábado",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-06",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-salobre",
+   "nombre": "Salobre",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/salobre/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-08-17",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-san-pedro",
+   "nombre": "San Pedro",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/san-pedro/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-06-29",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-07-02",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-socovos",
+   "nombre": "Socovos",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/socovos/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-03",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-06",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-tarazona-de-la-mancha",
+   "nombre": "Tarazona de la Mancha",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/tarazona-de-la-mancha/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-03",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-24",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-tobarra",
+   "nombre": "Tobarra",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/tobarra/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-29",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-valdeganga",
+   "nombre": "Valdeganga",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/valdeganga/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-04",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-05",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-vianos",
+   "nombre": "Vianos",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/vianos/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-17",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-04",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-villa-de-ves",
+   "nombre": "Villa de Ves",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/villa-de-ves/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-10",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-14",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-villalgordo-del-jucar",
+   "nombre": "Villalgordo del Júcar",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/villalgordo-del-jucar/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-07-22",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-villamalea",
+   "nombre": "Villamalea",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/villamalea/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-04",
+     "dia": "jueves",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-15",
+     "dia": "sábado",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-villapalacios",
+   "nombre": "Villapalacios",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/villapalacios/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-13",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-14",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-villarrobledo",
+   "nombre": "Villarrobledo",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/villarrobledo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-12",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-18",
+     "dia": "miércoles",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-villatoya",
+   "nombre": "Villatoya",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/villatoya/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-26",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-14",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-villavaliente",
+   "nombre": "Villavaliente",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/villavaliente/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-22",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-14",
+     "dia": "viernes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-villaverde-de-guadalimar",
+   "nombre": "Villaverde de Guadalimar",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/villaverde-de-guadalimar/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-20",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-21",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-viveros",
+   "nombre": "Viveros",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/viveros/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-04",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-24",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "castilla-la-mancha-yeste",
+   "nombre": "Yeste",
+   "tipo": "municipio",
+   "pertenece_a": "castilla-la-mancha",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/castilla-la-mancha/yeste/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-03",
+     "dia": "lunes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-31",
+     "dia": "lunes",
+     "nombre": "Día de Castilla-La Mancha",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-08-24",
+     "dia": "martes",
+     "nombre": "Fiesta local",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
    "id": "castilla-la-mancha-abanades",
    "nombre": "Abánades",
    "tipo": "municipio",
