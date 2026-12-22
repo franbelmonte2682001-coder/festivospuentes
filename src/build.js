@@ -769,6 +769,41 @@ ${extra ? faqHtml(extra.qs) : ''}
 })();
 
 // ---------- calendario 2027 para imprimir (página y hojas para los PDF) ----------
+// Hoja A4 apaisada para imprimir (local/pdfs.py la convierte en PDF; no se enlaza ni se indexa)
+function hojaA4({ titulo, h1, sub, celda, fests, meses = MESES.map((_, m) => m), pie, css = '' }) {
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${esc(titulo)}</title><style>
+@page{size:A4 landscape;margin:8mm 10mm 7mm}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"DejaVu Sans",sans-serif;color:#1b2a41;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2.5pt solid #1b2a41;padding-bottom:2.2mm;margin-bottom:3.5mm}
+h1{font:800 24pt/1 "Inter Display",Inter,sans-serif;margin:0;letter-spacing:-.01em}
+h1 span{color:#d7263d}
+.sub{font-size:9.5pt;color:#4a5870;margin-top:1.2mm}
+.marca{display:flex;align-items:center;gap:2mm;font:700 10pt/1 Inter,sans-serif}
+.marca b{display:grid;place-items:center;width:6mm;height:6mm;background:#d7263d;color:#fff;font-size:8pt}
+.marca small{display:block;font-weight:500;color:#4a5870;font-size:7.5pt;margin-top:.8mm}
+.meses{display:grid;grid-template-columns:repeat(6,1fr);gap:6mm 5mm}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+caption{text-align:left;font:700 12.5pt/1 "Inter Display",Inter,sans-serif;padding:0 0 1.5mm;border-bottom:1.3pt solid #1b2a41;margin-bottom:.8mm}
+th{font:600 6.8pt/1 Inter,sans-serif;color:#8793a6;padding:1.2mm 0 .8mm}
+td{text-align:center;font:600 10pt/1 Inter,sans-serif;height:7.6mm;padding:0}
+td.w,th.w{color:#8793a6}
+td.f{background:#d7263d;color:#fff;box-shadow:inset 0 0 0 .5pt #fff}
+td.f.fl{background:#fff;color:#a81528;box-shadow:inset 0 0 0 1.1pt #d7263d}
+td.fp{background:#fde8eb;color:#a81528;box-shadow:inset 0 0 0 .8pt #d7263d}
+abbr{text-decoration:none}
+.fs{margin-top:5mm;column-count:3;column-gap:6mm;font-size:8pt;line-height:1.42;border-top:.6pt solid #d6dce6;padding-top:2.5mm}
+.fs p{margin:0;break-inside:avoid}
+.fs b{display:inline-block;min-width:23mm}
+.pie{margin-top:3mm;font-size:7pt;color:#4a5870;display:flex;justify-content:space-between;gap:6mm}
+${css}</style></head><body>
+<div class="cab"><div><h1>${h1}</h1><div class="sub">${esc(sub)}</div></div><div class="marca"><b>1</b><div>${MARCA}<small>festivospuentes.com</small></div></div></div>
+<div class="meses">${meses.map(m => tablaMes(m, celda)).join('')}</div>
+<div class="fs">${fests.map(([i, n]) => `<p><b>${typeof i === 'number' ? `${cap(DIAS[DAYS[i].w].slice(0, 3))} ${DAYS[i].d} ${MESES[DAYS[i].m].slice(0, 3)}` : esc(i)}</b>${esc(n)}</p>`).join('')}</div>
+<div class="pie"><span>${esc(pie[0])}</span><span>${esc(pie[1])}</span></div>
+</body></html>
+`;
+}
 const IMPRIMIR = []; // [ruta, html] de las hojas A4: se escriben con el resto al final
 (function calendarioAnual() {
   const comunes = new Map(F.filter(f => f[3].length === ALL.length).map(f => [f[0], f[1]]));
@@ -806,38 +841,7 @@ ${[...comunes].map(([md, n]) => { const i = IDX.get(md); return `<tr><td><time d
   pagina({ ruta: RUTA_CAL, titulo: `Calendario ${YEAR} con festivos para imprimir (PDF)`, desc: `Calendario de ${YEAR} con los festivos de España, mes a mes. Descárgalo gratis en PDF para imprimir, para toda España o para tu comunidad.`, cuerpo, migas: [[`Calendario ${YEAR}`, RUTA_CAL]] });
 
   // Hojas A4 que local/pdfs.py convierte en PDF (no se enlazan ni se indexan)
-  const hoja = (titulo, sub, celda, fests) => `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${esc(titulo)}</title><style>
-@page{size:A4 landscape;margin:8mm 10mm 7mm}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,"DejaVu Sans",sans-serif;color:#1b2a41;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.cab{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:2.5pt solid #1b2a41;padding-bottom:2.2mm;margin-bottom:3.5mm}
-h1{font:800 24pt/1 "Inter Display",Inter,sans-serif;margin:0;letter-spacing:-.01em}
-h1 span{color:#d7263d}
-.sub{font-size:9.5pt;color:#4a5870;margin-top:1.2mm}
-.marca{display:flex;align-items:center;gap:2mm;font:700 10pt/1 Inter,sans-serif}
-.marca b{display:grid;place-items:center;width:6mm;height:6mm;background:#d7263d;color:#fff;font-size:8pt}
-.marca small{display:block;font-weight:500;color:#4a5870;font-size:7.5pt;margin-top:.8mm}
-.meses{display:grid;grid-template-columns:repeat(6,1fr);gap:6mm 5mm}
-table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
-caption{text-align:left;font:700 12.5pt/1 "Inter Display",Inter,sans-serif;padding:0 0 1.5mm;border-bottom:1.3pt solid #1b2a41;margin-bottom:.8mm}
-th{font:600 6.8pt/1 Inter,sans-serif;color:#8793a6;padding:1.2mm 0 .8mm}
-td{text-align:center;font:600 10pt/1 Inter,sans-serif;height:7.6mm;padding:0}
-td.w,th.w{color:#8793a6}
-td.f{background:#d7263d;color:#fff;box-shadow:inset 0 0 0 .5pt #fff}
-td.f.fl{background:#fff;color:#a81528;box-shadow:inset 0 0 0 1.1pt #d7263d}
-td.fp{background:#fde8eb;color:#a81528;box-shadow:inset 0 0 0 .8pt #d7263d}
-abbr{text-decoration:none}
-.fs{margin-top:5mm;column-count:3;column-gap:6mm;font-size:8pt;line-height:1.42;border-top:.6pt solid #d6dce6;padding-top:2.5mm}
-.fs p{margin:0;break-inside:avoid}
-.fs b{display:inline-block;min-width:23mm}
-.pie{margin-top:3mm;font-size:7pt;color:#4a5870;display:flex;justify-content:space-between;gap:6mm}
-</style></head><body>
-<div class="cab"><div><h1>Calendario <span>${YEAR}</span></h1><div class="sub">${esc(sub)}</div></div><div class="marca"><b>1</b><div>${MARCA}<small>festivospuentes.com</small></div></div></div>
-<div class="meses">${MESES.map((_, m) => tablaMes(m, celda)).join('')}</div>
-<div class="fs">${fests.map(([i, n]) => `<p><b>${cap(DIAS[DAYS[i].w].slice(0, 3))} ${DAYS[i].d} ${MESES[DAYS[i].m].slice(0, 3)}</b>${esc(n)}</p>`).join('')}</div>
-<div class="pie"><span>Festivos: BOE núm. 254, de 13 de octubre de 2026, y boletines autonómicos. Las 2 fiestas locales de cada municipio se suman a estas.</span><span>Comprueba siempre el calendario de tu empresa.</span></div>
-</body></html>
-`;
+  const hoja = (titulo, sub, celda, fests) => hojaA4({ titulo, h1: `Calendario <span>${YEAR}</span>`, sub, celda, fests, pie: ['Festivos: BOE núm. 254, de 13 de octubre de 2026, y boletines autonómicos. Las 2 fiestas locales de cada municipio se suman a estas.', 'Comprueba siempre el calendario de tu empresa.'] });
   IMPRIMIR.push([`imprimir/calendario-${YEAR}-espana.html`, hoja(`Calendario ${YEAR} · España`, 'Festivos de toda España (en rosa, los que solo son fiesta en algunas comunidades)', celdaEsp,
     [...comunes].map(([md, n]) => [IDX.get(md), n]))]);
   for (const l of CCAAS) {
@@ -1028,6 +1032,22 @@ ${FX_NAC}`;
     const listaUl = fs => `<ul class="faltas esc">${fs.map(([a, b, q]) => `<li><span class="fa-n" data-falta="${a}" data-falta-fin="${b}">${Math.max(0, Math.round((fUTC(a) - hoyUTC) / 864e5))}</span><span class="fa-u" data-falta-u="${a}">${Math.round((fUTC(a) - hoyUTC) / 864e5) === 1 ? 'día' : 'días'}</span><span class="fa-t">${esc(cap(tramo(a, b)))}</span><span class="fa-f">${esc(q)}${a !== b ? ` · ${nDias(a, b)} días` : ''}</span></li>`).join('')}</ul>`;
     const M = !!E.minimos;
     const vNav = vuelta(nav[1]), vSs = vuelta(ss[1]), uNav = ultimo(nav[0]);
+    // hoja A4 de enero a junio (lo que queda de curso) para el PDF
+    const slugPdf = P ? `${l.slug}-${E.slug}` : l.slug;
+    const pdfEsc = `/pdf/calendario-escolar-2026-2027-${slugPdf}.pdf`;
+    {
+      const ENE = `${YEAR}-01-01`;
+      const dm = iso => { const d = fUTC(iso); return `${d.getUTCDate()} ${MESES[d.getUTCMonth()].slice(0, 3)}`; };
+      const corta = (a, b) => a === b ? `${cap(DIAS[fUTC(a).getUTCDay()].slice(0, 3))} ${dm(a)}` : mismoMes(a, b) ? `${fUTC(a).getUTCDate()}–${dm(b)}` : `${dm(a)}–${dm(b)}`;
+      const enZona = (E.zonas || []).flatMap(([zn, fs]) => fs.map(f => [f[0], f[1], `${f[2]} (solo ${zn.replace(/^Provincia de /, 'provincia de ')})`]));
+      const libres = [...E.sinClase, ...fest27.map(x => [iso(x.i), iso(x.i), x.fest.nombre])].filter(x => x[1] >= ENE);
+      const celda = x => { const d = iso(x.i); const e = libres.find(([a, b]) => d >= a && d <= b); if (e) return { cls: 'f', title: e[2] }; const z = enZona.find(([a, b]) => d >= a && d <= b); if (z) return { cls: 'fp', title: z[2] }; if (d > fin && d >= ENE) return { cls: 'fp', title: 'Vacaciones de verano' }; return null; };
+      const lineas = [...libres, ...enZona.filter(x => x[1] >= ENE)].sort((x, y) => fUTC(x[0]) - fUTC(y[0])).map(([a, b, q]) => [corta(a, b), q]);
+      if (!M) lineas.unshift(['Vuelta', `Vuelta a clase tras Navidad: ${fTxt(vNav)}`]);
+      lineas.push(['Fin de curso', `${M ? 'Como tarde el' : 'Último día de clase:'} ${fTxt(fin)} (${E.etapas[0][0]})`]);
+      IMPRIMIR.push([`imprimir/calendario-escolar-2026-2027-${slugPdf}.html`, hojaA4({ titulo: `Calendario escolar 2026-2027 · ${N.nombre}`, h1: 'Calendario escolar <span>2026-2027</span>', sub: `${N.nombre}: de enero a junio de ${YEAR}, lo que queda del curso. En rojo, los días sin clase${enZona.length ? '; en rosa, los que solo valen en parte del territorio y el verano' : '; en rosa, el verano'}.`, celda, fests: lineas, meses: [0, 1, 2, 3, 4, 5], pie: [`Fuente: ${E.fuentes[0].texto}.`, 'Las fiestas locales de tu municipio tampoco son lectivas. Confirma los días propios con tu colegio.'], css: 'td{height:10.5mm;font-size:10.5pt}caption{font-size:14pt}.meses{margin-top:2mm}.fs{column-count:2;font-size:9pt;margin-top:7mm}.fs b{min-width:26mm}' })]);
+    }
+    const hayPdf = fs.existsSync(path.join(__dirname, 'pdf', `calendario-escolar-2026-2027-${slugPdf}.pdf`));
     const extra = q => /^Vacaciones de (Navidad|Semana Santa|Pascua)$/.test(q) ? '' : ` ${cap(q)}.`;
     const finGr = new Map(); for (const [n, , b] of E.etapas) { if (!finGr.has(b)) finGr.set(b, []); finGr.get(b).push(n); }
     const finTxt = 'Las clases acaban ' + [...finGr.entries()].map(([b, ns]) => `el ${fTxt(b, true)} en ${ense(lista(ns))}`).join('; ') + '.';
@@ -1048,6 +1068,7 @@ ${FX_NAC}`;
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Calendario escolar 2026-2027 ${esc(N.de)}</h1>
 <p class="entrada">${esc(entrada)}</p>
+${hayPdf ? `<p class="acciones"><a class="boton boton-pdf" href="${pdfEsc}" download>Descargar en PDF para imprimir</a></p>` : ''}
 </div></section>
 <div class="ancho">
 <section><h2>Días sin clase que quedan</h2>
