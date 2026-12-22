@@ -1,0 +1,224 @@
+# parent: CYL
+# comprobado: 2026-12-22
+# fuente: Calendario de fiestas de carácter local año 2027 de la Oficina Territorial de Trabajo de Ávila (BOP de Ávila núm. 129, de 8 de julio de 2026), con la segunda relación complementaria (BOP núm. 210, de 29 de octubre de 2026)
+# url: https://www.diputacionavila.es/bops/2026/08-07-2026/08-07-2026_144826.pdf
+# grupo: Ávila
+Adanero|09-13|09-14
+Albornos|09-29|09-30
+Aldeanueva de Santa Cruz|02-03|09-14
+Aldeaseca|07-02|09-29
+Amavida|02-03|09-20
+Arenas de San Pedro|09-08|10-19
+Arevalillo|08-26|08-27
+Arévalo|02-09|07-07
+Aveinte|07-10|10-02
+Avellaneda|08-27|09-29
+Ávila|05-03|10-15
+Barromán|05-17|08-17
+Becedas|07-02|08-27
+Bercial de Zapardiel|02-03|02-05
+Bernuy-Zapardiel|07-19|09-27
+Berrocalejo de Aragona|08-20|08-21
+Blascomillán|10-15|11-12
+Blasconuño de Matacabras|11-11|11-12
+Blascosancho|02-03|05-20
+Bohoyo|08-17|10-04
+Brabos|08-06|08-10
+Bularros|08-26|09-24
+Burgohondo|09-20|09-21
+Cabezas de Alambre|05-03|07-26
+Cabezas del Pozo|02-13|07-26
+Cabezas del Villar|04-05|09-08
+Cabizuela|07-27|08-24
+Canales|07-27|07-28
+Candeleda|09-13|09-20
+Cantiveros|09-08|09-29
+Cardeñosa|05-03|09-14
+Casas del Puerto|02-03|07-26
+Casasola|02-03|08-17
+Casavieja|02-09|08-24
+Casillas|01-20|06-14
+Castellanos de Zapardiel|07-16|09-08
+Cebreros|02-08|08-17
+Chamartín|04-26|10-04
+Cillán|01-20|05-15
+Cisla|02-03|06-14
+Collado de Contreras|05-17|09-03
+Constanzana|06-26|11-13
+Crespos|06-24|10-11
+Cuevas del Valle|02-09|07-12
+Donjimeno|01-23|07-16
+El Arenal|09-13|10-11
+El Barco de Ávila|08-12|09-03
+El Barraco|09-14|09-15
+El Bohodón|06-14|08-17
+El Fresno|02-03|05-24
+El Hornillo|04-26|12-27
+El Hoyo de Pinares|09-29|10-01
+El Losar del Barco|04-26|09-08
+El Mirón|08-07|09-11
+El Oso|05-15|09-08
+El Parral|05-25|09-30
+El Tiemblo|06-14|09-13
+Espinosa de los Caballeros|11-30|12-04
+Fontiveros|09-16|12-14
+Fresnedilla|06-14|10-02
+Fuente el Sauz|06-12|08-14
+Fuentes de Año|07-30|10-01
+Gavilanes|07-26|07-27
+Gil-García|01-20|08-20
+Gimialcón|05-15|07-16
+Gotarrendura|08-05|09-29
+Guisando|06-29|09-29
+Gutierre-Muñoz|05-15|11-08
+Hernansancho|09-27|11-11
+Herradón de Pinares|06-14|10-04
+Herreros de Suso|01-25|12-27
+Higuera de las Dueñas|05-15|09-08
+Horcajo de las Torres|01-09|08-20
+Hoyocasero|05-17|09-15
+Hoyos del Collado|06-24|09-14
+Hoyos del Espino|05-14|09-08
+Hurtumpascual|06-23|06-29
+Junciana|05-15|08-24
+La Adrada|02-03|08-06
+La Aldehuela|09-08|09-09
+La Colilla|05-31|08-17
+La Horcajada|09-28|09-29
+Langa|02-02|05-17
+Lanzahíta|02-03|09-08
+Las Berlanas|08-30|09-20
+Las Navas del Marqués|07-13|07-14
+Los Llanos de Tormes|05-15|06-14
+Madrigal de las Altas Torres|09-14|12-07
+Maello|06-24|10-04
+Mamblas|05-24|09-27
+Mancera de Arriba|05-15|08-07
+Marlín|08-17|08-18
+Martiherrero|07-01|07-02
+Martínez|10-14|10-15
+Mediana de Voltoya|09-10|09-11
+Medinilla|09-08|09-09
+Mesegar de Corneja|02-03|07-26
+Mijares|08-24|09-08
+Mingorría|03-31|10-04
+Mironcillo|01-20|07-30
+Monsalupe|01-25|10-08
+Muñana|09-08|09-09
+Muñogalindo|08-05|10-18
+Muñogrande|01-20|11-30
+Muñomer del Peco|08-13|09-13
+Muñosancho|06-24|06-25
+Muñotello|06-11|07-23
+Narrillos del Rebollar|06-29|08-04
+Narros de Saldueña|05-03|11-11
+Narros del Castillo|06-24|09-24
+Nava de Arévalo|05-15|05-27
+> Magazos|05-15|08-14
+> Noharre|06-29|06-30
+> Palacios Rubios|01-18|06-05
+> Vinadero|01-22|05-10
+Nava del Barco|05-04|10-07
+Navaescurial|05-31|08-24
+Navahondilla|04-30|08-13
+Navalacruz|09-07|09-08
+Navalmoral de la Sierra|06-14|06-15
+Navalonguilla|09-08|09-29
+Navalperal de Pinares|09-14|09-15
+Navalperal de Tormes|07-26|11-30
+> Ortigosa de Tormes|06-29|08-05
+Navaluenga|09-08|09-09
+Navaquesera|09-28|09-29
+Navarredonda de Gredos|08-17|09-27
+Navarredondilla|07-26|10-04
+Navarrevisca|09-15|09-16
+Navatalgordo|09-08|09-09
+Navatejares|05-15|06-11
+Neila de San Miguel|09-28|09-29
+Niharra|05-03|09-16
+Ojos Albos|05-03|10-15
+Orbita|08-02|08-03
+Padiernos|02-02|08-13
+> Muñochas|01-20|09-10
+Pajares de Adaja|06-24|09-08
+Palacios de Goda|07-02|09-08
+Papatrigo|07-26|08-17
+Pascualcobo|02-03|06-14
+Pedro Bernardo|09-14|09-15
+Peguerinos|08-17|10-04
+Peñalba de Ávila|01-22|09-15
+Piedrahíta|05-17|09-13
+Piedralaves|02-09|08-17
+Poveda|02-03|07-21
+Poyales del Hoyo|01-18|08-17
+Pozanco|06-24|08-28
+Rasueros|08-23|12-13
+Riocabado|05-03|09-08
+Riofrío|07-02|08-13
+> Cabañas|06-24|09-04
+Rivilla de Barajas|02-03|05-15
+Salobral|01-20|11-11
+San Bartolomé de Béjar|04-26|08-24
+San Bartolomé de Pinares|08-24|08-25
+San Esteban de los Patos|08-07|10-16
+San Esteban de Zapardiel|02-20|05-31
+San Esteban del Valle|02-05|07-07
+San García de Ingelmos|01-20|09-08
+San Juan de la Encinilla|06-14|06-24
+San Juan del Molinillo|06-24|09-27
+San Martín de la Vega del Alberche|09-20|09-21
+San Martín del Pimpollar|07-05|11-11
+San Miguel de Corneja|05-10|09-29
+San Miguel de Serrezuela|01-22|10-04
+San Pascual|05-17|07-02
+San Pedro del Arroyo|06-29|09-17
+San Vicente de Arévalo|02-03|08-10
+Sanchorreja|08-17|11-11
+Santa Cruz de Pinares|09-14|09-15
+Santa Cruz del Valle|08-06|09-14
+Santa María del Arroyo|05-15|06-12
+Santa María del Berrocal|05-03|07-10
+Santa María del Cubillo|09-08|09-20
+Santa María del Tiétar|04-26|08-17
+Santiago del Collado|02-02|07-26
+Santo Domingo de las Posadas|09-21|11-11
+Santo Tomé de Zabarcos|02-09|05-03
+Sigeres|08-04|09-14
+Solana de Rioalmar|09-14|09-15
+Solosancho|05-06|08-27
+> Baterna|02-03|05-06
+> Robledillo|02-02|05-06
+> Villaviciosa|03-29|05-06
+Sotalbo|02-02|05-17
+Sotillo de la Adrada|09-07|09-08
+Tiñosillos|04-26|10-05
+Tolbaños|03-19|08-11
+Tornadizos de Ávila|09-29|10-01
+Valdecasa|08-10|10-15
+Velayos|05-17|10-11
+Villafranca de la Sierra|07-13|08-14
+Villanueva de Ávila|05-03|08-17
+Villanueva de Gómez|03-19|06-03
+Villanueva del Aceral|05-31|10-04
+Villar de Corneja|07-19|08-31
+Villarejo del Valle|08-24|09-08
+Viñegra de Moraña|05-03|09-28
+Vita|01-20|07-02
+Zapardiel de la Cañada|05-07|09-29
+Zapardiel de la Ribera|02-09|07-26
+! Diego del Carpio
+! Flores de Ávila
+! Gilbuena
+! Grandes y San Martín
+! Mombeltrán
+! Moraleja de Matacabras
+! Narrillos del Álamo
+! Pedro-Rodríguez
+! Pradosegar
+! Salvadios
+! San Lorenzo de Tormes
+! Sanchidrián
+! Tormellas
+! Vega de Santa María
+! San Juan de Gredos
+! Santiago del Tormes
