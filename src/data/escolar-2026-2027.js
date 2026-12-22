@@ -430,4 +430,21 @@ module.exports = {
     ],
     notas: 'Además, no hay clase en las fiestas locales y cada Consejo Escolar Municipal puede acordar hasta 2 días de libre disposición.',
   },
+
+  'la-rioja': {
+    fuentes: [{ texto: 'Resolución 34/2026, de 14 de abril, de la Consejería de Educación y Empleo, por la que se establece el calendario escolar del curso 2026/2027 (BOR núm. 71, de 16 de abril de 2026)', url: 'https://ias1.larioja.org/boletin/Bor_Boletin_visor_Servlet?referencia=39905505-1-PDF-576591' }],
+    aplica: 'En Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP.',
+    etapas: [
+      ['Infantil, Primaria y Educación Especial', '2026-09-09', '2027-06-22'],
+      ['ESO y FP', '2026-09-09', '2027-06-22'],
+    ],
+    sinClase: [
+      ['2026-10-12', '2026-10-12', 'Fiesta Nacional'],
+      ['2026-12-07', '2026-12-08', 'Puente de la Constitución y la Inmaculada'],
+      ['2026-12-23', '2027-01-06', 'Vacaciones de Navidad', 'nav'],
+      ['2027-02-26', '2027-02-26', 'Día de la Comunidad Educativa'],
+      ['2027-03-25', '2027-04-04', 'Vacaciones de Semana Santa', 'ss'],
+    ],
+    notas: 'En Bachillerato, cada centro fija el calendario de mayo y junio según las pruebas finales. Además, no hay clase en las fiestas locales de cada municipio.',
+  },
 };
