@@ -1007,6 +1007,9 @@ ${FX_NAC}`;
   const tramo = (a, b) => a === b ? fTxt(a, true) : mismoMes(a, b) ? `del ${diaSemNum(a)} al ${fTxt(b, true)}` : `del ${fTxt(a, fUTC(a).getUTCFullYear() !== fUTC(b).getUTCFullYear())} al ${fTxt(b, true)}`;
   const tramoCorto = (a, b) => a === b ? fCorta(a) : mismoMes(a, b) ? `del ${fUTC(a).getUTCDate()} al ${fCorta(b)}` : `del ${fCorta(a)} al ${fCorta(b)}`;
   const enDe = l => l.en.replace(/^en /, '');
+  // fin de curso: «el viernes 18 de junio de 2027» o, si cada colegio elige (E.finHasta), «entre el viernes 18 y el martes 22 de junio de 2027»
+  const finFrase = (E, fin, anio = true) => E.finHasta ? `entre el ${mismoMes(fin, E.finHasta) ? diaSemNum(fin) : fTxt(fin)} y el ${fTxt(E.finHasta, anio)}` : `el ${fTxt(fin, anio)}`;
+  const finCorto = (E, fin) => E.finHasta ? `Entre el ${fUTC(fin).getUTCDate()} y el ${fCorta(E.finHasta)}` : fCorta(fin);
   const ense = n => n.replace(/^(Segundo|Primer) ciclo/, m => m.toLowerCase()); // «en segundo ciclo de Infantil…» dentro de una frase
   const finde = iso => { const w = fUTC(iso).getUTCDay(); return w === 0 || w === 6; };
   const hoyUTC = fUTC(HOY);
@@ -1067,7 +1070,7 @@ ${FX_NAC}`;
       const celda = x => { const d = iso(x.i); const e = libres.find(([a, b]) => d >= a && d <= b); if (e) return { cls: 'f', title: e[2] }; const z = enZona.find(([a, b]) => d >= a && d <= b); if (z) return { cls: 'fp', title: z[2] }; if (d > fin && d >= ENE) return { cls: 'fp', title: 'Vacaciones de verano' }; return null; };
       const lineas = [...libres, ...enZona.filter(x => x[1] >= ENE)].sort((x, y) => fUTC(x[0]) - fUTC(y[0])).map(([a, b, q]) => [corta(a, b), q]);
       if (!M) lineas.unshift(['Vuelta', `Vuelta a clase tras Navidad: ${fTxt(vNav)}`]);
-      lineas.push(['Fin de curso', `${M ? 'Como tarde el' : 'Último día de clase:'} ${fTxt(fin)} (${E.etapas[0][0]})`]);
+      lineas.push(['Fin de curso', `${M ? 'Como tarde el' : E.finHasta ? 'Último día de clase, según el colegio:' : 'Último día de clase:'} ${E.finHasta ? finFrase(E, fin, false) : fTxt(fin)} (${E.etapas[0][0]})`]);
       IMPRIMIR.push([`imprimir/calendario-escolar-2026-2027-${slugPdf}.html`, hojaA4({ titulo: `Calendario escolar 2026-2027 · ${N.nombre}`, h1: 'Calendario escolar <span>2026-2027</span>', sub: `${N.nombre}: de enero a junio de ${YEAR}, lo que queda del curso. En rojo, los días sin clase${enZona.length ? '; en rosa, los que solo valen en parte del territorio y el verano' : '; en rosa, el verano'}.`, celda, fests: lineas, meses: [0, 1, 2, 3, 4, 5], pie: [`Fuente: ${E.fuentes[0].texto}.`, 'Las fiestas locales de tu municipio tampoco son lectivas. Confirma los días propios con tu colegio.'], css: 'td{height:10.5mm;font-size:10.5pt}caption{font-size:14pt}.meses{margin-top:2mm}.fs{column-count:2;font-size:9pt;margin-top:7mm}.fs b{min-width:26mm}' })]);
     }
     const hayPdf = fs.existsSync(path.join(__dirname, 'pdf', `calendario-escolar-2026-2027-${slugPdf}.pdf`));
@@ -1081,17 +1084,17 @@ ${FX_NAC}`;
     ] : [
       [`¿Cuándo son las vacaciones de Navidad en los colegios ${N.de}?`, `El último día de clase es el ${fTxt(uNav, true)}. No hay clase ${tramo(nav[0], nav[1])}, ${nDias(nav[0], nav[1])} días seguidos, y se vuelve al colegio el ${fTxt(vNav, true)}.${extra(nav[2])}`],
       [`¿Cuándo son las vacaciones de Semana Santa de ${YEAR} ${N.en}?`, `No hay clase ${tramo(ss[0], ss[1])}, ${nDias(ss[0], ss[1])} días seguidos, y se vuelve el ${fTxt(vSs, true)}.${extra(ss[2])}`],
-      [`¿Cuándo acaba el curso 2026-2027 ${N.en}?`, finTxt],
+      [`¿Cuándo acaba el curso 2026-2027 ${N.en}?`, E.finHasta ? `Cada colegio elige su último día de clase de ${E.etapas[0][0]}, ${finFrase(E, fin)}. ${E.etapas.slice(1).map(([n, , b]) => `En ${n}, el ${fTxt(b, true)}.`).join(' ')}` : finTxt],
     ];
     const conInicio = E.etapas.every(e => e[1]);
     const zonas = (E.zonas || []).map(([n, fs]) => [n, quedan(fs)]).filter(z => z[1].length);
     const entrada = M
       ? `Cada colegio ${N.de} fija su propio calendario, pero todos deben respetar unos mínimos: las clases acaban como tarde el ${fTxt(fin, true)}, y como mínimo no hay clase ${tramo(nav[0], nav[1])} en Navidad y ${tramo(ss[0], ss[1])} en Semana Santa.`
-      : `Las clases acaban el ${fTxt(fin, true)} en ${ense(E.etapas[0][0])}. En Navidad no hay clase ${tramo(nav[0], nav[1])} y se vuelve el ${fTxt(vNav)}; en Semana Santa, ${tramo(ss[0], ss[1])}.`;
+      : `${E.finHasta ? `Cada colegio elige su último día de clase, ${finFrase(E, fin)}, en` : `Las clases acaban ${finFrase(E, fin)} en`} ${ense(E.etapas[0][0])}. En Navidad no hay clase ${tramo(nav[0], nav[1])} y se vuelve el ${fTxt(vNav)}; en Semana Santa, ${tramo(ss[0], ss[1])}.`;
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Calendario escolar 2026-2027 ${esc(N.de)}</h1>
 <p class="entrada">${esc(entrada)}</p>
-${M ? '' : `<p class="quedan" data-quedan='${quedanJson}'><span class="q-n">${lectivosQuedan}</span> <span class="q-t">días de clase quedan hasta el fin de curso${P ? ` en la provincia de ${esc(P)}` : ''}, sin contar las fiestas locales. <a href="${RUTA_QUEDAN}">Ver otras comunidades</a>.</span></p>`}
+${M ? '' : `<p class="quedan" data-quedan='${quedanJson}'>${E.finHasta ? '<span class="q-a">Al menos</span> ' : ''}<span class="q-n">${lectivosQuedan}</span> <span class="q-t">días de clase quedan hasta el fin de curso${P ? ` en la provincia de ${esc(P)}` : ''}, sin contar las fiestas locales. <a href="${RUTA_QUEDAN}">Ver otras comunidades</a>.</span></p>`}
 ${hayPdf ? `<p class="acciones"><a class="boton boton-pdf" href="${pdfEsc}" download>Descargar en PDF para imprimir</a></p>` : ''}
 </div></section>
 <div class="ancho">
@@ -1114,7 +1117,7 @@ ${!M && nConciliar ? `<section><h2>Días sin cole en los que se trabaja</h2>
 </section>` : ''}
 <section><h2>Inicio y final de las clases</h2>
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Enseñanza</th>${conInicio ? `<th scope="col">${M ? 'Empiezan como pronto' : 'Empezaron'}</th>` : ''}<th scope="col">${M ? 'Acaban como tarde' : 'Acaban'}</th></tr></thead><tbody>
-${E.etapas.map(([n, a, b]) => `<tr><td>${esc(n)}</td>${conInicio ? `<td class="nb">${fTxt(a, true)}</td>` : ''}<td class="nb">${fTxt(b, true)}</td></tr>`).join('\n')}
+${E.etapas.map(([n, a, b], i) => `<tr><td>${esc(n)}</td>${conInicio ? `<td class="nb">${fTxt(a, true)}</td>` : ''}<td class="nb">${i === 0 && E.finHasta ? cap(finFrase(E, b)) + ', según el colegio' : fTxt(b, true)}</td></tr>`).join('\n')}
 </tbody></table></div>
 </section>
 ${faqHtml(qs)}
@@ -1123,7 +1126,7 @@ ${faqHtml(qs)}
 </div>`;
     const desc = M
       ? `Calendario escolar 2026-2027 ${N.de}: mínimos de Navidad y Semana Santa y último día de clase. Cada colegio fija sus fechas; aquí tienes lo que obliga a todos.`
-      : `Calendario escolar 2026-2027 ${N.de}: Navidad ${tramoCorto(nav[0], nav[1])}, Semana Santa ${tramoCorto(ss[0], ss[1])} y fin de curso el ${fCorta(fin)}. Con la orden oficial.`;
+      : `Calendario escolar 2026-2027 ${N.de}: Navidad ${tramoCorto(nav[0], nav[1])}, Semana Santa ${tramoCorto(ss[0], ss[1])} y fin de curso ${E.finHasta ? finFrase(E, fin, false) : `el ${fCorta(fin)}`}. Con la orden oficial.`;
     pagina({ ruta, titulo: `Calendario escolar 2026-2027 ${N.de}: vacaciones y días sin clase`, desc, cuerpo, migas: P ? [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, `${RUTA_ESC}${l.slug}/`], [P, ruta]] : [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, ruta]], ldExtra: [faqLd(qs)] });
     datos.push({ l, N, P, E, ruta, M, nav, ss, vNav, uNav, vSs, fin, sinNav: nDias(mas(uNav, 1), mas(vNav, -1)), pdf: hayPdf ? pdfEsc : null, quedanJson, lectivosQuedan });
   }
@@ -1144,7 +1147,7 @@ ${faqHtml(qs)}
 </div></section>
 <div class="ancho">
 <div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Provincia</th><th scope="col">Navidad (sin clase)</th><th scope="col">Vuelta a clase</th><th scope="col">Semana Santa</th><th scope="col">Otros días sin clase</th><th scope="col">Fin de curso</th></tr></thead><tbody>
-${ps.map(d => `<tr><td><a href="${d.ruta}">${esc(d.P)}</a></td><td>${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${cap(fTxt(d.vNav))}</td><td>${tramoCorto(d.ss[0], d.ss[1])}</td><td>${esc(otros(d))}</td><td class="nb">${fCorta(d.fin)}</td></tr>`).join('\n')}
+${ps.map(d => `<tr><td><a href="${d.ruta}">${esc(d.P)}</a></td><td>${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${cap(fTxt(d.vNav))}</td><td>${tramoCorto(d.ss[0], d.ss[1])}</td><td>${esc(otros(d))}</td><td class="nb">${finCorto(d.E, d.fin)}</td></tr>`).join('\n')}
 </tbody></table></div>
 <p class="nota">El fin de curso es el de Infantil y Primaria. Además, cada municipio tiene sus fiestas locales y, según la provincia, algunos días no lectivos propios.</p>
 ${faqHtml(qs)}
@@ -1168,7 +1171,7 @@ ${faqHtml(qs)}
 </div></section>
 <div class="ancho">
 <div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Comunidad</th><th scope="col">Navidad (sin clase)</th><th scope="col">Vuelta a clase</th><th scope="col">Semana Santa</th><th scope="col">Fin de curso</th></tr></thead><tbody>
-${[...datos].sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es')).map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${d.M ? 'Según el colegio' : cap(fTxt(d.vNav))}</td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.ss[0], d.ss[1])}</td><td class="nb">${d.M ? 'Como tarde el ' : ''}${fCorta(d.fin)}</td></tr>`).join('\n')}
+${[...datos].sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es')).map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${d.M ? 'Según el colegio' : cap(fTxt(d.vNav))}</td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.ss[0], d.ss[1])}</td><td class="nb">${d.M ? 'Como tarde el ' : ''}${finCorto(d.E, d.fin)}</td></tr>`).join('\n')}
 </tbody></table></div>
 <p class="nota">¿Cuántos días de clase quedan? Míralo en la <a href="${RUTA_QUEDAN}">cuenta atrás del fin de curso</a>. ¿Buscas los días libres de febrero? Están en <a href="${RUTA_BLANCA}">Semana Blanca ${YEAR}</a>. El fin de curso es el de Infantil y Primaria. En Andalucía cada provincia tiene su calendario. En la página de cada comunidad están las demás enseñanzas, los puentes y los días sin clase que quedan.</p>
 ${(ps => ps.length ? `<section id="pdf"><h2>Calendario escolar 2026-2027 en PDF</h2>
@@ -1176,7 +1179,7 @@ ${(ps => ps.length ? `<section id="pdf"><h2>Calendario escolar 2026-2027 en PDF<
 <ul class="pdfs">${ps.map(d => `<li><a href="${d.pdf}" download>${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></li>`).join('')}</ul>
 </section>` : '')([...datos].filter(d => d.pdf).sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es')))}
 ${faqHtml(qs)}
-${(f => f.length ? `<p>Todavía nos faltan ${lista(f)}: las añadimos cuando comprobemos su orden oficial. ` : '<p>')(CCAAS.filter(c => !ESCOLAR[c.id] && !Object.values(ESCOLAR).some(e => e.ccaa === c.id)).map(c => c.nombre))}¿Buscas los días de fiesta para el trabajo? Están en el <a href="/">calendario laboral ${YEAR}</a>.</p>
+${(f => f.length ? `<p>Todavía nos ${f.length === 1 ? 'falta' : 'faltan'} ${lista(f)}: ${f.length === 1 ? 'la añadiremos' : 'las añadimos'} cuando comprobemos su orden oficial. ` : '<p>')(CCAAS.filter(c => !ESCOLAR[c.id] && !Object.values(ESCOLAR).some(e => e.ccaa === c.id)).map(c => c.nombre))}¿Buscas los días de fiesta para el trabajo? Están en el <a href="/">calendario laboral ${YEAR}</a>.</p>
 </div>`;
   pagina({ ruta: RUTA_ESC, titulo: 'Calendario escolar 2026-2027 por comunidades: Navidad, Semana Santa y PDF', desc: 'Calendario escolar 2026-2027: vacaciones de Navidad, vuelta al cole, Semana Santa y fin de curso en cada comunidad, con PDF para imprimir.', cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC]], ldExtra: [faqLd(qs)] });
 
@@ -1184,9 +1187,10 @@ ${(f => f.length ? `<p>Todavía nos faltan ${lista(f)}: las añadimos cuando com
   // ¿Cuántos días de clase quedan? Cuenta atrás del fin de curso en cada comunidad (se actualiza con la fecha del visitante)
   (function diasDeClase() {
     const ds = [...datos].filter(d => !d.M).sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es'));
-    const primero = [...ds].sort((x, y) => fUTC(x.fin) - fUTC(y.fin))[0], ultimo = [...ds].sort((x, y) => fUTC(y.fin) - fUTC(x.fin))[0];
+    const fijos = ds.filter(d => !d.E.finHasta);
+    const primero = [...fijos].sort((x, y) => fUTC(x.fin) - fUTC(y.fin))[0], ultimo = [...fijos].sort((x, y) => fUTC(y.fin) - fUTC(x.fin))[0];
     const qs = [
-      ['¿Cuándo acaba el curso 2026-2027?', `Depende de la comunidad. En Infantil y Primaria, lo más pronto es el ${fTxt(primero.fin, true)} (${lista(ds.filter(d => d.fin === primero.fin).map(d => d.N.corto))}) y lo más tarde, el ${fTxt(ultimo.fin, true)} (${lista(ds.filter(d => d.fin === ultimo.fin).map(d => d.N.corto))}).`],
+      ['¿Cuándo acaba el curso 2026-2027?', `Depende de la comunidad. En Infantil y Primaria, lo más pronto es el ${fTxt(primero.fin, true)} (${lista(fijos.filter(d => d.fin === primero.fin).map(d => d.N.corto))}) y lo más tarde, el ${fTxt(ultimo.fin, true)} (${lista(fijos.filter(d => d.fin === ultimo.fin).map(d => d.N.corto))}).${ds.some(d => d.E.finHasta) ? ` En ${lista(ds.filter(d => d.E.finHasta).map(d => d.N.corto))} cada colegio elige su último día.` : ''}`],
       ['¿Cómo se cuentan los días de clase que quedan?', 'Contamos de lunes a viernes desde hoy hasta el último día de clase de Infantil y Primaria, y quitamos las vacaciones, los días no lectivos y los festivos de la comunidad. No están descontadas las fiestas locales de cada municipio ni los días propios que, en algunas comunidades, fija cada provincia o cada colegio: resta los que te toquen.'],
     ];
     const cuerpo = `<section class="portada"><div class="ancho">
@@ -1195,7 +1199,7 @@ ${(f => f.length ? `<p>Todavía nos faltan ${lista(f)}: las añadimos cuando com
 </div></section>
 <div class="ancho">
 <div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Dónde</th><th scope="col">Días de clase que quedan</th><th scope="col">Último día</th></tr></thead><tbody>
-${ds.map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></td><td class="nb" data-quedan='${d.quedanJson}'><strong class="q-n">${d.lectivosQuedan}</strong></td><td class="nb">${cap(fTxt(d.fin))}</td></tr>`).join('\n')}
+${ds.map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></td><td class="nb" data-quedan='${d.quedanJson}'>${d.E.finHasta ? 'Al menos ' : ''}<strong class="q-n">${d.lectivosQuedan}</strong></td><td class="nb">${d.E.finHasta ? finCorto(d.E, d.fin) : cap(fTxt(d.fin))}</td></tr>`).join('\n')}
 </tbody></table></div>
 <p class="nota">El último día es el de Infantil y Primaria. En ESO, Bachillerato y FP puede ser otro: míralo en la página de tu comunidad. En el País Vasco cada colegio fija su calendario.</p>
 ${faqHtml(qs)}

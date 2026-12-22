@@ -448,4 +448,23 @@ module.exports = {
     ],
     notas: 'En Bachillerato, cada centro fija el calendario de mayo y junio según las pruebas finales. Además, no hay clase en las fiestas locales de cada municipio.',
   },
+
+  navarra: {
+    finHasta: '2027-06-22', // Infantil y Primaria: cada colegio acaba entre el 18 y el 22 de junio
+    fuentes: [{ texto: 'Resolución 143/2026, de 31 de marzo, del director general de Educación y Formación Profesional, con las instrucciones para el calendario del curso 2026-2027 (BON núm. 77, de 21 de abril de 2026)', url: 'https://bon.navarra.es/es/anuncio/-/texto/2026/77/6' }],
+    aplica: 'Comunes a todos los colegios e institutos de Infantil, Primaria, Educación Especial, ESO y Bachillerato.',
+    etapas: [
+      ['Infantil, Primaria y Educación Especial', null, '2027-06-18'],
+      ['ESO', null, '2027-06-18'],
+    ],
+    sinClase: [
+      ['2026-10-12', '2026-10-12', 'Fiesta Nacional'],
+      ['2026-11-02', '2026-11-02', 'Todos los Santos (trasladado al lunes)'],
+      ['2026-12-03', '2026-12-03', 'Día de Navarra'],
+      ['2026-12-08', '2026-12-08', 'Inmaculada'],
+      ['2026-12-23', '2027-01-10', 'Vacaciones de Navidad', 'nav'],
+      ['2027-03-25', '2027-04-04', 'Vacaciones de Semana Santa', 'ss'],
+    ],
+    notas: 'Además, cada centro tiene libre la fiesta de su localidad, el día del patrón (27 de noviembre, que puede moverse) y hasta 5 días no lectivos que elige él. El 22 de diciembre y el 24 de marzo solo hay clase por la mañana. Infantil y Primaria empezaron entre el 4 y el 8 de septiembre, según el colegio; la ESO, el 4 de septiembre.',
+  },
 };
