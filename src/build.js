@@ -1067,7 +1067,7 @@ ${FX_NAC}`;
       const corta = (a, b) => a === b ? `${cap(DIAS[fUTC(a).getUTCDay()].slice(0, 3))} ${dm(a)}` : mismoMes(a, b) ? `${fUTC(a).getUTCDate()}–${dm(b)}` : `${dm(a)}–${dm(b)}`;
       const enZona = (E.zonas || []).flatMap(([zn, fs]) => fs.map(f => [f[0], f[1], `${f[2]} (solo ${zn.replace(/^Provincia de /, 'provincia de ')})`]));
       const libres = [...E.sinClase, ...fest27.map(x => [iso(x.i), iso(x.i), x.fest.nombre])].filter(x => x[1] >= ENE);
-      const celda = x => { const d = iso(x.i); const e = libres.find(([a, b]) => d >= a && d <= b); if (e) return { cls: 'f', title: e[2] }; const z = enZona.find(([a, b]) => d >= a && d <= b); if (z) return { cls: 'fp', title: z[2] }; if (d > fin && d >= ENE) return { cls: 'fp', title: 'Vacaciones de verano' }; return null; };
+      const celda = x => { const d = iso(x.i); const e = libres.find(([a, b]) => d >= a && d <= b); if (e) return { cls: 'f', title: e[2] }; const z = enZona.find(([a, b]) => d >= a && d <= b); if (z) return { cls: 'fp', title: z[2] }; if (d > (E.finHasta || fin) && d >= ENE) return { cls: 'fp', title: 'Vacaciones de verano' }; return null; };
       const lineas = [...libres, ...enZona.filter(x => x[1] >= ENE)].sort((x, y) => fUTC(x[0]) - fUTC(y[0])).map(([a, b, q]) => [corta(a, b), q]);
       if (!M) lineas.unshift(['Vuelta', `Vuelta a clase tras Navidad: ${fTxt(vNav)}`]);
       lineas.push(['Fin de curso', `${M ? 'Como tarde el' : E.finHasta ? 'Último día de clase, según el colegio:' : 'Último día de clase:'} ${E.finHasta ? finFrase(E, fin, false) : fTxt(fin)} (${E.etapas[0][0]})`]);
