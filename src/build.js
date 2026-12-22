@@ -373,7 +373,7 @@ ${cuerpo}
 <p class="pie-t">Calendario laboral ${YEAR} por comunidad</p>
 <ul class="pie-l">${CCAAS.map(l => `<li><a href="${l.path}">${esc(l.nombre)}</a></li>`).join('')}</ul>
 <p class="pie-n">${MARCA} es una web independiente: no es una página oficial ni depende de ninguna administración. Los festivos salen del Boletín Oficial del Estado y de los boletines autonómicos y municipales. Antes de reservar un viaje o pedir vacaciones, confirma el calendario de tu empresa.</p>
-<p class="pie-n pie-mas">Lo más buscado: <a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a></p>
+<p class="pie-n pie-mas">Lo más buscado: <a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
@@ -969,6 +969,52 @@ ${faqHtml([
 </div>`;
   pagina({ ruta: RUTA_CARNAVAL, titulo: `Carnaval ${YEAR}: fechas y dónde es festivo`, desc: `En ${YEAR} el martes de Carnaval es el ${corto(mar)}. Las fechas del Carnaval de ${YEAR} y los ${con.length} municipios donde es fiesta local, con su puente.`, cuerpo, migas: [[`Carnaval ${YEAR}`, RUTA_CARNAVAL]], ldExtra: [faqLd([[`¿Cuándo es el Carnaval de ${YEAR}?`, `El martes de Carnaval de ${YEAR} es el ${largo(mar)} y el Miércoles de Ceniza, el ${largo(mie)}.`]])] });
 })();
+
+// ---------- un festivo suelto: dónde es fiesta (comunidades y municipios), con su puente ----------
+const DIAS_SUELTOS = [
+  { ruta: `/san-jose-${YEAR}/`, md: '03-19', nombre: 'San José', corto: 'San José', intro: 'San José es fiesta en algunas comunidades y, en otras, en los municipios que lo eligen como fiesta local.' },
+  { ruta: `/san-juan-${YEAR}/`, md: '06-24', nombre: 'San Juan', corto: 'San Juan', intro: 'San Juan es fiesta en toda Cataluña y, en el resto de España, solo en los municipios que lo eligen como fiesta local.' },
+  { ruta: `/16-de-agosto-${YEAR}/`, md: '08-16', nombre: 'el 16 de agosto', corto: '16 de agosto', frase: `El 16 de agosto de ${YEAR} cae en lunes.`, intro: `En ${YEAR} el 15 de agosto, la Asunción, cae en domingo. Seis comunidades pasan la fiesta al lunes 16; en el resto, el 16 solo es festivo en los municipios que lo tienen como fiesta local.` },
+];
+for (const D of DIAS_SUELTOS) {
+  const i = IDX.get(D.md), d = DAYS[i];
+  const reg = CCAAS.filter(l => l.fm.has(D.md));
+  const munis = LUGARES.filter(m => m.kind === 'muni' && m.propios.includes(D.md));
+  const porCom = new Map(); for (const m of munis) { if (!porCom.has(m.parent)) porCom.set(m.parent, []); porCom.get(m.parent).push(m); }
+  const zonas = LUGARES.filter(z => z.kind === 'zona' && z.fm.has(D.md) && !z.parent.fm.has(D.md));
+  const fecha = `${DIAS[d.w]} ${d.d} de ${MESES[d.m]} de ${YEAR}`;
+  const frase = D.frase || `${cap(D.nombre)} de ${YEAR} es el ${DIAS[d.w]} ${d.d} de ${MESES[d.m]}.`;
+  const puente = d.w === 5 || d.w === 1 ? `Cae en ${DIAS[d.w]}, así que donde es festivo hay un fin de semana largo de 3 días, ${rango(d.w === 5 ? i : i - 2, d.w === 5 ? i + 2 : i)}, sin pedir nada.`
+    : d.w === 4 ? `Cae en jueves: pidiendo el viernes ${DAYS[i + 1].d} descansas 4 días seguidos, ${rango(i, i + 3)}.`
+    : d.w === 2 ? `Cae en martes: pidiendo el lunes ${DAYS[i - 1].d} descansas 4 días seguidos, ${rango(i - 3, i)}.`
+    : d.w === 3 ? `Cae en miércoles: pidiendo dos días (el lunes y el martes, o el jueves y el viernes) descansas 5 días seguidos.` : `Cae en fin de semana.`;
+  const esRegional = reg.length ? `Es festivo en ${lista(reg.map(l => `<a href="${l.path}">${esc(l.nombre)}</a>`))}${reg.length === 1 ? ', en toda la comunidad' : ''}.` : `No es festivo en ninguna comunidad entera.`;
+  const preguntas = [
+    [`¿Es festivo ${D.nombre} en ${YEAR}?`, `${frase} ${sinEtiquetas(esRegional)}${munis.length ? ` Además, es fiesta local en ${munis.length} municipios de otras comunidades que tenemos comprobados.` : ''}`],
+    [`¿Hay puente ${D.corto === '16 de agosto' ? 'el 16 de agosto' : 'en ' + D.corto} de ${YEAR}?`, puente],
+    [`¿Dónde no es festivo?`, `En las comunidades que no aparecen arriba, ${D.nombre} es laborable, salvo en los municipios que lo tienen como fiesta local. Mira el calendario de tu municipio para salir de dudas.`],
+  ];
+  const cuerpo = `<section class="portada"><div class="ancho">
+<h1>${esc(cap(D.corto))} ${YEAR}: dónde es festivo</h1>
+<p class="entrada">${esc(frase)} ${esc(D.intro)}</p>
+</div></section>
+<div class="ancho">
+<section><h2>Comunidades donde es festivo</h2>
+<p>${esRegional}</p>
+${zonas.length ? `<p>También en ${lista(zonas.map(z => `<a href="${z.path}">${esc(z.nombre)}</a>`))}.</p>` : ''}
+<p>${puente}</p>
+<p class="acciones"><a class="boton" href="${RUTA_PLAN}">Planificar mis vacaciones</a> <a class="boton boton-2" href="/puentes-${YEAR}/">Todos los puentes de ${YEAR}</a></p>
+</section>
+${munis.length ? `<section><h2>Municipios donde es fiesta local</h2>
+<p>${munis.length} municipios de los que tenemos comprobados en su boletín oficial tienen ${D.nombre} como una de sus dos fiestas locales.</p>
+${[...porCom].sort((a, b) => b[1].length - a[1].length).map(([c, xs]) => `<h3>${esc(c.nombre)} <span class="cuantos">${plural(xs.length, 'municipio', 'municipios')}</span></h3>
+<p>${xs.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).map(m => `<a href="${m.path}">${esc(m.nombre)}</a>`).join(', ')}.</p>`).join('\n')}
+</section>` : ''}
+${faqHtml(preguntas)}
+<p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a> y los boletines oficiales con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Faltan las fiestas locales de algunas comunidades, como las dos Castillas, Navarra y el País Vasco.</p>
+</div>`;
+  pagina({ ruta: D.ruta, titulo: `¿Es festivo ${D.nombre} en ${YEAR}? Dónde es fiesta`, desc: `${cap(D.nombre)} de ${YEAR} cae en ${DIAS[d.w]}. Comunidades donde es festivo${munis.length ? `, los ${munis.length} municipios donde es fiesta local` : ''} y cómo hacer puente.`, cuerpo, migas: [[`${cap(D.corto)} ${YEAR}`, D.ruta]], ldExtra: [faqLd(preguntas)] });
+}
 
 (function diasEntreFechas() {
   const ej = [[`${YEAR}-01-01`, `${YEAR}-12-31`], [`${YEAR}-03-22`, `${YEAR}-03-28`], [`${YEAR}-07-01`, `${YEAR}-08-31`]];
