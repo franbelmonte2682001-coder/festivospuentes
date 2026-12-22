@@ -1,0 +1,118 @@
+# parent: PVA
+# comprobado: 2026-12-22
+# fuente: Resolución de 12 de septiembre de 2026, de la delegada territorial de Trabajo y Seguridad Social de Bizkaia, por la que se establece el Calendario de Fiestas Locales del Territorio Histórico de Bizkaia para el año 2027 (BOB núm. 181, de 22 de septiembre de 2026)
+# url: https://www.euskadi.eus/contenidos/informacion/5907/es_2296/BOB-2026a-181.pdf
+# grupo: Bizkaia
+Abadiño|02-03 San Blas|07-31 San Ignacio de Loyola
+Abanto y Ciérvana-Abanto Zierbena|06-29 San Pedro|07-31 San Ignacio de Loyola
+Ajangiz|05-06 Día de la Ascensión|07-31 San Ignacio de Loyola
+Alonsotegi|07-31 San Ignacio de Loyola|09-08 Festividad de la Guía
+Amorebieta-Etxano|07-16 Nuestra Señora del Carmen|07-31 San Ignacio de Loyola
+Amoroto|07-05 San Martín|07-31 San Ignacio de Loyola
+Arakaldo|07-19 Santa Marina|07-31 San Ignacio de Loyola
+Arantzazu|06-29 San Pedro|07-31 San Ignacio de Loyola
+Areatza|07-31 San Ignacio de Loyola|08-24 San Bartolomé
+Arrankudiaga-Zollo|07-31 San Ignacio de Loyola|11-11 San Martín
+Arratzu|07-31 San Ignacio de Loyola|12-21 Santo Tomás
+Arrieta|07-31 San Ignacio de Loyola|11-11 San Martín
+Arrigorriaga|07-22 Santa María Magdalena|07-31 San Ignacio de Loyola
+Artea|07-31 San Ignacio de Loyola|09-08 Andra Mari
+Artzentales|07-31 San Ignacio de Loyola|09-02 San Antolín
+Atxondo|06-29|07-31 San Ignacio de Loyola
+Aulesti|06-24 San Juan|07-31 San Ignacio de Loyola
+Bakio|03-19 San José|07-31 San Ignacio de Loyola
+Balmaseda|07-16 Día del Carmen|07-31 San Ignacio de Loyola
+Barakaldo|07-16 Nuestra Señora del Carmen|07-31 San Ignacio de Loyola
+Barrika|06-24 San Juan|07-31 San Ignacio de Loyola
+Basauri|07-31 San Ignacio de Loyola|10-13 San Fausto
+Bedia|06-24 San Juan Bautista|07-31 San Ignacio de Loyola
+Berango|07-31 San Ignacio de Loyola|08-04 Santo Domingo de Guzmán
+Bermeo|07-31 San Ignacio de Loyola|09-08 Andra Mari
+Berriatua|06-29|07-31 San Ignacio de Loyola
+Berriz|06-29 San Pedro|07-31 San Ignacio de Loyola
+Bilbao|07-31 San Ignacio de Loyola|08-27 Viernes de la Semana Grande
+Busturia|07-26 Santa Ana|07-31 San Ignacio de Loyola
+Derio|05-17 San Isidro Labrador|07-31 San Ignacio de Loyola
+Dima|06-29 San Pedro|07-31 San Ignacio de Loyola
+Durango|07-31 San Ignacio de Loyola|10-13 San Fausto
+Ea|06-24|07-31 San Ignacio de Loyola
+Elantxobe|06-29 San Pedro|07-31 San Ignacio de Loyola
+Elorrio|07-31 San Ignacio de Loyola|09-06
+Erandio|07-31 San Ignacio de Loyola|08-10 San Lorenzo
+Ereño|07-31 San Ignacio de Loyola|09-29 San Miguel Arcángel
+Ermua|07-27 Zezen Eguna|07-31 San Ignacio de Loyola
+Errigoiti|07-31 San Ignacio de Loyola|08-24 San Bartolomé
+Etxebarri|07-31 San Ignacio de Loyola|12-27 San Esteban
+Etxebarria|07-31 San Ignacio de Loyola|11-30 San Andrés
+Forua|07-31 San Ignacio de Loyola|11-11 San Martín
+Fruiz|07-31 San Ignacio de Loyola|08-06
+Galdakao|07-31 San Ignacio de Loyola|09-14 Exaltación de la Santa Cruz
+Galdames|06-29 San Pedro Apóstol|07-31 San Ignacio de Loyola
+Gamiz-Fika|07-31 San Ignacio de Loyola|11-11 San Martín
+Garai|07-26 Santa Ana|07-31 San Ignacio de Loyola
+Gatika|07-31 San Ignacio de Loyola|08-24 San Bartolomé
+Gautegiz Arteaga|01-26|07-31 San Ignacio de Loyola
+Gernika-Lumo|07-31 San Ignacio de Loyola|08-16 San Roque
+Getxo|07-31 San Ignacio de Loyola|09-24 Las Mercedes
+Gizaburuaga|07-31 San Ignacio de Loyola|09-08 Andra Mari
+Gordexola|07-31 San Ignacio de Loyola|09-27 San Cosme
+Gorliz|07-31 San Ignacio de Loyola|08-05 Nuestra Señora de Aguirre y de las Nieves
+Güeñes|07-31 San Ignacio de Loyola|08-10 San Lorenzo
+Ibarrangelu|05-27 Corpus Christi|07-31 San Ignacio de Loyola
+Igorre|06-11|07-31 San Ignacio de Loyola
+Ispaster|07-26 Santa Ana|07-31 San Ignacio de Loyola
+Iurreta|07-31 San Ignacio de Loyola|09-29 San Miguel
+Izurtza|07-31 San Ignacio de Loyola|09-08 Nuestra Señora de Erdozia
+Kortezubi|07-26|07-31 San Ignacio de Loyola
+Lanestosa|07-31 San Ignacio de Loyola|08-05 Nuestra Señora de las Nieves
+Larrabetzu|07-31 San Ignacio de Loyola|09-29
+Laukiz|07-31 San Ignacio de Loyola|09-29 San Miguel
+Leioa|06-24 San Juan|07-31 San Ignacio de Loyola
+Lekeitio|07-31 San Ignacio de Loyola|09-02 San Antolín
+Lemoa|07-31 San Ignacio de Loyola|09-08 Andra Mari
+Lemoiz|07-16 El Carmen|07-31 San Ignacio de Loyola
+Lezama|07-31 San Ignacio de Loyola|09-08 Andra Mari
+Loiu|06-29 San Pedro y Santa Lucía|07-31 San Ignacio de Loyola
+Mallabia|02-10 Miércoles de Ceniza|07-31 San Ignacio de Loyola
+Mañaria|07-31 San Ignacio de Loyola|10-21 Santa Úrsula
+Markina-Xemein|07-16 Día del Carmen|07-31 San Ignacio de Loyola
+Maruri-Jatabe|07-31 San Ignacio de Loyola|08-10 San Lorenzo
+Mendata|07-31 San Ignacio de Loyola|09-29 San Miguel Arcángel
+Mendexa|07-31 San Ignacio de Loyola|08-02
+Meñaka|07-31 San Ignacio de Loyola|08-16 San Roke
+Morga|07-26 Santa Ana|07-31 San Ignacio de Loyola
+Mundaka|06-29 San Pedro|07-31 San Ignacio de Loyola
+Mungia|06-29|07-31 San Ignacio de Loyola
+Munitibar-Arbatzegi-Gerrikaitz|06-29 San Pedro|07-31 San Ignacio de Loyola
+Murueta|07-31 San Ignacio de Loyola|09-08 Andra Mari
+Muskiz|06-24|07-31 San Ignacio de Loyola
+Muxika|07-31 San Ignacio de Loyola|10-25
+Nabarniz|07-31 San Ignacio de Loyola|09-08 Andra Mari
+Ondarroa|07-31 San Ignacio de Loyola|08-17 Arrantzale Eguna
+Orozko|07-31 San Ignacio de Loyola|09-02 San Antolín
+Ortuella|05-18 San Félix de Cantalicio|07-31 San Ignacio de Loyola
+Otxandio|07-19 Santa Marina|07-31 San Ignacio de Loyola
+Plentzia|07-22 Festividad de la Magdalena|07-31 San Ignacio de Loyola
+Portugalete|07-31 San Ignacio de Loyola|08-16 San Roque
+Santurtzi|07-16 Virgen del Carmen|07-31 San Ignacio de Loyola
+Sestao|06-29 San Pedro Apóstol|07-31 San Ignacio de Loyola
+Sondika|06-24|07-31 San Ignacio de Loyola
+Sopela|06-29 San Pedro|07-31 San Ignacio de Loyola
+Sopuerta|07-26 Santa Ana|07-31 San Ignacio de Loyola
+Sukarrieta|07-31 San Ignacio de Loyola|11-30 San Andrés
+Trucios-Turtzioz|06-29 San Pedro|07-31 San Ignacio de Loyola
+Ubide|06-24 San Juan|07-31 San Ignacio de Loyola
+Ugao-Miraballes|07-31 San Ignacio de Loyola|09-08 Nuestra Señora la Virgen de Udiarraga
+Urduliz|07-31 San Ignacio de Loyola|09-08 Andra Mari Eguna
+Urduña-Orduña|05-08 Otxomaio|07-31 San Ignacio de Loyola
+Usansolo|07-31 San Ignacio de Loyola|11-30 San Andrés
+Valle de Carranza|07-31 San Ignacio de Loyola|09-18 Nuestra Señora del Buen Suceso
+Valle de Trápaga-Trapagaran|07-31 San Ignacio de Loyola|08-06 San Salvador
+Zaldibar|07-09|07-31 San Ignacio de Loyola
+Zalla|07-31 San Ignacio de Loyola|10-04 Día de Gangas
+Zamudio|07-31 San Ignacio de Loyola|11-11 San Martín
+Zaratamo|07-31 San Ignacio de Loyola|08-10 San Lorenzo
+Zeanuri|07-31 San Ignacio de Loyola|08-16
+Zeberio|07-31 San Ignacio de Loyola|09-02 San Antolín
+Zierbena|07-31 San Ignacio de Loyola|10-15 Día de la Independencia de Zierbena
+Ziortza-Bolibar|06-24 San Juan|07-31 San Ignacio de Loyola

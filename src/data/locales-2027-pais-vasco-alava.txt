@@ -1,0 +1,56 @@
+# parent: PVA
+# comprobado: 2026-12-22
+# fuente: Resolución de 5 de octubre de 2026 del delegado territorial de Álava del Departamento de Economía, Trabajo y Empleo, que aprueba la determinación de las fiestas locales de Álava para el año 2027 (BOTHA núm. 116, de 9 de octubre de 2026)
+# url: https://www.euskadi.eus/contenidos/informacion/5907/es_2296/BOTHA-2026_116_02851_C.pdf
+# grupo: Álava
+Alegría-Dulantzi|02-03 San Blas|04-28 San Prudencio
+Amurrio|04-28 San Prudencio|08-16 San Roque
+Añana|04-28 San Prudencio|07-12
+Aramaio|04-28 San Prudencio|07-05 San Martín
+Armiñón|04-28 San Prudencio|05-15
+Arraia-Maeztu|04-28 San Prudencio|06-22 San Adrián
+Arratzua-Ubarrundia|04-28 San Prudencio|12-27
+Artziniega|04-28 San Prudencio|09-08 Virgen de la Encina
+Asparrena|04-28 San Prudencio|06-29 San Pedro
+Baños de Ebro|04-28 San Prudencio|08-24 San Bartolomé
+Barrundia|04-28 San Prudencio|06-24 San Juan
+Berantevilla|04-28 San Prudencio|09-08 Asunción de Nuestra Señora
+Bernedo|04-28 San Prudencio|09-08
+Campezo-Kanpezu|04-28 San Prudencio|05-15 San Isidro
+Cripán|04-28 San Prudencio|09-08 Día de la Virgen
+Elburgo|04-28 San Prudencio|06-29 San Pedro
+Elciego|04-28 San Prudencio|09-08 Virgen de la Plaza
+Elvillar|04-28 San Prudencio|08-16 San Roque
+Iruña de Oca|04-28 San Prudencio|07-02 Aniversario de la creación del municipio
+Iruraiz-Gauna|04-28 San Prudencio|06-24 San Juan
+Kuartango|04-28 San Prudencio|06-24
+Lagrán|04-28 San Prudencio|08-24 San Bartolomé
+Laguardia|04-28 San Prudencio|06-24 San Juan
+Lanciego|04-28 San Prudencio|09-08 La Virgen del Campo
+Lantarón|04-28 San Prudencio|09-16 Fiesta Local de Lantarón
+Lapuebla de Labarca|04-28 San Prudencio|08-24
+Laudio-Llodio|04-28 San Prudencio|08-16
+Legutio|04-28 San Prudencio|09-13 Fiesta de las Cofradías
+Leza|04-28 San Prudencio|08-16 San Roque
+Moreda de Álava|04-28 San Prudencio|10-22 Las Virgenillas
+Navaridas|04-28 San Prudencio|06-02 San Juan de Ortega
+Okondo|04-28 San Prudencio|08-24 San Bartolomé
+Oyón-Oion|01-22 San Vicente y San Anastasio|04-28 San Prudencio
+Peñacerrada-Urizaharra|04-28 San Prudencio|05-14
+Ribera Alta|04-28 San Prudencio|05-17
+Ribera Baja|04-28 San Prudencio|08-30
+Salvatierra-Agurain|04-28 San Prudencio|06-24 San Juan
+Samaniego|04-28 San Prudencio|09-08 Nuestra Señora Virgen del Valle
+San Millán|04-28 San Prudencio|11-12 San Millán
+Urkabustaiz|04-28 San Prudencio|10-04
+Valdegovía|04-28 San Prudencio|05-17
+Valle de Arana|04-28 San Prudencio|05-15 San Isidro Labrador
+Villabuena de Álava|04-28 San Prudencio|11-30 San Andrés
+Vitoria-Gasteiz|04-28 San Prudencio|08-05 Virgen Blanca
+Yécora|04-28 San Prudencio|08-20
+Zalduondo|04-28 San Prudencio|07-31
+Zambrana|04-28 San Prudencio|08-05
+Zigoitia|04-28 San Prudencio|08-05
+Zuia|04-28 San Prudencio|09-29 San Miguel
+! Labastida
+! Ayala
