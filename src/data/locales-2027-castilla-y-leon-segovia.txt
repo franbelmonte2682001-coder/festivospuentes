@@ -1,0 +1,236 @@
+# parent: CYL
+# comprobado: 2026-12-22
+# fuente: Resolución de 30 de junio de 2026 de la Oficina Territorial de Trabajo de Segovia, fiestas locales 2027 (BOP de Segovia núm. 80, de 6 de julio de 2026, págs. 8-13), con la segunda relación de 23 de octubre de 2026 (BOP núm. 129, de 28 de octubre de 2026)
+# url: https://www.dipsegovia.es/documents/39512/56aab79e-edee-6aff-6ffd-544ebb560401
+# grupo: Segovia
+Abades|06-04|08-10
+Adrada de Pirón|02-02|02-03
+Adrados|05-15|09-06
+Aguilafuente|07-02|10-25
+Alconada de Maderuelo|06-21|11-15
+Aldea Real|06-24|08-30
+Aldealcorvo|05-15|11-11
+Aldealengua de Pedraza|05-03|08-17
+Aldealengua de Santa María|06-25|08-19
+Aldeanueva del Codonal|05-24|11-29
+Aldeanueva de la Serrezuela|01-20|07-03
+Aldeasoña|06-14|07-22
+Aldehorno|08-02|12-07
+! Aldehuela del Codonal
+Aldeonte|09-20|10-25
+> Olmillo|09-20|10-25
+Anaya|05-17|07-26
+Añe|05-03|06-24
+Arahuetes|06-24|10-07
+Arcones|09-08|09-29
+Arevalillo de Cega|05-14|08-20
+Armuña|08-23|08-24
+> Carbonero de Ahusín|07-26|08-09
+Ayllón|09-29|09-30
+Barbolla|07-22|09-13
+Basardilla|05-15|08-24
+Bercial|01-25|06-25
+Bercimuel|07-02|10-04
+Bernardos|06-28|08-23
+Bernuy de Porreros|07-23|07-26
+Boceguillas|06-14|10-04
+Brieva|06-12|12-30
+Caballar|05-15|10-25
+Cabañas de Polendos|05-10|08-10
+Cabezuela|05-31|09-14
+Calabazas de Fuentidueña|05-14|08-09
+! Campo de San Pedro
+Cantalejo|05-17|11-30
+Cantimpalos|08-30|08-31
+Carabias|08-27|08-28
+> Pradales|08-20|08-27
+> Ciruelos|08-06|08-27
+Carbonero el Mayor|06-24|09-06
+Carrascal del Río|02-03|10-25
+Casla|06-29|09-14
+Castillejo de Mesleón|05-14|08-17
+Castro de Fuentidueña|05-15|12-13
+Castrojimeno|05-15|10-04
+Castroserna de Abajo|09-27|10-25
+Castroserracín|06-12|08-21
+Cedillo de la Torre|02-05|07-16
+Cerezo de Abajo|06-21|10-04
+Cerezo de Arriba|06-24|09-08
+Chañe|05-27|08-17
+Cilleruelo de San Mamés|06-11|08-17
+Cobos de Fuentidueña|01-07|10-04
+Coca|05-03|08-17
+Codorniz|05-03|06-14
+> Montuenga|08-24|08-25
+Collado Hermoso|06-24|08-20
+Condado de Castilnovo|02-09|05-15
+! Corral de Ayllón
+! Cozuelos de Fuentidueña
+Cubillo|05-04|06-12
+Cuéllar|04-05|10-01
+> Arroyo de Cuéllar|12-13|12-14
+> Campo de Cuéllar|05-15|06-24
+> Chatún|05-15|07-03
+> Lovingos|06-14|08-03
+Cuevas de Provanco|03-19|05-03
+Domingo García|08-02|11-22
+Donhierro|05-15|08-10
+Duruelo|05-14|07-16
+Encinas|06-21|10-07
+Encinillas|01-22|10-07
+Escalona del Prado|06-28|09-06
+Escarabajosa de Cabezas|08-23|10-29
+! Escobar de Polendos
+El Espinar|04-30|09-14
+> San Rafael|07-30|09-29
+> La Estación del Espinar|06-11|07-16
+> Ángeles de San Rafael|08-02|08-27
+Espirdo|05-15|06-29
+> La Higuera|05-15|06-29
+> Tizneros|06-15|06-29
+Fresneda de Cuéllar|07-02|07-05
+! Fresno de Cantespino
+Fresno de la Fuente|06-21|09-29
+Frumales|04-30|08-13
+Fuente de Santa Cruz|05-15|09-03
+Fuente el Olmo de Fuentidueña|02-22|08-09
+Fuente el Olmo de Íscar|07-12|08-18
+Fuentepelayo|06-03|08-20
+Fuentepiñel|05-15|09-13
+Fuenterrebollo|06-14|10-04
+Fuentesaúco de Fuentidueña|07-05|12-20
+Fuentesoto|07-02|07-03
+Fuentidueña|09-27|12-07
+Gallegos|06-24|10-04
+Garcillán|06-24|10-25
+Gomezserracín|06-14|07-22
+Grajera|08-26|08-27
+Honrubia de la Cuesta|07-05|09-06
+Hontalbilla|02-23|08-17
+Hontanares de Eresma|08-17|10-25
+Los Huertos|05-15|08-17
+Ituero y Lama|07-26|12-03
+Juarros de Riomoros|06-29|08-23
+Juarros de Voltoya|06-14|12-28
+Labajos|05-15|06-29
+Laguna de Contreras|01-20|08-17
+Languilla|05-07|09-10
+> Mazagatos|06-23|10-08
+Lastras de Cuéllar|05-17|09-08
+Lastras del Pozo|06-24|09-04
+La Lastrilla|06-29|10-25
+La Losa|09-08|12-27
+Maderuelo|09-27|09-28
+Marazoleja|04-30|12-27
+Marazuela|03-19|08-13
+Martín Miguel|02-02|08-24
+Martín Muñoz de la Dehesa|02-05|02-06
+Martín Muñoz de las Posadas|05-17|05-18
+Marugán|05-17|05-18
+Mata de Cuéllar|07-06|09-07
+Matabuena|07-16|08-25
+La Matilla|06-15|08-14
+Melque de Cercos|05-15|08-03
+Membibre de la Hoz|09-08|11-11
+Migueláñez|05-14|08-17
+Montejo de Arévalo|07-02|08-13
+Montejo de la Vega de la Serrezuela|02-05|04-22
+Monterrubio|05-15|06-29
+Moral de Hornuez|06-01|09-14
+Mozoncillo|05-18|08-17
+Muñopedro|09-29|09-30
+Muñoveros|08-02|09-13
+Nava de la Asunción|09-20|09-21
+Navafría|07-02|08-10
+Navalilla|01-20|08-17
+Navalmanzano|08-06|08-13
+Navares de Ayuso|08-17|10-29
+! Navares de las Cuevas
+Navares de Enmedio|05-15|10-13
+Navas de Oro|06-14|06-15
+Navas de Riofrío|09-01|12-07
+Navas de San Antonio|06-14|12-07
+Nieva|04-26|12-27
+Olombrada|02-15|10-04
+Orejana|06-24|10-07
+Ortigosa del Monte|01-07|08-20
+Ortigosa de Pestaño|07-09|12-03
+Otero de Herreros|05-28|08-06
+Palazuelos de Eresma|06-14|10-25
+> Tabanera del Monte|06-21|10-04
+> Santa María de Robledo|07-19|07-26
+Pajarejos|08-09|09-08
+Pedraza|06-24|09-08
+Pelayos del Arroyo|09-13|09-29
+Perosillo|01-23|08-30
+Pinarejos|08-13|09-13
+Pinarnegrillo|10-01|12-07
+Prádena|10-04|11-11
+Puebla de Pedraza|05-05|10-08
+Rapariegos|01-16|06-29
+Real Sitio de San Ildefonso|01-23|08-25
+Rebollo|06-14|08-13
+Remondo|06-11|06-14
+Riaguas de San Bartolomé|07-19|08-24
+Riaza|05-10|09-08
+Ribota|05-15|08-30
+Riofrío de Riaza|07-02|09-24
+Roda de Eresma|06-14|10-07
+Sacramenia|07-26|07-27
+Samboal|05-14|05-17
+> Narros de Cuéllar|04-26|12-07
+San Cristóbal de Cuéllar|09-07|09-08
+San Cristóbal de la Vega|05-31|07-23
+San Cristóbal de Segovia|06-14|10-25
+San Martín y Mudrián|01-22|10-07
+San Miguel de Bernuy|09-08|09-29
+San Pedro de Gaíllos|06-29|09-06
+Sanchonuño|08-02|08-03
+Sangarcía|08-05|08-24
+Santa María la Real de Nieva|09-07|09-08
+Santa Marta del Cerro|01-20|07-29
+Santiuste de Pedraza|08-02|09-06
+Santiuste de San Juan Bautista|07-16|08-30
+Santo Domingo de Pirón|06-12|08-07
+Santo Tomé del Puerto|09-07|09-08
+Sauquillo de Cabezas|06-14|06-29
+Sebúlcor|07-22|09-29
+Segovia|06-29|10-25
+Sepúlveda|08-27|09-29
+Sequera de Fresno|05-14|08-13
+Sotillo|05-13|09-07
+Sotosalbos|05-17|09-29
+Tabanera la Luenga|01-18|12-04
+Tolocirio|02-03|07-02
+Torre Val de San Pedro|07-26|08-17
+> La Salceda|06-14|08-17
+> Valle de San Pedro|07-17|08-17
+Torreadrada|06-12|08-28
+Torrecaballeros|05-14|08-30
+Torrecilla del Pinar|06-25|09-20
+Torreiglesias|06-14|07-26
+Trescasas|09-10|10-25
+Turégano|09-06|09-07
+Urueñas|05-15|06-24
+Valdeprados|05-15|12-10
+Valdevacas y Guijar|05-17|10-04
+Valdevacas de Montejo|02-05|04-22
+Valle de Tabladillo|05-15|12-07
+Vallelado|09-10|09-13
+Valleruela de Pedraza|07-12|09-13
+Valleruela de Sepúlveda|06-14|09-08
+Valseca|05-14|08-02
+Valtiendas|05-15|08-14
+> Caserio San José|04-30|05-15
+> Pecharromán|05-15|11-27
+Valverde del Majano|06-29|10-25
+Veganzones|02-05|12-07
+Vegas de Matute|09-06|12-29
+Ventosilla y Tejadilla|08-17|08-24
+Villacastín|01-20|08-26
+Villaverde de Íscar|01-20|07-20
+Villaverde de Montejo|06-14|11-22
+Villeguillo|06-11|06-14
+Yanguas de Eresma|05-15|06-29
+Zarzuela del Monte|01-22|07-16
+Zarzuela del Pinar|05-03|09-14
