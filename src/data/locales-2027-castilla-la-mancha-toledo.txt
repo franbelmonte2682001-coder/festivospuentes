@@ -1,0 +1,233 @@
+# parent: CLM
+# comprobado: 2026-12-22
+# fuente: Resolución de la Delegación Provincial de la Consejería de Economía, Empresas y Empleo en Toledo: días inhábiles a efectos laborales en los distintos municipios de la provincia de Toledo para el año 2027 (BOP de Toledo núm. 203, de 22 de octubre de 2026, inserción 4840)
+# url: https://bop.diputoledo.es/webEbop/DocGet?id=26104825;0&insert_number=4840&insert_year=2026
+# grupo: Toledo
+Ajofrín|03-30|05-04
+Alameda de la Sagra|08-16|08-17
+Albarreal de Tajo|08-26|08-27
+Alcabón|09-08|12-29
+Alcañizo|08-30|08-31
+Alcaudete de la Jara|02-04|12-07
+Alcolea de Tajo|05-12|05-13
+> El Bercial|09-03|09-04
+Aldea en Cabo|08-30|08-31
+Aldeanueva de Barbarroya|05-28|08-30
+Aldeanueva de San Bartolomé|08-24|08-25
+Almendral de la Cañada|09-08|09-10
+Almonacid de Toledo|02-03|03-19
+Almorox|05-03|09-14
+Añover de Tajo|07-26|08-24
+Arcicóllar|02-05|05-14
+Arges|03-29|08-06
+Azután|04-28|07-16
+Barcience|06-11|06-16
+Bargas|08-03|09-20
+Belvís de la Jara|01-20|01-21
+Borox|08-30|08-31
+Buenaventura|05-03|09-27
+Burguillos de Toledo|03-19|09-06
+Burujón|07-27|07-28
+Cabañas de la Sagra|06-25|06-28
+Cabañas de Yepes|08-27|08-30
+Cabezamesada|06-14|10-11
+Calera y Chozas|09-13|09-14
+> Alberche del Caudillo|05-15|09-29
+Caleruela|05-06|05-07
+Calzada de Oropesa|09-14|09-15
+Camarena|06-24|08-16
+Camarenilla|07-23|12-09
+Camuñas|05-28|08-16
+Cardiel de los Montes|02-01|10-04
+Carmena|09-14|11-30
+Carranque|07-22|09-03
+Carriches|02-22|09-08
+Casarrubios del Monte|03-08|09-13
+Casasbuenas|05-17|12-09
+Castillo de Bayuela|02-03|11-30
+Cazalegas|01-22|02-02
+Cebolla|02-03|09-08
+Cedillo del Condado|06-14|09-08
+Cervera de los Montes|02-03|08-16
+Chozas de Canales|05-07|07-23
+Chueca|05-14|12-03
+Ciruelos|05-07|05-10
+Cobeja|09-20|09-21
+Cobisa|03-29|07-26
+Consuegra|09-08|09-21
+Corral de Almaguer|05-17|08-30
+Cuerva|04-30|10-11
+Domingo Pérez|05-14|09-08
+Dosbarrios|05-05|09-17
+El Campillo de la Jara|02-03|08-06
+El Carpio de Tajo|04-05|07-26
+El Casar de Escalona|05-10|08-16
+El Puente del Arzobispo|03-29|06-24
+El Real de San Vicente|09-14|09-15
+El Romeral|05-15|08-14
+El Toboso|01-25|08-30
+El Viso de San Juan|07-22|08-24
+Erustes|04-23|08-16
+Escalona|08-16|12-09
+Escalonilla|07-22|09-14
+Espinoso del Rey|07-26|09-07
+Esquivias|08-19|08-20
+Fuensalida|02-03|09-14
+Gálvez|01-18|05-17
+Garciotum|07-22|09-14
+Gerindote|03-19|09-21
+Guadamur|07-22|09-08
+Herreruela de Oropesa|01-25|10-11
+Hinojosa de San Vicente|04-10|09-14
+Hontanar|05-17|09-06
+Hormigos|06-07|08-25
+Huecas|06-24|12-23
+Huerta de Valdecarábanos|08-23|08-24
+Illescas|03-11|08-31
+La Estrella|08-13|12-07
+> Fuentes|08-13|12-07
+La Guardia|09-24|09-27
+La Iglesuela del Tiétar|04-30|09-08
+La Mata|01-22|06-28
+La Nava de Ricomalillo|03-31|04-01
+La Puebla de Almoradiel|05-14|09-01
+La Puebla de Montalbán|01-25|07-16
+> La Rinconada|01-25|05-15
+La Pueblanueva|01-25|09-14
+> Las Vegas y San Antonio|05-14|10-08
+La Torre de Esteban Hambrán|04-30|09-14
+La Villa de Don Fadrique|05-28|09-13
+Lagartera|08-09|10-04
+Las Herencias|05-15|09-14
+> El Membrillo|01-19|01-20
+Las Ventas con Peña Aguilera|03-29|09-24
+Las Ventas de Retamosa|07-16|08-02
+Las Ventas de San Julián|09-03|09-06
+Layos|07-22|10-07
+Lillo|05-03|09-08
+Lominchar|05-03|05-04
+Los Cerralbos|08-03|09-14
+Los Navalmorales|09-13|09-14
+Los Navalucillos|01-20|09-08
+> Los Alares|08-16|10-11
+> Robledo del Buey|07-13|10-11
+> Valdeazores|05-14|08-16
+Los Yébenes|02-03|09-13
+Lucillos|06-14|09-14
+Madridejos|01-20|09-14
+Magán|07-16|08-20
+Malpica de Tajo|01-20|08-05
+> Bernuy|05-14|08-13
+Manzaneque|08-13|08-27
+Maqueda|04-23|04-26
+Marjaliza|05-21|06-24
+Marrupe|01-20|08-24
+Mascaraque|07-22|09-08
+Mazarambroz|05-03|08-16
+Mejorada|02-10|05-14
+Menasalbas|01-18|06-01
+> Las Navillas|02-01|02-02
+Méntrida|04-26|09-08
+Mesegar de Tajo|05-10|08-24
+Miguel Esteban|09-08|09-09
+Mocejón|07-16|09-08
+Mohedas de la Jara|01-20|01-21
+Montearagón|07-30|10-07
+Montesclaros|01-20|02-05
+Mora|07-26|09-15
+Nambroca|05-17|07-16
+Navahermosa|05-17|08-24
+Navalcán|01-25|08-16
+Navalmoralejo|01-18|05-03
+Navamorcuende|03-29|09-08
+Noblejas|05-03|07-16
+Noez|04-30|09-13
+Nombela|03-19|07-26
+Novés|09-27|09-29
+Numancia de la Sagra|09-20|09-21
+Nuño Gómez|01-20|08-16
+Ocaña|09-08|09-09
+Olías del Rey|10-04|10-05
+Ontígola|07-26|10-04
+Orgaz|08-25|09-08
+> Arisgotas|08-25|09-08
+Oropesa|09-09|09-20
+> Corchuela|09-09|09-20
+Otero|09-10|09-14
+Palomeque|06-24|08-16
+Pantoja|09-28|09-29
+Paredes de Escalona|01-22|09-08
+Parrillas|01-20|08-06
+Pelahustán|05-03|09-14
+Pepino|02-03|09-08
+Polán|06-28|06-29
+Portillo de Toledo|01-25|10-11
+Puerto de San Vicente|01-22|08-24
+Pulgar|08-04|10-11
+Quero|08-05|12-07
+Quintanar de la Orden|05-17|08-18
+Quismondo|08-16|08-17
+Recas|02-03|09-08
+Retamoso de la Jara|08-16|09-11
+Rielves|06-18|09-10
+Robledo del Mazo|01-20|09-29
+> Las Hunfrías|09-08|12-04
+> Navaltoril|12-09|12-10
+> Piedraescrita|05-03|05-04
+> Robledillo|05-24|05-25
+San Bartolomé de las Abiertas|08-24|08-25
+San Martín de Montalbán|02-04|03-19
+San Martín de Pusa|05-03|11-11
+San Pablo de los Montes|01-25|09-14
+San Román de los Montes|08-16|11-18
+Santa Ana de Pusa|07-26|07-27
+Santa Cruz de la Zarza|05-15|08-25
+Santa Cruz del Retamar|01-25|05-03
+Santa Olalla|05-03|07-16
+Santo Domingo Caudilla|07-23|07-26
+Sartajada|03-19|07-26
+Segurilla|04-23|09-14
+Seseña|05-14|08-16
+Sevilleja de la Jara|01-20|09-14
+> Buenasbodas|02-03|02-04
+> Gargantilla|05-14|08-20
+> Minas de Santa Quiteria|05-21|08-13
+> Puerto Rey|07-08|07-09
+Sonseca|05-06|09-08
+Sotillo de las Palomas|01-20|07-26
+Talavera de la Reina|05-15|09-08
+> El Casar de Talavera|08-02|10-07
+> Gamonal|02-02|09-08
+> Talavera la Nueva|05-15|09-10
+Tembleque|05-28|08-24
+Toledo|03-19|03-29
+Torralba de Oropesa|04-30|08-06
+Torrecilla de la Jara|08-30|09-29
+> La Fresneda de la Jara|07-16|09-06
+Torrico|08-31|09-01
+Torrijos|05-19|09-01
+Totanés|05-14|09-20
+Turleque|09-06|10-11
+Ugena|06-24|06-25
+Urda|09-28|09-29
+Valdeverdeja|02-03|08-23
+Valmojado|05-04|08-06
+Velada|05-20|09-03
+Villacañas|03-19|04-30
+Villafranca de los Caballeros|02-05|09-15
+Villaluenga de la Sagra|08-27|09-24
+Villamiel de Toledo|01-20|09-08
+Villaminaya|09-27|12-20
+Villamuelas|04-26|07-22
+Villanueva de Alcardete|04-23|11-15
+Villanueva de Bogas|07-26|09-06
+Villarejo de Montalbán|01-25|08-31
+Villarrubia de Santiago|09-07|09-08
+Villaseca de la Sagra|09-08|12-09
+Villasequilla|05-14|07-22
+Villatobas|09-14|09-15
+Yeles|06-11|06-14
+Yepes|09-10|09-13
+Yuncler|07-15|07-16
+Yunclillos|09-13|11-30
+Yuncos|09-13|09-14
