@@ -431,6 +431,11 @@ ${leyenda('<li><span class="k fp">1</span> Festivo solo en algunas comunidades</
   ].map(([h, t, d]) => `<li><a href="${h}"><span class="mo-n">${esc(t)}</span><span class="mo-d">${esc(d)}</span></a></li>`).join('')}</ul>
 </section>
 
+<section id="ciudades"><h2>Calendario laboral ${YEAR} de las ciudades más buscadas</h2>
+<p>Con sus 2 fiestas locales. Tu municipio, en el buscador de arriba o en la página de tu comunidad.</p>
+<ul class="ciudades">${['madrid-madrid-capital', 'cataluna-barcelona', 'comunidad-valenciana-valencia', 'andalucia-sevilla', 'aragon-zaragoza', 'andalucia-malaga', 'murcia-murcia-capital', 'baleares-palma-de-mallorca', 'canarias-las-palmas-de-gran-canaria', 'comunidad-valenciana-alicante', 'andalucia-cordoba', 'galicia-vigo', 'asturias-gijon', 'cataluna-l-hospitalet-de-llobregat', 'galicia-a-coruna', 'andalucia-granada', 'comunidad-valenciana-elche', 'asturias-oviedo', 'cataluna-badalona', 'murcia-cartagena', 'cataluna-terrassa', 'andalucia-jerez-de-la-frontera', 'cataluna-sabadell', 'canarias-santa-cruz-de-tenerife', 'madrid-mostoles', 'madrid-alcala-de-henares', 'andalucia-almeria', 'madrid-fuenlabrada', 'madrid-leganes', 'cantabria-santander', 'comunidad-valenciana-castellon-de-la-plana', 'madrid-getafe', 'la-rioja-logrono', 'extremadura-badajoz', 'andalucia-huelva', 'andalucia-marbella', 'cataluna-lleida', 'cataluna-tarragona', 'andalucia-cadiz', 'cataluna-mataro', 'cataluna-girona', 'cataluna-reus', 'aragon-huesca', 'aragon-teruel', 'extremadura-caceres', 'andalucia-jaen', 'galicia-lugo', 'galicia-ourense'].map(id => LUGARES.find(l => l.id === id)).filter(Boolean).map(l => `<li><a href="${l.path}">${esc(l.nombre.replace(/ capital$/, ''))}</a></li>`).join('')}</ul>
+</section>
+
 <section id="comunes">
 <h2>Los 9 festivos de toda España en ${YEAR}</h2>
 <p>Estos nueve días son fiesta en las diecisiete comunidades, en Ceuta y en Melilla. Dos caen en sábado: el 1 de mayo y el 25 de diciembre.</p>
