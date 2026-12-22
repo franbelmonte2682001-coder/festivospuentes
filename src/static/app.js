@@ -467,8 +467,8 @@
 
   // ---------- cuentas atrás: «faltan N días» con la fecha del visitante ----------
   [].forEach.call(document.querySelectorAll('[data-falta]'), function (n) {
-    var d = Math.round((utcDe(n.getAttribute('data-falta')) - hoyUTC) / 864e5), u = document.querySelector('[data-falta-u="' + n.getAttribute('data-falta') + '"]');
     var li = n.closest('li'), fin = n.getAttribute('data-falta-fin');
+    var d = Math.round((utcDe(n.getAttribute('data-falta')) - hoyUTC) / 864e5), u = (li && li.querySelector('[data-falta-u]')) || document.querySelector('[data-falta-u="' + n.getAttribute('data-falta') + '"]');
     if (d < 0 && fin && utcDe(fin) >= hoyUTC) { n.textContent = 'Ahora'; n.classList.add('fa-hoy'); if (u) u.textContent = ''; return; }
     if (d < 0) { if (li) li.hidden = true; return; }
     if (d === 0) { n.textContent = '¡Hoy!'; n.classList.add('fa-hoy'); if (u) u.textContent = ''; return; }

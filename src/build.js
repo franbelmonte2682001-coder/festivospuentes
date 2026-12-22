@@ -2,6 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 const { YEAR, COMPROBADO, T, ALL, F, ZONAS, FUENTE_BOE } = require('./data/festivos-2027.js');
+const ESCOLAR = require('./data/escolar-2026-2027.js'); // calendario escolar del curso 2026-2027
 const PLAN = require('./static/plan.js'); // el mismo planificador que usa la página del planificador
 // Fiestas locales: un archivo por boletín, data/locales-AAAA-*.txt. Cabecera «# clave: valor» (parent, comprobado, fuente, url);
 // una línea por municipio «Nombre|MM-DD[ letra del día][ nombre de la fiesta]|MM-DD…»; «! Nombre» = municipio que se deja fuera.
@@ -522,6 +523,7 @@ ${selector(l)}
 ${planificador(celdaLugar(l))}
 ${leyenda(an.festivos.some(x => x.fest.tipo === 'L' || x.fest.tipo === 'I') ? `<li><span class="k f fl">1</span> Fiesta ${l.kind === 'muni' ? 'local' : 'insular'}</li>` : '')}
 <p class="acciones"><button type="button" class="boton" data-imprimir>Imprimir el calendario</button>${l.kind === 'ccaa' ? ` <a class="boton boton-2" href="${pdfDe(l)}" download>Descargar en PDF</a>` : ''} <a class="boton boton-2" href="/ics/festivos-${YEAR}-${l.id}.ics" download>Añadir los festivos a mi calendario (.ics)</a></p>
+${(cc => ESCOLAR[cc.id] ? `<p class="aviso-esc">¿Hay niños en casa? Mira el <a href="${RUTA_ESC}${cc.slug}/">calendario escolar 2026-2027 ${esc(cc.de)}</a>: vacaciones de Navidad, Semana Santa y días sin clase.</p>` : '')(l.kind === 'ccaa' ? l : p)}
 
 <section id="festivos">
 <h2>Festivos de ${YEAR} ${l.en}</h2>
@@ -975,79 +977,107 @@ ${FX_NAC}`;
   pagina({ ruta: RUTA_FALTA, titulo: '¿Cuánto falta para Navidad, Reyes, Semana Santa y el verano?', desc: `Cuenta atrás de los días que faltan para Navidad, Nochevieja, Reyes, Carnaval, Semana Santa, el verano y los puentes de ${YEAR}.`, cuerpo, migas: [['¿Cuánto falta?', RUTA_FALTA]] });
 })();
 
-// ---------- calendario escolar 2026-2027 (solo comunidades con su orden oficial leída) ----------
-const ESCOLAR = {
-  madrid: {
-    fuente: { texto: 'Orden 2034/2026, de 25 de mayo, de la Consejera de Educación, Ciencia y Universidades (BOCM núm. 131, de 4 de junio de 2026)', url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/06/04/BOCM-20260604-13.PDF' },
-    etapas: [
-      ['Segundo ciclo de Educación Infantil, Primaria y Educación Especial', '2026-09-07', '2027-06-18'],
-      ['ESO, Bachillerato y Formación Profesional', '2026-09-08', '2027-06-18'],
-      ['Primer ciclo de Infantil (escuelas infantiles y casas de niños)', '2026-09-07', '2027-07-30'],
-      ['Escuelas Oficiales de Idiomas', '2026-09-08', '2027-06-25'],
-      ['Educación de Personas Adultas', '2026-09-21', '2027-06-18'],
-    ],
-    // [desde, hasta, qué]: días sin clase en Infantil, Primaria, ESO, Bachillerato y FP
-    sinClase: [
-      ['2026-10-12', '2026-10-12', 'Fiesta Nacional'],
-      ['2026-11-02', '2026-11-02', 'Todos los Santos (trasladado al lunes)'],
-      ['2026-12-07', '2026-12-08', 'Puente de la Constitución y la Inmaculada'],
-      ['2026-12-23', '2027-01-08', 'Vacaciones de Navidad (del 23 de diciembre al 6 de enero) y días no lectivos 7 y 8 de enero'],
-      ['2027-02-12', '2027-02-15', 'Días no lectivos (viernes 12 y lunes 15 de febrero)'],
-      ['2027-03-19', '2027-03-29', 'Vacaciones de Semana Santa (del 20 al 28 de marzo) y días no lectivos 19 y 29 de marzo'],
-    ],
-    notas: 'Además, no hay clase en las fiestas locales de cada municipio. Los colegios concertados pueden cambiar uno de los días no lectivos por la fiesta de su patrón.',
-  },
-};
+// ---------- calendario escolar 2026-2027 (solo comunidades con su orden oficial leída: data/escolar-2026-2027.js) ----------
 (function calendarioEscolar() {
   const fUTC = iso => { const [a, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(a, m - 1, d)); };
+  const isoDe = d => d.toISOString().slice(0, 10);
+  const mas = (iso, n) => isoDe(new Date(fUTC(iso).getTime() + n * 864e5));
   const fTxt = (iso, anio) => { const d = fUTC(iso); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}${anio ? ' de ' + d.getUTCFullYear() : ''}`; };
+  const fCorta = iso => { const d = fUTC(iso); return `${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`; };
   const nDias = (a, b) => Math.round((fUTC(b) - fUTC(a)) / 864e5) + 1;
-  const tramo = (a, b) => a === b ? fTxt(a, true) : `del ${fTxt(a, fUTC(a).getUTCFullYear() !== fUTC(b).getUTCFullYear())} al ${fTxt(b, true)}`;
-  const paginas = [];
+  const mismoMes = (a, b) => a.slice(0, 7) === b.slice(0, 7);
+  const diaSemNum = iso => { const d = fUTC(iso); return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()}`; };
+  const tramo = (a, b) => a === b ? fTxt(a, true) : mismoMes(a, b) ? `del ${diaSemNum(a)} al ${fTxt(b, true)}` : `del ${fTxt(a, fUTC(a).getUTCFullYear() !== fUTC(b).getUTCFullYear())} al ${fTxt(b, true)}`;
+  const tramoCorto = (a, b) => a === b ? fCorta(a) : mismoMes(a, b) ? `del ${fUTC(a).getUTCDate()} al ${fCorta(b)}` : `del ${fCorta(a)} al ${fCorta(b)}`;
+  const enDe = l => l.en.replace(/^en /, '');
+  const finde = iso => { const w = fUTC(iso).getUTCDay(); return w === 0 || w === 6; };
+  const hoyUTC = fUTC(HOY);
+  const datos = [];
   for (const [id, E] of Object.entries(ESCOLAR)) {
     const l = CCAAS.find(c => c.id === id); if (!l) throw new Error('Calendario escolar: no existe ' + id);
+    const nav = E.sinClase.find(x => x[3] === 'nav'), ss = E.sinClase.find(x => x[3] === 'ss');
+    if (!nav || !ss) throw new Error('Calendario escolar: falta Navidad o Semana Santa en ' + id);
+    for (const x of [...E.sinClase, ...(E.zonas || []).flatMap(z => z[1])]) if (fUTC(x[0]) > fUTC(x[1])) throw new Error('Calendario escolar: fechas al revés en ' + id + ' ' + x[0]);
     const ruta = `${RUTA_ESC}${l.slug}/`;
-    // festivos de 2027 entre semana durante el curso que no están ya dentro de un periodo sin clase
-    const dentro = iso => E.sinClase.some(([a, b]) => fUTC(iso) >= fUTC(a) && fUTC(iso) <= fUTC(b));
     const fin = E.etapas[0][2];
+    const festivos = new Set(l.an.festivos.map(x => iso(x.i)));
+    const dentro = d => E.sinClase.some(([a, b]) => fUTC(d) >= fUTC(a) && fUTC(d) <= fUTC(b));
+    const lectivo = d => !finde(d) && !dentro(d) && !festivos.has(d);
+    const vuelta = b => { let d = mas(b, 1); while (!lectivo(d)) d = mas(d, 1); return d; };
+    const ultimo = a => { let d = mas(a, -1); while (!lectivo(d)) d = mas(d, -1); return d; };
+    // festivos de 2027 entre semana durante el curso que no caen ya dentro de un periodo sin clase
     const fest27 = l.an.festivos.filter(x => DAYS[x.i].w >= 1 && DAYS[x.i].w <= 5 && fUTC(iso(x.i)) <= fUTC(fin) && !dentro(iso(x.i)));
-    const filas = [...E.sinClase.map(([a, b, q]) => [a, b, q]), ...fest27.map(x => [iso(x.i), iso(x.i), x.fest.nombre + ' (festivo de ' + YEAR + ')'])].sort((x, y) => fUTC(x[0]) - fUTC(y[0]));
-    const nav = E.sinClase.find(x => /Navidad/.test(x[2])), ss = E.sinClase.find(x => /Semana Santa/.test(x[2]));
-    const qs = [
-      [`¿Cuándo empiezan las vacaciones de Navidad de 2026 en los colegios ${l.de}?`, `El último día de clase es el ${fTxt(new Date(fUTC(nav[0]) - 864e5).toISOString().slice(0, 10))} de 2026. Las vacaciones van del 23 de diciembre al 6 de enero, y el 7 y el 8 de enero tampoco hay clase, así que se vuelve el ${fTxt(new Date(fUTC(nav[1]).getTime() + 3 * 864e5).toISOString().slice(0, 10))}.`],
-      [`¿Cuándo son las vacaciones de Semana Santa de ${YEAR}?`, `Del 20 al 28 de marzo, más los días no lectivos 19 y 29 de marzo: en total, ${tramo(ss[0], ss[1])} sin clase, ${nDias(ss[0], ss[1])} días seguidos.`],
-      [`¿Cuándo acaba el curso 2026-2027?`, `El ${fTxt(fin, true)} en Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP. Las escuelas infantiles siguen hasta el 30 de julio.`],
+    const quedan = lista => lista.filter(x => fUTC(x[1]) >= hoyUTC).sort((x, y) => fUTC(x[0]) - fUTC(y[0]));
+    const filas = quedan([...E.sinClase, ...fest27.map(x => [iso(x.i), iso(x.i), x.fest.nombre + ' (festivo de ' + YEAR + ')'])]);
+    const listaUl = fs => `<ul class="faltas esc">${fs.map(([a, b, q]) => `<li><span class="fa-n" data-falta="${a}" data-falta-fin="${b}">${Math.max(0, Math.round((fUTC(a) - hoyUTC) / 864e5))}</span><span class="fa-u" data-falta-u="${a}">${Math.round((fUTC(a) - hoyUTC) / 864e5) === 1 ? 'día' : 'días'}</span><span class="fa-t">${esc(cap(tramo(a, b)))}</span><span class="fa-f">${esc(q)}${a !== b ? ` · ${nDias(a, b)} días` : ''}</span></li>`).join('')}</ul>`;
+    const M = !!E.minimos;
+    const vNav = vuelta(nav[1]), vSs = vuelta(ss[1]), uNav = ultimo(nav[0]);
+    const extra = q => /^Vacaciones de (Navidad|Semana Santa|Pascua)$/.test(q) ? '' : ` ${cap(q)}.`;
+    const finGr = new Map(); for (const [n, , b] of E.etapas) { if (!finGr.has(b)) finGr.set(b, []); finGr.get(b).push(n); }
+    const finTxt = 'Las clases acaban ' + [...finGr.entries()].map(([b, ns]) => `el ${fTxt(b, true)} en ${lista(ns)}`).join('; ') + '.';
+    const qs = M ? [
+      [`¿Cuándo son las vacaciones de Navidad en los colegios ${l.de}?`, `Cada colegio fija las suyas, pero todos tienen que dar como mínimo estas: no hay clase ${tramo(nav[0], nav[1])}. Pregunta en tu centro qué día exacto se vuelve.`],
+      [`¿Cuándo son las vacaciones de Semana Santa de ${YEAR} ${l.en}?`, `Como mínimo, ${tramo(ss[0], ss[1])}. Cada colegio puede alargarlas.`],
+      [`¿Cuándo acaba el curso 2026-2027 ${l.en}?`, `Las clases de Infantil y Primaria acaban como tarde el ${fTxt(fin, true)}. Cada colegio fija su último día.`],
+    ] : [
+      [`¿Cuándo son las vacaciones de Navidad en los colegios ${l.de}?`, `El último día de clase es el ${fTxt(uNav, true)}. No hay clase ${tramo(nav[0], nav[1])}, ${nDias(nav[0], nav[1])} días seguidos, y se vuelve al colegio el ${fTxt(vNav, true)}.${extra(nav[2])}`],
+      [`¿Cuándo son las vacaciones de Semana Santa de ${YEAR} ${l.en}?`, `No hay clase ${tramo(ss[0], ss[1])}, ${nDias(ss[0], ss[1])} días seguidos, y se vuelve el ${fTxt(vSs, true)}.${extra(ss[2])}`],
+      [`¿Cuándo acaba el curso 2026-2027 ${l.en}?`, finTxt],
     ];
+    const conInicio = E.etapas.every(e => e[1]);
+    const zonas = (E.zonas || []).map(([n, fs]) => [n, quedan(fs)]).filter(z => z[1].length);
+    const entrada = M
+      ? `Cada colegio ${l.de} fija su propio calendario, pero todos deben respetar unos mínimos: las clases acaban como tarde el ${fTxt(fin, true)}, y como mínimo no hay clase ${tramo(nav[0], nav[1])} en Navidad y ${tramo(ss[0], ss[1])} en Semana Santa.`
+      : `Las clases acaban el ${fTxt(fin, true)} en ${E.etapas[0][0]}. En Navidad no hay clase ${tramo(nav[0], nav[1])} y se vuelve el ${fTxt(vNav)}; en Semana Santa, ${tramo(ss[0], ss[1])}.`;
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Calendario escolar 2026-2027 ${esc(l.de)}</h1>
-<p class="entrada">Las clases empezaron el ${fTxt(E.etapas[0][1])} de 2026 en Infantil y Primaria y el ${fTxt(E.etapas[1][1])} en ESO, Bachillerato y FP, y acaban el ${fTxt(fin, true)}. En Navidad no hay clase ${tramo(nav[0], nav[1])} y en Semana Santa, ${tramo(ss[0], ss[1])}.</p>
+<p class="entrada">${esc(entrada)}</p>
 </div></section>
 <div class="ancho">
-<section><h2>Días sin clase</h2>
-<p>En Infantil, Primaria, Educación Especial, ESO, Bachillerato y FP.</p>
-<ul class="faltas esc">${filas.map(([a, b, q]) => `<li><span class="fa-n" data-falta="${a}" data-falta-fin="${b}">${Math.max(0, Math.round((fUTC(a) - fUTC(HOY)) / 864e5))}</span><span class="fa-u" data-falta-u="${a}">días</span><span class="fa-t">${esc(cap(tramo(a, b)))}</span><span class="fa-f">${esc(q)}${a !== b ? ` · ${nDias(a, b)} días` : ''}</span></li>`).join('')}</ul>
+<section><h2>Días sin clase que quedan</h2>
+<p>${esc(E.aplica)} Los que ya han pasado no aparecen.</p>
+${listaUl(filas)}
+${zonas.length ? `<h3>Según la provincia</h3>${zonas.map(([n, fs]) => `<h4>${esc(n)}</h4>${listaUl(fs)}`).join('\n')}` : ''}
 <p>${esc(E.notas)} Mira las fiestas locales de tu municipio en el <a href="${l.path}">calendario laboral ${YEAR} ${esc(l.de)}</a>.</p>
 </section>
 <section><h2>Inicio y final de las clases</h2>
-<div class="scroll"><table class="datos"><thead><tr><th scope="col">Enseñanza</th><th scope="col">Empiezan</th><th scope="col">Acaban</th></tr></thead><tbody>
-${E.etapas.map(([n, a, b]) => `<tr><td>${esc(n)}</td><td class="nb">${fTxt(a, true)}</td><td class="nb">${fTxt(b, true)}</td></tr>`).join('\n')}
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Enseñanza</th>${conInicio ? `<th scope="col">${M ? 'Empiezan como pronto' : 'Empezaron'}</th>` : ''}<th scope="col">${M ? 'Acaban como tarde' : 'Acaban'}</th></tr></thead><tbody>
+${E.etapas.map(([n, a, b]) => `<tr><td>${esc(n)}</td>${conInicio ? `<td class="nb">${fTxt(a, true)}</td>` : ''}<td class="nb">${fTxt(b, true)}</td></tr>`).join('\n')}
 </tbody></table></div>
 </section>
 ${faqHtml(qs)}
-<p class="nota">Fuente: <a href="${E.fuente.url}" rel="noopener">${esc(E.fuente.texto)}</a>. Cada colegio puede tener días propios: confírmalos con tu centro antes de reservar un viaje.</p>
+<p class="nota">Fuente: ${E.fuentes.map(f => `<a href="${f.url}" rel="noopener">${esc(f.texto)}</a>`).join('; ')}. Cada colegio puede tener días propios: confírmalos con tu centro antes de reservar un viaje.</p>
+<p><a href="${RUTA_ESC}">Calendario escolar 2026-2027 de otras comunidades</a></p>
 </div>`;
-    pagina({ ruta, titulo: `Calendario escolar 2026-2027 ${l.de}: vacaciones y días sin clase`, desc: `Calendario escolar 2026-2027 ${l.de}: las clases acaban el 18 de junio de 2027. Vacaciones de Navidad, Semana Santa, puentes y días no lectivos, con su fuente oficial.`, cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, ruta]], ldExtra: [faqLd(qs)] });
-    paginas.push([l, ruta]);
+    const desc = M
+      ? `Calendario escolar 2026-2027 ${l.de}: mínimos de Navidad y Semana Santa y último día de clase. Cada colegio fija sus fechas; aquí tienes lo que obliga a todos.`
+      : `Calendario escolar 2026-2027 ${l.de}: Navidad ${tramoCorto(nav[0], nav[1])}, Semana Santa ${tramoCorto(ss[0], ss[1])} y fin de curso el ${fCorta(fin)}. Con la orden oficial.`;
+    pagina({ ruta, titulo: `Calendario escolar 2026-2027 ${l.de}: vacaciones y días sin clase`, desc, cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, ruta]], ldExtra: [faqLd(qs)] });
+    datos.push({ l, ruta, M, nav, ss, vNav, uNav, vSs, fin, sinNav: nDias(mas(uNav, 1), mas(vNav, -1)) });
   }
+  // portada del calendario escolar: tabla comparativa y vuelta al cole tras Navidad
+  const exactas = datos.filter(d => !d.M);
+  const porVuelta = new Map();
+  for (const d of exactas) { if (!porVuelta.has(d.vNav)) porVuelta.set(d.vNav, []); porVuelta.get(d.vNav).push(enDe(d.l)); }
+  const vueltas = [...porVuelta.entries()].sort((x, y) => fUTC(x[0]) - fUTC(y[0]));
+  const minimas = datos.filter(d => d.M).map(d => enDe(d.l));
+  const qs = [
+    ['¿Cuándo se vuelve al colegio después de Navidad?', vueltas.map(([v, ns]) => `El ${fTxt(v, true)} en ${lista(ns)}`).join('. ') + '.' + (minimas.length ? ` En ${lista(minimas)} lo decide cada colegio.` : '')],
+    ['¿Dónde hay más días sin clase en Navidad?', (() => { const m = Math.max(...exactas.map(d => d.sinNav)), n = Math.min(...exactas.map(d => d.sinNav)); const de = v => lista(exactas.filter(d => d.sinNav === v).map(d => enDe(d.l))); return `Contando fines de semana y festivos, desde el último día de clase hasta la vuelta: ${m} días seguidos en ${de(m)}, y ${n} en ${de(n)}.`; })()],
+  ];
   const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Calendario escolar 2026-2027</h1>
-<p class="entrada">Vacaciones de Navidad y de Semana Santa, puentes y días sin clase del curso 2026-2027, sacados de la orden oficial de cada comunidad. Vamos añadiendo comunidades a medida que comprobamos sus órdenes.</p>
+<p class="entrada">Vacaciones de Navidad y Semana Santa, vuelta al cole y fin de curso de cada comunidad, sacados de su orden oficial. Toca una comunidad para ver todos sus días sin clase.</p>
 </div></section>
 <div class="ancho">
-<ul class="momentos">${paginas.map(([l, r]) => `<li><a href="${r}"><span class="mo-n">${esc(l.nombre)}</span><span class="mo-d">Vacaciones y días sin clase</span></a></li>`).join('')}</ul>
-<p>¿Buscas los días de fiesta para el trabajo? Están en el <a href="/">calendario laboral ${YEAR}</a>.</p>
+<div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Comunidad</th><th scope="col">Navidad (sin clase)</th><th scope="col">Vuelta a clase</th><th scope="col">Semana Santa</th><th scope="col">Fin de curso</th></tr></thead><tbody>
+${datos.map(d => `<tr><td><a href="${d.ruta}">${esc(d.l.nombre)}</a></td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${d.M ? 'Según el colegio' : cap(fTxt(d.vNav))}</td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.ss[0], d.ss[1])}</td><td class="nb">${d.M ? 'Como tarde el ' : ''}${fCorta(d.fin)}</td></tr>`).join('\n')}
+</tbody></table></div>
+<p class="nota">El fin de curso es el de Infantil y Primaria. En la página de cada comunidad están las demás enseñanzas, los puentes y los días sin clase que quedan.</p>
+${faqHtml(qs)}
+<p>Todavía nos faltan Andalucía, Baleares, Navarra, La Rioja, Ceuta y Melilla: las añadimos cuando comprobemos su orden. ¿Buscas los días de fiesta para el trabajo? Están en el <a href="/">calendario laboral ${YEAR}</a>.</p>
 </div>`;
-  pagina({ ruta: RUTA_ESC, titulo: 'Calendario escolar 2026-2027 por comunidades', desc: 'Calendario escolar 2026-2027: vacaciones de Navidad y Semana Santa, puentes y días sin clase de cada comunidad, con su orden oficial.', cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC]] });
+  pagina({ ruta: RUTA_ESC, titulo: 'Calendario escolar 2026-2027 por comunidades: Navidad, Semana Santa y fin de curso', desc: 'Calendario escolar 2026-2027: cuándo empiezan y acaban las vacaciones de Navidad, la vuelta al cole, Semana Santa y el fin de curso en cada comunidad.', cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC]], ldExtra: [faqLd(qs)] });
 })();
 
 // ---------- días laborables ----------
