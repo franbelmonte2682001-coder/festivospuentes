@@ -299,6 +299,29 @@ module.exports = {
     notas: 'Es el calendario de los centros sostenidos con fondos públicos de Melilla.',
   },
 
+  ceuta: {
+    fuentes: [{ texto: 'Calendario escolar 2026-2027 de la Dirección Provincial del Ministerio de Educación, Formación Profesional y Deportes en Ceuta (publicado el 12 de junio de 2026)', url: 'https://www.educacionfpydeportes.gob.es/dam/jcr:a9cf685a-32f4-480f-8878-c06cae54fc37/26-070-01-calendario-escolar-26-27-v1-2.pdf' }],
+    aplica: 'En los centros docentes no universitarios de Ceuta.',
+    etapas: [
+      ['Infantil, Primaria, Educación Especial, ESO y Bachillerato', '2026-09-08', '2027-06-23'],
+      ['Formación Profesional, Escuela Oficial de Idiomas y Artes Plásticas', '2026-09-10', '2027-06-23'],
+      ['Educación de Personas Adultas', '2026-09-23', '2027-06-23'],
+    ],
+    sinClase: [
+      ['2026-09-02', '2026-09-02', 'Día de Ceuta'],
+      ['2026-10-12', '2026-10-12', 'Fiesta Nacional'],
+      ['2026-11-02', '2026-11-03', 'Días de libre disposición'],
+      ['2026-12-07', '2026-12-08', 'Día de libre disposición e Inmaculada'],
+      ['2026-12-23', '2027-01-08', 'Vacaciones de Navidad (del 23 de diciembre al 7 de enero) y día de libre disposición 8 de enero', 'nav'],
+      ['2027-02-12', '2027-02-12', 'Día de libre disposición'],
+      ['2027-03-10', '2027-03-10', 'Día festivo'],
+      ['2027-03-22', '2027-04-02', 'Vacaciones de Semana Santa (del 22 al 26 de marzo) y días de libre disposición del 29 de marzo al 2 de abril', 'ss'],
+      ['2027-05-17', '2027-05-18', 'Fiesta del Sacrificio (17) y día de libre disposición (18)'],
+    ],
+    // Datos leídos del PDF oficial (calendario en imagen): el color de cada día se sacó de los rectángulos del propio PDF con pdf.js. Inicio 8 sep, fin 23 jun y 2-3 nov y 7-8 dic contrastados con El Faro de Ceuta.
+    notas: 'Es el calendario de los centros docentes no universitarios de Ceuta.',
+  },
+
   // Andalucía: cada Delegación Territorial aprueba el calendario de su provincia (Decreto 301/2009).
   'andalucia-almeria': {
     ccaa: 'andalucia', provincia: 'Almería', slug: 'almeria',
