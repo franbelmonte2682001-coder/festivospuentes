@@ -1020,7 +1020,7 @@ ${FX_NAC}`;
     for (const x of [...E.sinClase, ...(E.zonas || []).flatMap(z => z[1])]) if (fUTC(x[0]) > fUTC(x[1])) throw new Error('Calendario escolar: fechas al revés en ' + id + ' ' + x[0]);
     const ruta = P ? `${RUTA_ESC}${l.slug}/${E.slug}/` : `${RUTA_ESC}${l.slug}/`;
     const fin = E.etapas[0][2];
-    const festivos = new Set(l.an.festivos.map(x => iso(x.i)));
+    const festivos = new Set([...l.an.festivos.map(x => iso(x.i)), '2026-12-25']); // el 25 de diciembre de 2026 (nacional) aún no ha pasado
     const dentro = d => E.sinClase.some(([a, b]) => fUTC(d) >= fUTC(a) && fUTC(d) <= fUTC(b));
     const lectivo = d => !finde(d) && !dentro(d) && !festivos.has(d);
     const vuelta = b => { let d = mas(b, 1); while (!lectivo(d)) d = mas(d, 1); return d; };
@@ -1046,6 +1046,14 @@ ${FX_NAC}`;
       if (n >= 3 && motivos.length) puentes.push([a, b, n, motivos]);
       d = b;
     }
+    // días sin cole que son laborables (para organizarse con los niños): de lunes a viernes, sin clase y sin ser festivo
+    const conciliar = [];
+    for (let d = desde; d <= fin; d = mas(d, 1)) if (!finde(d) && dentro(d) && !festivos.has(d)) {
+      const ult = conciliar[conciliar.length - 1];
+      let prev = mas(d, -1); while (finde(prev) || festivos.has(prev)) prev = mas(prev, -1);
+      if (ult && ult[1] === prev) { ult[1] = d; ult[2]++; } else conciliar.push([d, d, 1]);
+    }
+    const nConciliar = conciliar.reduce((t, x) => t + x[2], 0);
     const quedanJson = JSON.stringify({ fin, libres: E.sinClase.map(x => [x[0], x[1]]), fest: [...festivos].filter(f => f >= '2027-01-01') });
     // hoja A4 de enero a junio (lo que queda de curso) para el PDF
     const slugPdf = P ? `${l.slug}-${E.slug}` : l.slug;
@@ -1098,6 +1106,11 @@ ${!M && puentes.length ? `<section><h2>Puentes y vacaciones que quedan</h2>
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Fechas</th><th scope="col">Días sin clase</th><th scope="col">Por qué</th></tr></thead><tbody>
 ${puentes.map(([a, b, n, ms]) => `<tr><td>${esc(cap(tramoCorto(a, b)))}</td><td class="nb">${n} días</td><td>${esc(lista(ms))}</td></tr>`).join('\n')}
 </tbody></table></div>
+</section>` : ''}
+${!M && nConciliar ? `<section><h2>Días sin cole en los que se trabaja</h2>
+<p>De aquí al fin de curso hay <strong>${plural(nConciliar, 'día laborable', 'días laborables')} sin clase</strong> ${esc(N.en)}: días en los que los niños no tienen cole pero la mayoría de los padres trabajan. Apúntalos para pedir el día, buscar un campamento o repartirlos en casa:</p>
+<ul class="dias-conc">${conciliar.map(([a, b, n]) => `<li><b>${esc(cap(tramoCorto(a, b)))}</b> ${plural(n, 'día laborable', 'días laborables')}</li>`).join('')}</ul>
+<p>Sin contar las fiestas locales: si una cae en esas fechas, ese día tampoco se trabaja. Para cuadrarlo con tus vacaciones, usa el <a href="${RUTA_PLAN}?l=${l.id}">planificador de vacaciones</a>.</p>
 </section>` : ''}
 <section><h2>Inicio y final de las clases</h2>
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Enseñanza</th>${conInicio ? `<th scope="col">${M ? 'Empiezan como pronto' : 'Empezaron'}</th>` : ''}<th scope="col">${M ? 'Acaban como tarde' : 'Acaban'}</th></tr></thead><tbody>
