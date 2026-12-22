@@ -1090,7 +1090,7 @@ ${faqHtml(qs)}
       ? `Calendario escolar 2026-2027 ${N.de}: mínimos de Navidad y Semana Santa y último día de clase. Cada colegio fija sus fechas; aquí tienes lo que obliga a todos.`
       : `Calendario escolar 2026-2027 ${N.de}: Navidad ${tramoCorto(nav[0], nav[1])}, Semana Santa ${tramoCorto(ss[0], ss[1])} y fin de curso el ${fCorta(fin)}. Con la orden oficial.`;
     pagina({ ruta, titulo: `Calendario escolar 2026-2027 ${N.de}: vacaciones y días sin clase`, desc, cuerpo, migas: P ? [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, `${RUTA_ESC}${l.slug}/`], [P, ruta]] : [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, ruta]], ldExtra: [faqLd(qs)] });
-    datos.push({ l, N, P, E, ruta, M, nav, ss, vNav, uNav, vSs, fin, sinNav: nDias(mas(uNav, 1), mas(vNav, -1)) });
+    datos.push({ l, N, P, E, ruta, M, nav, ss, vNav, uNav, vSs, fin, sinNav: nDias(mas(uNav, 1), mas(vNav, -1)), pdf: hayPdf ? pdfEsc : null });
   }
 
   // comunidades cuyo calendario va por provincias (Andalucía): página con la tabla de sus provincias
@@ -1136,10 +1136,14 @@ ${faqHtml(qs)}
 ${[...datos].sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es')).map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${d.M ? 'Según el colegio' : cap(fTxt(d.vNav))}</td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.ss[0], d.ss[1])}</td><td class="nb">${d.M ? 'Como tarde el ' : ''}${fCorta(d.fin)}</td></tr>`).join('\n')}
 </tbody></table></div>
 <p class="nota">¿Buscas los días libres de febrero? Están en <a href="${RUTA_BLANCA}">Semana Blanca ${YEAR}</a>. El fin de curso es el de Infantil y Primaria. En Andalucía cada provincia tiene su calendario. En la página de cada comunidad están las demás enseñanzas, los puentes y los días sin clase que quedan.</p>
+${(ps => ps.length ? `<section id="pdf"><h2>Calendario escolar 2026-2027 en PDF</h2>
+<p>Una hoja A4 apaisada de enero a junio, con los días sin clase en rojo, lista para imprimir y poner en la nevera.</p>
+<ul class="pdfs">${ps.map(d => `<li><a href="${d.pdf}" download>${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></li>`).join('')}</ul>
+</section>` : '')([...datos].filter(d => d.pdf).sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es')))}
 ${faqHtml(qs)}
 ${(f => f.length ? `<p>Todavía nos faltan ${lista(f)}: las añadimos cuando comprobemos su orden oficial. ` : '<p>')(CCAAS.filter(c => !ESCOLAR[c.id] && !Object.values(ESCOLAR).some(e => e.ccaa === c.id)).map(c => c.nombre))}¿Buscas los días de fiesta para el trabajo? Están en el <a href="/">calendario laboral ${YEAR}</a>.</p>
 </div>`;
-  pagina({ ruta: RUTA_ESC, titulo: 'Calendario escolar 2026-2027 por comunidades: Navidad, Semana Santa y fin de curso', desc: 'Calendario escolar 2026-2027: cuándo empiezan y acaban las vacaciones de Navidad, la vuelta al cole, Semana Santa y el fin de curso en cada comunidad.', cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC]], ldExtra: [faqLd(qs)] });
+  pagina({ ruta: RUTA_ESC, titulo: 'Calendario escolar 2026-2027 por comunidades: Navidad, Semana Santa y PDF', desc: 'Calendario escolar 2026-2027: vacaciones de Navidad, vuelta al cole, Semana Santa y fin de curso en cada comunidad, con PDF para imprimir.', cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC]], ldExtra: [faqLd(qs)] });
 
   // Semana Blanca y días sin clase de febrero (del 1 de febrero al 1 de marzo de 2027)
   (function semanaBlanca() {
