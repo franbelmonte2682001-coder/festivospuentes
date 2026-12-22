@@ -373,7 +373,7 @@ ${cuerpo}
 <p class="pie-t">Calendario laboral ${YEAR} por comunidad</p>
 <ul class="pie-l">${CCAAS.map(l => `<li><a href="${l.path}">${esc(l.nombre)}</a></li>`).join('')}</ul>
 <p class="pie-n">${MARCA} es una web independiente: no es una página oficial ni depende de ninguna administración. Los festivos salen del Boletín Oficial del Estado y de los boletines autonómicos y municipales. Antes de reservar un viaje o pedir vacaciones, confirma el calendario de tu empresa.</p>
-<p class="pie-n pie-mas">Lo más buscado: <a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a></p>
+<p class="pie-n pie-mas">Lo más buscado: <a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
@@ -974,7 +974,12 @@ ${faqHtml([
 const DIAS_SUELTOS = [
   { ruta: `/san-jose-${YEAR}/`, md: '03-19', nombre: 'San José', corto: 'San José', intro: 'San José es fiesta en algunas comunidades y, en otras, en los municipios que lo eligen como fiesta local.' },
   { ruta: `/san-juan-${YEAR}/`, md: '06-24', nombre: 'San Juan', corto: 'San Juan', intro: 'San Juan es fiesta en toda Cataluña y, en el resto de España, solo en los municipios que lo eligen como fiesta local.' },
+  { ruta: `/1-de-marzo-${YEAR}/`, md: '03-01', nombre: 'el 1 de marzo', corto: '1 de marzo', frase: `El 1 de marzo de ${YEAR} cae en lunes.`, intro: 'Es fiesta en Andalucía (Día de Andalucía) y en Baleares (Día de les Illes Balears).' },
+  { ruta: `/23-de-abril-${YEAR}/`, md: '04-23', nombre: 'el 23 de abril', corto: '23 de abril', frase: `El 23 de abril de ${YEAR} cae en viernes.`, intro: 'Es fiesta en Aragón (San Jorge, Día de Aragón) y en Castilla y León (Fiesta de Castilla y León).' },
+  { ruta: `/17-de-mayo-${YEAR}/`, md: '05-17', nombre: 'el 17 de mayo', corto: '17 de mayo', frase: `El 17 de mayo de ${YEAR} cae en lunes.`, intro: `Es el Día de las Letras Gallegas en Galicia y, en ${YEAR}, la Fiesta del Sacrificio en Ceuta y Melilla. En otras comunidades es fiesta local en muchos municipios, como Barcelona.` },
   { ruta: `/16-de-agosto-${YEAR}/`, md: '08-16', nombre: 'el 16 de agosto', corto: '16 de agosto', frase: `El 16 de agosto de ${YEAR} cae en lunes.`, intro: `En ${YEAR} el 15 de agosto, la Asunción, cae en domingo. Seis comunidades pasan la fiesta al lunes 16; en el resto, el 16 solo es festivo en los municipios que lo tienen como fiesta local.` },
+  { ruta: `/8-de-septiembre-${YEAR}/`, md: '09-08', nombre: 'el 8 de septiembre', corto: '8 de septiembre', frase: `El 8 de septiembre de ${YEAR} cae en miércoles.`, intro: 'Es el Día de Asturias y el Día de Extremadura. En otras comunidades muchos municipios lo tienen como fiesta local.' },
+  { ruta: `/7-de-octubre-${YEAR}/`, md: '10-07', nombre: 'el 7 de octubre', corto: '7 de octubre', frase: `El 7 de octubre de ${YEAR} cae en jueves.`, intro: `En ${YEAR} es fiesta en el País Vasco: el aniversario del primer Gobierno de Euskadi.` },
 ];
 for (const D of DIAS_SUELTOS) {
   const i = IDX.get(D.md), d = DAYS[i];
@@ -988,7 +993,7 @@ for (const D of DIAS_SUELTOS) {
     : d.w === 4 ? `Cae en jueves: pidiendo el viernes ${DAYS[i + 1].d} descansas 4 días seguidos, ${rango(i, i + 3)}.`
     : d.w === 2 ? `Cae en martes: pidiendo el lunes ${DAYS[i - 1].d} descansas 4 días seguidos, ${rango(i - 3, i)}.`
     : d.w === 3 ? `Cae en miércoles: pidiendo dos días (el lunes y el martes, o el jueves y el viernes) descansas 5 días seguidos.` : `Cae en fin de semana.`;
-  const esRegional = reg.length ? `Es festivo en ${lista(reg.map(l => `<a href="${l.path}">${esc(l.nombre)}</a>`))}${reg.length === 1 ? ', en toda la comunidad' : ''}.` : `No es festivo en ninguna comunidad entera.`;
+  const esRegional = reg.length === 1 ? `Es festivo <a href="${reg[0].path}">${esc(reg[0].en)}</a>, en toda la comunidad.` : reg.length ? `Es festivo en ${lista(reg.map(l => `<a href="${l.path}">${esc(l.nombre)}</a>`))}.` : `No es festivo en ninguna comunidad entera.`;
   const preguntas = [
     [`¿Es festivo ${D.nombre} en ${YEAR}?`, `${frase} ${sinEtiquetas(esRegional)}${munis.length ? ` Además, es fiesta local en ${munis.length} municipios de otras comunidades que tenemos comprobados.` : ''}`],
     [`¿Hay puente ${D.corto === '16 de agosto' ? 'el 16 de agosto' : 'en ' + D.corto} de ${YEAR}?`, puente],
@@ -1544,7 +1549,7 @@ const localesMes = m => {
 ${leyenda('<li><span class="k fp">1</span> Festivo solo en algunas comunidades</li>').replace('<li><span class="k p">1</span> Día para pedir y hacer puente</li>', '')}
 <section><h2>Qué días son festivos en ${mes} y dónde</h2>
 ${filas.length ? `<div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Fiesta</th><th scope="col">Ámbito</th><th scope="col">Dónde</th></tr></thead><tbody>
-${filas.map(f => `<tr><td class="nb"><time datetime="${iso(f.i)}">${cap(largo(f.i))}</time></td><td>${esc(f.nombre)}</td><td><span class="amb amb-${f.tipo}">${TIPO[f.tipo]}</span></td><td>${f.enlace ? `<a href="${f.enlace}">${esc(f.donde)}</a>` : esc(f.donde)}</td></tr>`).join('\n')}
+${filas.map(f => `<tr><td class="nb"><time datetime="${iso(f.i)}">${cap(largo(f.i))}</time></td><td>${(sp => sp ? `<a href="${sp.ruta}">${esc(f.nombre)}</a>` : esc(f.nombre))(DIAS_SUELTOS.find(D => D.md === DAYS[f.i].md))}</td><td><span class="amb amb-${f.tipo}">${TIPO[f.tipo]}</span></td><td>${f.enlace ? `<a href="${f.enlace}">${esc(f.donde)}</a>` : esc(f.donde)}</td></tr>`).join('\n')}
 </tbody></table></div>` : '<p>Ninguno de ámbito nacional, autonómico o insular. Puede haber fiestas locales en tu municipio.</p>'}
 </section>
 ${(fl => fl.length ? `<section><h2>Fiestas locales de ${mes} de ${YEAR}</h2><p>Solo en los municipios que ya hemos comprobado en su boletín oficial.</p><div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Comunidad</th><th scope="col">Municipios</th></tr></thead><tbody>${fl.map(x => `<tr><td class="nb">${cap(largo(x.i))}</td><td>${esc(x.c.nombre)}</td><td>${x.ls.map(l => `<a href="${l.path}">${esc(l.nombre)}</a>`).join(', ')}</td></tr>`).join('')}</tbody></table></div></section>` : '')(localesMes(m))}
@@ -1566,6 +1571,10 @@ ${CCAAS.map(l => { const fs_ = l.an.festivos.filter(x => x.m === m && x.w >= 1 &
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Mes</th><th scope="col">Festivos en toda España</th><th scope="col">Festivos en alguna comunidad o isla</th></tr></thead><tbody>
 ${MESES.map((mes, m) => { const fl = filasMes(m); const nac = fl.filter(f => f.donde === 'Toda España'); const res = [...new Set(fl.filter(f => f.donde !== 'Toda España').map(f => DAYS[f.i].d))]; return `<tr><td><a href="/festivos-${YEAR}/${mes}/">${cap(mes)}</a></td><td>${nac.length ? nac.map(f => `${DAYS[f.i].d} (${esc(f.nombre)})`).join(', ') : '—'}</td><td>${res.length ? 'Días ' + res.join(', ') : '—'}</td></tr>`; }).join('\n')}
 </tbody></table></div>
+<section><h2>Días que solo son fiesta en algunos sitios</h2>
+<p>Dónde es festivo cada uno, comunidad a comunidad y en los municipios que lo tienen como fiesta local:</p>
+<ul class="ciudades">${[...DIAS_SUELTOS].sort((a, b) => IDX.get(a.md) - IDX.get(b.md)).map(D => `<li><a href="${D.ruta}">${esc(cap(D.corto))}</a></li>`).join('')}<li><a href="/puentes-${YEAR}/semana-santa/">Jueves Santo y Lunes de Pascua</a></li><li><a href="${RUTA_CARNAVAL}">Carnaval</a></li></ul>
+</section>
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>.</p>
 </div>`;
   pagina({ ruta: `/festivos-${YEAR}/`, titulo: `Festivos ${YEAR} mes a mes en España`, desc: `Los festivos de ${YEAR} ordenados por meses: cuáles son en toda España y cuáles solo en algunas comunidades. Datos del BOE.`, cuerpo, migas: [['Mes a mes', `/festivos-${YEAR}/`]] });
