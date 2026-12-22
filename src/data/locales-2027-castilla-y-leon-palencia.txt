@@ -1,0 +1,180 @@
+# parent: CYL
+# comprobado: 2026-12-22
+# fuente: Acuerdo de 7 de julio de 2026 de la Oficina Territorial de Trabajo de Palencia, de determinación de las fiestas locales, a efectos laborales, en los municipios de la provincia de Palencia para 2027 (BOP de Palencia núm. 83, de 13 de julio de 2026)
+# url: https://www.diputaciondepalencia.es/system/files/bop/2026/20260713-bop-83-Ordinario.pdf
+# grupo: Palencia
+Abarca de Campos|01-20|08-14
+Abia de las Torres|05-17|08-17
+Aguilar de Campoo|06-24|06-29
+Alar del Rey|07-16|08-25
+Alba de Cerrato|05-15|06-29
+Ampudia|09-08|09-29
+Amusco|06-28|06-29
+> Valdespina|06-24|08-03
+Astudillo|02-24|09-14
+Autilla del Pino|08-17|09-20
+Autillo de Campos|05-14|09-16
+Ayuela|05-15|08-03
+Baltanás|05-10|09-08
+> Valdecañas de Cerrato|09-13|12-07
+Baquerín de Campos|05-04|05-15
+Bárcena de Campos|05-15|07-26
+Barruelo de Santullán|07-16|12-04
+Báscones de Ojeda|05-15|08-24
+Becerril de Campos|05-15|05-17
+Berzosilla|08-26|08-27
+Boada de Campos|05-03|09-27
+Boadilla de Rioseco|05-15|09-08
+Boadilla del Camino|06-11|06-14
+Buenavista de Valdavia|02-05|08-06
+Calahorra de Boedo|02-02|08-17
+Calzada de los Molinos|05-15|07-26
+Cardeñosa de Volpejera|05-15|06-24
+Carrión de los Condes|08-23|09-08
+Castrillo de Villavega|06-16|12-09
+Castromocho|08-02|09-20
+Cervatos de la Cueza|05-14|08-20
+Cervera de Pisuerga|05-14|08-17
+Cevico de la Torre|05-07|11-11
+Cisneros|09-08|09-09
+Cobos de Cerrato|07-30|10-01
+Collazos de Boedo|05-15|12-13
+Congosto de Valdavia|05-17|08-13
+Cubillas de Cerrato|05-15|08-24
+Dehesa de Montejo|05-17|06-28
+Dehesa de Romanos|05-15|11-11
+Dueñas|05-15|12-18
+Espinosa de Cerrato|05-14|11-12
+Espinosa de Villagonzalo|06-24|11-22
+Frechilla|05-08|05-15
+Frómista|04-05|09-08
+Fuentes de Nava|05-10|08-30
+Grijota|06-28|09-08
+Guardo|06-12|06-14
+Guaza de Campos|05-17|08-13
+Herrera de Pisuerga|07-26|09-20
+Herrera de Valdecañas|05-15|11-22
+Hontoria de Cerrato|05-15|09-29
+Hornillos de Cerrato|02-05|05-08
+Husillos|06-07|12-07
+La Pernía|08-20|10-15
+La Serna|05-14|08-18
+La Vid de Ojeda|05-15|12-07
+Lagartos|01-22|05-15
+Lantadilla|05-15|06-24
+Ledigos|06-12|07-26
+Magaz de Pisuerga|08-06|09-08
+Manquillos|02-03|08-14
+Mantinos|08-20|11-30
+Marcilla de Campos|05-15|06-11
+Mazariegos|05-15|09-02
+Mazuecos de Valdeginate|06-02|09-14
+Melgar de Yuso|03-29|09-13
+Micieces de Ojeda|05-15|08-10
+Monzón de Campos|06-14|08-06
+Moratinos|08-23|09-20
+Mudá|08-20|09-24
+Nogal de las Huertas|07-09|07-10
+> Población de Soto|06-24|06-25
+Olea de Boedo|05-27|06-24
+Olmos de Ojeda|05-15|06-24
+Osornillo|07-10|09-08
+Osorno la Mayor|05-17|07-05
+Palencia|02-02|09-02
+Palenzuela|06-14|09-20
+Paredes de Nava|01-20|09-08
+Payo de Ojeda|05-31|07-19
+Pedraza de Campos|05-03|09-16
+Pedrosa de la Vega|05-14|11-11
+> Gañinas de la Vega|11-30|12-01
+> Lobera de la Vega|05-14|11-30
+> Villarrodrigo de la Vega|06-25|06-28
+Perales|06-29|12-10
+Piña de Campos|05-17|09-29
+Población de Arroyo|02-05|06-26
+> Arroyo|01-07|09-08
+Población de Campos|05-15|07-22
+Población de Cerrato|01-25|07-26
+Polentinos|05-15|08-21
+Pomar de Valdivia|05-10|09-14
+Poza de la Vega|08-13|11-30
+Pozo de Urama|05-10|08-17
+Prádanos de Ojeda|05-15|07-10
+Puebla de Valdavia|05-15|08-05
+Quintana del Puente|08-03|12-13
+Quintanilla de Onsoña|05-14|11-30
+> Portillejo|05-14|09-29
+> Velillas del Duque|05-25|06-29
+> Villantodrigo|06-16|06-17
+> Villaproviano|05-14|11-11
+> Villarmienzo|05-07|06-11
+Reinoso de Cerrato|08-13|12-13
+Respenda de la Peña|05-14|09-21
+Revenga de Campos|06-14|08-10
+Revilla de Collazos|05-15|11-30
+Ribas de Campos|07-05|08-10
+Riberos de la Cueza|05-10|09-08
+Saldaña|09-08|09-09
+Salinas de Pisuerga|06-25|06-28
+San Cebrián de Campos|09-16|09-17
+San Cebrián de Mudá|09-16|09-17
+San Cristóbal de Boedo|07-03|11-27
+San Mamés de Campos|08-07|09-02
+San Román de la Cuba|06-24|11-18
+Santa Cecilia del Alcor|09-29|11-22
+Santa Cruz de Boedo|05-03|07-22
+> Hijosa de Boedo|07-26|11-11
+Santervas de la Vega|06-19|08-24
+Santibáñez de Ecla|05-03|06-24
+Santibáñez de la Peña|07-20|09-21
+Soto de Cerrato|05-15|06-14
+Sotobañado y Priorato|05-13|09-13
+Tabanera de Cerrato|05-15|08-21
+Tabanera de Valdavia|03-01|05-15
+Tariego de Cerrato|02-02|05-07
+Torquemada|03-29|09-21
+Torremormojón|05-17|09-08
+Triollo|06-29|08-06
+Valbuena de Pisuerga|05-15|11-11
+Valle de Cerrato|05-08|09-25
+Velilla del Río Carrión|06-24|08-13
+Venta de Baños|06-24|08-23
+Villabasta de Valdavia|01-22|05-15
+Villacidaler|08-14|08-17
+Villada|06-18|06-21
+Villaeles de Valdavia|05-15|11-11
+Villahán|07-17|11-30
+Villaherreros|06-29|11-18
+Villalaco|05-15|09-16
+Villalba de Guardo|05-15|08-17
+Villalcázar de Sirga|05-17|08-05
+Villalcón|02-09|08-17
+Villalobón|02-03|05-17
+Villaluenga de la Vega|11-11|11-12
+> Quintanadiez de la Vega|08-06|08-07
+> Barrios de la Vega|04-22|04-24
+> Santa Olaja de la Vega|08-20|08-21
+Villamartín de Campos|06-14|08-06
+> Revilla de Campos|01-22|05-15
+Villameriel|08-13|09-14
+Villamuera de la Cueza|02-03|08-05
+Villamuriel de Cerrato|05-07|08-13
+Villanueva del Rebollar|05-15|07-23
+Villanuño de Valdavia|05-15|09-25
+Villaprovedo|05-28|08-06
+Villarramiel|08-24|09-20
+Villasila de Valdavia|05-15|06-19
+Villaturde|03-19|08-14
+> Villacuende|05-08|08-14
+> Villanueva de los Nabos|05-15|08-14
+> Villotilla|01-28|09-14
+Villaumbrales|05-08|07-16
+> Cascón de la Nava|05-15|07-03
+Villaviudas|05-14|09-14
+Villodre|05-22|10-07
+Villodrigo|08-20|08-23
+Villoldo|06-14|08-03
+Villovieco|05-03|07-09
+! Castrillo de Onielo
+! Fresno del Río
+! Fuentes de Valdepero
