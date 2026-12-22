@@ -1,0 +1,264 @@
+# parent: CLM
+# comprobado: 2026-12-22
+# fuente: Resolución de 12/11/2026 de la Delegación Provincial de la Consejería de Economía, Empresas y Empleo en Cuenca por la que se determinan los festivos locales para los municipios de la provincia de Cuenca durante el año 2027 (BOP de Cuenca núm. 130, de 13 de noviembre de 2026, anuncio 2719, págs. 44-52)
+# url: https://www.dipucuenca.es/documents/34525/677c6742-e5d3-5de4-d58b-818c94f036b4
+# grupo: Cuenca
+Abia de la Obispalía|05-24|09-30
+El Acebrón|01-20|05-17
+Alarcón|01-20|09-14
+Albaladejo del Cuende|02-13|05-15
+Albalate de las Nogueras|02-03|10-07
+Albendea|06-11|09-08
+La Alberca de Záncara|09-14|09-15
+Alcalá de la Vega|06-10|06-11
+> El Cubillo|01-14|01-15
+Alcantud|05-07|05-10
+Alcázar del Rey|05-14|09-14
+Alcohujate|08-23|12-09
+Alconchel de la Estrella|05-07|08-16
+Algarra|04-26|05-17
+Aliaguilla|06-14|08-16
+La Almarcha|02-09|08-24
+Almendros|08-27|09-08
+Almodóvar del Pinar|05-24|08-05
+Almonacid del Marquesado|02-04|05-28
+Altarejos|05-28|09-08
+> Poveda de la Obispalía|05-28|09-08
+Arandilla del Arroyo|05-17|09-16
+Arcas|05-14|09-14
+Arcos de la Sierra|06-14|08-24
+Arguisuelas|08-10|10-04
+Arrancacepas|09-01|12-07
+Atalaya del Cañavate|02-04|05-28
+Barajas de Melo|09-08|09-09
+Barchín del Hoyo|05-28|10-01
+Bascuñana de San Pedro|06-29|08-16
+Beamud|08-12|08-13
+Belinchón|05-10|10-11
+Belmonte|08-24|09-13
+Belmontejo|05-15|09-14
+Beteta|09-17|09-20
+Boniches|05-17|08-16
+Buciegas|06-11|08-02
+Buenache de Alarcón|05-14|09-16
+Buenache de la Sierra|08-16|10-07
+Buendía|05-10|09-13
+Campillo de Altobuey|05-28|09-08
+Campillos-Paravientos|01-20|08-16
+Campillos-Sierra|06-14|08-20
+! Campos del Paraíso
+Canalejas del Arroyo|05-17|09-08
+Cañada del Hoyo|05-25|09-14
+Cañada Juncosa|03-19|05-14
+Cañamares|08-17|11-12
+El Cañavate|09-03|09-06
+Cañaveras|09-06|11-15
+Cañaveruelas|02-02|05-15
+Cañete|05-28|09-08
+Cañizares|09-08|09-09
+Carboneras de Guadazaón|05-10|08-16
+Cardenete|03-29|10-11
+Carrascosa de Haro|05-15|06-14
+Carrascosa|07-16|12-11
+Casas de Benítez|02-04|05-14
+Casas de Fernando Alonso|02-04|08-25
+Casas de Garcimolina|06-24|08-30
+Casas de Guijarro|01-18|05-03
+Casas de Haro|01-28|08-30
+Casas de los Pinos|02-02|05-17
+> Casas de Roldan|01-20|05-17
+> Los Estesos|02-02|05-17
+Casasimarro|08-24|12-27
+Castejón|02-03|05-17
+Castillejo de Iniesta|08-28|08-30
+Castillejo-Sierra|08-13|09-20
+Castillo de Garcimuñoz|08-12|08-13
+Castillo-Albaráñez|04-26|12-13
+Cervera del Llano|02-02|08-12
+La Cierva|05-03|10-04
+Chillarón de Cuenca|02-22|09-14
+> Arcos de la Cantera|06-14|11-18
+Chumillas|04-29|05-06
+Cuenca|06-01|09-21
+> Cólliga|06-14|08-24
+> Colliguilla|06-24|07-16
+> La Melgosa|06-01|09-21
+> Mohorte|06-01|09-21
+> Nohales|04-17|09-14
+> Tondos|08-16|09-29
+> Valdecabras|05-15|08-16
+> Villanueva de los Escuderos|06-14|08-16
+Cueva del Hierro|09-01|09-02
+Enguídanos|02-03|08-16
+Fresneda de Altarejos|08-24|08-25
+Fresneda de la Sierra|02-03|09-29
+Fuente de Pedro Naharro|02-05|09-20
+La Frontera|05-15|11-30
+Fuentelespino de Haro|06-14|10-27
+Fuentelespino de Moya|05-22|09-14
+! Fuentenava de Jábaga
+Fuentes|06-14|10-04
+Fuertescusa|10-07|11-11
+Gabaldón|05-17|07-26
+Garaballa|01-16|09-09
+Gascueña|07-12|08-26
+Graja de Campalbo|01-20|04-29
+Graja de Iniesta|04-23|05-03
+Henarejos|03-19|09-08
+El Herrumblar|01-28|09-08
+La Hinojosa|05-20|08-20
+Los Hinojosos|05-28|10-11
+El Hito|05-28|12-07
+Honrubia|02-04|09-20
+Hontanaya|05-14|09-08
+Hontecillas|01-16|08-14
+Horcajo de Santiago|09-17|12-09
+Huélamo|09-03|10-11
+Huelves|05-10|09-29
+Huérguina|05-28|08-09
+Huerta de la Obispalía|05-04|09-08
+Huerta del Marquesado|06-12|07-22
+Huete|05-07|05-28
+Iniesta|02-04|08-25
+Laguna del Marquesado|06-14|08-24
+Lagunaseca|08-16|09-08
+Landete|05-25|08-17
+Ledaña|02-04|08-16
+Leganiel|09-17|09-20
+Las Majadas|05-03|09-08
+Mariana|09-13|09-14
+Masegosa|10-01|10-04
+Las Mesas|01-14|03-19
+Minglanilla|05-15|09-14
+Mira|01-20|05-28
+Monreal del Llano|05-15|08-27
+Montalbanejo|05-15|09-14
+Montalbo|09-29|09-30
+Monteagudo de las Salinas|06-14|08-16
+Mota de Altarejos|08-09|08-10
+Mota del Cuervo|08-09|08-27
+Motilla del Palancar|09-01|12-09
+Moya|08-09|08-18
+Narboneta|09-30|12-17
+Olivares de Júcar|05-14|08-16
+Olmeda de la Cuesta|01-20|05-14
+Olmeda del Rey|08-05|09-14
+Olmedilla de Alarcón|01-18|08-16
+Olmedilla de Eliz|05-15|11-30
+Osa de la Vega|04-23|09-13
+Pajarón|02-02|09-01
+Pajaroncillo|08-16|08-31
+Palomares del Campo|04-26|09-24
+Palomera|05-10|06-15
+Paracuellos|02-04|09-13
+Paredes|05-15|11-30
+La Parra de las Vegas|05-14|09-14
+El Pedernoso|07-26|07-27
+Las Pedroñeras|05-15|09-01
+El Peral|05-03|09-27
+La Peraleja|02-03|09-08
+La Pesquera|05-28|08-06
+El Picazo|05-28|10-04
+! Pinarejo
+Pineda de Gigüela|07-26|10-04
+Piqueras del Castillo|05-08|08-23
+Portalrubio de Guadamejud|06-14|08-17
+Portilla|08-16|09-14
+Poyatos|07-22|07-24
+Pozoamargo|02-08|04-26
+Pozorrubielos de la Mancha|02-04|08-16
+Pozorrubio de Santiago|02-04|08-23
+El Pozuelo|06-14|09-13
+Priego|09-13|09-14
+El Provencio|08-16|08-17
+Puebla de Almenara|05-14|09-08
+Puebla del Salvador|05-28|08-06
+Quintanar del Rey|05-15|08-16
+Rada de Haro|05-06|08-16
+Reíllo|07-27|08-17
+Rozalén del Monte|05-22|06-11
+Saceda-Trasierra|05-24|09-14
+Saelices|09-14|09-15
+Salinas del Manzano|08-16|10-04
+Salmeroncillos|03-19|06-14
+Salvacañete|05-28|09-08
+San Clemente|05-17|08-19
+San Lorenzo de la Parrilla|05-03|08-10
+San Martín de Boniches|08-13|11-12
+San Pedro Palmiches|05-17|08-02
+Santa Cruz de Moya|02-03|05-25
+Santa María de los Llanos|05-15|08-16
+Santa María del Campo Rus|01-18|09-08
+Santa María del Val|09-13|09-14
+Sisante|02-04|09-14
+Solera de Gabaldón|02-02|05-06
+! Sotorribas
+Talayuelas|01-20|06-14
+Tarancón|01-28|09-08
+Tébar|05-24|09-10
+Tejadillos|07-16|08-05
+Tinajas|05-03|08-23
+Torralba|05-14|12-20
+Torrejoncillo del Rey|02-03|08-27
+> Horcajada de la Torre|08-20|09-08
+> Villar del Aguila|01-20|08-06
+> Villar del Horno|01-20|09-08
+> Villarejo Sobrehuerta|07-27|09-09
+Torrubia del Campo|02-03|09-08
+Torrubia del Castillo|08-14|08-17
+Tragacete|06-24|09-29
+Tresjuncos|05-03|12-07
+Tribaldos|02-03|07-26
+Uclés|05-03|08-23
+Uña|08-16|08-17
+Los Valdecolmenas|06-14|09-17
+Valdemeca|07-02|07-03
+Valdemorillo de la Sierra|05-03|08-16
+Valdemoro-Sierra|06-14|09-08
+Valdeolivas|06-18|09-17
+Valdetórtola|05-03|10-04
+Las Valeras|01-18|10-04
+Valhermoso de la Fuente|02-03|05-15
+! El Valle de Altomira
+Valsalobre|07-23|07-24
+Valverde de Júcar|01-08|09-22
+Valverdejo|08-20|12-17
+Vara de Rey|02-04|05-17
+Vega del Codorno|09-08|09-09
+Vellisca|05-03|08-24
+Villaconejos de Trabaque|03-19|06-24
+Villaescusa de Haro|09-14|09-15
+Villagarcía del Llano|02-04|10-01
+Villalba de la Sierra|09-07|09-08
+Villalba del Rey|01-20|07-06
+Villalgordo del Marquesado|02-03|05-04
+Villalpardo|02-04|08-02
+Villamayor de Santiago|02-04|09-06
+Villanueva de Guadamejud|02-03|09-08
+Villanueva de la Jara|08-05|10-15
+> Casas de Santa Cruz|04-29|08-11
+Villar de Cañas|05-14|09-08
+Villar de Domingo García|08-16|08-23
+> Noheda|05-14|06-14
+Villar de la Encina|02-03|08-16
+Villar de Olalla|05-03|09-08
+> Barbalimpia|08-20|12-27
+> Villarejo Seco|02-03|08-16
+Villar del Humo|05-17|10-04
+Villar del Infantado|05-15|08-16
+Villar y Velasco|09-01|09-14
+Villarejo de Fuentes|05-25|09-08
+Villarejo de la Peñuela|02-03|08-24
+Villarejo-Periesteban|05-03|11-23
+Villares del Saz|05-03|09-14
+Villarrubio|08-09|08-10
+Villarta|03-29|08-20
+Villas de la Ventosa|05-15|09-14
+Villaverde y Pasaconsol|02-02|05-14
+Víllora|03-29|08-16
+Vindel|07-27|08-17
+Yémeda|04-26|08-02
+Zafra de Záncara|05-15|10-05
+Zafrilla|06-07|08-27
+Zarza de Tajo|02-08|06-14
+Zarzuela|06-08|10-04
