@@ -489,6 +489,16 @@ function siNo(l, md, pregunta, fiesta) {
   const extra = !loc.length ? '' : loc.length === 1 ? ` Solo es fiesta local en ${enl[0]}.` : ` Sí es fiesta local en ${loc.length} municipios: ${loc.length > 12 ? enl.join(', ') + ` y ${loc.length - 12} más` : lista(enl)}.`;
   return `<div class="pr"><h3>${pregunta}</h3><p>${f ? `Sí. El ${largo(i)} es festivo ${l.en}${fiesta ? '' : ` (${esc(f.nombre)})`}.` : `No. El ${largo(i)} es laborable ${l.en}.${extra}`}</p></div>`;
 }
+// Una frase en catalán en las páginas de Cataluña, para quien busca «calendari laboral 2027» o «festius 2027»
+const CA_DIES = ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'];
+const CA_MESOS = ['de gener', 'de febrer', 'de març', "d'abril", 'de maig', 'de juny', 'de juliol', "d'agost", 'de setembre', "d'octubre", 'de novembre', 'de desembre'];
+const caData = i => `el ${CA_DIES[DAYS[i].w]} ${DAYS[i].d} ${CA_MESOS[DAYS[i].m]}`;
+const caDe = n => { const m = n.match(/^(El|Els|La|Les|L') ?(.+)$/); if (m && !/^Les$/.test(n)) return { El: 'del ', Els: 'dels ', La: 'de la ', Les: 'de les ', "L'": "de l'" }[m[1]] + m[2]; return /^[AEIOUÀÈÉÍÒÓÚaeiou]/.test(n) ? "d'" + n : 'de ' + n; };
+function fraseCatala(l, propios) {
+  if (l.kind === 'ccaa' && l.code === 'CAT') return `<p class="ca" lang="ca">Calendari laboral ${YEAR} de Catalunya: ${l.fm.size} festius, més les 2 festes locals de cada municipi. Busca el teu municipi a la llista.</p>`;
+  if (l.kind !== 'muni' || l.parent.code !== 'CAT' || propios.length !== 2) return '';
+  return `<p class="ca" lang="ca">Calendari laboral ${YEAR} ${esc(caDe(l.nombre))}: els 12 festius ${l.base ? "de la Val d'Aran" : 'de Catalunya'} i 2 festes locals, ${caData(propios[0].i)} i ${caData(propios[1].i)}.</p>`;
+}
 for (const l of LUGARES) {
   const an = l.an; const p = l.parent;
   const nNac = an.festivos.filter(x => x.fest.tipo === 'N').length;
@@ -532,6 +542,7 @@ ${munis.length ? `${munis.length > 12 ? `<div class="filtra" data-filtra><label 
 <div class="ancho">
 <h1>Calendario laboral ${YEAR} ${l.de}</h1>
 <p class="entrada">${entrada}</p>
+${fraseCatala(l, propios)}
 <div class="cuenta"><div class="taco" id="taco" aria-hidden="true" title="Toca para verlo otra vez" hidden></div><p id="prox" class="prox" hidden></p></div>
 ${selector(l)}
 </div>
