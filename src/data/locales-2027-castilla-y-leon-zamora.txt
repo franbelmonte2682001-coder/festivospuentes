@@ -1,0 +1,412 @@
+# parent: CYL
+# comprobado: 2026-12-22
+# fuente: Calendario de fiestas locales para el año 2027 de la Oficina Territorial de Trabajo de Zamora (BOP de Zamora núm. 88, de 31 de julio de 2026, publicación íntegra corregida de la del núm. 87), con el calendario complementario (BOP núm. 130, de 6 de noviembre de 2026)
+# url: https://www.diputaciondezamora.es/opencms/export/sites/dipu-zamora/servicios/BOP/.Archivos/documentos/BOP/anuncios/2026/88/202601897.pdf
+# grupo: Zamora
+Abezanes|06-24|09-29
+Alcañices|07-05|08-17
+> Alcorcillo|06-14|12-30
+> Santa Ana|07-27|07-28
+> Vivinera|01-20|08-04
+Alcubilla de Nogales|05-27|09-30
+Alfaraz de Sayago|05-15|10-07
+> Viñuela de Sayago|05-15|09-08
+Algodre|04-26|05-06
+Almaraz de Duero|05-07|08-06
+Almeida|06-24|08-17
+Andavías|05-04|09-08
+Arcenillas|01-18|05-14
+Arcos de la Polvorosa|05-15|08-06
+Argañín|06-26|08-24
+Argujillo|02-09|08-13
+Arquillinos|01-30|08-07
+Arrabalde|05-10|08-23
+Aspariegos|05-14|11-11
+Asturianos|07-16|07-19
+> Cerezal de Sanabria|06-07|09-30
+> Entrepeñas|06-14|08-13
+> Lagarejos de la Carballeda|06-29|08-07
+> Rioconejos|05-27|07-26
+> Villa de los Pisones|01-28|08-02
+Ayoó de Vidriales|08-06|08-24
+> Carracedo de Vidriales|08-17|09-29
+> Congosta de Vidriales|07-02|11-12
+Barcial del Barco|05-15|07-19
+Belver de los Montes|05-17|09-14
+Benavente|04-05|05-26
+Benegiles|05-07|12-21
+Bermillo de Sayago|05-07|08-06
+> Fadón|06-22|09-11
+> Fresnadillo|07-23|07-24
+> Gáname|06-11|09-29
+> Piñuel|05-15|05-17
+> Torrefrades|05-15|06-14
+> Villamor de Cadozos|03-29|09-09
+> Villamor de la Ladre|05-08|08-03
+Bretó de la Ribera|04-06|08-17
+Bretocino|01-25|04-26
+Brime de Sog|02-03|06-07
+Brime de Urz|04-05|08-20
+Burganes de Valverde|04-30|08-06
+> Olmillos de Valverde|06-04|09-14
+Bustillo del Oro|05-15|06-14
+Cabañas de Sayago|05-15|09-29
+Calzadilla de Tera|07-19|12-18
+> Olleros de Tera|09-08|09-29
+Camarzana de Tera|05-24|08-17
+> Cabañas de Tera|05-15|07-24
+> San Juanico el Nuevo|06-24|06-25
+> Santa Marta de Tera|06-11|06-12
+Cañizal|05-03|09-08
+Cañizo de Campos|05-07|06-25
+Carbajales de Alba|02-02|09-08
+Carbellino|05-08|05-15
+Casaseca de Campeán|04-22|08-20
+Casaseca de las Chanas|06-24|12-28
+Castrillo de la Guareña|06-24|08-10
+Castrogonzalo|04-05|08-13
+Castronuevo|02-05|05-15
+Castroverde de Campos|01-20|05-27
+Cazurra|06-04|11-11
+Cerecinos de Campos|12-24|12-31
+Cerecinos del Carrizal|08-06|09-24
+Cernadilla|02-02|02-03
+> San Salvador de Palazuelo|08-06|12-13
+> Valdemerilla|01-28|06-24
+Cobreros|01-18|08-17
+> Avedillo de Sanabria|06-24|08-09
+> Barrio de Lomba|08-23|12-09
+> Castro de Sanabria|05-03|08-17
+> Limianos de Sanabria|01-22|07-16
+> Quintana de Sanabria|03-12|06-04
+> Riego de Lomba|05-07|06-25
+> San Martín del Terroso|08-06|11-11
+> San Miguel de Lomba|06-25|09-27
+> San Román de Sanabria|06-11|11-15
+> Santa Colomba de Sanabria|05-03|09-06
+> Sotillo de Sanabria|01-25|06-28
+> Terroso|06-21|07-26
+Coomonte|04-26|07-05
+Coreses|02-05|08-13
+Corrales del Vino|09-13|09-14
+> Peleas de Arriba|05-28|09-03
+Cotanes del Monte|05-15|06-12
+Cubillos|05-24|07-22
+El Cubo de Tierra del Vino|06-11|08-06
+El Maderal|05-15|07-22
+El Pego|09-08|11-23
+El Perdigón|02-03|05-17
+El Piñero|06-14|07-22
+Entrala|04-12|08-14
+Espadañedo|02-23|07-19
+Faramontanos de Tábara|11-11|11-12
+Fermoselle|05-17|09-08
+Ferreras de Abajo|06-24|06-25
+Figueruela de Arriba|08-20|10-20
+> Flechas|08-12|08-13
+> Moldones|06-14|08-05
+Fonfría|01-29|08-20
+> Arcillera|06-29|08-07
+> Bermillo de Alba|05-14|08-17
+> Brandilanes|01-15|06-29
+> Castro de Alcañices|06-04|07-26
+> Ceadea|05-14|11-29
+> Fornillos de Aliste|01-20|08-24
+> Moveros|02-02|12-31
+Fresno de la Ribera|02-10|05-15
+Fresno de Sayago|05-27|09-29
+> Mogátar|05-03|09-08
+Fuente Encalada|05-27|08-06
+Fuentes de Ropel|02-03|09-20
+Fuentesaúco|05-17|07-05
+Fuentespreadas|02-02|10-04
+Galende|01-20|08-06
+> Cubelo|06-04|06-05
+> Llanes|04-05|09-13
+> Pedrazales|02-12|08-17
+> El Puente de Sanabria|02-09|03-30
+> Rabanillo|05-06|05-13
+> Ribadelago|06-24|11-30
+> San Martín de Castañeda|09-06|11-11
+> Vigo de Sanabria|05-17|09-29
+Gallegos del Pan|05-27|10-04
+Gamones|04-26|06-14
+Gema|02-03|03-29
+Granja de Moreruela|04-26|09-20
+Granucillo de Vidriales|06-16|09-08
+> Cunquilla de Vidriales|05-07|08-03
+Guarrate|05-10|06-21
+Hermisende|06-04|08-13
+> Castrelos|08-06|08-09
+> Castromil|05-28|07-19
+> San Ciprián|08-09|10-14
+> La Tejera|08-06|08-09
+Jambrina|01-30|05-15
+Justel|07-26|08-06
+La Bóveda de Toro|04-05|08-05
+La Torre del Valle|05-03|09-14
+Losacino|10-01|10-02
+> Muga de Alba|05-08|09-24
+> Vide de Alba|08-13|08-14
+> Castillo de Alba|08-06|08-07
+Losacio|05-03|06-29
+Lubián|08-05|09-08
+> Aciberos|07-16|08-05
+> Chanos|07-21|08-05
+> Las Hedradas|06-26|08-05
+> Hedroso|08-05|08-23
+> Padornelo|08-05|08-17
+Luelmo|05-15|06-29
+> Monumenta|03-29|10-05
+Mahíde|08-24|08-25
+> Boya|02-03|09-08
+> Pobladura de Aliste|08-14|09-14
+> San Pedro de las Herrerías|06-29|08-12
+> La Torre de Aliste|08-05|08-06
+Maire de Castroponce|05-15|09-08
+Manganeses de la Lampreana|05-31|09-14
+Manganeses de la Polvorosa|01-22|05-15
+Manzanal de Arriba|03-19|08-07
+> Codesal|06-01|12-27
+> Folgoso de la Carballeda|08-24|12-13
+> Linarejos|02-02|05-17
+> Pedroso de la Carballeda|04-29|08-10
+> Sagallos|05-27|08-06
+> Santa Cruz de los Cuérragos|05-13|09-14
+Manzanal de los Infantes|02-16|09-27
+> Donadillo|05-03|08-09
+> Dornillas|01-28|05-27
+> Lanseros|01-18|08-17
+> Otero de los Centenos|05-27|09-02
+> Sejas de Sanabria|07-19|09-09
+Manzanal del Barco|01-05|08-09
+Matilla de Arzón|08-06|10-04
+Matilla la Seca|05-15|06-29
+Melgar de Tera|06-29|06-30
+> Pumarejo de Tera|05-15|07-26
+Micereces de Tera|08-06|10-11
+> Abraveses de Tera|08-26|08-27
+> Aguilar de Tera|07-19|12-07
+Milles de la Polvorosa|05-15|09-29
+Molacillos|02-02|06-24
+Molezuelas de la Carballeda|06-24|09-13
+Mombuey|06-04|08-13
+> Fresno de la Carballeda|08-23|08-24
+> Valparaíso|07-17|08-20
+Monfarracinos|05-15|11-11
+Montamarta|02-10|05-17
+Moral de Sayago|05-07|08-03
+Moraleja de Sayago|05-27|09-14
+Moraleja del Vino|02-02|07-22
+Morales de Rey|06-25|09-20
+> Vecilla de la Polvorosa|07-30|11-30
+Morales de Toro|02-09|02-10
+Morales de Valverde|02-03|05-17
+> San Pedro de Zamudia|06-29|09-08
+Morales del Vino|05-10|05-11
+> Pontejos|07-24|07-26
+Moralina|05-07|10-05
+Moreruela de Tábara|09-29|09-30
+> Santa Eulalia|10-18|10-19
+Muelas de los Caballeros|09-06|09-13
+Muelas del Pan|03-29|07-23
+> Cerezal de Aliste|08-07|08-10
+> Villaflor|05-20|08-20
+Muga de Sayago|01-22|03-29
+Navianos de Valverde|05-10|09-20
+Olmillos de Castro|05-15|07-17
+> Marquiz de Alba|04-24|05-03
+> Navianos de Alba|05-08|10-02
+> San Martín de Tábara|11-11|11-12
+Otero de Bodas|05-15|07-26
+Pajares de la Lampreana|07-02|09-08
+Palacios de Sanabria|03-24|08-30
+> Otero de Sanabria|05-27|10-04
+> Remesal de Sanabria|02-25|08-06
+> Vime de Sanabria|11-11|12-13
+Palacios del Pan|04-22|12-10
+Pedralba de la Pradería|08-02|08-17
+Peleagonzalo|05-10|09-27
+Peleas de Abajo|05-15|07-16
+Peñausende|07-16|11-11
+Peque|05-24|09-27
+Pereruela|05-15|09-16
+Perilla de Castro|04-24|11-11
+Pías|08-06|08-09
+> Barjacoba|05-13|11-22
+> Villanueva de la Sierra|08-06|08-09
+Piedrahíta de Castro|05-15|08-17
+Pinilla de Toro|05-17|08-17
+Pino del Oro|06-18|09-24
+Pobladura de Valderaduey|05-08|08-07
+Pobladura del Valle|09-08|12-22
+Porto|02-04|02-09
+Pozoantiguo|01-18|04-30
+Pozuelo de Tábara|06-24|12-27
+Prado|05-03|07-19
+Puebla de Sanabria|09-08|09-09
+> Castellanos|08-13|08-17
+> Robledo|08-24|08-25
+> Ungilde|08-09|08-10
+Quintanilla de Urz|05-14|06-25
+Quintanilla del Monte|04-24|04-26
+Quintanilla del Olmo|01-25|05-03
+Quiruelas de Vidriales|05-17|08-13
+> Colinas de Transmonte|05-10|06-24
+Rabanales|02-03|08-06
+> Fradellos|05-13|09-29
+> Grisuela|07-22|08-09
+> Matellanes|06-29|06-30
+> Mellanes|01-18|07-26
+> Ufones|12-10|12-11
+Rábano de Aliste|07-22|07-23
+> San Mamed|08-07|12-13
+> Sejas de Aliste|06-14|08-10
+> Tola|08-02|08-03
+Requejo|08-09|08-10
+Revellinos|04-26|12-21
+Riofrío de Aliste|06-29|08-20
+> Sarracín de Aliste|02-02|09-29
+> Cabañas de Aliste|01-15|08-17
+> Abejera de Tábara|01-15|09-08
+Rionegro del Puente|03-30|09-20
+> Santa Eulalia del Río Negro|08-07|12-10
+> Valleluengo|02-03|07-19
+> Villar de Farfón|02-03|06-29
+Roales del Pan|01-20|05-15
+Roelos de Sayago|05-15|10-01
+Rosinos de la Requejada|12-16|12-17
+> Anta de Rioconejos|09-13|09-14
+> Carbajalinos|02-03|08-17
+> Oney de la Requejada|08-06|08-09
+> Escuredo de la Requejada|09-07|09-08
+> Gusandanos|04-26|04-27
+> Monterrubio|07-05|07-06
+> Rionegrito|05-13|11-30
+> Santiago de la Requejada|07-26|07-27
+> Villarejo de la Sierra|05-14|07-16
+Salce|05-08|12-04
+Samir de los Caños|02-02|08-27
+San Agustín del Pozo|05-15|08-28
+San Cebrián de Castro|05-17|09-16
+> Fontanillas de Castro|05-15|12-09
+San Cristóbal de Entreviñas|05-24|07-12
+> Santa Colomba de Carabias|06-24|06-25
+> San Miguel del Esla|09-29|09-30
+San Esteban del Molar|02-01|05-17
+San Justo|08-09|09-08
+> Barrio de Rábano|01-28|09-08
+> Coso|06-14|09-08
+> Rábano de Sanabria|06-29|09-08
+> Rozas|01-18|09-08
+> San Ciprián|08-05|09-08
+San Martín de Valderaduey|09-20|11-11
+San Miguel del Valle|09-27|09-28
+San Pedro de Ceque|02-09|06-29
+San Pedro de la Nave-Almendra|09-17|09-24
+San Vicente de la Cabeza|01-22|08-10
+> Bercianos de Aliste|05-03|08-09
+> Campogrande de Aliste|06-24|10-25
+> Palazuelo de las Cuevas|02-02|06-14
+San Vitero|03-19|05-10
+> El Poyo de Aliste|08-13|08-17
+> San Cristóbal de Aliste|07-26|09-08
+> San Juan del Rebollar|06-24|08-30
+> Villarino de Cebal|08-23|08-24
+Santa Clara de Avedillo|05-03|12-28
+Santa Cristina de la Polvorosa|05-10|07-23
+Santa Croya de Tera|05-29|07-31
+Santa Eufemia del Barco|05-06|09-16
+> San Pedro de las Cuevas|06-29|08-07
+Santa María de la Vega|07-16|09-24
+Santibáñez de Tera|06-25|08-23
+> Sitrama de Tera|05-07|09-29
+Santibáñez de Vidriales|05-15|06-24
+> Bercianos de Vidriales|04-24|07-05
+> Moratones|05-08|07-26
+> Pozuelo de Vidriales|05-15|12-07
+> Rosinos de Vidriales|05-22|08-06
+> San Pedro de la Viña|05-15|06-29
+> Tardemézar|07-19|11-11
+> Villaobispo|05-25|09-29
+Santovenia|05-31|09-13
+Sanzoles|06-28|09-06
+Tábara|03-29|08-17
+Tapioles|09-07|09-08
+Torregamones|05-24|10-18
+Torres del Carrizal|01-18|05-31
+Trabazos|05-07|06-25
+> Latedo|01-20|07-26
+> Nuez de Aliste|08-17|09-08
+> San Martín del Pedroso|05-10|11-11
+> Villarino Tras la Sierra|02-01|08-09
+Trefacio|07-16|08-17
+Uña de Quintana|08-06|10-08
+Vadillo de la Guareña|02-03|04-27
+Valcabado|02-03|05-17
+Valdefinjas|05-07|05-14
+Valdescorriel|07-29|07-30
+Vega de Tera|01-18|06-26
+> Calzada de Tera|01-22|08-07
+> Junquera de Tera|01-20|05-27
+Vega de Villalobos|07-30|11-18
+Venialbo|08-17|12-27
+Vezdemarbán|02-08|09-08
+Vidayanes|06-24|09-08
+Villabrázaro|05-17|08-30
+> San Román del Valle|05-10|11-18
+Villabuena del Puente|04-05|05-15
+Villadepera|05-15|08-17
+Villaescusa|05-17|08-02
+Villafáfila|05-15|08-17
+Villaferrueña|06-04|08-27
+Villageriz|06-12|07-10
+Villalba de la Lampreana|02-02|05-15
+Villalcampo|09-09|09-10
+> Carbajosa de Alba|08-26|08-27
+Villalobos|02-05|08-11
+Villalonso|05-03|11-11
+Villalpando|08-17|08-18
+Villalube|03-29|05-14
+Villamayor de Campos|03-01|08-17
+Villamor de los Escuderos|05-17|08-17
+Villanázar|06-14|11-11
+> Mózar de Valverde|01-28|07-22
+> Vecilla de Trasmonte|04-05|07-26
+Villanueva de Azoague|05-10|05-26
+> Castropepe|05-26|07-22
+Villanueva de Campeán|01-25|08-30
+Villanueva del Campo|05-17|09-14
+Villar de Fallaves|01-22|05-25
+Villar del Buey|02-03|07-19
+> Cibanal|07-22|07-23
+> Formariz|12-30|12-31
+> Fornillos de Fermoselle|06-21|06-22
+> Pasariegos|06-23|06-24
+> Pinilla de Fermoselle|05-06|05-07
+Villaralbo|01-23|05-17
+Villardeciervos|01-18|05-27
+> Cional|05-31|12-10
+Villardiegua de la Ribera|03-29|08-27
+Villárdiga|05-15|09-09
+Villarrín de Campos|05-07|09-27
+Villaseco del Pan|06-29|09-16
+Villaveza de Valverde|05-17|08-23
+Villaveza del Agua|05-15|08-06
+Viñas|12-27|12-28
+> Ribas|12-07|12-09
+> San Blas|02-03|02-04
+> Vega de Nuez|11-10|11-11
+Zamora|05-17|06-29
+! Cubo de Benavente
+! Ferreras de Arriba
+! Ferreruela de Tábara
+! Fuentesecas
+! Malva
+! Mayalde
+! Robleda-Cervantes
+! Santa Colomba de las Monjas
+! Santa María de Valverde
+! Vallesa de la Guareña
+! Videmala
+! Villanueva de las Peras
