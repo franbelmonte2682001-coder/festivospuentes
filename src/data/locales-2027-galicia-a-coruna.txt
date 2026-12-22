@@ -1,7 +1,7 @@
 # parent: GAL
 # grupo: A Coruña
-# comprobado: 2026-12-19
-# fuente: Resolución de 15 de octubre de 2026 de la Secretaría General de Empleo y Relaciones Laborales (DOG núm. 204, de 26 de octubre de 2026)
+# comprobado: 2026-12-22
+# fuente: Resolución de 15 de octubre de 2026 de la Secretaría General de Empleo y Relaciones Laborales (DOG núm. 204, de 26 de octubre de 2026, con la corrección de errores del DOG núm. 235, de 9 de diciembre de 2026)
 # url: https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html
 Abegondo|02-09 Martes de Carnaval|06-24 San Juan
 Ames|05-06 La Ascensión|06-24 San Juan
@@ -17,6 +17,7 @@ Boiro|07-16 Festividad del Carmen|08-31 Festividad de San Ramón
 Boqueixón|01-22 San Vicente|05-06 Día de la Ascensión
 Brión|05-06 Día de la Ascensión|09-27 Santa Minia
 Cabana de Bergantiños|02-09 Martes de Carnaval|06-24 San Juan
+Cabanas|02-09 Martes de Carnaval|11-11 San Martín
 Camariñas|04-23 San Jorge|07-16 Virgen del Carmen
 Cambre|02-09 Martes de Carnaval|06-24 San Juan
 A Capela|08-05 Fiestas patronales de A Capela|08-16 Fiesta de Santa María de Cabalar
@@ -45,6 +46,7 @@ A Laracha|02-09 Martes de Carnaval|09-08 Virgen de los Milagros de Caión
 Laxe|08-16 San Roque|08-17 Fiesta local de Laxe
 Lousame|03-18 Día de Zernadas de Castro|10-01 San Roquiño
 Malpica de Bergantiños|02-09 Martes de Carnaval|08-20 Fiesta del Mar
+Mañón|02-09 Martes de Carnaval|09-06 Fiesta de la Patrona
 Mazaricos|02-09 Martes de Carnaval|06-24 San Juan
 Melide|06-29 Día de San Pedro|07-16 Día del Carmen
 Mesía|02-09 Martes de Carnaval|06-24 San Juan
@@ -94,5 +96,3 @@ Vilarmaior|02-08 Lunes de Carnaval|02-09 Martes de Carnaval
 Vilasantar|02-09 Martes de Carnaval|08-13 San Ponciano y San Hipólito
 Vimianzo|01-22 San Vicente|08-09 Fiestas del verano
 Zas|07-16 El Carmen de Zas|07-26 Santa Margarita de O Muíño
-! Cabanas
-! Mañón

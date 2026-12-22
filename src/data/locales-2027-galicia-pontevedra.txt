@@ -1,7 +1,7 @@
 # parent: GAL
 # grupo: Pontevedra
-# comprobado: 2026-12-19
-# fuente: Resolución de 15 de octubre de 2026 de la Secretaría General de Empleo y Relaciones Laborales (DOG núm. 204, de 26 de octubre de 2026)
+# comprobado: 2026-12-22
+# fuente: Resolución de 15 de octubre de 2026 de la Secretaría General de Empleo y Relaciones Laborales (DOG núm. 204, de 26 de octubre de 2026, con la corrección de errores del DOG núm. 235, de 9 de diciembre de 2026)
 # url: https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_es.html
 Agolada|06-29|06-30
 Arbo|02-03 San Blas|08-16 San Roque
@@ -11,6 +11,7 @@ Bueu|07-16 Día de la festividad de la Virgen del Carmen|11-11 Festividad de San
 Caldas de Reis|06-24|08-16
 Cambados|02-09 Martes de Carnaval|07-16 Festividad de la Virgen del Carmen
 Campo Lameiro|06-14 San Antonio|09-29 San Miguel
+Cangas de Morrazo|07-16 Viernes del Carmen|08-30 Lunes del Cristo
 A Caniza|09-21 Romería de Peña de Francia|10-15 Santa Teresa
 Catoira|08-02|08-09
 Cerdedo Cotobade|07-26 Festividad del Ecce-Homo|08-23 San Roque
@@ -63,4 +64,3 @@ Vilaboa|02-09 Martes de Carnaval|11-11 San Martín
 Vila de Cruces|08-09 Festividad de Nuestra Señora de la Piedad|08-10 Festividad de Nuestra Señora de la Piedad
 Vilagarcía de Arousa|05-22 Festividad de Santa Rita|08-16 Festividad de San Roque
 Vilanova de Arousa|01-15 San Mauro|09-16 San Cibrán
-! Cangas de Morrazo

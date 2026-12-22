@@ -324898,6 +324898,99 @@
    ]
   },
   {
+   "id": "galicia-cabanas",
+   "nombre": "Cabanas",
+   "tipo": "municipio",
+   "pertenece_a": "galicia",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/galicia/cabanas/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-09",
+     "dia": "martes",
+     "nombre": "Martes de Carnaval",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-19",
+     "dia": "viernes",
+     "nombre": "San José",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-17",
+     "dia": "lunes",
+     "nombre": "Día de las Letras Gallegas",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-11",
+     "dia": "jueves",
+     "nombre": "San Martín",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
    "id": "galicia-camarinas",
    "nombre": "Camariñas",
    "tipo": "municipio",
@@ -327467,6 +327560,99 @@
      "fecha": "2027-08-20",
      "dia": "viernes",
      "nombre": "Fiesta del Mar",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "galicia-manon",
+   "nombre": "Mañón",
+   "tipo": "municipio",
+   "pertenece_a": "galicia",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/galicia/manon/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-09",
+     "dia": "martes",
+     "nombre": "Martes de Carnaval",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-19",
+     "dia": "viernes",
+     "nombre": "San José",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-17",
+     "dia": "lunes",
+     "nombre": "Día de las Letras Gallegas",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-06",
+     "dia": "lunes",
+     "nombre": "Fiesta de la Patrona",
      "ambito": "local"
     },
     {
@@ -347555,6 +347741,99 @@
      "fecha": "2027-09-29",
      "dia": "miércoles",
      "nombre": "San Miguel",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Natividad del Señor",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "galicia-cangas-de-morrazo",
+   "nombre": "Cangas de Morrazo",
+   "tipo": "municipio",
+   "pertenece_a": "galicia",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/galicia/cangas-de-morrazo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Epifanía del Señor",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-19",
+     "dia": "viernes",
+     "nombre": "San José",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-17",
+     "dia": "lunes",
+     "nombre": "Día de las Letras Gallegas",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-07-16",
+     "dia": "viernes",
+     "nombre": "Viernes del Carmen",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-08-30",
+     "dia": "lunes",
+     "nombre": "Lunes del Cristo",
      "ambito": "local"
     },
     {
