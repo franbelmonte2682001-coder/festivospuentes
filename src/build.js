@@ -1075,7 +1075,7 @@ ${datos.map(d => `<tr><td><a href="${d.ruta}">${esc(d.l.nombre)}</a></td><td>${d
 </tbody></table></div>
 <p class="nota">El fin de curso es el de Infantil y Primaria. En la página de cada comunidad están las demás enseñanzas, los puentes y los días sin clase que quedan.</p>
 ${faqHtml(qs)}
-<p>Todavía nos faltan Andalucía, Baleares, Navarra, La Rioja, Ceuta y Melilla: las añadimos cuando comprobemos su orden. ¿Buscas los días de fiesta para el trabajo? Están en el <a href="/">calendario laboral ${YEAR}</a>.</p>
+${(f => f.length ? `<p>Todavía nos faltan ${lista(f)}: las añadimos cuando comprobemos su orden oficial. ` : '<p>')(CCAAS.filter(c => !ESCOLAR[c.id]).map(c => c.nombre))}¿Buscas los días de fiesta para el trabajo? Están en el <a href="/">calendario laboral ${YEAR}</a>.</p>
 </div>`;
   pagina({ ruta: RUTA_ESC, titulo: 'Calendario escolar 2026-2027 por comunidades: Navidad, Semana Santa y fin de curso', desc: 'Calendario escolar 2026-2027: cuándo empiezan y acaban las vacaciones de Navidad, la vuelta al cole, Semana Santa y el fin de curso en cada comunidad.', cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC]], ldExtra: [faqLd(qs)] });
 })();

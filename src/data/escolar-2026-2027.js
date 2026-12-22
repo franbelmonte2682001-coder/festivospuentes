@@ -258,4 +258,43 @@ module.exports = {
     ],
     notas: 'Cada provincia añade sus propios días sin clase (en Ciudad Real, por ejemplo, el 8 y el 9 de febrero y el 28 de mayo de 2027) y cada municipio tiene 2 fiestas locales. Consulta la resolución de tu provincia en la web de la Consejería.',
   },
+
+  baleares: {
+    fuentes: [{ texto: 'Resolución del consejero de Educación y Universidades de 27 de marzo de 2026 (BOIB núm. 41, de 31 de marzo de 2026), modificada por la de 25 de junio de 2026 (BOIB núm. 82), en la web de la Conselleria', url: 'https://www.caib.es/sites/planificacioicentres/es/calendari_escolar_2023-2024/' }],
+    aplica: 'En Infantil, Primaria, Educación Especial, ESO y Bachillerato.',
+    etapas: [
+      ['Infantil, Primaria, Educación Especial, ESO y Bachillerato', '2026-09-10', '2027-06-18'],
+      ['2.º de Bachillerato', '2026-09-10', '2027-05-20'],
+    ],
+    sinClase: [
+      ['2026-10-12', '2026-10-12', 'Fiesta Nacional'],
+      ['2026-12-08', '2026-12-08', 'Inmaculada'],
+      ['2026-12-23', '2027-01-06', 'Vacaciones de Navidad', 'nav'],
+      ['2027-02-26', '2027-02-26', 'Fiesta escolar unificada'],
+      ['2027-03-25', '2027-04-04', 'Vacaciones de Pascua', 'ss'],
+    ],
+    notas: 'Además, cada centro puede fijar 2 días festivos de libre disposición y no hay clase en las fiestas locales de cada municipio.',
+  },
+
+  melilla: {
+    fuentes: [{ texto: 'Resolución del Director General de Planificación y Gestión Educativa del Ministerio de Educación, Formación Profesional y Deportes por la que se establece el calendario escolar 2026-2027 en Melilla (firmada el 10 de junio de 2026)', url: 'https://www.educacionfpydeportes.gob.es/gl/dam/jcr:97a96fff-bae7-4388-a5ec-bb6b7e564abc/resolucion-calendario-escolar-26-27.pdf' }],
+    aplica: 'En los centros sostenidos con fondos públicos.',
+    etapas: [
+      ['Infantil, Primaria, Educación Especial, ESO y Bachillerato', '2026-09-09', '2027-06-23'],
+      ['FP presencial y Artes Plásticas y Diseño', '2026-09-14', '2027-06-23'],
+      ['Educación de Personas Adultas, Escuelas Oficiales de Idiomas y Música', '2026-09-24', '2027-06-23'],
+    ],
+    sinClase: [
+      ['2026-09-17', '2026-09-17', 'Día de Melilla'],
+      ['2026-09-21', '2026-09-21', 'Día de libre disposición'],
+      ['2026-10-12', '2026-10-12', 'Fiesta Nacional'],
+      ['2026-11-02', '2026-11-02', 'Día de libre disposición'],
+      ['2026-12-07', '2026-12-08', 'Lunes siguiente al Día de la Constitución e Inmaculada'],
+      ['2026-12-23', '2027-01-08', 'Vacaciones de Navidad (del 23 de diciembre al 7 de enero) y día de libre disposición 8 de enero', 'nav'],
+      ['2027-03-09', '2027-03-09', 'Final del Ramadán'],
+      ['2027-03-22', '2027-04-02', 'Vacaciones de Semana Santa (del 22 al 26 de marzo) y días de libre disposición del 29 de marzo al 2 de abril', 'ss'],
+      ['2027-05-17', '2027-05-17', 'Fiesta del Sacrificio (Eid al-Adha)'],
+    ],
+    notas: 'Es el calendario de los centros sostenidos con fondos públicos de Melilla.',
+  },
 };
