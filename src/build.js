@@ -1767,6 +1767,8 @@ pagina({
 <div class="ancho texto">
 <h2>Qué es esta web</h2>
 <p>${MARCA} es una web informativa e independiente. No es una página oficial y no tiene relación con el Boletín Oficial del Estado ni con ninguna administración. La información es general: el calendario que vale para tu trabajo es el oficial y el de tu empresa.</p>
+<h2>Titular</h2>
+<p>El titular de ${MARCA} (festivospuentes.com) es Francisco Belmonte.</p>
 <h2>Datos personales y cookies</h2>
 <p>Esta web no pide datos personales, no tiene formularios de registro y no usa cookies. La calculadora funciona en tu navegador y no envía las fechas a ningún sitio. El alojamiento (GitHub Pages, de GitHub) registra datos técnicos de cada visita, como la dirección IP, para poder servir las páginas.</p>
 <h2>Publicidad</h2>
