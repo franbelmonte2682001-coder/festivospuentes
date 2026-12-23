@@ -835,7 +835,7 @@ ${hermanas.map(o => `<li><a href="${rutaProv(o.nombre)}">Fiestas locales de la p
 <section><h2>Fiestas locales por provincia</h2>
 ${CCAAS.filter(c => conPag.some(p => p.parent === c)).map(c => `<h3>${esc(c.nombre)}</h3><ul class="enl">${conPag.filter(p => p.parent === c).map(p => `<li><a href="${p.ruta}">Provincia de ${esc(p.nombre)}</a> (${p.munis.length})</li>`).join('')}</ul>`).join('\n')}
 ${sinProv.length ? `<h3>Comunidades de una provincia y comarcas</h3><ul class="enl">${sinProv.map(c => `<li><a href="${c.path}#locales">${esc(c.nombre)}</a> (${c.hijos.filter(h => h.kind === 'muni').length})</li>`).join('')}</ul>` : ''}
-<p>Todavía faltan, entre otros, los de Navarra y los de la provincia de León: los añadimos en cuanto salen y los comprobamos en el boletín.</p></section>
+<p>Todavía faltan, entre otros, los de Navarra y algunos municipios cuyo ayuntamiento no ha comunicado sus fiestas: los añadimos en cuanto salen y los comprobamos en el boletín.</p></section>
 <section><h2>Las fiestas locales más repetidas de España en ${YEAR}</h2>
 ${listaRep(rsE)}
 <p>${plural(lvE, 'municipio tiene', 'municipios tienen')} al menos una fiesta local en lunes o en viernes en ${YEAR}: un fin de semana largo sin gastar vacaciones.</p></section>
@@ -1122,7 +1122,7 @@ ${faqHtml([
     [`¿Es festivo el martes de Carnaval?`, `No en toda España. Es fiesta local en los municipios que lo eligen como una de sus dos fiestas locales: en ${YEAR}, ${n9} de los municipios que tenemos comprobados, sobre todo en Galicia, Canarias y Asturias.`],
     ['¿Por qué el Carnaval cambia de fecha cada año?', 'Porque depende de la Semana Santa: el Carnaval termina justo antes del Miércoles de Ceniza, 46 días antes del Domingo de Resurrección, y la Pascua cambia cada año según la luna.'],
   ])}
-<p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Solo están los municipios que ya hemos añadido; faltan, entre otros, los de Navarra y los de la provincia de León (de Castilla y León ya están Ávila, Burgos, Palencia, Salamanca, Segovia, Soria, Valladolid y Zamora; de Castilla-La Mancha, las cinco).</p>
+<p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Solo están los municipios que ya hemos añadido; faltan, entre otros, los de Navarra (de Castilla y León ya están las nueve provincias y de Castilla-La Mancha, las cinco).</p>
 </div>`;
   pagina({ ruta: RUTA_CARNAVAL, titulo: `Carnaval ${YEAR}: fechas y dónde es festivo`, desc: `En ${YEAR} el martes de Carnaval es el ${corto(mar)}. Las fechas del Carnaval de ${YEAR} y los ${con.length} municipios donde es fiesta local, con su puente.`, cuerpo, migas: [[`Carnaval ${YEAR}`, RUTA_CARNAVAL]], ldExtra: [faqLd([[`¿Cuándo es el Carnaval de ${YEAR}?`, `El martes de Carnaval de ${YEAR} es el ${largo(mar)} y el Miércoles de Ceniza, el ${largo(mie)}.`]])] });
 })();
@@ -1180,7 +1180,7 @@ ${[...porCom].sort((a, b) => b[1].length - a[1].length).map(([c, xs]) => `<h3>${
 <p>${xs.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).map(m => `<a href="${m.path}">${esc(m.nombre)}</a>`).join(', ')}.</p>`).join('\n')}
 </section>` : ''}
 ${faqHtml(preguntas)}
-<p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a> y los boletines oficiales con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Faltan las fiestas locales de algunas comunidades, como Navarra y la provincia de León.</p>
+<p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a> y los boletines oficiales con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Faltan las fiestas locales de algunas comunidades, como Navarra.</p>
 </div>`;
   pagina({ ruta: D.ruta, titulo: `¿Es festivo ${D.nombre} en ${YEAR}? Dónde es fiesta`, desc: `${cap(D.nombre)} de ${YEAR} cae en ${DIAS[d.w]}. Comunidades donde es festivo${munis.length ? `, los ${munis.length} municipios donde es fiesta local` : ''} y cómo hacer puente.`, cuerpo, migas: [[`${cap(D.corto)} ${YEAR}`, D.ruta]], ldExtra: [faqLd(preguntas)] });
 }
