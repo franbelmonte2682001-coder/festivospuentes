@@ -1,0 +1,115 @@
+# parent: CYL
+# comprobado: 2026-12-23
+# fuente: Resolución complementaria de la Oficina Territorial de Trabajo de León, de 29 de octubre de 2026, por la que se fijan las fiestas locales de los municipios de la provincia de León para el año 2027 (BOP de León núm. 207, de 30 de octubre de 2026)
+# url: https://bop.dipuleon.es/export/sites/bop/.galleries/Documentos-Anuncios-en-PDF/firmado-1793339189284-final-55a3f5bb.pdf
+# grupo: León
+Astorga|07-23 Festividad de Astures y Romanos|08-23 Santa Marta
+Balboa|07-19 Santa Marina|09-08 La Encina
+Berlanga del Bierzo|06-29 San Pedro|09-08 La Encina
+Cabañas Raras|07-26 Santa Ana|11-11 San Martín
+Campazas|02-02 Las Candelas|06-14 San Antonio (por traslado del 13 de junio)
+Castilfalé|05-08 Festividad de la Cruz|09-25 Festividad del Cristo
+Castrocontrigo|05-15|08-06
+> Morla de la Valdería|08-24|12-10
+> Torneros de la Valdería|05-15|06-29
+> Nogarejas|05-27|08-10
+> Pobladura de Yuso|08-12|08-13
+Cea|05-15 San Isidro Labrador|07-17
+> San Pedro de Valderaduey|05-15|07-03
+> Sahelices del Río|05-15|08-17
+> Bustillo de Cea|05-15|09-25
+Cistierna|05-28|09-08
+Encinedo|07-16 La Virgen del Carmen|08-11 San Mamet
+Folgoso de la Ribera|06-24 San Juan|08-20 Jesusín
+> Boeza|06-14|09-08
+> El Valle|07-12|12-22
+> La Ribera de Folgoso|04-02|05-28
+> Rozuelo|09-08|09-09
+> Tedejo|01-26|08-06
+> Villaviciosa de San Miguel|05-07|08-13
+Garrafe de Torío|06-24 San Juan|09-20 Día de las Manzanedas
+Molinaseca|08-17|09-08 Patrona de El Bierzo
+Murias de Paredes|06-24|06-25
+Noceda del Bierzo|08-13|08-20
+Puebla de Lillo|05-14 San Isidro Labrador|08-05 Las Nieves
+> Cofiñal|05-14|09-06
+> Redipollos|05-14|08-24
+> Solle|05-14|08-13
+> San Cibrián de la Somoza|05-14|09-16
+> Isoba|05-14|07-22
+Puente de Domingo Flórez|05-31 Sagrado Corazón|08-17 San Roquín
+> Robledo de Sobrecastro|07-26|12-09
+> Yeres|06-24|08-27
+> San Pedro de Trones|06-29|06-30
+> Castroquilame|08-05|08-06
+> Salas de la Ribera|08-27|11-30
+> Las Vegas de Yeres|08-24|12-18
+Reyero|08-13|08-14
+> Pallide|07-26|07-27
+> Viego|08-02|08-03
+> Primajas|08-09|08-10
+Sabero|08-21 Nuestra Señora Reina de los Ángeles|08-24 Nuestra Señora Reina de los Ángeles
+> Sahelices de Sabero|09-14|09-15
+> Olleros de Sabero|08-06|08-07
+> Sotillos de Sabero|07-16|08-24
+San Millán de los Caballeros|02-03|05-15
+San Pedro Bercianos|05-14 San Isidro Labrador|06-29 San Pedro
+> La Mata del Páramo|05-14|12-27
+Santa Colomba de Somoza|08-02 Santa Isabel|12-17 Santa Eva
+Santiago Millas|02-09 Martes de Carnaval|07-26 Santiago Apóstol (por traslado del 25 de julio)
+Sena de Luna|06-14|11-11
+> Aralla de Luna|06-14|09-08
+> Caldas de Luna|07-16|07-17
+> Pobladura de Luna|01-20|01-21
+> Rabanal de Luna|08-13|08-14
+> Robledo de Caldas|08-06|08-31
+Soto de la Vega|05-10 Fiesta Sacramental|09-27 San Miguel Arcángel
+> Santa Colomba de la Vega|07-05|09-20
+> Huerga de Garaballes|06-07|11-29
+> Oteruelo de la Vega|02-03|04-05
+> Vecilla de la Vega|10-04|12-27
+> Requejo de la Vega|05-31|09-20
+Trabadelo|01-28 Santo Tirso|09-08 Virgen de la Encina
+Valdefresno|06-24 San Juan|10-05 San Froilán
+! Valderrey
+Valle de Ancares|02-08|03-29
+Vallecillo|03-01 El Ángel|06-29 San Pedro
+> Vileza|05-15|11-27
+Valverde de la Virgen|01-22 San Vicente|10-05 San Froilán
+> Robledo de la Valdoncina|01-28|10-05
+> Oncina de la Valdoncina|02-03|10-05
+> San Miguel del Camino|10-05|12-13
+> Montejos del Camino|06-03|10-05
+> La Virgen del Camino|09-15|10-05
+> Fresno del Camino|10-05|11-30
+Vega de Valcarce|08-09 Santa María Magdalena|08-17 San Roque
+Villablino|08-17 San Roque|12-04 Santa Bárbara
+> Caboalles de Arriba|07-26|12-04
+> Caboalles de Abajo|08-24|12-04
+> Villager de Laciana|08-10|12-04
+> Rabanal de Arriba, Rabanal de Abajo y Llamas de Laciana|09-08|12-04
+> Lumajo|07-22|12-04
+> Robles de Laciana|01-07|12-04
+> Rioscuro|06-26|12-04
+> El Villar de Santiago|07-26|12-04
+> Villaseca|06-29|12-04
+> Orallo|07-19|12-04
+> Sosas de Laciana|11-30|12-04
+Villademor de la Vega|01-11|09-08
+Villamañán|09-08 Nuestra Señora de la Zarza|09-09 Nuestra Señora de la Zarza
+Villamol|05-15 San Isidro Labrador|08-03 San Esteban
+> Villacalabuey|05-15|09-29
+Villaquilambre|07-22|10-05
+> Canaleja de Torío|09-27|10-05
+> Castrillino|09-29|10-05
+> Navatejera|05-08|10-05
+> Robledo de Torío|08-17|10-05
+> Villamoros de las Regueras|07-26|10-05
+> Villanueva del Árbol|06-26|10-05
+> Villaobispo de las Regueras|05-15|10-05
+> Villarrodrigo de las Regueras|09-08|10-05
+> Villasinta de Torío|08-17|10-05
+Villares de Órbigo|05-15 San Isidro|07-26 Santiago
+Zotes del Páramo|05-03 La Virgen de la Aldea|05-15 San Isidro
+> Zambroncinos del Páramo|05-15|08-06
+> Villaestrigo del Páramo|05-15|08-02

@@ -1,0 +1,334 @@
+# parent: NAV
+# comprobado: 2026-12-23
+# fuente: Resolución 584/2026, de 19 de noviembre, del director general de Economía Social y Trabajo, por la que se determinan las fiestas locales para el año 2027 en el ámbito de la Comunidad Foral de Navarra (BON núm. 243, de 4 de diciembre de 2026)
+# url: https://bon.navarra.es/es/anuncio/-/texto/2026/243/20
+Abáigar|01-22|12-03 San Francisco Javier
+Abárzuza/Abartzuza|08-16|12-03 San Francisco Javier
+Abaurregaina/Abaurrea Alta|06-30|12-03 San Francisco Javier
+Abaurrepea/Abaurrea Baja|11-15|12-03 San Francisco Javier
+Aberin|01-20|12-03 San Francisco Javier
+Ablitas|07-22|12-03 San Francisco Javier
+Adiós|11-30|12-03 San Francisco Javier
+Aguilar de Codés|07-10|12-03 San Francisco Javier
+Aibar/Oibar|05-06|12-03 San Francisco Javier
+! Allín/Allin
+Allo|07-22|12-03 San Francisco Javier
+Altsasu/Alsasua|06-29|12-03 San Francisco Javier
+! Améscoa Baja
+Ancín/Antzin|10-13|12-03 San Francisco Javier
+> Mendilibarri|11-30|12-03
+Andosilla|09-08|12-03 San Francisco Javier
+Añorbe|05-15|12-03 San Francisco Javier
+Ansoáin/Antsoain|09-17|12-03 San Francisco Javier
+! Anue
+Aoiz/Agoitz|09-29|12-03 San Francisco Javier
+! Araitz
+! Arakil
+Aranarache/Aranaratxe|08-30|12-03 San Francisco Javier
+Aranguren|06-25|12-03 San Francisco Javier
+Arano|08-16|12-03 San Francisco Javier
+! Arantza
+Aras|01-20|12-03 San Francisco Javier
+Arbizu|06-24|12-03 San Francisco Javier
+! Arce/Artzi
+Arellano|03-08|12-03 San Francisco Javier
+Areso|06-29|12-03 San Francisco Javier
+Arguedas|12-03 San Francisco Javier|12-27
+Aria|11-30|12-03 San Francisco Javier
+Aribe|12-03 San Francisco Javier|12-09
+Armañanzas|05-15|12-03 San Francisco Javier
+Arróniz|09-08|12-03 San Francisco Javier
+Arruazu|06-29|12-03 San Francisco Javier
+Artajona|11-29|12-03 San Francisco Javier
+Artazu|05-15|12-03 San Francisco Javier
+Atez/Atetz|11-29|12-03 San Francisco Javier
+> Beunza|06-21|12-03
+> Ciganda|09-06|12-03
+> Eguaras|11-15|12-03
+> Erice|11-15|12-03
+Auritz/Burguete|12-03 San Francisco Javier|12-07
+Ayegui/Aiegi|09-03|12-03 San Francisco Javier
+Azagra|09-08|12-03 San Francisco Javier
+Azuelo|04-23|12-03 San Francisco Javier
+Bakaiku|06-24|12-03 San Francisco Javier
+Barañáin/Barañain|12-03 San Francisco Javier|12-27
+Barásoain|08-24|12-03 San Francisco Javier
+Barbarin|11-18|12-03 San Francisco Javier
+Bargota|01-20|12-03 San Francisco Javier
+Barillas|08-05|12-03 San Francisco Javier
+! Basaburua
+Baztan|10-29|12-03 San Francisco Javier
+! Beintza-Labaien
+Beire|11-25|12-03 San Francisco Javier
+Belascoáin|08-16|12-03 San Francisco Javier
+Bera|08-03|12-03 San Francisco Javier
+Berbinzana|05-15|12-03 San Francisco Javier
+Beriáin|11-11|12-03 San Francisco Javier
+Berrioplano/Berriobeiti|07-07|12-03 San Francisco Javier
+> Elcarte|09-08|12-03
+> Loza|09-14|12-03
+> Oteiza|06-24|12-03
+Berriozar|12-03 San Francisco Javier|12-27
+! Bertizarana
+Betelu|06-29|12-03 San Francisco Javier
+Bidaurreta|01-07|12-03 San Francisco Javier
+! Biurrun-Olcoz
+Buñuel|01-18|12-03 San Francisco Javier
+Burgui/Burgi|05-17|12-03 San Francisco Javier
+Burlada/Burlata|06-24|12-03 San Francisco Javier
+Cabanillas|08-16|12-03 San Francisco Javier
+Cabredo|09-08|12-03 San Francisco Javier
+Cadreita|01-18|12-03 San Francisco Javier
+Caparroso|04-26|12-03 San Francisco Javier
+Cárcar|09-29|12-03 San Francisco Javier
+Carcastillo|08-09|12-03 San Francisco Javier
+Cascante|05-25|12-03 San Francisco Javier
+Cáseda|02-05|12-03 San Francisco Javier
+Castejón|06-28|12-03 San Francisco Javier
+Castillonuevo/Gazteluberri|11-12|12-03 San Francisco Javier
+Cendea de Olza/Oltza Zendea|08-24|12-03 San Francisco Javier
+> Arazuri|08-30|12-03
+> Izcue|05-15|12-03
+> Izu|10-07|12-03
+> Lizasoáin|09-08|12-03
+> Ororbia|01-07|12-03
+Cintruénigo|06-24|12-03 San Francisco Javier
+Cirauqui/Zirauki|05-15|12-03 San Francisco Javier
+Ciriza/Ziritza|09-29|12-03 San Francisco Javier
+! Cizur
+Corella|09-29|12-03 San Francisco Javier
+Cortes|09-29|12-03 San Francisco Javier
+Desojo|09-08|12-03 San Francisco Javier
+Dicastillo|05-15|12-03 San Francisco Javier
+Donamaria|08-18|12-03 San Francisco Javier
+Doneztebe/Santesteban|06-29|12-03 San Francisco Javier
+Echarri/Etxarri|08-03|12-03 San Francisco Javier
+El Busto|11-30|12-03 San Francisco Javier
+Elgorriaga|06-29|12-03 San Francisco Javier
+Enériz/Eneritz|05-15|12-03 San Francisco Javier
+Eratsun|09-13|12-03 San Francisco Javier
+! Ergoiena
+Erro|12-03 San Francisco Javier|12-07
+> Esnotz|05-15|12-03
+Eslava|09-29|12-03 San Francisco Javier
+Esparza de Salazar/Espartza Zaraitzu|11-30|12-03 San Francisco Javier
+Espronceda|09-29|12-03 San Francisco Javier
+Estella-Lizarra|05-25|12-03 San Francisco Javier
+! Esteribar
+Etayo|08-16|12-03 San Francisco Javier
+Etxalar|02-09 Martes de Carnaval|12-03 San Francisco Javier
+Etxarri Aranatz|06-14|12-03 San Francisco Javier
+Etxauri|12-03 San Francisco Javier|12-10
+Eulate|06-25|12-03 San Francisco Javier
+! Ezcabarte
+Ezcároz/Ezkaroze|11-18|12-03 San Francisco Javier
+Ezkurra|12-01|12-03 San Francisco Javier
+Ezprogui|05-15|12-03 San Francisco Javier
+Falces|11-09|12-03 San Francisco Javier
+Fitero|03-15|12-03 San Francisco Javier
+Fontellas|09-04|12-03 San Francisco Javier
+Funes|05-15|12-03 San Francisco Javier
+Fustiñana|08-06|12-03 San Francisco Javier
+Galar|09-08|12-03 San Francisco Javier
+> Esparza|09-16|12-03
+> Esquiroz|08-19|12-03
+> Olaz Subiza|09-09|12-03
+Gallipienzo/Galipentzu|09-20|12-03 San Francisco Javier
+Gallués/Galoze|09-24|12-03 San Francisco Javier
+> Izal|01-23|12-03
+> Uscarrés|01-22|12-03
+Garaioa|11-30|12-03 San Francisco Javier
+Garde|09-08|12-03 San Francisco Javier
+Garínoain|09-08|12-03 San Francisco Javier
+Garralda|12-03 San Francisco Javier|12-27
+Genevilla|10-21|12-03 San Francisco Javier
+Goizueta|02-09 Martes de Carnaval|12-03 San Francisco Javier
+Güesa/Gorza|12-03 San Francisco Javier|12-27
+> Igal|01-22|12-03
+! Guesálaz/Gesalatz
+Guirguillano|05-15|12-03 San Francisco Javier
+Hiriberri/Villanueva de Aezkoa|07-05|12-03 San Francisco Javier
+Huarte/Uharte|09-20|12-03 San Francisco Javier
+! Ibargoiti
+Igantzi|09-29|12-03 San Francisco Javier
+Igúzquiza|06-28|12-03 San Francisco Javier
+> Labeaga|06-29|12-03
+! Imotz
+Irañeta|08-30|12-03 San Francisco Javier
+Irurtzun|11-11|12-03 San Francisco Javier
+Isaba/Izaba|09-16|12-03 San Francisco Javier
+! Ituren
+Iturmendi|07-16|12-03 San Francisco Javier
+Iza/Itza|09-15|12-03 San Francisco Javier
+Izagaondoa|05-15|12-03 San Francisco Javier
+Izalzu/Itzaltzu|09-29|12-03 San Francisco Javier
+Jaurrieta|06-21|12-03 San Francisco Javier
+Javier|12-03 San Francisco Javier|12-29
+Juslapeña/Txulapain|07-07|12-03 San Francisco Javier
+> Garciriáin|07-01|12-03
+> Navaz|09-15|12-03
+> Nuin|11-15|12-03
+> Unzu|05-15|12-03
+> Usi|09-27|12-03
+Lakuntza|01-20|12-03 San Francisco Javier
+! Lana
+Lantz|09-15|12-03 San Francisco Javier
+Lapoblación|08-16|12-03 San Francisco Javier
+Larraga|09-29|12-03 San Francisco Javier
+Larraona|07-19|12-03 San Francisco Javier
+! Larraun
+Lazagurría|05-15|12-03 San Francisco Javier
+Leache/Leatxe|05-15|12-03 San Francisco Javier
+Legarda|05-15|12-03 San Francisco Javier
+Legaria|11-11|12-03 San Francisco Javier
+Leitza|01-25|12-03 San Francisco Javier
+Lekunberri|06-24|12-03 San Francisco Javier
+Leoz/Leotz|05-03|12-03 San Francisco Javier
+> Sánsoain|05-04|12-03
+Lerga|11-11|12-03 San Francisco Javier
+Lerín|12-03 San Francisco Javier|12-07
+Lesaka|07-07|12-03 San Francisco Javier
+Lezaun|06-29|12-03 San Francisco Javier
+Liédena|07-22|12-03 San Francisco Javier
+Lizoain-Arriasgoiti/Lizoainibar-Arriasgoiti|05-15|12-03 San Francisco Javier
+> Galdúroz|05-13|12-03
+> Iloz|01-19|12-03
+Lodosa|08-02|12-03 San Francisco Javier
+! Lónguida/Longida
+Los Arcos|05-17|12-03 San Francisco Javier
+Lumbier|05-15|12-03 San Francisco Javier
+Luquin|11-11|12-03 San Francisco Javier
+Luzaide/Valcarlos|07-23|12-03 San Francisco Javier
+Mañeru|05-15|12-03 San Francisco Javier
+Marañón|08-16|12-03 San Francisco Javier
+Marcilla|08-05|12-03 San Francisco Javier
+Mélida|07-26|12-03 San Francisco Javier
+Mendavia|05-17|12-03 San Francisco Javier
+Mendaza|05-24|12-03 San Francisco Javier
+> Ubago|10-02|12-03
+Mendigorria|02-09|12-03 San Francisco Javier
+Metauten|09-10|12-03 San Francisco Javier
+> Ganuza|09-18|12-03
+> Ollobarren|05-15|12-03
+> Ollogoyen|11-12|12-03
+Milagro|02-03|12-03 San Francisco Javier
+Mirafuentes|12-03 San Francisco Javier|12-13
+Miranda de Arga|03-22|12-03 San Francisco Javier
+Monreal/Elo|09-08|12-03 San Francisco Javier
+Monteagudo|09-08|12-03 San Francisco Javier
+Morentin|05-29|12-03 San Francisco Javier
+Mues|09-03|12-03 San Francisco Javier
+Murchante|08-16|12-03 San Francisco Javier
+Murieta|08-03|12-03 San Francisco Javier
+Murillo el Cuende|09-02|12-03 San Francisco Javier
+Murillo el Fruto|10-21|12-03 San Francisco Javier
+Muruzábal|05-15|12-03 San Francisco Javier
+Navascués/Nabaskoze|07-10|12-03 San Francisco Javier
+Nazar|12-03 San Francisco Javier|12-13
+Obanos|08-30|12-03 San Francisco Javier
+Ochagavía/Otsagabia|12-03 San Francisco Javier|12-27
+Oco|11-12|12-03 San Francisco Javier
+Odieta|01-16|12-03 San Francisco Javier
+> Guenduláin|10-11|12-03
+> Latasa|01-18|12-03
+> Ostiz|01-18|12-03
+Oitz|09-08|12-03 San Francisco Javier
+Olaibar|12-03 San Francisco Javier|12-27
+> Endériz|12-03|12-30
+Olazti/Olazagutía|07-26|12-03 San Francisco Javier
+Olejua|07-26|12-03 San Francisco Javier
+Olite/Erriberri|08-26|12-03 San Francisco Javier
+Olóriz/Oloritz|08-24|12-03 San Francisco Javier
+> Echague|10-07|12-03
+> Mendivil|09-29|12-03
+> Oricin|11-30|12-03
+> Solchaga|08-30|12-03
+Orbaizeta|06-29|12-03 San Francisco Javier
+Orbara|08-16|12-03 San Francisco Javier
+Orísoain|11-11|12-03 San Francisco Javier
+Orkoien|09-29|12-03 San Francisco Javier
+Oronz/Orontze|03-12|12-03 San Francisco Javier
+Oroz-Betelu/Orotz-Betelu|06-18|12-03 San Francisco Javier
+Orreaga/Roncesvalles|09-08|12-03 San Francisco Javier
+Oteiza|09-29|12-03 San Francisco Javier
+Pamplona/Iruña|11-29|12-03 San Francisco Javier
+Peralta/Azkoien|02-03|12-03 San Francisco Javier
+Petilla de Aragón|11-12|12-03 San Francisco Javier
+Piedramillera|12-03 San Francisco Javier|12-15
+Pitillas|06-29|12-03 San Francisco Javier
+Puente la Reina/Gares|07-26|12-03 San Francisco Javier
+Pueyo/Puiu|07-24|12-03 San Francisco Javier
+Ribaforada|08-24|12-03 San Francisco Javier
+! Romanzado/Erromantzatua
+Roncal/Erronkari|12-03 San Francisco Javier|12-27
+Sada|01-22|12-03 San Francisco Javier
+Saldías|06-28|12-03 San Francisco Javier
+Salinas de Oro/Jaitz|09-29|12-03 San Francisco Javier
+San Adrián|09-08|12-03 San Francisco Javier
+San Martín de Unx|11-11|12-03 San Francisco Javier
+Sangüesa/Zangoza|01-20|12-03 San Francisco Javier
+Sansol|05-17|12-03 San Francisco Javier
+Santacara|09-16|12-03 San Francisco Javier
+Sarriés/Sartze|09-08|12-03 San Francisco Javier
+Sartaguda|08-09|12-03 San Francisco Javier
+Sesma|08-24|12-03 San Francisco Javier
+Sorlada|11-24|12-03 San Francisco Javier
+Sunbilla|01-30|12-03 San Francisco Javier
+Tafalla|01-20|12-03 San Francisco Javier
+! Tiebas-Muruarte de Reta
+Tirapu|09-08|12-03 San Francisco Javier
+Torralba del Río|12-03 San Francisco Javier|12-29
+Torres del Río|09-14|12-03 San Francisco Javier
+Tudela|07-26|12-03 San Francisco Javier
+Tulebras|08-20|12-03 San Francisco Javier
+Ucar|09-29|12-03 San Francisco Javier
+Uharte Arakil|06-24|12-03 San Francisco Javier
+Ujué/Uxue|09-08|12-03 San Francisco Javier
+! Ultzama
+Unciti|04-19|12-03 San Francisco Javier
+> Cemboráin|12-03|12-15
+Unzué/Untzue|11-12|12-03 San Francisco Javier
+Urdazubi/Urdax|05-17|12-03 San Francisco Javier
+Urdiain|07-07|12-03 San Francisco Javier
+! Urraul Alto
+! Urraul Bajo
+Urroz|09-29|12-03 San Francisco Javier
+Urroz-Villa|08-06|12-03 San Francisco Javier
+Urzainqui/Urzainki|11-11|12-03 San Francisco Javier
+Uterga|05-15|12-03 San Francisco Javier
+Uztárroz/Uztarroze|04-16|12-03 San Francisco Javier
+Goñi|01-07|12-03 San Francisco Javier
+> Munárriz|12-03|12-13
+Valle de Egüés/Eguesibar|11-11|12-03 San Francisco Javier
+> Ardanaz|01-22|12-03
+> Azpa|11-12|12-03
+> Elcano|10-08|12-03
+> Elía|08-19|12-03
+> Eransus|05-06|12-03
+> Ibiricu|06-30|12-03
+> Olaz|06-30|12-03
+> Sagüés|04-19|12-03
+Noáin (Valle de Elorz)|09-29|12-03 San Francisco Javier
+> Guerendiáin|06-24|12-03
+> Imarcoain|11-11|12-03
+Valle de Ollo/Ollaran|09-08|12-03 San Francisco Javier
+> Anoz|09-15|12-03
+> Ilzarbe|09-29|12-03
+> Senosiáin|09-22|12-03
+> Ulzurrun|09-01|12-03
+! Valle de Yerri/Deierri
+Valtierra|12-03 San Francisco Javier|12-18
+Viana|07-22|12-03 San Francisco Javier
+Vidángoz/Bidankoze|06-29|12-03 San Francisco Javier
+Villafranca|09-16|12-03 San Francisco Javier
+Villamayor de Monjardín|09-20|12-03 San Francisco Javier
+Villatuerta|03-08|12-03 San Francisco Javier
+Villava/Atarrabia|11-30|12-03 San Francisco Javier
+Yesa|12-03 San Francisco Javier|12-27
+Zabalza/Zabaltza|08-19|12-03 San Francisco Javier
+> Ubani|11-15|12-03
+Ziordia|09-08|12-03 San Francisco Javier
+Zizur Mayor/Zizur Nagusia|11-30|12-03 San Francisco Javier
+Zubieta|01-18|12-03 San Francisco Javier
+Zugarramurdi|08-30|12-03 San Francisco Javier
+Zúñiga|07-03|12-03 San Francisco Javier

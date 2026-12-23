@@ -40,7 +40,7 @@ Boñar|06-29 San Pedro|08-17 San Roque
 Borrenes|01-22 San Vicente|03-29 Virgen de la Vega
 > Orellán|01-25|06-29
 > Voces|06-24|08-24
-Brazuelo|07-23 Santiago Apóstol|08-17 San Roque
+Brazuelo|07-23 Santiago Apóstol|08-23
 ! Burón
 Bustillo del Páramo|06-29 San Pedro|12-07 La Inmaculada Concepción
 > Acebes del Páramo|01-28|07-26
@@ -221,6 +221,7 @@ Matallana de Torío|08-20|12-04 Santa Bárbara
 > Naredo de Fenar|08-28|12-04
 > Orzonaga|08-05|12-04
 > Pardavé|09-08|12-04
+> Robles de la Valcueva|08-17|12-04
 > Robledo de Fenar|04-30|12-04
 > Serrilla|09-14|12-04
 > Villalfeide|08-02|12-04
@@ -408,6 +409,7 @@ Vegaquemada|08-13 Nuestra Señora de la Asunción|08-14 Nuestra Señora de la As
 > Llamera|02-05|09-21
 > Lugán|06-14|10-07
 > Palazuelo de Boñar|01-30|09-14
+> Candanedo de Boñar|01-22|07-26
 Vegas del Condado|06-24 San Juan|10-05 San Froilán
 Villabraz|01-07 San Julián|05-15 San Isidro Labrador
 > Alcuetas|05-15|09-08

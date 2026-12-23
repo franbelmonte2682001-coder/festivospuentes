@@ -493,7 +493,7 @@ ${leyenda('<li><span class="k fp">1</span> Festivo solo en algunas comunidades</
 
 <section id="ciudades"><h2>Calendario laboral ${YEAR} de las ciudades más buscadas</h2>
 <p>Con sus 2 fiestas locales. Tu municipio, en el buscador de arriba o en la página de tu comunidad.</p>
-<ul class="ciudades">${['madrid-madrid-capital', 'cataluna-barcelona', 'comunidad-valenciana-valencia', 'andalucia-sevilla', 'aragon-zaragoza', 'andalucia-malaga', 'murcia-murcia-capital', 'baleares-palma-de-mallorca', 'canarias-las-palmas-de-gran-canaria', 'pais-vasco-bilbao', 'comunidad-valenciana-alicante', 'andalucia-cordoba', 'galicia-vigo', 'asturias-gijon', 'cataluna-l-hospitalet-de-llobregat', 'galicia-a-coruna', 'andalucia-granada', 'comunidad-valenciana-elche', 'pais-vasco-vitoria-gasteiz', 'asturias-oviedo', 'castilla-y-leon-valladolid', 'castilla-y-leon-burgos', 'castilla-y-leon-salamanca', 'castilla-y-leon-avila', 'castilla-y-leon-zamora', 'castilla-y-leon-palencia', 'castilla-y-leon-soria', 'castilla-y-leon-segovia', 'castilla-la-mancha-albacete', 'castilla-la-mancha-ciudad-real', 'castilla-la-mancha-cuenca', 'castilla-la-mancha-puertollano', 'castilla-la-mancha-guadalajara', 'castilla-la-mancha-toledo', 'castilla-la-mancha-talavera-de-la-reina', 'cataluna-badalona', 'murcia-cartagena', 'cataluna-terrassa', 'andalucia-jerez-de-la-frontera', 'cataluna-sabadell', 'canarias-santa-cruz-de-tenerife', 'pais-vasco-donostia-san-sebastian', 'madrid-mostoles', 'madrid-alcala-de-henares', 'andalucia-almeria', 'madrid-fuenlabrada', 'madrid-leganes', 'cantabria-santander', 'comunidad-valenciana-castellon-de-la-plana', 'madrid-getafe', 'la-rioja-logrono', 'extremadura-badajoz', 'andalucia-huelva', 'andalucia-marbella', 'cataluna-lleida', 'cataluna-tarragona', 'andalucia-cadiz', 'cataluna-mataro', 'cataluna-girona', 'cataluna-reus', 'aragon-huesca', 'aragon-teruel', 'extremadura-caceres', 'andalucia-jaen', 'galicia-lugo', 'galicia-ourense'].map(id => LUGARES.find(l => l.id === id)).filter(Boolean).map(l => `<li><a href="${l.path}">${esc(l.nombre.replace(/ capital$/, ''))}</a></li>`).join('')}</ul>
+<ul class="ciudades">${['madrid-madrid-capital', 'cataluna-barcelona', 'comunidad-valenciana-valencia', 'andalucia-sevilla', 'aragon-zaragoza', 'andalucia-malaga', 'murcia-murcia-capital', 'baleares-palma-de-mallorca', 'canarias-las-palmas-de-gran-canaria', 'pais-vasco-bilbao', 'comunidad-valenciana-alicante', 'andalucia-cordoba', 'galicia-vigo', 'asturias-gijon', 'cataluna-l-hospitalet-de-llobregat', 'galicia-a-coruna', 'andalucia-granada', 'comunidad-valenciana-elche', 'pais-vasco-vitoria-gasteiz', 'asturias-oviedo', 'castilla-y-leon-valladolid', 'castilla-y-leon-burgos', 'castilla-y-leon-salamanca', 'castilla-y-leon-avila', 'castilla-y-leon-zamora', 'castilla-y-leon-palencia', 'castilla-y-leon-soria', 'castilla-y-leon-segovia', 'castilla-la-mancha-albacete', 'castilla-la-mancha-ciudad-real', 'castilla-la-mancha-cuenca', 'castilla-la-mancha-puertollano', 'castilla-la-mancha-guadalajara', 'castilla-la-mancha-toledo', 'castilla-la-mancha-talavera-de-la-reina', 'navarra-pamplona-iruna', 'cataluna-badalona', 'murcia-cartagena', 'cataluna-terrassa', 'andalucia-jerez-de-la-frontera', 'cataluna-sabadell', 'canarias-santa-cruz-de-tenerife', 'pais-vasco-donostia-san-sebastian', 'madrid-mostoles', 'madrid-alcala-de-henares', 'andalucia-almeria', 'madrid-fuenlabrada', 'madrid-leganes', 'cantabria-santander', 'comunidad-valenciana-castellon-de-la-plana', 'madrid-getafe', 'la-rioja-logrono', 'extremadura-badajoz', 'andalucia-huelva', 'andalucia-marbella', 'cataluna-lleida', 'cataluna-tarragona', 'andalucia-cadiz', 'cataluna-mataro', 'cataluna-girona', 'cataluna-reus', 'aragon-huesca', 'aragon-teruel', 'extremadura-caceres', 'andalucia-jaen', 'galicia-lugo', 'galicia-ourense'].map(id => LUGARES.find(l => l.id === id)).filter(Boolean).map(l => `<li><a href="${l.path}">${esc(l.nombre.replace(/ capital$/, ''))}</a></li>`).join('')}</ul>
 </section>
 
 <section id="comunes">
@@ -835,7 +835,7 @@ ${hermanas.map(o => `<li><a href="${rutaProv(o.nombre)}">Fiestas locales de la p
 <section><h2>Fiestas locales por provincia</h2>
 ${CCAAS.filter(c => conPag.some(p => p.parent === c)).map(c => `<h3>${esc(c.nombre)}</h3><ul class="enl">${conPag.filter(p => p.parent === c).map(p => `<li><a href="${p.ruta}">Provincia de ${esc(p.nombre)}</a> (${p.munis.length})</li>`).join('')}</ul>`).join('\n')}
 ${sinProv.length ? `<h3>Comunidades de una provincia y comarcas</h3><ul class="enl">${sinProv.map(c => `<li><a href="${c.path}#locales">${esc(c.nombre)}</a> (${c.hijos.filter(h => h.kind === 'muni').length})</li>`).join('')}</ul>` : ''}
-<p>Todavía faltan, entre otros, los de Navarra y algunos municipios cuyo ayuntamiento no ha comunicado sus fiestas: los añadimos en cuanto salen y los comprobamos en el boletín.</p></section>
+<p>Todavía faltan algunos municipios cuyo ayuntamiento no ha comunicado sus fiestas o que tienen fechas distintas en cada pueblo: los añadimos en cuanto salen y los comprobamos en el boletín.</p></section>
 <section><h2>Las fiestas locales más repetidas de España en ${YEAR}</h2>
 ${listaRep(rsE)}
 <p>${plural(lvE, 'municipio tiene', 'municipios tienen')} al menos una fiesta local en lunes o en viernes en ${YEAR}: un fin de semana largo sin gastar vacaciones.</p></section>
@@ -1122,7 +1122,7 @@ ${faqHtml([
     [`¿Es festivo el martes de Carnaval?`, `No en toda España. Es fiesta local en los municipios que lo eligen como una de sus dos fiestas locales: en ${YEAR}, ${n9} de los municipios que tenemos comprobados, sobre todo en Galicia, Canarias y Asturias.`],
     ['¿Por qué el Carnaval cambia de fecha cada año?', 'Porque depende de la Semana Santa: el Carnaval termina justo antes del Miércoles de Ceniza, 46 días antes del Domingo de Resurrección, y la Pascua cambia cada año según la luna.'],
   ])}
-<p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Solo están los municipios que ya hemos añadido; faltan, entre otros, los de Navarra (de Castilla y León ya están las nueve provincias y de Castilla-La Mancha, las cinco).</p>
+<p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Solo están los municipios que ya hemos añadido; faltan los que no han comunicado sus fiestas o tienen fechas distintas en cada pueblo.</p>
 </div>`;
   pagina({ ruta: RUTA_CARNAVAL, titulo: `Carnaval ${YEAR}: fechas y dónde es festivo`, desc: `En ${YEAR} el martes de Carnaval es el ${corto(mar)}. Las fechas del Carnaval de ${YEAR} y los ${con.length} municipios donde es fiesta local, con su puente.`, cuerpo, migas: [[`Carnaval ${YEAR}`, RUTA_CARNAVAL]], ldExtra: [faqLd([[`¿Cuándo es el Carnaval de ${YEAR}?`, `El martes de Carnaval de ${YEAR} es el ${largo(mar)} y el Miércoles de Ceniza, el ${largo(mie)}.`]])] });
 })();
@@ -1180,7 +1180,7 @@ ${[...porCom].sort((a, b) => b[1].length - a[1].length).map(([c, xs]) => `<h3>${
 <p>${xs.sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).map(m => `<a href="${m.path}">${esc(m.nombre)}</a>`).join(', ')}.</p>`).join('\n')}
 </section>` : ''}
 ${faqHtml(preguntas)}
-<p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a> y los boletines oficiales con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Faltan las fiestas locales de algunas comunidades, como Navarra.</p>
+<p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a> y los boletines oficiales con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Faltan las fiestas locales de los municipios que aún no las han comunicado.</p>
 </div>`;
   pagina({ ruta: D.ruta, titulo: `¿Es festivo ${D.nombre} en ${YEAR}? Dónde es fiesta`, desc: `${cap(D.nombre)} de ${YEAR} cae en ${DIAS[d.w]}. Comunidades donde es festivo${munis.length ? `, los ${munis.length} municipios donde es fiesta local` : ''} y cómo hacer puente.`, cuerpo, migas: [[`${cap(D.corto)} ${YEAR}`, D.ruta]], ldExtra: [faqLd(preguntas)] });
 }
@@ -1785,6 +1785,25 @@ for (const [r, h] of IMPRIMIR) escribir(r, h);
 // PDF hechos con local/pdfs.py a partir de dist/imprimir/ (se guardan en pdf/ y se copian aquí en cada build)
 if (fs.existsSync(path.join(__dirname, 'pdf'))) for (const f of fs.readdirSync(path.join(__dirname, 'pdf'))) if (f.endsWith('.pdf')) { fs.mkdirSync(path.join(OUT, 'pdf'), { recursive: true }); fs.copyFileSync(path.join(__dirname, 'pdf', f), path.join(OUT, 'pdf', f)); }
 escribir(RUTA_DATOS.slice(1), JSON.stringify(DATOS_LUGARES));
+// Lo mismo en pequeño (lo lee app.js con descomprimir()): b = comunidades e islas completas; m = municipios por comunidad y lugar del que
+// heredan, [nombre, fechas, id corto si no sale del nombre]; g = nombres de fiesta. El archivo grande se mantiene para quien ya lo use.
+const cortoDe = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const DATOS_MINI = (() => {
+  const nombres = [], num = n => { let i = nombres.indexOf(n); if (i < 0) i = nombres.push(n) - 1; return i; };
+  const porNombre = Object.fromEntries(DATOS_LUGARES.l.filter(l => !l.c).map(l => [l.n, l]));
+  const b = [], m = []; let g = null; num('Fiesta local');
+  for (const l of DATOS_LUGARES.l) {
+    if (!l.p) { b.push([l, m.length]); g = null; continue; }
+    const cc = porNombre[l.c], corto = l.id.slice(cc.id.length + 1);
+    if (!l.id.startsWith(cc.id + '-') || l.u !== cc.u + corto + '/') throw new Error('Ruta inesperada en los datos: ' + l.id);
+    if (!g || g[0] !== cc.id || g[1] !== l.p) m.push(g = [cc.id, l.p, []]);
+    const fila = [l.n, Object.entries(l.f).map(([md, n]) => md.replace('-', '') + (num(n) || '')).join(' ')];
+    if (cortoDe(l.n) !== corto) fila.push(corto);
+    g[2].push(fila);
+  }
+  return { y: YEAR, b, m, g: nombres };
+})();
+escribir(RUTA_DATOS.slice(1).replace('.json', '.min.json'), JSON.stringify(DATOS_MINI));
 escribir(`datos/festivos-${YEAR}.json`, JSON.stringify({
   anio: YEAR, fuente: FUENTE_BOE, comprobado: COMPROBADO,
   lugares: LUGARES.map(l => ({ id: l.id, nombre: l.nombre, tipo: l.kind === 'ccaa' ? 'comunidad' : l.tipo, pertenece_a: l.parent ? l.parent.id : null, url: url(l.path), festivos: l.an.festivos.map(x => ({ fecha: iso(x.i), dia: DIAS[x.w], nombre: x.fest.nombre, ambito: TIPO[x.fest.tipo].toLowerCase() })) })),

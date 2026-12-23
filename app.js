@@ -27,9 +27,27 @@
   }
 
   // ---------- datos de todos los lugares (un solo archivo, se pide una vez) ----------
+  // El archivo pequeño (lugares-AÑO.min.json) se convierte aquí en la lista completa: { id, n, c, p, f, u }
+  function descomprimir(M) {
+    var l = [], base = {}, k = 0;
+    M.b.forEach(function (x) { base[x[0].id] = x[0]; });
+    var hasta = function (fin) {
+      for (; k < fin; k++) {
+        var cc = base[M.m[k][0]], p = M.m[k][1];
+        M.m[k][2].forEach(function (x) {
+          var f = {}, corto = x[2] || x[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+          x[1].split(' ').forEach(function (d) { f[d.slice(0, 2) + '-' + d.slice(2, 4)] = M.g[+d.slice(4) || 0]; });
+          l.push({ id: cc.id + '-' + corto, n: x[0], c: cc.n, p: p, f: f, u: cc.u + corto + '/' });
+        });
+      }
+    };
+    M.b.forEach(function (x) { hasta(x[1]); l.push(x[0]); });
+    hasta(M.m.length);
+    return { y: M.y, l: l };
+  }
   var cache = {};
   function cargar(src) {
-    if (!cache[src]) cache[src] = fetch(src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    if (!cache[src]) cache[src] = fetch(src.replace(/\.json$/, '.min.json')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(descomprimir)
       .then(function (D) { D.porId = {}; for (var i = 0; i < D.l.length; i++) D.porId[D.l[i].id] = D.l[i]; return D; });
     return cache[src];
   }
