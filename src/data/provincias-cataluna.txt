@@ -1,0 +1,930 @@
+# Provincia de cada municipio de Cataluña que está en los ficheros de fiestas locales.
+# Fuente: INE, Relación de municipios y sus códigos por provincias a 1 de enero de 2026 (diccionario26.xlsx), https://www.ine.es/daco/daco42/codmun/codmun00i.htm
+# A mano (el DOGC usa el nombre corto): Masarac, Calonge, Castell-Platja d'Aro y Brunyola, de la provincia de Girona, y Bigues i Riells, de la de Barcelona.
+Aiguamúrcia|Tarragona
+Alcover|Tarragona
+Alió|Tarragona
+Bràfim|Tarragona
+Cabra del Camp|Tarragona
+Figuerola del Camp|Tarragona
+Els Garidells|Tarragona
+La Masó|Tarragona
+El Milà|Tarragona
+Montferri|Tarragona
+Mont-ral|Tarragona
+Nulles|Tarragona
+El Pla de Santa Maria|Tarragona
+El Pont d'Armentera|Tarragona
+Puigpelat|Tarragona
+Querol|Tarragona
+La Riba|Tarragona
+Rodonyà|Tarragona
+El Rourell|Tarragona
+Vallmoll|Tarragona
+Valls|Tarragona
+Vilabella|Tarragona
+Vila-rodona|Tarragona
+Agullana|Girona
+Albanyà|Girona
+L'Armentera|Girona
+Avinyonet de Puigventós|Girona
+Bàscara|Girona
+Biure|Girona
+Borrassà|Girona
+Cabanelles|Girona
+Cabanes|Girona
+Cadaqués|Girona
+Cantallops|Girona
+Capmany|Girona
+Castelló d'Empúries|Girona
+Cistella|Girona
+Colera|Girona
+Darnius|Girona
+L'Escala|Girona
+Espolla|Girona
+El Far d'Empordà|Girona
+Figueres|Girona
+Fortià|Girona
+Garrigàs|Girona
+Garriguella|Girona
+La Jonquera|Girona
+Lladó|Girona
+Llançà|Girona
+Llers|Girona
+Maçanet de Cabrenys|Girona
+Masarac|Girona
+Mollet de Peralada|Girona
+Navata|Girona
+Ordis|Girona
+Palau de Santa Eulàlia|Girona
+Palau-saverdera|Girona
+Pau|Girona
+Pedret i Marzà|Girona
+Peralada|Girona
+Pont de Molins|Girona
+Pontós|Girona
+El Port de la Selva|Girona
+Portbou|Girona
+Rabós|Girona
+Riumors|Girona
+Roses|Girona
+Sant Climent Sescebes|Girona
+Sant Llorenç de la Muga|Girona
+Sant Miquel de Fluvià|Girona
+Sant Mori|Girona
+Sant Pere Pescador|Girona
+Santa Llogaia d'Àlguema|Girona
+La Selva de Mar|Girona
+Siurana|Girona
+Terrades|Girona
+Torroella de Fluvià|Girona
+La Vajol|Girona
+Ventalló|Girona
+Vilabertran|Girona
+Viladamat|Girona
+Vilafant|Girona
+Vilajuïga|Girona
+Vilamacolum|Girona
+Vilamalla|Girona
+Vilamaniscle|Girona
+Vilanant|Girona
+Vila-sacra|Girona
+Vilaür|Girona
+Avinyonet del Penedès|Barcelona
+Les Cabanyes|Barcelona
+Castellet i la Gornal|Barcelona
+Castellví de la Marca|Barcelona
+Font-rubí|Barcelona
+Gelida|Barcelona
+La Granada|Barcelona
+Mediona|Barcelona
+Olèrdola|Barcelona
+Olesa de Bonesvalls|Barcelona
+Pacs del Penedès|Barcelona
+El Pla del Penedès|Barcelona
+Pontons|Barcelona
+Puigdàlber|Barcelona
+Sant Cugat Sesgarrigues|Barcelona
+Sant Llorenç d'Hortons|Barcelona
+Sant Martí Sarroca|Barcelona
+Sant Pere de Riudebitlles|Barcelona
+Sant Quintí de Mediona|Barcelona
+Sant Sadurní d'Anoia|Barcelona
+Santa Fe del Penedès|Barcelona
+Santa Margarida i els Monjos|Barcelona
+Subirats|Barcelona
+Torrelavit|Barcelona
+Torrelles de Foix|Barcelona
+Vilafranca del Penedès|Barcelona
+Vilobí del Penedès|Barcelona
+Alàs i Cerc|Lleida
+Arsèguel|Lleida
+Bassella|Lleida
+Cabó|Lleida
+Cava|Lleida
+Coll de Nargó|Lleida
+Estamariu|Lleida
+Montferrer i Castellbò|Lleida
+Oliana|Lleida
+Organyà|Lleida
+Peramola|Lleida
+El Pont de Bar|Lleida
+Ribera d'Urgellet|Lleida
+La Seu d'Urgell|Lleida
+La Vansa i Fórnols|Lleida
+El Pont de Suert|Lleida
+La Vall de Boí|Lleida
+Vilaller|Lleida
+Argençola|Barcelona
+Bellprat|Barcelona
+El Bruc|Barcelona
+Cabrera d'Anoia|Barcelona
+Calaf|Barcelona
+Calonge de Segarra|Barcelona
+Capellades|Barcelona
+Carme|Barcelona
+Castellfollit de Riubregós|Barcelona
+Castellolí|Barcelona
+Copons|Barcelona
+Els Hostalets de Pierola|Barcelona
+Igualada|Barcelona
+Jorba|Barcelona
+La Llacuna|Barcelona
+Masquefa|Barcelona
+Montmaneu|Barcelona
+Òdena|Barcelona
+Orpí|Barcelona
+Piera|Barcelona
+La Pobla de Claramunt|Barcelona
+Els Prats de Rei|Barcelona
+Pujalt|Barcelona
+Rubió|Barcelona
+Sant Martí de Tous|Barcelona
+Sant Martí Sesgueioles|Barcelona
+Sant Pere Sallavinera|Barcelona
+Santa Margarida de Montbui|Barcelona
+Santa Maria de Miralles|Barcelona
+La Torre de Claramunt|Barcelona
+Vallbona d'Anoia|Barcelona
+Veciana|Barcelona
+Vilanova del Camí|Barcelona
+Arres|Lleida
+Bausen|Lleida
+Es Bòrdes|Lleida
+Bossòst|Lleida
+Canejan|Lleida
+Les|Lleida
+Vilamòs|Lleida
+Aguilar de Segarra|Barcelona
+Artés|Barcelona
+Avinyó|Barcelona
+Balsareny|Barcelona
+Callús|Barcelona
+Cardona|Barcelona
+Castellbell i el Vilar|Barcelona
+Castellfollit del Boix|Barcelona
+Castellgalí|Barcelona
+Castellnou de Bages|Barcelona
+Fonollosa|Barcelona
+Gaià|Barcelona
+Manresa|Barcelona
+Marganell|Barcelona
+Monistrol de Montserrat|Barcelona
+Mura|Barcelona
+Navarcles|Barcelona
+Navàs|Barcelona
+El Pont de Vilomara i Rocafort|Barcelona
+Rajadell|Barcelona
+Sallent|Barcelona
+Sant Feliu Sasserra|Barcelona
+Sant Fruitós de Bages|Barcelona
+Sant Joan de Vilatorrada|Barcelona
+Sant Mateu de Bages|Barcelona
+Sant Salvador de Guardiola|Barcelona
+Sant Vicenç de Castellet|Barcelona
+Santpedor|Barcelona
+Súria|Barcelona
+Talamanca|Barcelona
+L'Albiol|Tarragona
+L'Aleixar|Tarragona
+Alforja|Tarragona
+Almoster|Tarragona
+Arbolí|Tarragona
+L'Argentera|Tarragona
+Les Borges del Camp|Tarragona
+Botarell|Tarragona
+Cambrils|Tarragona
+Capafonts|Tarragona
+Castellvell del Camp|Tarragona
+Colldejou|Tarragona
+Duesaigües|Tarragona
+La Febró|Tarragona
+Maspujols|Tarragona
+Montbrió del Camp|Tarragona
+Mont-roig del Camp|Tarragona
+Prades|Tarragona
+Pratdip|Tarragona
+Reus|Tarragona
+Riudecanyes|Tarragona
+Riudecols|Tarragona
+Riudoms|Tarragona
+La Selva del Camp|Tarragona
+Vilanova d'Escornalbou|Tarragona
+Vilaplana|Tarragona
+Vinyols i els Arcs|Tarragona
+L'Aldea|Tarragona
+Aldover|Tarragona
+Alfara de Carles|Tarragona
+L'Ametlla de Mar|Tarragona
+L'Ampolla|Tarragona
+Benifallet|Tarragona
+Camarles|Tarragona
+Deltebre|Tarragona
+Paüls|Tarragona
+El Perelló|Tarragona
+Roquetes|Tarragona
+Tivenys|Tarragona
+Tortosa|Tarragona
+Xerta|Tarragona
+Albons|Girona
+Begur|Girona
+Bellcaire d'Empordà|Girona
+La Bisbal d'Empordà|Girona
+Calonge|Girona
+Castell-Platja d'Aro|Girona
+Colomers|Girona
+Corçà|Girona
+Foixà|Girona
+Fontanilles|Girona
+Garrigoles|Girona
+Gualta|Girona
+Jafre|Girona
+Mont-ras|Girona
+Palafrugell|Girona
+Palamós|Girona
+Palau-sator|Girona
+Pals|Girona
+Parlavà|Girona
+La Pera|Girona
+Regencós|Girona
+Rupià|Girona
+Sant Feliu de Guíxols|Girona
+Santa Cristina d'Aro|Girona
+Serra de Daró|Girona
+La Tallada d'Empordà|Girona
+Torrent|Girona
+Torroella de Montgrí|Girona
+Ullà|Girona
+Ullastret|Girona
+Ultramort|Girona
+Vall-llobrega|Girona
+Verges|Girona
+Vilopriu|Girona
+Abrera|Barcelona
+Begues|Barcelona
+Castelldefels|Barcelona
+Castellví de Rosanes|Barcelona
+Cervelló|Barcelona
+Collbató|Barcelona
+Corbera de Llobregat|Barcelona
+Cornellà de Llobregat|Barcelona
+Esparreguera|Barcelona
+Esplugues de Llobregat|Barcelona
+Gavà|Barcelona
+Martorell|Barcelona
+Molins de Rei|Barcelona
+Olesa de Montserrat|Barcelona
+Pallejà|Barcelona
+La Palma de Cervelló|Barcelona
+El Papiol|Barcelona
+El Prat de Llobregat|Barcelona
+Sant Andreu de la Barca|Barcelona
+Sant Boi de Llobregat|Barcelona
+Sant Climent de Llobregat|Barcelona
+Sant Esteve Sesrovires|Barcelona
+Sant Feliu de Llobregat|Barcelona
+Sant Joan Despí|Barcelona
+Sant Just Desvern|Barcelona
+Sant Vicenç dels Horts|Barcelona
+Santa Coloma de Cervelló|Barcelona
+Torrelles de Llobregat|Barcelona
+Vallirana|Barcelona
+Viladecans|Barcelona
+Albinyana|Tarragona
+L'Arboç|Tarragona
+Banyeres del Penedès|Tarragona
+Bellvei|Tarragona
+La Bisbal del Penedès|Tarragona
+Bonastre|Tarragona
+Calafell|Tarragona
+Cunit|Tarragona
+Llorenç del Penedès|Tarragona
+Masllorenç|Tarragona
+El Montmell|Tarragona
+Sant Jaume dels Domenys|Tarragona
+Santa Oliva|Tarragona
+El Vendrell|Tarragona
+Badalona|Barcelona
+Barcelona|Barcelona
+L'Hospitalet de Llobregat|Barcelona
+Sant Adrià de Besòs|Barcelona
+Santa Coloma de Gramenet|Barcelona
+Avià|Barcelona
+Bagà|Barcelona
+Berga|Barcelona
+Borredà|Barcelona
+Capolat|Barcelona
+Casserres|Barcelona
+Castell de l'Areny|Barcelona
+Castellar de n'Hug|Barcelona
+Castellar del Riu|Barcelona
+Cercs|Barcelona
+L'Espunyola|Barcelona
+Fígols|Barcelona
+Gironella|Barcelona
+Gisclareny|Barcelona
+Gósol|Lleida
+Guardiola de Berguedà|Barcelona
+Montclar|Barcelona
+Montmajor|Barcelona
+La Nou de Berguedà|Barcelona
+Olvan|Barcelona
+La Pobla de Lillet|Barcelona
+Puig-reig|Barcelona
+La Quar|Barcelona
+Sagàs|Barcelona
+Saldes|Barcelona
+Sant Jaume de Frontanyà|Barcelona
+Sant Julià de Cerdanyola|Barcelona
+Santa Maria de Merlès|Barcelona
+Vallcebre|Barcelona
+Vilada|Barcelona
+Alp|Girona
+Bellver de Cerdanya|Lleida
+Bolvir|Girona
+Das|Girona
+Fontanals de Cerdanya|Girona
+Ger|Girona
+Guils de Cerdanya|Girona
+Isòvol|Girona
+Lles de Cerdanya|Lleida
+Llívia|Girona
+Meranges|Girona
+Montellà i Martinet|Lleida
+Prats i Sansor|Lleida
+Prullans|Lleida
+Puigcerdà|Girona
+Riu de Cerdanya|Lleida
+Urús|Girona
+Barberà de la Conca|Tarragona
+Blancafort|Tarragona
+Conesa|Tarragona
+L'Espluga de Francolí|Tarragona
+Forès|Tarragona
+Llorac|Tarragona
+Montblanc|Tarragona
+Les Piles|Tarragona
+Pira|Tarragona
+Pontils|Tarragona
+Rocafort de Queralt|Tarragona
+Santa Coloma de Queralt|Tarragona
+Sarral|Tarragona
+Savallà del Comtat|Tarragona
+Senan|Tarragona
+Solivella|Tarragona
+Vallclara|Tarragona
+Vallfogona de Riucorb|Tarragona
+Vilanova de Prades|Tarragona
+Vilaverd|Tarragona
+Vimbodí i Poblet|Tarragona
+Canyelles|Barcelona
+Cubelles|Barcelona
+Olivella|Barcelona
+Sant Pere de Ribes|Barcelona
+Sitges|Barcelona
+Vilanova i la Geltrú|Barcelona
+L'Albagés|Lleida
+L'Albi|Lleida
+Arbeca|Lleida
+Bellaguarda|Lleida
+Les Borges Blanques|Lleida
+Bovera|Lleida
+Castelldans|Lleida
+Cervià de les Garrigues|Lleida
+El Cogul|Lleida
+L'Espluga Calba|Lleida
+La Floresta|Lleida
+Fulleda|Lleida
+La Granadella|Lleida
+Granyena de les Garrigues|Lleida
+Juncosa|Lleida
+Juneda|Lleida
+Els Omellons|Lleida
+La Pobla de Cérvoles|Lleida
+Puiggròs|Lleida
+El Soleràs|Lleida
+Tarrés|Lleida
+Els Torms|Lleida
+El Vilosell|Lleida
+Vinaixa|Lleida
+Argelaguer|Girona
+Besalú|Girona
+Beuda|Girona
+Castellfollit de la Roca|Girona
+Maià de Montcal|Girona
+Mieres|Girona
+Montagut i Oix|Girona
+Olot|Girona
+Les Planes d'Hostoles|Girona
+Les Preses|Girona
+Riudaura|Girona
+Sales de Llierca|Girona
+Sant Aniol de Finestres|Girona
+Sant Feliu de Pallerols|Girona
+Sant Ferriol|Girona
+Sant Jaume de Llierca|Girona
+Sant Joan les Fonts|Girona
+Santa Pau|Girona
+Tortellà|Girona
+La Vall de Bianya|Girona
+Aiguaviva|Girona
+Bescanó|Girona
+Bordils|Girona
+Campllong|Girona
+Canet d'Adri|Girona
+Cassà de la Selva|Girona
+Celrà|Girona
+Cervià de Ter|Girona
+Flaçà|Girona
+Fornells de la Selva|Girona
+Girona|Girona
+Juià|Girona
+Llagostera|Girona
+Llambilles|Girona
+Madremanya|Girona
+Quart|Girona
+Salt|Girona
+Sant Andreu Salou|Girona
+Sant Gregori|Girona
+Sant Joan de Mollet|Girona
+Sant Jordi Desvalls|Girona
+Sant Julià de Ramis|Girona
+Sant Martí de Llémena|Girona
+Sant Martí Vell|Girona
+Sarrià de Ter|Girona
+Vilablareix|Girona
+Viladasens|Girona
+Alpens|Barcelona
+Lluçà|Barcelona
+Olost|Barcelona
+Oristà|Barcelona
+Perafita|Barcelona
+Prats de Lluçanès|Barcelona
+Sant Martí d'Albars|Barcelona
+Sobremunt|Barcelona
+Alella|Barcelona
+Arenys de Mar|Barcelona
+Arenys de Munt|Barcelona
+Argentona|Barcelona
+Cabrera de Mar|Barcelona
+Cabrils|Barcelona
+Caldes d'Estrac|Barcelona
+Calella|Barcelona
+Canet de Mar|Barcelona
+Dosrius|Barcelona
+Malgrat de Mar|Barcelona
+El Masnou|Barcelona
+Mataró|Barcelona
+Montgat|Barcelona
+Òrrius|Barcelona
+Palafolls|Barcelona
+Pineda de Mar|Barcelona
+Premià de Dalt|Barcelona
+Premià de Mar|Barcelona
+Sant Andreu de Llavaneres|Barcelona
+Sant Cebrià de Vallalta|Barcelona
+Sant Iscle de Vallalta|Barcelona
+Sant Pol de Mar|Barcelona
+Sant Vicenç de Montalt|Barcelona
+Santa Susanna|Barcelona
+Teià|Barcelona
+Tiana|Barcelona
+Tordera|Barcelona
+Vilassar de Dalt|Barcelona
+Vilassar de Mar|Barcelona
+Calders|Barcelona
+Castellcir|Barcelona
+Castellterçol|Barcelona
+Collsuspina|Barcelona
+L'Estany|Barcelona
+Granera|Barcelona
+Moià|Barcelona
+Monistrol de Calders|Barcelona
+Sant Quirze Safaja|Barcelona
+Santa Maria d'Oló|Barcelona
+Alcanar|Tarragona
+Amposta|Tarragona
+Freginals|Tarragona
+La Galera|Tarragona
+Godall|Tarragona
+Mas de Barberans|Tarragona
+Masdenverge|Tarragona
+La Ràpita|Tarragona
+Sant Jaume d'Enveja|Tarragona
+Santa Bàrbara|Tarragona
+La Sénia|Tarragona
+Ulldecona|Tarragona
+Àger|Lleida
+Albesa|Lleida
+Algerri|Lleida
+Alòs de Balaguer|Lleida
+Artesa de Segre|Lleida
+Les Avellanes i Santa Linya|Lleida
+Balaguer|Lleida
+La Baronia de Rialb|Lleida
+Bellcaire d'Urgell|Lleida
+Bellmunt d'Urgell|Lleida
+Cabanabona|Lleida
+Camarasa|Lleida
+Castelló de Farfanya|Lleida
+Cubells|Lleida
+Foradada|Lleida
+Ivars de Noguera|Lleida
+Menàrguens|Lleida
+Montgai|Lleida
+Os de Balaguer|Lleida
+Penelles|Lleida
+Ponts|Lleida
+Preixens|Lleida
+La Sentiu de Sió|Lleida
+Térmens|Lleida
+Tiurana|Lleida
+Torrelameu|Lleida
+Vallfogona de Balaguer|Lleida
+Vilanova de l'Aguda|Lleida
+Vilanova de Meià|Lleida
+Balenyà|Barcelona
+El Brull|Barcelona
+Calldetenes|Barcelona
+Centelles|Barcelona
+Espinelves|Girona
+L'Esquirol|Barcelona
+Folgueroles|Barcelona
+Gurb|Barcelona
+Malla|Barcelona
+Manlleu|Barcelona
+Les Masies de Roda|Barcelona
+Les Masies de Voltregà|Barcelona
+Montesquiu|Barcelona
+Muntanyola|Barcelona
+Orís|Barcelona
+Roda de Ter|Barcelona
+Rupit i Pruit|Barcelona
+Sant Agustí de Lluçanès|Barcelona
+Sant Bartomeu del Grau|Barcelona
+Sant Boi de Lluçanès|Barcelona
+Sant Hipòlit de Voltregà|Barcelona
+Sant Julià de Vilatorta|Barcelona
+Sant Martí de Centelles|Barcelona
+Sant Pere de Torelló|Barcelona
+Sant Quirze de Besora|Barcelona
+Sant Sadurní d'Osormort|Barcelona
+Sant Vicenç de Torelló|Barcelona
+Santa Cecília de Voltregà|Barcelona
+Santa Eugènia de Berga|Barcelona
+Santa Eulàlia de Riuprimer|Barcelona
+Santa Maria de Besora|Barcelona
+Seva|Barcelona
+Sora|Barcelona
+Taradell|Barcelona
+Tavèrnoles|Barcelona
+Tavertet|Barcelona
+Tona|Barcelona
+Torelló|Barcelona
+Vic|Barcelona
+Vidrà|Girona
+Viladrau|Girona
+Vilanova de Sau|Barcelona
+Abella de la Conca|Lleida
+Gavet de la Conca|Lleida
+Llimiana|Lleida
+La Pobla de Segur|Lleida
+Salàs de Pallars|Lleida
+Sant Esteve de la Sarga|Lleida
+Sarroca de Bellera|Lleida
+Senterada|Lleida
+Talarn|Lleida
+La Torre de Cabdella|Lleida
+Tremp|Lleida
+Alins|Lleida
+Alt Àneu|Lleida
+Baix Pallars|Lleida
+Espot|Lleida
+Esterri d'Àneu|Lleida
+Esterri de Cardós|Lleida
+Farrera|Lleida
+La Guingueta d'Àneu|Lleida
+Lladorre|Lleida
+Llavorsí|Lleida
+Rialp|Lleida
+Soriguera|Lleida
+Sort|Lleida
+Tírvia|Lleida
+Barbens|Lleida
+Bell-lloc d'Urgell|Lleida
+Bellvís|Lleida
+Castellnou de Seana|Lleida
+Fondarella|Lleida
+Golmés|Lleida
+Ivars d'Urgell|Lleida
+Linyola|Lleida
+Miralcamp|Lleida
+Mollerussa|Lleida
+El Palau d'Anglesola|Lleida
+El Poal|Lleida
+Sidamon|Lleida
+Torregrossa|Lleida
+Vilanova de Bellpuig|Lleida
+Vila-sana|Lleida
+Banyoles|Girona
+Camós|Girona
+Cornellà del Terri|Girona
+Crespià|Girona
+Esponellà|Girona
+Fontcoberta|Girona
+Palol de Revardit|Girona
+Porqueres|Girona
+Sant Miquel de Campmajor|Girona
+Serinyà|Girona
+Vilademuls|Girona
+Bellmunt del Priorat|Tarragona
+La Bisbal de Montsant|Tarragona
+Cabacés|Tarragona
+Capçanes|Tarragona
+Cornudella de Montsant|Tarragona
+Falset|Tarragona
+La Figuera|Tarragona
+Gratallops|Tarragona
+Els Guiamets|Tarragona
+El Lloar|Tarragona
+Marçà|Tarragona
+Margalef|Tarragona
+El Masroig|Tarragona
+El Molar|Tarragona
+La Morera de Montsant|Tarragona
+Poboleda|Tarragona
+Porrera|Tarragona
+Pradell de la Teixeta|Tarragona
+La Torre de Fontaubella|Tarragona
+Torroja del Priorat|Tarragona
+Ulldemolins|Tarragona
+La Vilella Alta|Tarragona
+La Vilella Baixa|Tarragona
+Ascó|Tarragona
+Benissanet|Tarragona
+Flix|Tarragona
+Garcia|Tarragona
+Ginestar|Tarragona
+Miravet|Tarragona
+Móra d'Ebre|Tarragona
+Móra la Nova|Tarragona
+La Palma d'Ebre|Tarragona
+Rasquera|Tarragona
+Riba-roja d'Ebre|Tarragona
+Tivissa|Tarragona
+La Torre de l'Espanyol|Tarragona
+Vinebre|Tarragona
+Campdevànol|Girona
+Campelles|Girona
+Camprodon|Girona
+Gombrèn|Girona
+Llanars|Girona
+Les Llosses|Girona
+Molló|Girona
+Ogassa|Girona
+Pardines|Girona
+Planoles|Girona
+Queralbs|Girona
+Ribes de Freser|Girona
+Ripoll|Girona
+Sant Joan de les Abadesses|Girona
+Sant Pau de Segúries|Girona
+Setcases|Girona
+Toses|Girona
+Vallfogona de Ripollès|Girona
+Vilallonga de Ter|Girona
+Biosca|Lleida
+Cervera|Lleida
+Estaràs|Lleida
+Granyanella|Lleida
+Granyena de Segarra|Lleida
+Guissona|Lleida
+Ivorra|Lleida
+Massoteres|Lleida
+Montoliu de Segarra|Lleida
+Montornès de Segarra|Lleida
+Les Oluges|Lleida
+Els Plans de Sió|Lleida
+Ribera d'Ondara|Lleida
+Sanaüja|Lleida
+Sant Guim de Freixenet|Lleida
+Sant Guim de la Plana|Lleida
+Sant Ramon|Lleida
+Talavera|Lleida
+Tarroja de Segarra|Lleida
+Torà|Lleida
+Torrefeta i Florejacs|Lleida
+Aitona|Lleida
+Els Alamús|Lleida
+Albatàrrec|Lleida
+Alcanó|Lleida
+Alcarràs|Lleida
+Alcoletge|Lleida
+Alfarràs|Lleida
+Alfés|Lleida
+Alguaire|Lleida
+Almacelles|Lleida
+Almatret|Lleida
+Almenar|Lleida
+Alpicat|Lleida
+Artesa de Lleida|Lleida
+Aspa|Lleida
+Benavent de Segrià|Lleida
+Corbins|Lleida
+Gimenells i el Pla de la Font|Lleida
+La Granja d'Escarp|Lleida
+Llardecans|Lleida
+Lleida|Lleida
+Maials|Lleida
+Massalcoreig|Lleida
+Montoliu de Lleida|Lleida
+La Portella|Lleida
+Puigverd de Lleida|Lleida
+Rosselló|Lleida
+Sarroca de Lleida|Lleida
+Seròs|Lleida
+Soses|Lleida
+Sudanell|Lleida
+Sunyer|Lleida
+Torrebesses|Lleida
+Torrefarrera|Lleida
+Torres de Segre|Lleida
+Torre-serona|Lleida
+Vilanova de la Barca|Lleida
+Vilanova de Segrià|Lleida
+Amer|Girona
+Anglès|Girona
+Arbúcies|Girona
+Blanes|Girona
+Breda|Girona
+Brunyola|Girona
+Caldes de Malavella|Girona
+La Cellera de Ter|Girona
+Fogars de la Selva|Barcelona
+Hostalric|Girona
+Lloret de Mar|Girona
+Maçanet de la Selva|Girona
+Massanes|Girona
+Osor|Girona
+Riells i Viabrea|Girona
+Riudarenes|Girona
+Riudellots de la Selva|Girona
+Sant Feliu de Buixalleu|Girona
+Sant Hilari Sacalm|Girona
+Sant Julià del Llor i Bonmatí|Girona
+Santa Coloma de Farners|Girona
+Sils|Girona
+Susqueda|Girona
+Tossa de Mar|Girona
+Vidreres|Girona
+Vilobí d'Onyar|Girona
+Castellar de la Ribera|Lleida
+Clariana de Cardener|Lleida
+La Coma i la Pedra|Lleida
+Guixers|Lleida
+Lladurs|Lleida
+Llobera|Lleida
+La Molsosa|Lleida
+Navès|Lleida
+Odèn|Lleida
+Olius|Lleida
+Pinell de Solsonès|Lleida
+Pinós|Lleida
+Riner|Lleida
+Sant Llorenç de Morunys|Lleida
+Solsona|Lleida
+Altafulla|Tarragona
+La Canonja|Tarragona
+El Catllar|Tarragona
+Constantí|Tarragona
+Creixell|Tarragona
+El Morell|Tarragona
+La Nou de Gaià|Tarragona
+Els Pallaresos|Tarragona
+Perafort|Tarragona
+La Pobla de Mafumet|Tarragona
+La Pobla de Montornès|Tarragona
+Renau|Tarragona
+La Riera de Gaià|Tarragona
+Roda de Berà|Tarragona
+Salomó|Tarragona
+Salou|Tarragona
+La Secuita|Tarragona
+Tarragona|Tarragona
+Torredembarra|Tarragona
+Vespella de Gaià|Tarragona
+Vilallonga del Camp|Tarragona
+Vila-seca|Tarragona
+Arnes|Tarragona
+Batea|Tarragona
+Bot|Tarragona
+Caseres|Tarragona
+Corbera d'Ebre|Tarragona
+La Fatarella|Tarragona
+Gandesa|Tarragona
+Horta de Sant Joan|Tarragona
+El Pinell de Brai|Tarragona
+La Pobla de Massaluca|Tarragona
+Prat de Comte|Tarragona
+Vilalba dels Arcs|Tarragona
+Agramunt|Lleida
+Anglesola|Lleida
+Belianes|Lleida
+Bellpuig|Lleida
+Castellserà|Lleida
+Ciutadilla|Lleida
+La Fuliola|Lleida
+Guimerà|Lleida
+Maldà|Lleida
+Nalec|Lleida
+Els Omells de na Gaia|Lleida
+Ossó de Sió|Lleida
+Preixana|Lleida
+Puigverd d'Agramunt|Lleida
+Sant Martí de Riucorb|Lleida
+Tàrrega|Lleida
+Tornabous|Lleida
+Vallbona de les Monges|Lleida
+Verdú|Lleida
+Vilagrassa|Lleida
+Badia del Vallès|Barcelona
+Barberà del Vallès|Barcelona
+Castellar del Vallès|Barcelona
+Castellbisbal|Barcelona
+Cerdanyola del Vallès|Barcelona
+Gallifa|Barcelona
+Matadepera|Barcelona
+Montcada i Reixac|Barcelona
+Palau-solità i Plegamans|Barcelona
+Polinyà|Barcelona
+Rellinars|Barcelona
+Ripollet|Barcelona
+Rubí|Barcelona
+Sabadell|Barcelona
+Sant Cugat del Vallès|Barcelona
+Sant Llorenç Savall|Barcelona
+Sant Quirze del Vallès|Barcelona
+Santa Perpètua de Mogoda|Barcelona
+Sentmenat|Barcelona
+Terrassa|Barcelona
+Ullastrell|Barcelona
+Vacarisses|Barcelona
+Viladecavalls|Barcelona
+Aiguafreda|Barcelona
+L'Ametlla del Vallès|Barcelona
+Bigues i Riells|Barcelona
+Caldes de Montbui|Barcelona
+Campins|Barcelona
+Canovelles|Barcelona
+Cànoves i Samalús|Barcelona
+Cardedeu|Barcelona
+Figaró-Montmany|Barcelona
+Fogars de Montclús|Barcelona
+La Garriga|Barcelona
+Granollers|Barcelona
+Gualba|Barcelona
+La Llagosta|Barcelona
+Lliçà d'Amunt|Barcelona
+Lliçà de Vall|Barcelona
+Llinars del Vallès|Barcelona
+Martorelles|Barcelona
+Mollet del Vallès|Barcelona
+Montmeló|Barcelona
+Montornès del Vallès|Barcelona
+Montseny|Barcelona
+Parets del Vallès|Barcelona
+La Roca del Vallès|Barcelona
+Sant Antoni de Vilamajor|Barcelona
+Sant Celoni|Barcelona
+Sant Esteve de Palautordera|Barcelona
+Sant Feliu de Codines|Barcelona
+Sant Fost de Campsentelles|Barcelona
+Sant Pere de Vilamajor|Barcelona
+Santa Eulàlia de Ronçana|Barcelona
+Santa Maria de Martorelles|Barcelona
+Santa Maria de Palautordera|Barcelona
+Tagamanent|Barcelona
+Vallgorguina|Barcelona
+Vallromanes|Barcelona
+Vilalba Sasserra|Barcelona
+Vilanova del Vallès|Barcelona

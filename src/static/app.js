@@ -502,7 +502,7 @@
   if (fil) (function () {
     var inp = fil.querySelector('input'), cuenta = fil.querySelector('.filtra-n'), sec = fil.parentNode;
     var filas = [].slice.call(sec.querySelectorAll('table.locales tbody tr')).map(function (tr) { return { tr: tr, t: norm(tr.cells[0].textContent) }; })
-      .concat([].slice.call(sec.querySelectorAll('ul.munis-l li')).map(function (li) { return { tr: li, t: norm(li.textContent) }; }));
+      .concat([].slice.call(sec.querySelectorAll('ul.munis-l li')).map(function (li) { var a = li.querySelector('a'); return { tr: li, t: norm((a || li).textContent) }; }));
     var tablas = [].slice.call(sec.querySelectorAll('table.locales'));
     var listas = [].slice.call(sec.querySelectorAll('ul.munis-l'));
     var t0;

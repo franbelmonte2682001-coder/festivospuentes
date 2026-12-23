@@ -471,8 +471,10 @@ select,input[type=date],input[type=number]{font:inherit;color:var(--tinta);backg
 .ciudades a:hover,.ciudades a:focus-visible{background:var(--rotu)}
 .portada .ca{margin:-.4rem 0 1rem;font-size:.95rem;opacity:.85;max-width:44rem}
 
-.munis-l{list-style:none;padding:0;margin:0 0 1.2rem;columns:11rem;column-gap:1.5rem}
-.munis-l li{margin:.2rem 0;break-inside:avoid}
+.munis-l{list-style:none;padding:0;margin:0 0 1.2rem;columns:15rem;column-gap:1.5rem}
+.com{color:var(--tinta-2);font-size:.85em}
+.munis-l li{margin:.2rem 0;break-inside:avoid;color:var(--tinta-2);font-size:.85em}
+.munis-l a{font-size:1.1765em}
 .prov-n{margin:.2rem 0 .6rem}
 .rep{padding-left:1.4rem;margin:0 0 1rem;max-width:68ch}
 .rep li{margin:.3rem 0}
