@@ -1814,7 +1814,14 @@ escribir('404.html', paginas.find(p => p.ruta === '/fuentes/').html
   .replace(/<title>.*?<\/title>/, `<title>Página no encontrada · ${MARCA}</title>`)
   .replace(/<link rel="canonical"[^>]*>\n/, '<meta name="robots" content="noindex">\n')
   .replace(/<main id="contenido">[\s\S]*<\/main>/, `<main id="contenido"><section class="portada"><div class="ancho"><h1>Esta página no existe</h1><p class="entrada">Puede que el enlace esté mal escrito. El calendario de cada comunidad está en la <a href="/">portada</a>.</p></div></section></main>`));
-escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(p => `<url><loc>${url(p.ruta)}</loc><lastmod>${HOY}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// Fecha del último cambio de cada página (para el mapa del sitio): data/cambios.json guarda la huella del título, la descripción y el
+// contenido. La fecha solo avanza si cambia el texto; el menú, el pie y el día de hoy no cuentan.
+const ARCHIVO_CAMBIOS = path.join(__dirname, 'data', 'cambios.json');
+const huella = html => require('crypto').createHash('sha1').update([/<title>[\s\S]*?<\/title>/, /<meta name="description"[^>]*>/, /<main id="contenido">[\s\S]*<\/main>/].map(r => (html.match(r) || [''])[0]).join('\n').replaceAll(HOY, '')).digest('hex').slice(0, 10);
+const ANTES = fs.existsSync(ARCHIVO_CAMBIOS) ? JSON.parse(fs.readFileSync(ARCHIVO_CAMBIOS, 'utf8')) : {};
+const CAMBIOS = Object.fromEntries(paginas.map(p => { const h = huella(p.html), a = ANTES[p.ruta]; return [p.ruta, a && a[0] === h ? a : [h, HOY]]; }));
+fs.writeFileSync(ARCHIVO_CAMBIOS, '{\n' + Object.entries(CAMBIOS).map(([r, v]) => `${JSON.stringify(r)}:${JSON.stringify(v)}`).join(',\n') + '\n}\n');
+escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(p => `<url><loc>${url(p.ruta)}</loc><lastmod>${CAMBIOS[p.ruta][1]}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 escribir('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /imprimir/\n\nSitemap: ${url('/sitemap.xml')}\n`);
 escribir('ads.txt', `google.com, ${ADSENSE}, DIRECT, f08c47fec0942fa0\n`);
 // Clave de IndexNow (Bing y otros buscadores): el archivo debe estar en la raíz con la clave dentro.
