@@ -328,7 +328,7 @@ const gruposProvTodos = () => {
   return (provTodas = [...gruposProv(), ...m.values()]);
 };
 const provDe = l => l.kind === 'muni' ? (l.rotulo === 'comarca' ? l.prov : l.grupo) : null;
-const RUTA_ESC = '/calendario-escolar-2026-2027/', RUTA_HOY = '/es-festivo-hoy/', RUTA_CARNAVAL = `/carnaval-${YEAR}/`, RUTA_ENTRE = '/dias-entre-fechas/', RUTA_FALTA = '/cuanto-falta/';
+const RUTA_ESC = '/calendario-escolar-2026-2027/', RUTA_HOY = '/es-festivo-hoy/', RUTA_CARNAVAL = `/carnaval-${YEAR}/`, RUTA_ENTRE = '/dias-entre-fechas/', RUTA_FALTA = '/cuanto-falta/', RUTA_FINDE = `/festivos-en-sabado-o-domingo-${YEAR}/`;
 // [ruta, nombre, nombre corto (barra de abajo en el móvil), icono, prefijos de las páginas que cuentan como esa sección]
 const NAV = [
   ['/', 'Calendario', 'Calendario', '<rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', [BASE]],
@@ -402,7 +402,7 @@ ${cuerpo}
 <p class="pie-t">Calendario laboral ${YEAR} por comunidad</p>
 <ul class="pie-l">${CCAAS.map(l => `<li><a href="${l.path}">${esc(l.nombre)}</a></li>`).join('')}</ul>
 <p class="pie-n">${MARCA} es una web independiente: no es una página oficial ni depende de ninguna administración. Los festivos salen del Boletín Oficial del Estado y de los boletines autonómicos y municipales. Antes de reservar un viaje o pedir vacaciones, confirma el calendario de tu empresa.</p>
-<p class="pie-n pie-mas">Lo más buscado: <a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_FL}">Fiestas locales ${YEAR}</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
+<p class="pie-n pie-mas">Lo más buscado: <a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_FL}">Fiestas locales ${YEAR}</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="${RUTA_FINDE}">Festivos en sábado</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
@@ -485,6 +485,7 @@ ${leyenda('<li><span class="k fp">1</span> Festivo solo en algunas comunidades</
     [RUTA_HOY, '¿Es festivo hoy?', 'Hoy y mañana en tu comunidad y tu municipio'],
     [RUTA_ESC, 'Calendario escolar 2026-2027', 'Navidad, vuelta al cole y Semana Santa en los colegios'],
     [RUTA_CARNAVAL, `Carnaval ${YEAR}`, 'Fechas y municipios donde es fiesta'],
+    [RUTA_FINDE, 'Festivos en sábado o domingo', 'Cuáles son y si te deben un día libre'],
     [RUTA_FALTA, '¿Cuánto falta?', 'Para Navidad, Reyes, Semana Santa y el verano'],
     [RUTA_ENTRE, 'Días entre dos fechas', 'Calculadora para cualquier año'],
     [`/dias-inhabiles-${YEAR}/`, `Días inhábiles ${YEAR}`, 'Calendario del BOE y calculadora de plazos'],
@@ -1727,21 +1728,105 @@ ${CCAAS.map(l => { const fs_ = l.an.festivos.filter(x => x.m === m && x.w >= 1 &
 </div>`;
     pagina({ ruta: `/festivos-${YEAR}/${mes}/`, titulo: `Festivos de ${mes} de ${YEAR}: qué días y en qué comunidades`, desc: `Los festivos de ${mes} de ${YEAR} en España y en cada comunidad autónoma, con el calendario del mes y los días laborables. Datos del BOE.`, cuerpo, migas: [['Mes a mes', `/festivos-${YEAR}/`], [cap(mes), `/festivos-${YEAR}/${mes}/`]] });
   });
+  const comunesF = F.filter(f => f[3].length === ALL.length);
+  const qsF = [
+    [`¿Cuántos festivos hay en ${YEAR}?`, `14 en cada municipio: 12 de la comunidad (${comunesF.length} de ellos, iguales en toda España) y 2 fiestas locales. Es el máximo que permite la ley.`],
+    [`¿Es festivo el Jueves Santo de ${YEAR}?`, 'El jueves 25 de marzo es festivo en toda España menos en Cataluña y la Comunidad Valenciana, que tienen fiesta el Lunes de Pascua (29 de marzo).'],
+    [`¿Cuál es el puente más largo de ${YEAR} para toda España?`, `El de diciembre: pidiendo el martes 7 descansas 5 días seguidos, del sábado 4 al miércoles 8. Están todos en <a href="/puentes-${YEAR}/">puentes de ${YEAR}</a>.`],
+    ['¿Cómo sé las fiestas locales de mi municipio?', `Las publica el boletín oficial de tu comunidad o provincia. Aquí están las de ${LUGARES.filter(l => l.kind === 'muni').length.toLocaleString('es-ES')} municipios: <a href="${RUTA_FL}">fiestas locales ${YEAR}</a>.`],
+  ];
   const cuerpo = `<section class="portada"><div class="ancho">
-<h1>Festivos de ${YEAR} mes a mes</h1>
-<p class="entrada">Qué días son fiesta cada mes de ${YEAR} y en qué comunidades. Entra en un mes para ver su calendario y los días laborables.</p>
+<h1>Festivos ${YEAR} en España</h1>
+<p class="entrada">En ${YEAR} hay ${comunesF.length} festivos en toda España: ${lista(comunesF.map(f => largo(IDX.get(f[0])).replace(/^\S+ /, '')))}. Cada comunidad tiene 12 en total, y cada municipio añade 2 fiestas locales: 14 días al año.</p>
 </div></section>
 <div class="ancho">
+<section><h2>Festivos nacionales de ${YEAR}</h2>
+<p>Son fiesta en todas las comunidades, en Ceuta y en Melilla.</p>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Fiesta</th></tr></thead><tbody>
+${comunesF.map(f => `<tr><td class="nb"><time datetime="${iso(IDX.get(f[0]))}">${cap(largo(IDX.get(f[0])))}</time></td><td>${esc(f[1])}</td></tr>`).join('\n')}
+</tbody></table></div>
+<p>${cap(lista(comunesF.filter(f => DAYS[IDX.get(f[0])].w === 6).map(f => largo(IDX.get(f[0])).replace(/^\S+ /, 'el '))))} caen en sábado: <a href="${RUTA_FINDE}">qué pasa con los festivos en sábado o domingo</a>.</p>
+</section>
+<section><h2>Festivos de cada comunidad en ${YEAR}</h2>
+<p>Los que se suman a los ${comunesF.length} de toda España. Pulsa en la tuya para ver su calendario, sus puentes y las fiestas de tu municipio.</p>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Sus otros festivos</th></tr></thead><tbody>
+${CCAAS.map(c => `<tr><td><a href="${c.path}">${esc(c.nombre)}</a></td><td>${c.an.festivos.filter(x => !comunesF.some(f => f[0] === x.md)).map(x => `${corto(x.i)} (${esc(x.fest.nombre)})`).join(', ')}${c.code === 'CAN' ? ' y la fiesta de cada isla' : ''}</td></tr>`).join('\n')}
+</tbody></table></div></section>
+<section><h2>Festivos de ${YEAR} mes a mes</h2>
+<p>Entra en un mes para ver su calendario y sus días laborables.</p>
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Mes</th><th scope="col">Festivos en toda España</th><th scope="col">Festivos en alguna comunidad o isla</th></tr></thead><tbody>
 ${MESES.map((mes, m) => { const fl = filasMes(m); const nac = fl.filter(f => f.donde === 'Toda España'); const res = [...new Set(fl.filter(f => f.donde !== 'Toda España').map(f => DAYS[f.i].d))]; return `<tr><td><a href="/festivos-${YEAR}/${mes}/">${cap(mes)}</a></td><td>${nac.length ? nac.map(f => `${DAYS[f.i].d} (${esc(f.nombre)})`).join(', ') : '—'}</td><td>${res.length ? 'Días ' + res.join(', ') : '—'}</td></tr>`; }).join('\n')}
-</tbody></table></div>
+</tbody></table></div></section>
 <section><h2>Días que solo son fiesta en algunos sitios</h2>
 <p>Dónde es festivo cada uno, comunidad a comunidad y en los municipios que lo tienen como fiesta local:</p>
 <ul class="ciudades">${[...DIAS_SUELTOS].sort((a, b) => IDX.get(a.md) - IDX.get(b.md)).map(D => `<li><a href="${D.ruta}">${esc(cap(D.corto))}</a></li>`).join('')}<li><a href="/puentes-${YEAR}/semana-santa/">Jueves Santo y Lunes de Pascua</a></li><li><a href="${RUTA_CARNAVAL}">Carnaval</a></li></ul>
 </section>
+${faqHtml(qsF)}
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>.</p>
 </div>`;
-  pagina({ ruta: `/festivos-${YEAR}/`, titulo: `Festivos ${YEAR} mes a mes en España`, desc: `Los festivos de ${YEAR} ordenados por meses: cuáles son en toda España y cuáles solo en algunas comunidades. Datos del BOE.`, cuerpo, migas: [['Mes a mes', `/festivos-${YEAR}/`]] });
+  pagina({ ruta: `/festivos-${YEAR}/`, titulo: `Festivos ${YEAR} en España: nacionales y por comunidad`, desc: `Todos los festivos de ${YEAR}: los ${comunesF.length} de toda España, los de cada comunidad autónoma y mes a mes, con los que caen en sábado. Datos del BOE.`, cuerpo, migas: [[`Festivos ${YEAR}`, `/festivos-${YEAR}/`]], ldExtra: [faqLd(qsF)] });
+})();
+
+// ---------- festivos en sábado o domingo ----------
+(function finde() {
+  const sab = F.filter(f => DAYS[IDX.get(f[0])].w === 6).map(f => f[1] === 'Natividad del Señor' ? [f[0], 'Navidad', ...f.slice(2)] : f);
+  const deTodos = sab.filter(f => f[3].length === ALL.length), deAlgunos = sab.filter(f => f[3].length !== ALL.length);
+  const muSab = LUGARES.filter(l => l.kind === 'muni').map(l => [l, l.propios.filter(md => DAYS[IDX.get(md)].w === 6)]).filter(x => x[1].length);
+  const muDos = muSab.filter(x => x[1].length === 2);
+  const nMun = LUGARES.filter(l => l.kind === 'muni').length;
+  const lunesAgosto = F.find(f => f[0] === '08-16'), con16 = CCAAS.filter(c => lunesAgosto[3].includes(c.code)), sin16 = CCAAS.filter(c => !lunesAgosto[3].includes(c.code));
+  const enSab = c => c.an.festivos.filter(x => x.w === 6);
+  const grandes = ['madrid-madrid-capital', 'cataluna-barcelona', 'comunidad-valenciana-valencia', 'andalucia-sevilla', 'aragon-zaragoza', 'andalucia-malaga', 'murcia-murcia-capital', 'baleares-palma-de-mallorca', 'pais-vasco-bilbao', 'comunidad-valenciana-alicante', 'castilla-y-leon-valladolid', 'galicia-vigo', 'asturias-gijon', 'navarra-pamplona-iruna', 'madrid-alcobendas'].map(id => LUGARES.find(l => l.id === id)).filter(Boolean);
+  const ET = 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37', SAN = 'https://www.laboral-social.com/sites/laboral-social.com/files/88-2026-anonimizada.pdf';
+  const qs = [
+    ['¿Los festivos que caen en sábado se pasan al lunes?', `No. La ley solo obliga a pasar al lunes el descanso de las fiestas que caen en domingo (<a href="${ET}" rel="noopener">artículo 37.2 del Estatuto de los Trabajadores</a>). Un festivo en sábado se queda en sábado.`],
+    [`¿Qué festivos caen en sábado en ${YEAR}?`, `En toda España, ${lista(deTodos.map(f => `${esc(f[1])} (${largo(IDX.get(f[0]))})`))}. ${deAlgunos.length ? `Además, ${lista(deAlgunos.map(f => `${esc(f[1])} (${largo(IDX.get(f[0]))}), en ${esc(donde(f[3]))}`))}. ` : ''}También hay fiestas locales en sábado en ${muSab.length.toLocaleString('es-ES')} municipios.`],
+    ['Trabajo de lunes a viernes, ¿me deben un día si el festivo cae en sábado?', 'Depende de tu convenio y de tu empresa. La Audiencia Nacional dijo que sí en mayo de 2026 para las empresas de atención telefónica, pero esa sentencia admite recurso ante el Supremo y no vale sin más para todo el mundo. Míralo en tu convenio o pregunta a los representantes de los trabajadores.'],
+    [`¿El 15 de agosto de ${YEAR} es festivo?`, `Cae en domingo. El descanso pasa al lunes 16 de agosto en ${lista(con16.map(c => esc(c.nombre)))}. Las demás comunidades han puesto otra fiesta en su lugar.`],
+  ];
+  const cuerpo = `<section class="portada"><div class="ancho">
+<h1>Festivos en sábado o domingo en ${YEAR}</h1>
+<p class="entrada">En ${YEAR} caen en sábado ${deTodos.length} festivos de toda España: ${lista(deTodos.map(f => `${esc(f[1])} (${largo(IDX.get(f[0]))})`))}. No se pasan al lunes. El 15 de agosto cae en domingo, y ese sí se cambia: por el lunes 16 o por otra fiesta, según la comunidad.</p>
+</div></section>
+<div class="ancho">
+<section><h2>Qué festivos caen en sábado</h2>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Fiesta</th><th scope="col">Dónde</th></tr></thead><tbody>
+${sab.map(f => `<tr><td class="nb"><time datetime="${iso(IDX.get(f[0]))}">${cap(largo(IDX.get(f[0])))}</time></td><td>${esc(f[1])}</td><td>${esc(donde(f[3]))}</td></tr>`).join('\n')}
+<tr><td>Varias fechas</td><td>Fiestas locales</td><td>${muSab.length.toLocaleString('es-ES')} de los ${nMun.toLocaleString('es-ES')} municipios comprobados tienen al menos una en sábado${muDos.length ? `, y ${muDos.length.toLocaleString('es-ES')}, las dos` : ''}</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>Cuántos festivos caen entre semana en cada comunidad</h2>
+<p>De los 12 festivos de cada comunidad, estos son los que dan un día libre a quien trabaja de lunes a viernes. Faltan por sumar las 2 fiestas locales de cada municipio${CCAAS.some(c => c.an.festivos.length !== 12) ? ' y, en Canarias, la fiesta de cada isla' : ''}.</p>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">De lunes a viernes</th><th scope="col">En sábado</th></tr></thead><tbody>
+${CCAAS.map(c => `<tr><td><a href="${c.path}">${esc(c.nombre)}</a></td><td class="c">${c.an.festivos.filter(x => x.w >= 1 && x.w <= 5).length}</td><td>${enSab(c).map(x => corto(x.i)).join(', ')}</td></tr>`).join('\n')}
+</tbody></table></div>
+</section>
+<section><h2>Y en las ciudades grandes, con sus fiestas locales</h2>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Ciudad</th><th scope="col">Festivos de lunes a viernes</th><th scope="col">Fiestas locales</th></tr></thead><tbody>
+${grandes.map(l => `<tr><td><a href="${l.path}">${esc(l.nombre.replace(/ capital$/, ''))}</a></td><td class="c">${l.an.festivos.filter(x => x.w >= 1 && x.w <= 5).length} de ${l.an.festivos.length}</td><td>${l.propios.map(md => largo(IDX.get(md))).join(' y ')}</td></tr>`).join('\n')}
+</tbody></table></div>
+<p>Si tu municipio no está en la tabla, búscalo en las <a href="${RUTA_FL}">fiestas locales de ${YEAR}</a>.</p>
+</section>
+<div class="texto">
+<section><h2>Qué pasa si un festivo cae en domingo</h2>
+<p>El descanso pasa al lunes siguiente. Lo dice el <a href="${ET}" rel="noopener">artículo 37.2 del Estatuto de los Trabajadores</a>. Las comunidades pueden cambiar ese lunes por una fiesta propia, y por eso el lunes 16 de agosto de ${YEAR} no es festivo en todas partes.</p>
+<p><strong>Es festivo el lunes 16 de agosto en:</strong> ${lista(con16.map(c => `<a href="${c.path}">${esc(c.nombre)}</a>`))}.</p>
+<p><strong>No lo es en:</strong> ${lista(sin16.map(c => `<a href="${c.path}">${esc(c.nombre)}</a>`))}. Más detalles en la página del <a href="/16-de-agosto-${YEAR}/">16 de agosto</a>.</p>
+</section>
+<section><h2>Qué pasa si un festivo cae en sábado</h2>
+<p>La ley no lo pasa al lunes. Si te corresponde o no un día libre a cambio depende de cómo trabajas:</p>
+<ul>
+<li><strong>Trabajas a turnos o de lunes a domingo</strong> y el festivo coincide con tu día de descanso: el Tribunal Supremo ha dicho en varias sentencias (la 570/2022 y la 372/2025, entre otras) que hay que compensar ese festivo.</li>
+<li><strong>Trabajas de lunes a viernes</strong> y descansas todos los sábados: no hay una respuesta única. En 1993 el Supremo dijo que no en el caso de una empresa. El 19 de mayo de 2026 la Audiencia Nacional reconoció un día de descanso más en las empresas de atención telefónica (<a href="${SAN}" rel="noopener">sentencia 88/2026</a>). Esa sentencia no era firme: se podía recurrir ante el Tribunal Supremo. En ella se citan también las del Supremo.</li>
+<li><strong>Tu convenio dice otra cosa mejor:</strong> manda el convenio. Muchos fijan las horas de trabajo del año, y la empresa reparte los días libres en su calendario laboral.</li>
+</ul>
+<p>Para saber qué te toca a ti, mira el calendario laboral de tu empresa y tu convenio, y pregunta a los representantes de los trabajadores o a un abogado laboralista. Esta página da información general, no asesoramiento.</p>
+</section>
+</div>
+${faqHtml(qs)}
+<p class="nota">Fuentes: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>, <a href="${ET}" rel="noopener">Estatuto de los Trabajadores</a> (BOE) y <a href="${SAN}" rel="noopener">sentencia 88/2026 de la Audiencia Nacional</a>. Consultado el 23 de diciembre de 2026.</p>
+</div>`;
+  pagina({ ruta: RUTA_FINDE, titulo: `Festivos en sábado ${YEAR}: ¿se pasan al lunes?`, desc: `Qué festivos de ${YEAR} caen en sábado o domingo, cuáles se pasan al lunes en cada comunidad y cuándo te deben un día libre a cambio.`, cuerpo, migas: [[`Festivos ${YEAR}`, `/festivos-${YEAR}/`], ['Festivos en sábado o domingo', RUTA_FINDE]], ldExtra: [faqLd(qs)] });
 })();
 
 // ---------- fuentes y aviso legal ----------
@@ -1821,7 +1906,14 @@ const huella = html => require('crypto').createHash('sha1').update([/<title>[\s\
 const ANTES = fs.existsSync(ARCHIVO_CAMBIOS) ? JSON.parse(fs.readFileSync(ARCHIVO_CAMBIOS, 'utf8')) : {};
 const CAMBIOS = Object.fromEntries(paginas.map(p => { const h = huella(p.html), a = ANTES[p.ruta]; return [p.ruta, a && a[0] === h ? a : [h, HOY]]; }));
 fs.writeFileSync(ARCHIVO_CAMBIOS, '{\n' + Object.entries(CAMBIOS).map(([r, v]) => `${JSON.stringify(r)}:${JSON.stringify(v)}`).join(',\n') + '\n}\n');
-escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(p => `<url><loc>${url(p.ruta)}</loc><lastmod>${CAMBIOS[p.ruta][1]}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+// Mapa del sitio en varios archivos: primero las páginas principales y después los municipios de cada comunidad (así Search Console
+// dice cuántas ha leído de cada grupo). sitemap.xml es el índice.
+const mapa = ps => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ps.map(p => `<url><loc>${url(p.ruta)}</loc><lastmod>${CAMBIOS[p.ruta][1]}</lastmod></url>`).join('\n')}\n</urlset>\n`;
+const MUNI_DE = new Map(LUGARES.filter(l => l.kind === 'muni').map(l => [l.path, l.parent.slug]));
+const MAPAS = [['sitemap-principal.xml', paginas.filter(p => !MUNI_DE.has(p.ruta))], ...CCAAS.map(c => [`sitemap-municipios-${c.slug}.xml`, paginas.filter(p => MUNI_DE.get(p.ruta) === c.slug)])].filter(x => x[1].length);
+if (MAPAS.reduce((n, x) => n + x[1].length, 0) !== paginas.length) throw new Error('Faltan páginas en el mapa del sitio');
+for (const [f, ps] of MAPAS) escribir(f, mapa(ps));
+escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${MAPAS.map(([f, ps]) => `<sitemap><loc>${url('/' + f)}</loc><lastmod>${ps.map(p => CAMBIOS[p.ruta][1]).sort().pop()}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 escribir('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /imprimir/\n\nSitemap: ${url('/sitemap.xml')}\n`);
 escribir('ads.txt', `google.com, ${ADSENSE}, DIRECT, f08c47fec0942fa0\n`);
 // Clave de IndexNow (Bing y otros buscadores): el archivo debe estar en la raíz con la clave dentro.
