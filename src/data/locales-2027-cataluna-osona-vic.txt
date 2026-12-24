@@ -1,0 +1,9 @@
+# parent: CAT
+# comprobado: 2026-12-24
+# fuente: Calendario 2026-2027 del Ayuntamiento de Vic, con los días de fiesta local
+# url: https://www.vic.cat/serveis/educacio/regidoria-deducacio-1/calendari-escolar-2026-27/calendari-escolar-26_27-1.pdf
+# grupo: Osona
+# rotulo: comarca
+# grupode: de Osona
+# nota: la Orden EMT/252/2026 lo deja en «propuesta no formulada». Las fechas las da su ayuntamiento.
+Vic|05-17 Segunda Pascua|07-05 San Miguel de los Santos

@@ -97,6 +97,7 @@ select,input[type=date],input[type=number]{font:inherit;color:var(--tinta);backg
 .finde td{color:var(--gris)}
 .solo{display:block;font-size:.92rem;color:var(--tinta-2)}
 .datos.fest,.datos.pu{max-width:46rem}
+.scroll:has(>.datos.fest),.scroll:has(>.datos.pu){max-width:46rem}
 .datos.fest td:first-child{width:12rem}
 @media(max-width:34rem){.datos.fest td:first-child{width:8.2rem}}
 .amb-A{color:var(--rojo-osc);font-weight:600}.amb-I,.amb-L{color:var(--boli);font-weight:700}
@@ -449,7 +450,7 @@ ul+.nota{margin:.4rem 0 0}
 .ciudades{list-style:none;margin:.6rem 0 0;padding:0;columns:9.5rem;column-gap:1.4rem}
 .ciudades li{break-inside:avoid}.ciudades a{display:block;padding:.28rem 0;text-decoration-thickness:1px}
 .ciudades a:hover,.ciudades a:focus-visible{color:var(--rojo-osc)}
-.portada .ca{margin:-.4rem 0 1rem;font-size:.95rem;opacity:.85;max-width:44rem}
+.portada .ca{margin:-.4rem 0 1rem;font-size:.95rem;max-width:44rem}
 
 .com{color:var(--tinta-2);font-size:.85em}
 .rep{padding-left:1.4rem;margin:0 0 1rem;max-width:68ch}

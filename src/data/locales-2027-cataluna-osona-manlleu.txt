@@ -1,0 +1,9 @@
+# parent: CAT
+# comprobado: 2026-12-24
+# fuente: Calendario oficial de festivos 2027 del Ayuntamiento de Manlleu
+# url: https://www.manlleu.cat/ope/ca/festius
+# grupo: Osona
+# rotulo: comarca
+# grupode: de Osona
+# nota: la Orden EMT/252/2026 lo deja en «propuesta no formulada». Las fechas las da su ayuntamiento.
+Manlleu|03-25 Jueves Santo|05-17 Segunda Pascua

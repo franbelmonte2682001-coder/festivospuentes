@@ -459934,6 +459934,192 @@
    ]
   },
   {
+   "id": "cataluna-manlleu",
+   "nombre": "Manlleu",
+   "tipo": "municipio",
+   "pertenece_a": "cataluna",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/cataluna/manlleu/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Reyes",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-29",
+     "dia": "lunes",
+     "nombre": "Lunes de Pascua",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-17",
+     "dia": "lunes",
+     "nombre": "Segunda Pascua",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-06-24",
+     "dia": "jueves",
+     "nombre": "San Juan",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-09-11",
+     "dia": "sábado",
+     "nombre": "Fiesta Nacional de Cataluña",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Navidad",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "cataluna-vic",
+   "nombre": "Vic",
+   "tipo": "municipio",
+   "pertenece_a": "cataluna",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/cataluna/vic/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Reyes",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-29",
+     "dia": "lunes",
+     "nombre": "Lunes de Pascua",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-17",
+     "dia": "lunes",
+     "nombre": "Segunda Pascua",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-06-24",
+     "dia": "jueves",
+     "nombre": "San Juan",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-07-05",
+     "dia": "lunes",
+     "nombre": "San Miguel de los Santos",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-11",
+     "dia": "sábado",
+     "nombre": "Fiesta Nacional de Cataluña",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Navidad",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
    "id": "cataluna-balenya",
    "nombre": "Balenyà",
    "tipo": "municipio",

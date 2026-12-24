@@ -14,7 +14,6 @@ L'Esquirol|03-25|05-17
 Folgueroles|05-17|09-13
 Gurb|05-17|11-30
 Malla|01-22|05-17
-! Manlleu
 Les Masies de Roda|07-15|09-29
 Les Masies de Voltregà|09-06|09-08
 > Vinyoles i Conangell|07-12|09-08
@@ -45,7 +44,6 @@ Tavèrnoles|05-17|08-02
 Tavertet|04-01|07-09
 Tona|05-17|11-30
 Torelló|05-17|09-20
-! Vic
 Vidrà|01-15|09-27
 ! Viladrau
 Vilanova de Sau|06-25|10-11
