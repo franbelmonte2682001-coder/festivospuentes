@@ -310,7 +310,7 @@ const RUTA_PLAN = `/planificador-vacaciones-${YEAR}/`;
 const RUTA_DATOS = `/datos/lugares-${YEAR}.json`;
 const RUTA_CAL = `/calendario-${YEAR}/`;
 const pdfDe = l => `/pdf/calendario-${YEAR}-${l ? l.slug : 'espana'}.pdf`;
-const RUTA_BLANCA = `/semana-blanca-${YEAR}/`, RUTA_QUEDAN = '/cuantos-dias-de-clase-quedan/';
+const RUTA_BLANCA = `/semana-blanca-${YEAR}/`, RUTA_QUEDAN = '/cuantos-dias-de-clase-quedan/', RUTA_VUELTA = `/vuelta-al-cole-enero-${YEAR}/`;
 const RUTA_FL = `/fiestas-locales-${YEAR}/`;
 const gruposProv = () => GRUPOS.filter(g => g.nombre && g.lugares.length && g.lugares[0].rotulo !== 'comarca');
 const rutaProv = nombre => `${RUTA_FL}${slugify(nombre)}/`;
@@ -503,7 +503,7 @@ ${tablaPuentes(ccaa('MAD').an.puentes.filter(p => CCAAS.filter(l => l.code !== '
 <section id="lo-mas"><h2>Más cosas</h2>
 <ul class="lista-g">${[
     [RUTA_PLAN, 'Planificador de vacaciones'], [`/puentes-${YEAR}/semana-santa/`, `Semana Santa ${YEAR}`], [`/dias-laborables-${YEAR}/`, 'Contar días laborables'],
-    [RUTA_ESC, 'Calendario escolar'], [RUTA_FL, 'Fiestas locales por provincia'], [RUTA_HOY, '¿Es festivo hoy?'], [RUTA_FINDE, 'Festivos que caen en sábado'],
+    [RUTA_ESC, 'Calendario escolar'], [RUTA_VUELTA, 'Vuelta al cole en enero'], [RUTA_BLANCA, `Semana Blanca ${YEAR}`], [RUTA_FL, 'Fiestas locales por provincia'], [RUTA_HOY, '¿Es festivo hoy?'], [RUTA_FINDE, 'Festivos que caen en sábado'],
     [`/dias-inhabiles-${YEAR}/`, 'Días inhábiles'], [RUTA_ENTRE, 'Días entre dos fechas'], [RUTA_CARNAVAL, `Carnaval ${YEAR}`], [RUTA_FALTA, '¿Cuánto falta?']].map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul>
 </section>
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>. Datos comprobados el ${comprobadoTxt(COMPROBADO)}.</p>
@@ -1375,7 +1375,7 @@ ${ps.map(d => `<tr><td><a href="${d.ruta}">${esc(d.P)}</a></td><td>${tramoCorto(
 <div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Comunidad</th><th scope="col">Navidad (sin clase)</th><th scope="col">Vuelta a clase</th><th scope="col">Semana Santa</th><th scope="col">Fin de curso</th></tr></thead><tbody>
 ${[...datos].sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es')).map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.nav[0], d.nav[1])}</td><td class="nb">${d.M ? 'Según el colegio' : cap(fTxt(d.vNav))}</td><td>${d.M ? 'Mínimo ' : ''}${tramoCorto(d.ss[0], d.ss[1])}</td><td class="nb">${d.M ? 'Como tarde el ' : ''}${finCorto(d.E, d.fin)}</td></tr>`).join('\n')}
 </tbody></table></div>
-<p>El fin de curso es el de Infantil y Primaria. Mira también <a href="${RUTA_QUEDAN}">cuántos días de clase quedan</a> y la <a href="${RUTA_BLANCA}">Semana Blanca</a>.</p>
+<p>El fin de curso es el de Infantil y Primaria. Mira también <a href="${RUTA_QUEDAN}">cuántos días de clase quedan</a>, la <a href="${RUTA_VUELTA}">vuelta al cole en enero</a> y la <a href="${RUTA_BLANCA}">Semana Blanca</a>.</p>
 ${(ps => ps.length ? `<section id="pdf"><h2>En PDF, para la nevera</h2>
 <ul class="pdfs">${ps.map(d => `<li><a href="${d.pdf}" download>${esc(d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre)}</a></li>`).join('')}</ul>
 </section>` : '')([...datos].filter(d => d.pdf).sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es')))}
@@ -1399,6 +1399,38 @@ ${ds.map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` 
 <p><a href="${RUTA_ESC}">Calendario escolar 2026-2027</a></p>
 </div>`;
     pagina({ ruta: RUTA_QUEDAN, titulo: '¿Cuántos días de clase quedan? Cuenta atrás del fin de curso 2027', desc: 'Cuántos días de clase quedan hasta el fin de curso 2026-2027 en cada comunidad y provincia, sin vacaciones ni festivos. Se actualiza cada día.', cuerpo, migas: [['¿Cuántos días de clase quedan?', RUTA_QUEDAN]] });
+  })();
+  // Vuelta al cole tras Navidad: agrupada por día y con los días sin clase de cada sitio
+  (function vueltaAlCole() {
+    const nom = d => d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre, enl = d => `<a href="${d.ruta}">${esc(nom(d))}</a>`;
+    const ds = [...datos].sort((x, y) => nom(x).localeCompare(nom(y), 'es')), con = ds.filter(d => !d.M), sin = ds.filter(d => d.M);
+    const dias = [...new Set(con.map(d => d.vNav))].sort();
+    // una comunidad entera el mismo día se nombra una vez, no provincia a provincia
+    const quien = v => {
+      const vistos = new Set(), out = [];
+      for (const d of con.filter(x => x.vNav === v)) {
+        if (d.P && con.filter(x => x.l === d.l).every(x => x.vNav === v)) { if (!vistos.has(d.l)) { vistos.add(d.l); out.push([d.l.nombre, `<a href="${RUTA_ESC}${d.l.id}/">${esc(d.l.nombre)}</a>`]); } } else out.push([nom(d), enl(d)]);
+      }
+      return out.sort((a, b) => a[0].localeCompare(b[0], 'es'));
+    };
+    const faltan = CCAAS.filter(c => !ESCOLAR[c.id] && !Object.values(ESCOLAR).some(e => e.ccaa === c.id)).map(c => c.nombre);
+    const grupos = dias.map(v => [v, quien(v)]), txt = grupos.map(([v, q]) => `${fTxt(v)}: ${lista(q.map(x => x[0]))}`).join('. ');
+    const cuerpo = `<section class="portada"><div class="ancho">
+<h1>Vuelta al cole en enero de ${YEAR}</h1>
+<p class="entrada">${dias.length > 1 ? `Entre el ${diaSemNum(dias[0])} y el ${fTxt(dias[dias.length - 1])}, según la comunidad.` : `El ${fTxt(dias[0])}.`}</p>
+</div></section>
+<div class="ancho">
+${grupos.map(([v, q]) => `<section><h2>${cap(fTxt(v))}</h2><p>${lista(q.map(x => x[1]))}.</p></section>`).join('\n')}
+<section><h2>Cuánto duran las vacaciones</h2>
+<div class="scroll"><table class="datos fest"><thead><tr><th scope="col">Dónde</th><th scope="col">Sin clase</th><th scope="col">Días</th></tr></thead><tbody>
+${con.map(d => `<tr><td>${enl(d)}</td><td>${[mas(d.uNav, 1), mas(d.vNav, -1)].map(x => `${fUTC(x).getUTCDate()} ${MESES[fUTC(x).getUTCMonth()].slice(0, 3)}`).join(' al ')}</td><td class="c">${d.sinNav}</td></tr>`).join('\n')}
+</tbody></table></div></section>
+${sin.length ? `<p>En ${lista(sin.map(enl))} cada colegio pone su fecha.</p>` : ''}
+<p class="nota">Días contados con los fines de semana. Fechas de Infantil y Primaria, sacadas de la orden oficial enlazada en cada página.${faltan.length ? ` ${faltan.length === 1 ? 'Falta' : 'Faltan'} ${lista(faltan)}.` : ''}</p>
+<p>Lo siguiente: la <a href="${RUTA_BLANCA}">Semana Blanca y los días sin clase de febrero</a>.</p>
+</div>`;
+    pagina({ ruta: RUTA_VUELTA, titulo: `Vuelta al cole en enero de ${YEAR}: qué día empieza en cada comunidad`, desc: `Cuándo es la vuelta al cole en enero de ${YEAR} después de Navidad en cada comunidad: ${lista(dias.map(v => fTxt(v)))}. Con las fechas oficiales.`, cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC], ['Vuelta al cole en enero', RUTA_VUELTA]] });
+    if (process.env.VER) console.log(txt);
   })();
   // Semana Blanca y días sin clase de febrero (del 1 de febrero al 1 de marzo de 2027)
   (function semanaBlanca() {
@@ -1424,15 +1456,15 @@ ${ds.map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` 
     const blancas = filas.filter(f => f.items.some(x => /Semana Blanca/.test(x[2])));
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Semana Blanca ${YEAR}</h1>
-<p class="entrada">${blancas.length ? `La única Semana Blanca completa de este curso es la de ${lista(blancas.map(f => f.nombre))}: ${tramo(...blancas[0].items.find(x => /Semana Blanca/.test(x[2])).slice(0, 2))}.` : ''} En el resto, días sueltos.</p>
+<p class="entrada">${blancas.length ? `Semana entera solo en ${lista(blancas.map(f => f.nombre))}, ${tramoCorto(...blancas[0].items.find(x => /Semana Blanca/.test(x[2])).slice(0, 2))}.` : ''} En el resto, días sueltos.</p>
 </div></section>
 <div class="ancho">
-<div class="scroll"><table class="datos esc-tabla"><thead><tr><th scope="col">Dónde</th><th scope="col">Días sin clase</th><th scope="col">Descanso más largo</th></tr></thead><tbody>
-${filas.map(f => `<tr><td><a href="${f.ruta}">${esc(f.nombre)}</a></td><td>${f.items.map(([a, b, q]) => `${esc(cap(tramoCorto(a, b)))}: ${esc(q)}`).join('<br>')}</td><td class="nb">${f.mejor[2]} días (${tramoCorto(f.mejor[0], f.mejor[1])})</td></tr>`).join('\n')}
+<div class="scroll"><table class="datos fest"><thead><tr><th scope="col">Dónde</th><th scope="col">Sin clase</th><th scope="col">Días</th></tr></thead><tbody>
+${filas.map(f => `<tr><td><a href="${f.ruta}">${esc(f.nombre)}</a></td><td>${f.items.map(([a, b, q]) => `${esc(cap(tramoCorto(a, b)))}<span class="solo">${esc(q.replace(/ \(.*\)$/, ''))}</span>`).join('')}</td><td class="c">${f.mejor[2]}</td></tr>`).join('\n')}
 </tbody></table></div>
-<p class="nota">El descanso más largo cuenta los fines de semana. En muchos pueblos también es fiesta el martes de Carnaval: <a href="${RUTA_CARNAVAL}">mira en cuáles</a>.</p>
+<p class="nota">Los días son los del descanso más largo, con el fin de semana. En muchos pueblos también es fiesta el martes de Carnaval: <a href="${RUTA_CARNAVAL}">mira en cuáles</a>.</p>
 ${sinFeb.length ? `<p>En febrero no libran: ${esc(lista(sinFeb))}.</p>` : ''}
-<p><a href="${RUTA_ESC}">Calendario escolar 2026-2027 completo de cada comunidad</a>.</p>
+<p>Antes viene la <a href="${RUTA_VUELTA}">vuelta al cole en enero</a>. Todo junto, en el <a href="${RUTA_ESC}">calendario escolar de cada comunidad</a>.</p>
 </div>`;
     pagina({ ruta: RUTA_BLANCA, titulo: `Semana Blanca ${YEAR}: fechas y días sin clase de febrero por comunidad`, desc: `Semana Blanca ${YEAR}: fechas oficiales, días sin clase de febrero en cada comunidad y provincia y el descanso más largo que se puede hacer.`, cuerpo, migas: [[`Semana Blanca ${YEAR}`, RUTA_BLANCA]] });
   })();

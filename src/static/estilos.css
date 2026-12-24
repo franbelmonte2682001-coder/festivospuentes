@@ -98,7 +98,7 @@ select,input[type=date],input[type=number]{font:inherit;color:var(--tinta);backg
 .solo{display:block;font-size:.92rem;color:var(--tinta-2)}
 .datos.fest,.datos.pu{max-width:46rem}
 .datos.fest td:first-child{width:12rem}
-@media(max-width:34rem){.datos.fest td:first-child{width:8.2rem;white-space:nowrap}}
+@media(max-width:34rem){.datos.fest td:first-child{width:8.2rem}}
 .amb-A{color:var(--rojo-osc);font-weight:600}.amb-I,.amb-L{color:var(--boli);font-weight:700}
 
 /* puentes */
