@@ -488,3 +488,4 @@ select,input[type=date],input[type=number]{font:inherit;color:var(--tinta);backg
 .aviso-esc{margin:1rem 0 0}
 h1,h2,h3,.planes .n,.mo-d b,.fa-n,.fs-d,.tc-d{font-variant-numeric:lining-nums}
 .nb{white-space:nowrap}
+@media print{.aviso-esc{display:none}.portada+.ancho>.hoja:first-child{margin:0;padding:0;border:0;box-shadow:none}.datos .amb{font-size:inherit}.leyenda{margin-top:4pt}.mes caption{padding:0}}
