@@ -24,7 +24,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Días en rojo">
 <link rel="preload" href="/besley.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilos.css?v=5c853f36">
+<link rel="stylesheet" href="/estilos.css?v=f18d84d5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://festivospuentes.com/"},{"@type":"ListItem","position":2,"name":"¿Es festivo hoy?","item":"https://festivospuentes.com/es-festivo-hoy/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo sé si hoy es festivo en mi trabajo?","acceptedAnswer":{"@type":"Answer","text":"Si hoy es festivo nacional o de tu comunidad, lo es para casi todas las empresas. Las fiestas locales dependen del municipio donde está tu centro de trabajo."}}]}</script>
 </head>
 <body>
@@ -32,15 +32,14 @@
 <header class="cab">
 <div class="ancho cab-in">
 <a class="marca" href="/">Días en <b>rojo</b></a>
-<nav class="nav" aria-label="Secciones"><ul><li><a href="/"><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="nl">Calendario</span></a></li><li><a href="/planificador-vacaciones-2027/"><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5"/><path d="M9 7.5V4.5h6v3M3.5 12.5h17"/></svg><span class="nl">Planificador</span><span class="nc">Planificar</span></a></li><li><a href="/puentes-2027/"><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18.5h20M2 12c3.6 0 6-5 10-5s6.4 5 10 5M6 18.5v-7M12 18.5V7M18 18.5v-7"/></svg><span class="nl">Puentes</span></a></li><li><a href="/dias-laborables-2027/"><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></svg><span class="nl">Días laborables</span><span class="nc">Laborables</span></a></li><li><a href="/festivos-2027/"><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z"/></svg><span class="nl">Mes a mes</span><span class="nc">Meses</span></a></li></ul></nav>
+<nav class="nav" aria-label="Secciones"><ul><li><a href="/"><span class="nl">Calendario</span></a></li><li><a href="/planificador-vacaciones-2027/"><span class="nl">Planificador</span><span class="nc">Planificar</span></a></li><li><a href="/puentes-2027/"><span class="nl">Puentes</span></a></li><li><a href="/dias-laborables-2027/"><span class="nl">Días laborables</span><span class="nc">Laborables</span></a></li><li><a href="/festivos-2027/"><span class="nl">Mes a mes</span><span class="nc">Meses</span></a></li></ul></nav>
 </div>
 </header>
 <main id="contenido">
 <nav class="migas" aria-label="Estás en"><div class="ancho"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <span>¿Es festivo hoy?</span></div></nav>
 <section class="portada"><div class="ancho">
 <h1>¿Es festivo hoy?</h1>
-<p class="entrada">Hoy, mañana y el próximo festivo. Escribe tu municipio y contamos también sus fiestas locales.</p>
-<div class="cuenta"><div class="taco" id="taco" aria-hidden="true" title="Toca para verlo otra vez" hidden></div><p id="prox" class="prox" hidden></p></div>
+<p class="entrada">Hoy y mañana, en tu municipio.</p>
 </div></section>
 <div class="ancho">
 <section class="hoy" data-hoy data-src="/datos/lugares-2027.json">
@@ -48,60 +47,58 @@
 <div id="hoy-res" aria-live="polite"><noscript><p>Esta página necesita JavaScript para saber qué día es hoy. Mientras tanto, abajo están todos los festivos de 2027 día a día.</p></noscript></div>
 <div class="hoy-lugar"><p class="mi-t">¿Y en tu municipio?</p><div class="busca" data-busca><label class="salto-l" for="hoy-q">Municipio, isla o comunidad</label><input id="hoy-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hoy-lista" aria-autocomplete="list" placeholder="Escribe tu municipio o tu comunidad"><ul id="hoy-lista" class="busca-l" role="listbox" hidden></ul></div><div id="hoy-mio" aria-live="polite"></div></div>
 </section>
-<section><h2>Festivos de 2027 día a día</h2>
-<p>Los festivos nacionales, autonómicos e insulares de 2027. A estos se suman las dos fiestas locales de cada municipio, que están en su página.</p>
+<section><h2>Todos los de 2027</h2>
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Fiesta y dónde</th></tr></thead><tbody>
-<tr><td class="nb"><time datetime="2027-01-01">Viernes 1 de enero</time></td><td>Año Nuevo: Toda España</td></tr>
-<tr><td class="nb"><time datetime="2027-01-06">Miércoles 6 de enero</time></td><td>Epifanía del Señor: Toda España</td></tr>
-<tr><td class="nb"><time datetime="2027-02-02">Martes 2 de febrero</time></td><td>Virgen de la Candelaria: Tenerife</td></tr>
-<tr><td class="nb"><time datetime="2027-03-01">Lunes 1 de marzo</time></td><td>Día de Andalucía: Andalucía<br>Día de les Illes Balears: Baleares</td></tr>
-<tr><td class="nb"><time datetime="2027-03-10">Miércoles 10 de marzo</time></td><td>Fiesta del Eid Fitr: Melilla</td></tr>
-<tr><td class="nb"><time datetime="2027-03-19">Viernes 19 de marzo</time></td><td>San José: Galicia, Comunidad de Madrid, Región de Murcia, Navarra y Comunidad Valenciana</td></tr>
-<tr><td class="nb"><time datetime="2027-03-25">Jueves 25 de marzo</time></td><td>Jueves Santo: Toda España salvo Cataluña y Comunidad Valenciana</td></tr>
-<tr><td class="nb"><time datetime="2027-03-26">Viernes 26 de marzo</time></td><td>Viernes Santo: Toda España</td></tr>
-<tr><td class="nb"><time datetime="2027-03-29">Lunes 29 de marzo</time></td><td>Lunes de Pascua: Baleares, Cataluña, Navarra, País Vasco, La Rioja y Comunidad Valenciana</td></tr>
-<tr><td class="nb"><time datetime="2027-04-23">Viernes 23 de abril</time></td><td>San Jorge / Día de Aragón: Aragón<br>Fiesta de Castilla y León: Castilla y León</td></tr>
-<tr><td class="nb"><time datetime="2027-05-01">Sábado 1 de mayo</time></td><td>Fiesta del Trabajo: Toda España</td></tr>
-<tr><td class="nb"><time datetime="2027-05-17">Lunes 17 de mayo</time></td><td>Día de las Letras Gallegas: Galicia<br>Eidul Adha (Fiesta del Sacrificio): Ceuta<br>Aid Al Adha (Fiesta del Sacrificio): Melilla</td></tr>
-<tr><td class="nb"><time datetime="2027-05-27">Jueves 27 de mayo</time></td><td>Corpus Christi: Castilla-La Mancha</td></tr>
-<tr><td class="nb"><time datetime="2027-05-31">Lunes 31 de mayo</time></td><td>Día de Castilla-La Mancha: Castilla-La Mancha</td></tr>
-<tr><td class="nb"><time datetime="2027-06-09">Miércoles 9 de junio</time></td><td>Día de la Región de Murcia: Región de Murcia<br>Día de La Rioja: La Rioja</td></tr>
-<tr><td class="nb"><time datetime="2027-06-17">Jueves 17 de junio</time></td><td>Fiesta de Arán: Valle de Arán</td></tr>
-<tr><td class="nb"><time datetime="2027-06-24">Jueves 24 de junio</time></td><td>San Juan: Cataluña</td></tr>
-<tr><td class="nb"><time datetime="2027-07-28">Miércoles 28 de julio</time></td><td>Día de las Instituciones de Cantabria: Cantabria</td></tr>
-<tr><td class="nb"><time datetime="2027-08-05">Jueves 5 de agosto</time></td><td>Nuestra Señora de África: Ceuta<br>Nuestra Señora de las Nieves: La Palma</td></tr>
-<tr><td class="nb"><time datetime="2027-08-16">Lunes 16 de agosto</time></td><td>Lunes siguiente a la Asunción de la Virgen: Andalucía, Aragón, Asturias, Canarias, Castilla y León y Comunidad de Madrid</td></tr>
-<tr><td class="nb"><time datetime="2027-09-08">Miércoles 8 de septiembre</time></td><td>Día de Asturias: Asturias<br>Día de Extremadura: Extremadura<br>Nuestra Señora del Pino: Gran Canaria</td></tr>
-<tr><td class="nb"><time datetime="2027-09-11">Sábado 11 de septiembre</time></td><td>Fiesta Nacional de Cataluña: Cataluña</td></tr>
-<tr><td class="nb"><time datetime="2027-09-15">Miércoles 15 de septiembre</time></td><td>La Bien Aparecida: Cantabria<br>Nuestra Señora de los Volcanes: Lanzarote y La Graciosa</td></tr>
-<tr><td class="nb"><time datetime="2027-09-17">Viernes 17 de septiembre</time></td><td>Nuestra Señora de la Peña: Fuerteventura</td></tr>
-<tr><td class="nb"><time datetime="2027-09-24">Viernes 24 de septiembre</time></td><td>Nuestra Señora de los Reyes: El Hierro</td></tr>
-<tr><td class="nb"><time datetime="2027-10-04">Lunes 4 de octubre</time></td><td>Nuestra Señora de Guadalupe: La Gomera</td></tr>
-<tr><td class="nb"><time datetime="2027-10-07">Jueves 7 de octubre</time></td><td>Aniversario del primer Gobierno de Euskadi: País Vasco</td></tr>
-<tr><td class="nb"><time datetime="2027-10-09">Sábado 9 de octubre</time></td><td>Día de la Comunitat Valenciana: Comunidad Valenciana</td></tr>
-<tr><td class="nb"><time datetime="2027-10-11">Lunes 11 de octubre</time></td><td>Festivo en sustitución del 15 de agosto: Extremadura</td></tr>
-<tr><td class="nb"><time datetime="2027-10-12">Martes 12 de octubre</time></td><td>Fiesta Nacional de España: Toda España</td></tr>
-<tr><td class="nb"><time datetime="2027-11-01">Lunes 1 de noviembre</time></td><td>Todos los Santos: Toda España</td></tr>
-<tr><td class="nb"><time datetime="2027-12-06">Lunes 6 de diciembre</time></td><td>Día de la Constitución Española: Toda España</td></tr>
-<tr><td class="nb"><time datetime="2027-12-08">Miércoles 8 de diciembre</time></td><td>Inmaculada Concepción: Toda España</td></tr>
-<tr><td class="nb"><time datetime="2027-12-25">Sábado 25 de diciembre</time></td><td>Natividad del Señor: Toda España</td></tr>
+<tr><td class="nb"><time datetime="2027-01-01">Vie 1 de enero</time></td><td>Año Nuevo: Toda España</td></tr>
+<tr><td class="nb"><time datetime="2027-01-06">Mié 6 de enero</time></td><td>Reyes: Toda España</td></tr>
+<tr><td class="nb"><time datetime="2027-02-02">Mar 2 de febrero</time></td><td>Virgen de la Candelaria: Tenerife</td></tr>
+<tr><td class="nb"><time datetime="2027-03-01">Lun 1 de marzo</time></td><td>Día de Andalucía: Andalucía<br>Día de les Illes Balears: Baleares</td></tr>
+<tr><td class="nb"><time datetime="2027-03-10">Mié 10 de marzo</time></td><td>Fiesta del Eid Fitr: Melilla</td></tr>
+<tr><td class="nb"><time datetime="2027-03-19">Vie 19 de marzo</time></td><td>San José: Galicia, Comunidad de Madrid, Región de Murcia, Navarra y Comunidad Valenciana</td></tr>
+<tr><td class="nb"><time datetime="2027-03-25">Jue 25 de marzo</time></td><td>Jueves Santo: Toda España salvo Cataluña y Comunidad Valenciana</td></tr>
+<tr><td class="nb"><time datetime="2027-03-26">Vie 26 de marzo</time></td><td>Viernes Santo: Toda España</td></tr>
+<tr><td class="nb"><time datetime="2027-03-29">Lun 29 de marzo</time></td><td>Lunes de Pascua: Baleares, Cataluña, Navarra, País Vasco, La Rioja y Comunidad Valenciana</td></tr>
+<tr><td class="nb"><time datetime="2027-04-23">Vie 23 de abril</time></td><td>San Jorge / Día de Aragón: Aragón<br>Fiesta de Castilla y León: Castilla y León</td></tr>
+<tr><td class="nb"><time datetime="2027-05-01">Sáb 1 de mayo</time></td><td>Fiesta del Trabajo: Toda España</td></tr>
+<tr><td class="nb"><time datetime="2027-05-17">Lun 17 de mayo</time></td><td>Día de las Letras Gallegas: Galicia<br>Eidul Adha (Fiesta del Sacrificio): Ceuta<br>Aid Al Adha (Fiesta del Sacrificio): Melilla</td></tr>
+<tr><td class="nb"><time datetime="2027-05-27">Jue 27 de mayo</time></td><td>Corpus Christi: Castilla-La Mancha</td></tr>
+<tr><td class="nb"><time datetime="2027-05-31">Lun 31 de mayo</time></td><td>Día de Castilla-La Mancha: Castilla-La Mancha</td></tr>
+<tr><td class="nb"><time datetime="2027-06-09">Mié 9 de junio</time></td><td>Día de la Región de Murcia: Región de Murcia<br>Día de La Rioja: La Rioja</td></tr>
+<tr><td class="nb"><time datetime="2027-06-17">Jue 17 de junio</time></td><td>Fiesta de Arán: Valle de Arán</td></tr>
+<tr><td class="nb"><time datetime="2027-06-24">Jue 24 de junio</time></td><td>San Juan: Cataluña</td></tr>
+<tr><td class="nb"><time datetime="2027-07-28">Mié 28 de julio</time></td><td>Día de las Instituciones de Cantabria: Cantabria</td></tr>
+<tr><td class="nb"><time datetime="2027-08-05">Jue 5 de agosto</time></td><td>Nuestra Señora de África: Ceuta<br>Nuestra Señora de las Nieves: La Palma</td></tr>
+<tr><td class="nb"><time datetime="2027-08-16">Lun 16 de agosto</time></td><td>Lunes siguiente a la Asunción de la Virgen: Andalucía, Aragón, Asturias, Canarias, Castilla y León y Comunidad de Madrid</td></tr>
+<tr><td class="nb"><time datetime="2027-09-08">Mié 8 de septiembre</time></td><td>Día de Asturias: Asturias<br>Día de Extremadura: Extremadura<br>Nuestra Señora del Pino: Gran Canaria</td></tr>
+<tr><td class="nb"><time datetime="2027-09-11">Sáb 11 de septiembre</time></td><td>Fiesta Nacional de Cataluña: Cataluña</td></tr>
+<tr><td class="nb"><time datetime="2027-09-15">Mié 15 de septiembre</time></td><td>La Bien Aparecida: Cantabria<br>Nuestra Señora de los Volcanes: Lanzarote y La Graciosa</td></tr>
+<tr><td class="nb"><time datetime="2027-09-17">Vie 17 de septiembre</time></td><td>Nuestra Señora de la Peña: Fuerteventura</td></tr>
+<tr><td class="nb"><time datetime="2027-09-24">Vie 24 de septiembre</time></td><td>Nuestra Señora de los Reyes: El Hierro</td></tr>
+<tr><td class="nb"><time datetime="2027-10-04">Lun 4 de octubre</time></td><td>Nuestra Señora de Guadalupe: La Gomera</td></tr>
+<tr><td class="nb"><time datetime="2027-10-07">Jue 7 de octubre</time></td><td>Aniversario del primer Gobierno de Euskadi: País Vasco</td></tr>
+<tr><td class="nb"><time datetime="2027-10-09">Sáb 9 de octubre</time></td><td>Día de la Comunitat Valenciana: Comunidad Valenciana</td></tr>
+<tr><td class="nb"><time datetime="2027-10-11">Lun 11 de octubre</time></td><td>Festivo en sustitución del 15 de agosto: Extremadura</td></tr>
+<tr><td class="nb"><time datetime="2027-10-12">Mar 12 de octubre</time></td><td>Fiesta Nacional de España: Toda España</td></tr>
+<tr><td class="nb"><time datetime="2027-11-01">Lun 1 de noviembre</time></td><td>Todos los Santos: Toda España</td></tr>
+<tr><td class="nb"><time datetime="2027-12-06">Lun 6 de diciembre</time></td><td>Día de la Constitución Española: Toda España</td></tr>
+<tr><td class="nb"><time datetime="2027-12-08">Mié 8 de diciembre</time></td><td>Inmaculada Concepción: Toda España</td></tr>
+<tr><td class="nb"><time datetime="2027-12-25">Sáb 25 de diciembre</time></td><td>Navidad: Toda España</td></tr>
 </tbody></table></div>
 </section>
-<section class="faq"><h2>Dudas que quedan</h2><h3>¿Cómo sé si hoy es festivo en mi trabajo?</h3><p>Si hoy es festivo nacional o de tu comunidad, lo es para casi todas las empresas. Las fiestas locales dependen del municipio donde está tu centro de trabajo, no de donde vives. Tu convenio o tu empresa pueden tener días distintos, así que en caso de duda pregunta en tu empresa.</p><h3>¿Qué pasa si un festivo cae en domingo?</h3><p>Cada comunidad decide si lo pasa al lunes. En 2027, el 15 de agosto cae en domingo: Andalucía, Aragón, Asturias, Canarias, Castilla y León y Comunidad de Madrid lo pasan al lunes 16.</p><h3>¿Abren las tiendas en festivo?</h3><p>Depende de cada comunidad y municipio, que fijan los domingos y festivos de apertura del comercio. Los supermercados suelen cerrar en las fiestas nacionales más señaladas, como el 1 de enero o el 25 de diciembre.</p></section>
 <p class="nota">Fuente: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" rel="noopener">Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo (BOE núm. 254, de 13 de octubre de 2026)</a> y los boletines de cada comunidad (en <a href="/fuentes/">fuentes y método</a>).</p>
 </div>
-<script type="application/json" id="fx">[["2027-01-01","Año Nuevo","viernes 1 de enero"],["2027-01-06","Epifanía del Señor","miércoles 6 de enero"],["2027-03-26","Viernes Santo","viernes 26 de marzo"],["2027-05-01","Fiesta del Trabajo","sábado 1 de mayo"],["2027-10-12","Fiesta Nacional de España","martes 12 de octubre"],["2027-11-01","Todos los Santos","lunes 1 de noviembre"],["2027-12-06","Día de la Constitución Española","lunes 6 de diciembre"],["2027-12-08","Inmaculada Concepción","miércoles 8 de diciembre"],["2027-12-25","Natividad del Señor","sábado 25 de diciembre"]]</script>
+<script type="application/json" id="fx">[["2027-01-01","Año Nuevo","viernes 1 de enero"],["2027-01-06","Reyes","miércoles 6 de enero"],["2027-03-26","Viernes Santo","viernes 26 de marzo"],["2027-05-01","Fiesta del Trabajo","sábado 1 de mayo"],["2027-10-12","Fiesta Nacional de España","martes 12 de octubre"],["2027-11-01","Todos los Santos","lunes 1 de noviembre"],["2027-12-06","Día de la Constitución Española","lunes 6 de diciembre"],["2027-12-08","Inmaculada Concepción","miércoles 8 de diciembre"],["2027-12-25","Navidad","sábado 25 de diciembre"]]</script>
 </main>
 <footer class="pie">
 <div class="ancho">
 <p class="pie-t">Calendario laboral 2027 por comunidad</p>
 <ul class="pie-l"><li><a href="/calendario-laboral-2027/andalucia/">Andalucía</a></li><li><a href="/calendario-laboral-2027/aragon/">Aragón</a></li><li><a href="/calendario-laboral-2027/asturias/">Asturias</a></li><li><a href="/calendario-laboral-2027/baleares/">Baleares</a></li><li><a href="/calendario-laboral-2027/canarias/">Canarias</a></li><li><a href="/calendario-laboral-2027/cantabria/">Cantabria</a></li><li><a href="/calendario-laboral-2027/castilla-la-mancha/">Castilla-La Mancha</a></li><li><a href="/calendario-laboral-2027/castilla-y-leon/">Castilla y León</a></li><li><a href="/calendario-laboral-2027/cataluna/">Cataluña</a></li><li><a href="/calendario-laboral-2027/extremadura/">Extremadura</a></li><li><a href="/calendario-laboral-2027/galicia/">Galicia</a></li><li><a href="/calendario-laboral-2027/madrid/">Comunidad de Madrid</a></li><li><a href="/calendario-laboral-2027/murcia/">Región de Murcia</a></li><li><a href="/calendario-laboral-2027/navarra/">Navarra</a></li><li><a href="/calendario-laboral-2027/pais-vasco/">País Vasco</a></li><li><a href="/calendario-laboral-2027/la-rioja/">La Rioja</a></li><li><a href="/calendario-laboral-2027/comunidad-valenciana/">Comunidad Valenciana</a></li><li><a href="/calendario-laboral-2027/ceuta/">Ceuta</a></li><li><a href="/calendario-laboral-2027/melilla/">Melilla</a></li></ul>
-<p class="pie-n">Días en rojo no es una página oficial ni depende de ninguna administración. Las fechas se copian del BOE y de los boletines de cada comunidad y provincia. Tu empresa puede tener un calendario distinto: compruébalo antes de comprar billetes.</p>
-<p class="pie-n pie-mas">Más calendarios y calculadoras: <a href="/es-festivo-hoy/">¿Es festivo hoy?</a> <a href="/fiestas-locales-2027/">Fiestas locales 2027</a> <a href="/calendario-escolar-2026-2027/">Calendario escolar 2026-2027</a> <a href="/puentes-2027/semana-santa/">Semana Santa 2027</a> <a href="/carnaval-2027/">Carnaval 2027</a> <a href="/calendario-2027/">Calendario 2027 para imprimir</a> <a href="/puentes-2027/">Puentes 2027</a> <a href="/planificador-vacaciones-2027/">Planificador de vacaciones</a> <a href="/cuanto-falta/">¿Cuánto falta?</a> <a href="/dias-entre-fechas/">Días entre dos fechas</a> <a href="/dias-inhabiles-2027/">Días inhábiles 2027</a> <a href="/san-jose-2027/">San José</a> <a href="/san-juan-2027/">San Juan</a> <a href="/16-de-agosto-2027/">16 de agosto</a> <a href="/festivos-en-sabado-o-domingo-2027/">Festivos en sábado</a> <a href="/festivos-2027/">Festivos mes a mes</a></p>
+<p class="pie-n">No somos una página oficial. Las fechas salen del BOE y de los boletines de cada comunidad y provincia; tu empresa puede tener otro calendario.</p>
+<p class="pie-n pie-mas"><a href="/es-festivo-hoy/">¿Es festivo hoy?</a> <a href="/fiestas-locales-2027/">Fiestas locales 2027</a> <a href="/calendario-escolar-2026-2027/">Calendario escolar 2026-2027</a> <a href="/puentes-2027/semana-santa/">Semana Santa 2027</a> <a href="/carnaval-2027/">Carnaval 2027</a> <a href="/calendario-2027/">Calendario 2027 para imprimir</a> <a href="/puentes-2027/">Puentes 2027</a> <a href="/planificador-vacaciones-2027/">Planificador de vacaciones</a> <a href="/cuanto-falta/">¿Cuánto falta?</a> <a href="/dias-entre-fechas/">Días entre dos fechas</a> <a href="/dias-inhabiles-2027/">Días inhábiles 2027</a> <a href="/san-jose-2027/">San José</a> <a href="/san-juan-2027/">San Juan</a> <a href="/16-de-agosto-2027/">16 de agosto</a> <a href="/festivos-en-sabado-o-domingo-2027/">Festivos en sábado</a> <a href="/festivos-2027/">Festivos mes a mes</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir Días en rojo a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-2027.json">Datos en JSON</a></p>
 </div>
 </footer>
-<script src="/app.js?v=a9042c01" defer></script>
+<script src="/app.js?v=fb166a6f" defer></script>
 </body>
 </html>

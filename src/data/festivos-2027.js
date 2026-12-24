@@ -31,7 +31,7 @@ const salvo = (...x) => ALL.filter(c => !x.includes(c));
 // Una fila por cada fila del anexo del BOE.
 const F = [
   ['01-01', 'Año Nuevo', 'N', ALL],
-  ['01-06', 'Epifanía del Señor', 'N', ALL],
+  ['01-06', 'Reyes', 'N', ALL],
   ['03-01', 'Día de Andalucía', 'A', ['AND']],
   ['03-01', 'Día de les Illes Balears', 'A', ['BAL']],
   ['03-10', 'Fiesta del Eid Fitr', 'A', ['MEL']],
@@ -64,7 +64,7 @@ const F = [
   ['11-01', 'Todos los Santos', 'N', ALL],
   ['12-06', 'Día de la Constitución Española', 'N', ALL],
   ['12-08', 'Inmaculada Concepción', 'N', ALL],
-  ['12-25', 'Natividad del Señor', 'N', ALL],
+  ['12-25', 'Navidad', 'N', ALL],
 ];
 
 // Notas aclaratorias 1 y 2 del anexo del BOE.

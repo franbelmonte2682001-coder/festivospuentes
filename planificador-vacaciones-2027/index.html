@@ -24,7 +24,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Días en rojo">
 <link rel="preload" href="/besley.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/estilos.css?v=5c853f36">
+<link rel="stylesheet" href="/estilos.css?v=f18d84d5">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://festivospuentes.com/"},{"@type":"ListItem","position":2,"name":"Planificador de vacaciones 2027","item":"https://festivospuentes.com/planificador-vacaciones-2027/"}]}</script>
 </head>
 <body class="plan">
@@ -32,72 +32,59 @@
 <header class="cab">
 <div class="ancho cab-in">
 <a class="marca" href="/">Días en <b>rojo</b></a>
-<nav class="nav" aria-label="Secciones"><ul><li><a href="/"><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="nl">Calendario</span></a></li><li><a href="/planificador-vacaciones-2027/" aria-current="page"><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5"/><path d="M9 7.5V4.5h6v3M3.5 12.5h17"/></svg><span class="nl">Planificador</span><span class="nc">Planificar</span></a></li><li><a href="/puentes-2027/"><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18.5h20M2 12c3.6 0 6-5 10-5s6.4 5 10 5M6 18.5v-7M12 18.5V7M18 18.5v-7"/></svg><span class="nl">Puentes</span></a></li><li><a href="/dias-laborables-2027/"><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17"/><path d="M8.5 7.5h7M8.5 12h2M13.5 12h2M8.5 16h2M13.5 16h2"/></svg><span class="nl">Días laborables</span><span class="nc">Laborables</span></a></li><li><a href="/festivos-2027/"><svg class="nv-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7zM3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z"/></svg><span class="nl">Mes a mes</span><span class="nc">Meses</span></a></li></ul></nav>
+<nav class="nav" aria-label="Secciones"><ul><li><a href="/"><span class="nl">Calendario</span></a></li><li><a href="/planificador-vacaciones-2027/" aria-current="page"><span class="nl">Planificador</span><span class="nc">Planificar</span></a></li><li><a href="/puentes-2027/"><span class="nl">Puentes</span></a></li><li><a href="/dias-laborables-2027/"><span class="nl">Días laborables</span><span class="nc">Laborables</span></a></li><li><a href="/festivos-2027/"><span class="nl">Mes a mes</span><span class="nc">Meses</span></a></li></ul></nav>
 </div>
 </header>
 <main id="contenido">
 <nav class="migas" aria-label="Estás en"><div class="ancho"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <span>Planificador de vacaciones 2027</span></div></nav>
 <section class="portada pl-portada"><div class="ancho">
 <h1>Planificador de vacaciones 2027</h1>
-<p class="entrada">Di dónde trabajas y cuántos días te quedan. El planificador los coloca donde más cunden, contando también las 2 fiestas de tu municipio.</p>
+<p class="entrada">Coloca tus días donde más cunden, con las fiestas de tu municipio.</p>
 </div></section>
 <div class="ancho">
 <section id="planificador" class="pl" data-plan data-src="/datos/lugares-2027.json" data-def="madrid-madrid-capital" data-def-n="Madrid capital">
 <form class="pl-form" action="/planificador-vacaciones-2027/" method="get">
 <div class="pl-campo pl-donde"><p class="pl-l">Dónde trabajas</p><div class="busca" data-busca><label class="salto-l" for="pl-q">Municipio, isla o comunidad</label><input id="pl-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="pl-lista" aria-autocomplete="list" placeholder="Escribe tu municipio o tu comunidad"><ul id="pl-lista" class="busca-l" role="listbox" hidden></ul></div><p class="pl-elegido" id="pl-elegido">Madrid capital</p></div>
-<div class="pl-campo"><label class="pl-l" for="pl-d">Días de vacaciones para repartir</label><div class="pl-dias"><input type="range" id="pl-d" name="d" min="1" max="30" value="5"><output id="pl-dn" for="pl-d">5</output></div><p class="pl-ayuda">Solo cuentan los días laborables que pides.</p></div>
+<div class="pl-campo"><label class="pl-l" for="pl-d">Días de vacaciones para repartir</label><div class="pl-dias"><input type="range" id="pl-d" name="d" min="1" max="30" value="5"><output id="pl-dn" for="pl-d">5</output></div></div>
 <fieldset class="pl-campo pl-modo"><legend class="pl-l">Cómo los quieres</legend>
 <label><input type="radio" name="m" value="escapadas" checked> Muchas escapadas cortas</label>
 <label><input type="radio" name="m" value="viajes"> Pocos viajes largos</label></fieldset>
 <p class="chk pl-campo"><input type="checkbox" id="pl-s" name="s" value="1"><label for="pl-s">En mi trabajo el sábado es laborable</label></p>
 </form>
-<div class="pl-res" id="pl-res" aria-live="polite"><noscript><p>El planificador funciona en tu navegador y necesita JavaScript. Mientras tanto, en la página de tu comunidad están sus puentes de 2027 y un plan con 5 días de vacaciones.</p></noscript></div>
-</section>
-
-<section id="como">
-<h2>Cómo elige los días</h2>
-<p>El planificador mira tu calendario día a día: los fines de semana, los festivos nacionales y autonómicos y, si eliges un municipio, sus 2 fiestas locales. Después prueba todas las formas de usar tus días de vacaciones y se queda siempre con las que más descanso añaden por cada día pedido. Un día que une un festivo con el fin de semana vale mucho; uno suelto en mitad de la semana, poco.</p>
-<p>Con <strong>muchas escapadas cortas</strong> busca puentes y fines de semana de 3, 4 o 5 días repartidos por el año. Con <strong>pocos viajes largos</strong> prefiere juntar los días alrededor de los festivos para salir una o dos semanas seguidas.</p>
-<p>Puedes tocar cualquier día laborable del calendario para pedirlo o quitarlo, y el planificador recalcula tus escapadas. Cuando te guste el plan, guárdalo en tu calendario o copia el enlace para enseñárselo a quien viaja contigo.</p>
+<div class="pl-res" id="pl-res" aria-live="polite"><noscript><p>El planificador necesita JavaScript.</p></noscript></div>
 </section>
 
 <section id="comunidades">
-<h2>Cuánto descansas con 5 días de vacaciones en cada comunidad</h2>
-<p>Así queda el mejor reparto de 5 días de vacaciones en 2027 con los festivos de cada comunidad, sin contar las fiestas locales. Baleares es donde más rinden: 23 días de descanso. Con 10 días y pocos viajes largos, la columna de la derecha muestra el viaje más largo que se puede hacer.</p>
-<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Descanso con 5 días</th><th scope="col">Escapadas</th><th scope="col">El viaje más largo con 10 días</th></tr></thead><tbody>
-<tr><td><a href="/planificador-vacaciones-2027/?l=andalucia">Andalucía</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=aragon">Aragón</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=asturias">Asturias</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=baleares">Baleares</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">9 días, del sábado 27 de febrero al domingo 7 de marzo</span><span class="sm">9 días: 27 feb–7 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=canarias">Canarias</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=cantabria">Cantabria</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=castilla-la-mancha">Castilla-La Mancha</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=castilla-y-leon">Castilla y León</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=cataluna">Cataluña</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 20 de marzo al domingo 4 de abril</span><span class="sm">16 días: 20 mar–4 abr</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=extremadura">Extremadura</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">9 días, del sábado 20 al domingo 28 de marzo</span><span class="sm">9 días: 20 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=galicia">Galicia</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=madrid">Comunidad de Madrid</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=murcia">Región de Murcia</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=navarra">Navarra</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">11 días, del viernes 19 al lunes 29 de marzo</span><span class="sm">11 días: 19 mar–29 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=pais-vasco">País Vasco</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">10 días, del sábado 20 al lunes 29 de marzo</span><span class="sm">10 días: 20 mar–29 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=la-rioja">La Rioja</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">10 días, del sábado 20 al lunes 29 de marzo</span><span class="sm">10 días: 20 mar–29 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=comunidad-valenciana">Comunidad Valenciana</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">11 días, del viernes 19 al lunes 29 de marzo</span><span class="sm">11 días: 19 mar–29 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=ceuta">Ceuta</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
-<tr><td><a href="/planificador-vacaciones-2027/?l=melilla">Melilla</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar–28 mar</span></td></tr>
+<h2>Lo que dan de sí 5 días</h2>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Descanso con 5 días</th><th scope="col">Escapadas</th><th scope="col">El más largo con 10 días</th></tr></thead><tbody>
+<tr><td><a href="/planificador-vacaciones-2027/?l=andalucia">Andalucía</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=aragon">Aragón</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=asturias">Asturias</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=baleares">Baleares</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">9 días, del sábado 27 de febrero al domingo 7 de marzo</span><span class="sm">9 días: 27 feb al 7 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=canarias">Canarias</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=cantabria">Cantabria</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=castilla-la-mancha">Castilla-La Mancha</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=castilla-y-leon">Castilla y León</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=cataluna">Cataluña</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 20 de marzo al domingo 4 de abril</span><span class="sm">16 días: 20 mar al 4 abr</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=extremadura">Extremadura</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">9 días, del sábado 20 al domingo 28 de marzo</span><span class="sm">9 días: 20 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=galicia">Galicia</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=madrid">Comunidad de Madrid</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=murcia">Región de Murcia</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=navarra">Navarra</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">11 días, del viernes 19 al lunes 29 de marzo</span><span class="sm">11 días: 19 mar al 29 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=pais-vasco">País Vasco</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">10 días, del sábado 20 al lunes 29 de marzo</span><span class="sm">10 días: 20 mar al 29 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=la-rioja">La Rioja</a></td><td class="c">23 días</td><td>5</td><td><span class="sa">10 días, del sábado 20 al lunes 29 de marzo</span><span class="sm">10 días: 20 mar al 29 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=comunidad-valenciana">Comunidad Valenciana</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">11 días, del viernes 19 al lunes 29 de marzo</span><span class="sm">11 días: 19 mar al 29 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=ceuta">Ceuta</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
+<tr><td><a href="/planificador-vacaciones-2027/?l=melilla">Melilla</a></td><td class="c">22 días</td><td>5</td><td><span class="sa">16 días, del sábado 13 al domingo 28 de marzo</span><span class="sm">16 días: 13 mar al 28 mar</span></td></tr>
 </tbody></table></div>
-<p>En Canarias falta sumar la fiesta de cada isla. El calendario de cada comunidad y de cada municipio tiene su propio plan con 5 días: en las páginas de los municipios ya cuenta sus fiestas locales.</p>
+<p class="nota">Sin fiestas locales ni la de cada isla.</p>
 </section>
 
 <section id="puentes-grandes">
-<h2>Los puentes grandes de 2027</h2>
-<p>Qué días pedir en cada comunidad para alargar cada uno, según cuántos días de vacaciones quieras gastar.</p>
-<ul class="momentos"><li><a href="/puentes-2027/puente-de-reyes/"><span class="mo-n">Reyes</span><span class="mo-d">Hasta <b>10</b> días seguidos pidiendo 4 días</span></a></li><li><a href="/puentes-2027/semana-santa/"><span class="mo-n">Semana Santa</span><span class="mo-d">Hasta <b>11</b> días seguidos pidiendo 5 días</span></a></li><li><a href="/puentes-2027/puente-de-agosto/"><span class="mo-n">Agosto</span><span class="mo-d">Hasta <b>9</b> días seguidos pidiendo 4 días</span></a></li><li><a href="/puentes-2027/puente-del-pilar/"><span class="mo-n">El Pilar</span><span class="mo-d">Hasta <b>9</b> días seguidos pidiendo 4 días</span></a></li><li><a href="/puentes-2027/puente-de-todos-los-santos/"><span class="mo-n">Todos los Santos</span><span class="mo-d">Hasta <b>9</b> días seguidos pidiendo 4 días</span></a></li><li><a href="/puentes-2027/puente-de-diciembre/"><span class="mo-n">Diciembre</span><span class="mo-d">Hasta <b>9</b> días seguidos pidiendo 3 días</span></a></li></ul>
+<h2>Los puentes grandes</h2>
+<ul class="momentos"><li><a href="/puentes-2027/puente-de-reyes/"><span class="mo-n">Reyes</span> <span class="mo-d">10 días pidiendo 4</span></a></li><li><a href="/puentes-2027/semana-santa/"><span class="mo-n">Semana Santa</span> <span class="mo-d">11 días pidiendo 5</span></a></li><li><a href="/puentes-2027/puente-de-agosto/"><span class="mo-n">Agosto</span> <span class="mo-d">9 días pidiendo 4</span></a></li><li><a href="/puentes-2027/puente-del-pilar/"><span class="mo-n">El Pilar</span> <span class="mo-d">9 días pidiendo 4</span></a></li><li><a href="/puentes-2027/puente-de-todos-los-santos/"><span class="mo-n">Todos los Santos</span> <span class="mo-d">9 días pidiendo 4</span></a></li><li><a href="/puentes-2027/puente-de-diciembre/"><span class="mo-n">Diciembre</span> <span class="mo-d">9 días pidiendo 3</span></a></li></ul>
 </section>
 
-<section id="antes">
-<h2>Antes de pedir los días</h2>
-<p>Las fechas de vacaciones se acuerdan con la empresa, según el convenio y el calendario laboral de cada centro de trabajo, que puede tener días distintos a los oficiales. Pide con tiempo los días de los puentes que quiere todo el mundo, como Semana Santa o diciembre: suelen ser los primeros en llenarse. Y comprueba siempre el calendario de tu empresa antes de reservar un viaje.</p>
-</section>
 <p class="nota">Festivos: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254" rel="noopener">Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo (BOE núm. 254, de 13 de octubre de 2026)</a> y los boletines de cada comunidad para las fiestas locales (están en <a href="/fuentes/">fuentes y método</a>).</p>
 </div>
 </main>
@@ -105,12 +92,12 @@
 <div class="ancho">
 <p class="pie-t">Calendario laboral 2027 por comunidad</p>
 <ul class="pie-l"><li><a href="/calendario-laboral-2027/andalucia/">Andalucía</a></li><li><a href="/calendario-laboral-2027/aragon/">Aragón</a></li><li><a href="/calendario-laboral-2027/asturias/">Asturias</a></li><li><a href="/calendario-laboral-2027/baleares/">Baleares</a></li><li><a href="/calendario-laboral-2027/canarias/">Canarias</a></li><li><a href="/calendario-laboral-2027/cantabria/">Cantabria</a></li><li><a href="/calendario-laboral-2027/castilla-la-mancha/">Castilla-La Mancha</a></li><li><a href="/calendario-laboral-2027/castilla-y-leon/">Castilla y León</a></li><li><a href="/calendario-laboral-2027/cataluna/">Cataluña</a></li><li><a href="/calendario-laboral-2027/extremadura/">Extremadura</a></li><li><a href="/calendario-laboral-2027/galicia/">Galicia</a></li><li><a href="/calendario-laboral-2027/madrid/">Comunidad de Madrid</a></li><li><a href="/calendario-laboral-2027/murcia/">Región de Murcia</a></li><li><a href="/calendario-laboral-2027/navarra/">Navarra</a></li><li><a href="/calendario-laboral-2027/pais-vasco/">País Vasco</a></li><li><a href="/calendario-laboral-2027/la-rioja/">La Rioja</a></li><li><a href="/calendario-laboral-2027/comunidad-valenciana/">Comunidad Valenciana</a></li><li><a href="/calendario-laboral-2027/ceuta/">Ceuta</a></li><li><a href="/calendario-laboral-2027/melilla/">Melilla</a></li></ul>
-<p class="pie-n">Días en rojo no es una página oficial ni depende de ninguna administración. Las fechas se copian del BOE y de los boletines de cada comunidad y provincia. Tu empresa puede tener un calendario distinto: compruébalo antes de comprar billetes.</p>
-<p class="pie-n pie-mas">Más calendarios y calculadoras: <a href="/es-festivo-hoy/">¿Es festivo hoy?</a> <a href="/fiestas-locales-2027/">Fiestas locales 2027</a> <a href="/calendario-escolar-2026-2027/">Calendario escolar 2026-2027</a> <a href="/puentes-2027/semana-santa/">Semana Santa 2027</a> <a href="/carnaval-2027/">Carnaval 2027</a> <a href="/calendario-2027/">Calendario 2027 para imprimir</a> <a href="/puentes-2027/">Puentes 2027</a> <a href="/planificador-vacaciones-2027/">Planificador de vacaciones</a> <a href="/cuanto-falta/">¿Cuánto falta?</a> <a href="/dias-entre-fechas/">Días entre dos fechas</a> <a href="/dias-inhabiles-2027/">Días inhábiles 2027</a> <a href="/san-jose-2027/">San José</a> <a href="/san-juan-2027/">San Juan</a> <a href="/16-de-agosto-2027/">16 de agosto</a> <a href="/festivos-en-sabado-o-domingo-2027/">Festivos en sábado</a> <a href="/festivos-2027/">Festivos mes a mes</a></p>
+<p class="pie-n">No somos una página oficial. Las fechas salen del BOE y de los boletines de cada comunidad y provincia; tu empresa puede tener otro calendario.</p>
+<p class="pie-n pie-mas"><a href="/es-festivo-hoy/">¿Es festivo hoy?</a> <a href="/fiestas-locales-2027/">Fiestas locales 2027</a> <a href="/calendario-escolar-2026-2027/">Calendario escolar 2026-2027</a> <a href="/puentes-2027/semana-santa/">Semana Santa 2027</a> <a href="/carnaval-2027/">Carnaval 2027</a> <a href="/calendario-2027/">Calendario 2027 para imprimir</a> <a href="/puentes-2027/">Puentes 2027</a> <a href="/planificador-vacaciones-2027/">Planificador de vacaciones</a> <a href="/cuanto-falta/">¿Cuánto falta?</a> <a href="/dias-entre-fechas/">Días entre dos fechas</a> <a href="/dias-inhabiles-2027/">Días inhábiles 2027</a> <a href="/san-jose-2027/">San José</a> <a href="/san-juan-2027/">San Juan</a> <a href="/16-de-agosto-2027/">16 de agosto</a> <a href="/festivos-en-sabado-o-domingo-2027/">Festivos en sábado</a> <a href="/festivos-2027/">Festivos mes a mes</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir Días en rojo a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-2027.json">Datos en JSON</a></p>
 </div>
 </footer>
-<script src="/plan.js" defer></script><script src="/app.js?v=a9042c01" defer></script>
+<script src="/plan.js" defer></script><script src="/app.js?v=fb166a6f" defer></script>
 </body>
 </html>

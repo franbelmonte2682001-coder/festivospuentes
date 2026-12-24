@@ -10,7 +10,7 @@
   var lee = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
   var quieto = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   // La web es de 2027, pero hasta fin de año aún queda la Navidad de 2026 (fiesta nacional, viernes 25 de diciembre).
-  var ANTES = [['2026-12-25', 'Natividad del Señor', 'viernes 25 de diciembre']];
+  var ANTES = [['2026-12-25', 'Navidad', 'viernes 25 de diciembre']];
   var utcDe = function (iso) { var p = iso.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); };
   // cifra que sube (o baja) hasta su valor
   function cuentaNum(nodo, a, b) {
@@ -124,6 +124,7 @@
     }
     function elige(k) { var l = res[k]; if (!l) return; inp.value = ''; cierra(); inp.blur(); alElegir(l); }
     inp.addEventListener('input', busca);
+    if (inp.value && document.activeElement === inp) busca(); // ya había escrito antes de que llegara la lista
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown' && res.length) { e.preventDefault(); if (ul.hidden) busca(); else marca((act + 1) % res.length); }
       else if (e.key === 'ArrowUp' && res.length) { e.preventDefault(); marca((act - 1 + res.length) % res.length); }
@@ -179,8 +180,9 @@
       for (var i = 0; i < L.length; i++) {
         var tF = utcDe(L[i][0]), f = Math.round((tF - hoyUTC) / 864e5);
         if (f < 0) continue;
-        prox.textContent = f === 0 ? 'Hoy es festivo: ' + L[i][1] + '.'
-          : 'Próximo festivo: ' + L[i][2] + ', ' + L[i][1] + '. ' + (f === 1 ? 'Falta 1 día.' : 'Faltan ' + f + ' días.');
+        // el taco de al lado ya enseña la fecha y el nombre: aquí se dejan solo para quien usa lector de pantalla
+        prox.textContent = f === 0 ? 'Hoy es fiesta' : f === 1 ? 'Mañana es fiesta' : 'Faltan ' + f + ' días para el próximo festivo';
+        prox.appendChild(el('span', ': ' + L[i][2] + ', ' + L[i][1] + '.', 'salto-l'));
         prox.hidden = false;
         tacoNac = [tF, L[i][1]];
         break;
@@ -238,9 +240,11 @@
     if (guardado) prepara().then(function (D) { if (D.porId[guardado]) pinta(D, D.porId[guardado]); else if (taco && tacoNac) taco.ir(tacoNac[0], tacoNac[1]); }).catch(function () { if (taco && tacoNac) taco.ir(tacoNac[0], tacoNac[1]); });
   }
 
-  // ---------- selector de comunidad ----------
-  var ir = document.querySelector('[data-ir]');
-  if (ir) ir.addEventListener('change', function () { if (ir.value) location.href = ir.value; });
+  // ---------- «Busca tu municipio» en la página de cada comunidad ----------
+  var irA = document.querySelector('[data-ir-a]');
+  if (irA) irA.querySelector('input').addEventListener('focus', function () {
+    cargar(irA.getAttribute('data-src')).then(function (D) { buscador(irA, D, function (l) { location.href = l.u; }); });
+  }, { once: true });
 
   // ---------- imprimir ----------
   var bi = document.querySelectorAll('[data-imprimir]');
@@ -287,7 +291,7 @@
     var DIA = 864e5, MIN = Date.UTC(D.y - 1, 11, 9), MAX = Date.UTC(D.y, 11, 31), muni = null;
     var caja = fp.querySelector('[data-busca]');
     if (caja) buscador(caja, D, function (l) { muni = l; var dentro = (function (x) { while (x && x.p && x.id !== x.p) x = D.porId[x.p]; return x; })(l); if (ter.querySelector('option[value="' + (l.p || l.id) + '"]')) ter.value = l.p || l.id; else if (dentro) ter.value = dentro.id; caja.querySelector('input').placeholder = l.n; calc(); });
-    var EXTRA = {}; EXTRA[(D.y - 1) + '-12-25'] = 'Natividad del Señor'; // del calendario de días inhábiles del año anterior
+    var EXTRA = {}; EXTRA[(D.y - 1) + '-12-25'] = 'Navidad'; // del calendario de días inhábiles del año anterior
     var parse = function (v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
     var txt = function (t) { var d = new Date(t); return DIAS[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] + ' de ' + d.getUTCFullYear(); };
     var calc = function () {
@@ -453,12 +457,7 @@
           p.appendChild(document.createTextNode(' Descansas ' + rango(dias, x.a, x.b) + '.'));
           li.appendChild(p);
           var pie = el('p', null, 'pl-pie');
-          var rd = el('span', null, 'rinde'); rd.title = 'Días que pides y días que descansas';
-          rd.appendChild(el('b', String(x.pedir.length))); rd.appendChild(document.createTextNode(x.pedir.length === 1 ? ' pedido ' : ' pedidos '));
-          var fl = el('i', '→'); fl.setAttribute('aria-hidden', 'true'); rd.appendChild(fl);
-          rd.appendChild(document.createTextNode(' ')); rd.appendChild(el('b', String(x.len))); rd.appendChild(document.createTextNode(' libres'));
-          pie.appendChild(rd);
-          var qb = el('button', 'Quitar esta escapada', 'quitar'); qb.type = 'button';
+          var qb = el('button', 'Quitar', 'quitar'); qb.type = 'button';
           qb.setAttribute('aria-label', 'Quitar la escapada ' + rango(dias, x.a, x.b) + ' y repartir esos días en otra parte');
           qb.addEventListener('click', function () {
             if (st.v) st.v = st.v.filter(function (i) { return x.pedir.indexOf(i) < 0; });
@@ -496,9 +495,9 @@
       if (st.v || st.x.length) { var bRe = el('button', 'Volver al plan automático', 'boton boton-2'); bRe.type = 'button'; bRe.addEventListener('click', function () { st.v = null; st.x = []; st.anim = true; pinta(); }); acc.appendChild(bRe); }
       out.appendChild(acc);
 
-      out.appendChild(el('h3', 'Ajusta tu plan a mano'));
-      out.appendChild(el('p', 'Toca un día laborable para pedirlo o quitarlo. Los festivos van en rojo y los días que pides, subrayados a boli.', 'pl-ayuda'));
-      var hoja = el('div', null, 'hoja pl-hoja'); hoja.appendChild(el('div', null, 'anillas'));
+      out.appendChild(el('h3', 'Cámbialo a mano'));
+      out.appendChild(el('p', 'Toca un día para pedirlo o quitarlo.', 'pl-ayuda'));
+      var hoja = el('div', null, 'hoja pl-hoja');
       var meses = el('div', null, 'meses');
       for (var mm = 0; mm < 12; mm++) meses.appendChild(mesTabla(dias, mm, tipo, vac, enEsc));
       hoja.appendChild(meses); out.appendChild(hoja);
