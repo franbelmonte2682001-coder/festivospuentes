@@ -1,21 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<sitemap><loc>https://festivospuentes.com/sitemap-principal.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-andalucia.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-aragon.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-asturias.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-baleares.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-canarias.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-cantabria.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-castilla-la-mancha.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-castilla-y-leon.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-cataluna.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-extremadura.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-galicia.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-madrid.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-murcia.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-navarra.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-pais-vasco.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-la-rioja.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
-<sitemap><loc>https://festivospuentes.com/sitemap-municipios-comunidad-valenciana.xml</loc><lastmod>2026-12-23</lastmod></sitemap>
+<sitemap><loc>https://festivospuentes.com/sitemap-principal.xml</loc><lastmod>2026-12-24</lastmod></sitemap>
+<sitemap><loc>https://festivospuentes.com/sitemap-ciudades.xml</loc><lastmod>2026-12-24</lastmod></sitemap>
 </sitemapindex>

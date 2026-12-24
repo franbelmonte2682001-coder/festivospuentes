@@ -560,6 +560,55 @@ function fraseCatala(l, propios) {
   if (l.kind !== 'muni' || l.parent.code !== 'CAT' || propios.length !== 2) return '';
   return `<p class="ca" lang="ca">Calendari laboral ${YEAR} ${esc(caDe(l.nombre))}: els 12 festius ${l.base ? "de la Val d'Aran" : 'de Catalunya'} i 2 festes locals, ${caData(propios[0].i)} i ${caData(propios[1].i)}.</p>`;
 }
+// ---------- municipios grandes y coincidencias entre municipios ----------
+// Municipios de 20.000 habitantes o más (INE), en orden de población. Se emparejan por nombre; si hay varios con el mismo, solo con la provincia de NOMBRE_REPETIDO.
+const claveNombre = n => { const m = n.match(/^(.*), (.*)$/); return slugify(m ? (m[2].endsWith("'") ? m[2] + m[1] : `${m[2]} ${m[1]}`) : n); };
+const NOMBRE_REPETIDO = { Torrent: 'Valencia', Arroyomolinos: 'madrid', Cieza: 'murcia', Mieres: 'asturias' }, NOMBRE_NUESTRO = { Madrid: 'Madrid capital', Murcia: 'Murcia capital', Palma: 'Palma de Mallorca', Eivissa: 'Ibiza (Eivissa)', 'Ciutadella de Menorca': 'Ciutadella', Maó: 'Mahón (Maó)', Cangas: 'Cangas de Morrazo' };
+const zonaDe = l => provDe(l) || l.parent.id;
+const [GRANDES, SIN_EMPAREJAR] = (() => {
+  const porClave = new Map();
+  for (const l of LUGARES) if (l.kind === 'muni') for (const k of new Set([l.nombre, ...l.nombre.split('/')].map(claveNombre))) porClave.set(k, [...(porClave.get(k) || []), l]);
+  const si = [], no = [];
+  for (const n of fs.readFileSync(path.join(__dirname, 'data/municipios-grandes.txt'), 'utf8').split('\n').filter(x => x && x[0] !== '#').join('|').split('|')) {
+    let c = [...new Set([NOMBRE_NUESTRO[n] || n, ...n.split('/')].flatMap(x => porClave.get(claveNombre(x)) || []))];
+    if (NOMBRE_REPETIDO[n]) c = c.filter(l => slugify(zonaDe(l)) === slugify(NOMBRE_REPETIDO[n]));
+    if (c.length === 1) si.push(c[0]); else no.push(`${n} (${c.map(l => l.id).join(', ') || 'no está'})`);
+  }
+  return [si, no];
+})();
+const ES_GRANDE = new Set(GRANDES);
+if (process.env.VER) console.log('Grandes sin emparejar:', SIN_EMPAREJAR.length, SIN_EMPAREJAR.join(' | '), '\n', GRANDES.map(l => l.id).join(' '));
+const ORDEN_GRANDE = new Map(GRANDES.map((l, i) => [l, i]));
+const POR_ZONA = new Map();
+for (const l of LUGARES) if (l.kind === 'muni') { const z = zonaDe(l); if (!POR_ZONA.has(z)) POR_ZONA.set(z, []); POR_ZONA.get(z).push(l); }
+const antesGrandes = (a, b) => (ORDEN_GRANDE.get(a) ?? 1e4) - (ORDEN_GRANDE.get(b) ?? 1e4) || a.nombre.localeCompare(b.nombre, 'es');
+// Lo que hace distinto al calendario de este municipio: para qué sirven sus dos fiestas, con quién las comparte y en qué se diferencia de la ciudad grande de su zona.
+function coincidencias(l) {
+  const vec = POR_ZONA.get(zonaDe(l)).filter(x => x !== l), pv = provDe(l), donde_ = pv ? `en la provincia de ${esc(pv)}` : l.parent.en;
+  if (!vec.length) return '';
+  const enl = x => `<a href="${x.path}">${esc(x.nombre)}</a>`, LIB = i => { const x = DAYS[i]; return !x || x.w === 0 || x.w === 6 || l.fm.has(x.md); };
+  const fechas = l.propios.map(md => {
+    const i = IDX.get(md), w = DAYS[i].w;
+    let a = i, b = i; while (LIB(a - 1) && a > 0) a--; while (LIB(b + 1) && b < DAYS.length - 1) b++;
+    let uso;
+    if (w === 6) uso = 'Cae en sábado: quien descansa los fines de semana no gana un día libre.';
+    else if (b - a + 1 >= 3) uso = `Se junta con otros días de descanso: ${b - a + 1} seguidos, ${rango(a, b)}.`;
+    else if (w === 2) uso = `Pidiendo el lunes ${DAYS[i - 1].d} salen 4 días seguidos.`;
+    else if (w === 4) uso = `Pidiendo el viernes ${DAYS[i + 1].d} salen 4 días seguidos.`;
+    else uso = 'Queda suelto a mitad de semana.';
+    const igual = vec.filter(x => x.propios.includes(md)).sort(antesGrandes);
+    const quien = !igual.length ? `Es el único municipio ${donde_} con fiesta local ese día.` : `También es fiesta local en ${lista(igual.slice(0, 6).map(enl).concat(igual.length > 6 ? [plural(igual.length - 6, 'municipio más', 'municipios más')] : []))}.`;
+    return `<li><strong>${cap(largo(i))}.</strong> ${uso} ${quien}</li>`;
+  });
+  const g = [l, ...vec].sort(antesGrandes)[0];
+  let dif = '';
+  if (g !== l && ES_GRANDE.has(g)) {
+    const mias = l.propios.filter(md => !g.fm.has(md)), suyas = g.propios.filter(md => !l.fm.has(md));
+    const f = ms => lista(ms.map(md => `el ${largo(IDX.get(md))}`));
+    dif = !mias.length && !suyas.length ? `<p>Si vives aquí y trabajas en ${enl(g)}, los festivos son los mismos en los dos sitios.</p>` : `<p>Si vives aquí y trabajas en ${enl(g)}, o al revés, normalmente cuentan los festivos del lugar de trabajo:${mias.length ? ` ${f(mias)} ${mias.length > 1 ? 'son fiesta' : 'es fiesta'} ${l.en} y no ${g.en}` : ''}${mias.length && suyas.length ? ';' : ''}${suyas.length ? ` ${f(suyas)} ${suyas.length > 1 ? 'son fiesta' : 'es fiesta'} ${g.en} y no ${l.en}` : ''}.</p>`;
+  }
+  return `<section id="locales-uso"><h2>Las fiestas locales ${l.de}, una a una</h2><ul>${fechas.join('')}</ul>${dif}</section>`;
+}
 for (const l of LUGARES) {
   const an = l.an; const p = l.parent;
   const nNac = an.festivos.filter(x => x.fest.tipo === 'N').length;
@@ -577,7 +626,8 @@ for (const l of LUGARES) {
   const zonasRel = hermanos.filter(h => h.kind === 'zona' && h !== l);
   const munisP = hermanos.filter(h => h.kind === 'muni');
   let munisRel = [];
-  if (l.kind === 'muni') { const k = munisP.indexOf(l); for (let j = 1; j < munisP.length && munisRel.length < 8; j++) munisRel.push(munisP[(k + j) % munisP.length]); }
+  // De los municipios: los 5 más grandes de su provincia (o comunidad) y los 3 siguientes por orden, para que todos reciban enlaces.
+  if (l.kind === 'muni') { const z = POR_ZONA.get(zonaDe(l)), k = z.indexOf(l); munisRel = z.filter(x => x !== l && ES_GRANDE.has(x)).sort(antesGrandes).slice(0, 5); for (let j = 1; j < z.length && munisRel.length < 8; j++) { const x = z[(k + j) % z.length]; if (!munisRel.includes(x)) munisRel.push(x); } }
   const otros = zonasRel.concat(munisRel);
   const pvDe = provDe(l);
   const provPag = pvDe && gruposProvTodos().some(x => x.nombre === pvDe) ? `<p><a href="${rutaProv(pvDe)}">Fiestas locales ${YEAR} de todos los municipios de la provincia de ${esc(pvDe)}</a></p>` : '';
@@ -627,6 +677,7 @@ ${(e => e ? `<p class="aviso-esc">¿Hay niños en casa? Mira el <a href="${e[0]}
 ${tablaFestivos(l)}
 ${aran}
 </section>
+${l.kind === 'muni' ? coincidencias(l) : ''}
 ${islas}
 <section id="puentes">
 <h2>Puentes de ${YEAR} ${l.en}</h2>
@@ -1906,12 +1957,13 @@ const huella = html => require('crypto').createHash('sha1').update([/<title>[\s\
 const ANTES = fs.existsSync(ARCHIVO_CAMBIOS) ? JSON.parse(fs.readFileSync(ARCHIVO_CAMBIOS, 'utf8')) : {};
 const CAMBIOS = Object.fromEntries(paginas.map(p => { const h = huella(p.html), a = ANTES[p.ruta]; return [p.ruta, a && a[0] === h ? a : [h, HOY]]; }));
 fs.writeFileSync(ARCHIVO_CAMBIOS, '{\n' + Object.entries(CAMBIOS).map(([r, v]) => `${JSON.stringify(r)}:${JSON.stringify(v)}`).join(',\n') + '\n}\n');
-// Mapa del sitio en varios archivos: primero las páginas principales y después los municipios de cada comunidad (así Search Console
-// dice cuántas ha leído de cada grupo). sitemap.xml es el índice.
+// Mapa del sitio: las páginas principales y los municipios de 20.000 habitantes o más. Los municipios pequeños NO van en el mapa desde el
+// 24 dic 2026: Google había leído unas 900 páginas y solo había aceptado 13, así que se le señala primero lo que más se busca.
+// Siguen publicados y enlazados desde su provincia y su comunidad. sitemap.xml es el índice.
 const mapa = ps => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ps.map(p => `<url><loc>${url(p.ruta)}</loc><lastmod>${CAMBIOS[p.ruta][1]}</lastmod></url>`).join('\n')}\n</urlset>\n`;
-const MUNI_DE = new Map(LUGARES.filter(l => l.kind === 'muni').map(l => [l.path, l.parent.slug]));
-const MAPAS = [['sitemap-principal.xml', paginas.filter(p => !MUNI_DE.has(p.ruta))], ...CCAAS.map(c => [`sitemap-municipios-${c.slug}.xml`, paginas.filter(p => MUNI_DE.get(p.ruta) === c.slug)])].filter(x => x[1].length);
-if (MAPAS.reduce((n, x) => n + x[1].length, 0) !== paginas.length) throw new Error('Faltan páginas en el mapa del sitio');
+const RUTAS_MUNI = new Set(LUGARES.filter(l => l.kind === 'muni').map(l => l.path)), PAG = new Map(paginas.map(p => [p.ruta, p]));
+const MAPAS = [['sitemap-principal.xml', paginas.filter(p => !RUTAS_MUNI.has(p.ruta))], ['sitemap-ciudades.xml', GRANDES.map(l => PAG.get(l.path))]];
+if (GRANDES.length < 400 || MAPAS.some(x => x[1].some(p => !p))) throw new Error('Mapa del sitio incompleto');
 for (const [f, ps] of MAPAS) escribir(f, mapa(ps));
 escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${MAPAS.map(([f, ps]) => `<sitemap><loc>${url('/' + f)}</loc><lastmod>${ps.map(p => CAMBIOS[p.ruta][1]).sort().pop()}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 escribir('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /imprimir/\n\nSitemap: ${url('/sitemap.xml')}\n`);
