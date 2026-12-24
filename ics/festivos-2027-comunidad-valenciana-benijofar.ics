@@ -49,7 +49,7 @@ UID:20270405-comunidad-valenciana-benijofar@diasenrojo
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
-SUMMARY:Segundo lunes de pascua (festivo)
+SUMMARY:Segundo lunes de Pascua (festivo)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

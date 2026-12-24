@@ -190,7 +190,7 @@ Sabiñán|08-17|09-14
 Sádaba|03-19|05-03
 Salillas de Jalón|05-21|10-04
 Salvatierra de Esca|01-20|09-08
-Samper de Salz|05-10|07-30
+Samper del Salz {samper-de-salz}|05-10|07-30
 San Martín de la Virgen del Moncayo|05-03|11-15
 San Mateo de Gállego|01-20|09-21
 Santa Cruz de Grío|02-03|02-04

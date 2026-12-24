@@ -18,12 +18,12 @@ Arroyomolinos|05-27|05-28
 Batres|02-15|08-30
 Becerril de la Sierra|08-17|09-14
 Belmonte de Tajo|05-14|09-08
-Berzosa de Lozoya|08-17|10-11
+Berzosa del Lozoya {berzosa-de-lozoya}|08-17|10-11
 Boadilla del Monte|05-17|10-04
 Braojos de la Sierra|01-22|09-08
 Brea de Tajo|10-04|10-05
 Brunete|09-13|09-14
-Buitrago de Lozoya|08-13|09-14
+Buitrago del Lozoya {buitrago-de-lozoya}|08-13|09-14
 Bustarviejo|05-14|09-14
 Cabanillas de la Sierra|05-28|12-07
 Cadalso de los Vidrios|03-29|09-14

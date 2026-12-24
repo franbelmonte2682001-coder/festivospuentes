@@ -74,6 +74,8 @@
     return x.m === y.m ? 'del ' + DIAS[x.w] + ' ' + x.d + ' al ' + largo(y) : 'del ' + largo(x) + ' al ' + largo(y);
   }
   function lista(xs) { return xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' y ' + xs[xs.length - 1]; }
+  // «en la Comunidad de Madrid», «en el País Vasco»: el nombre como se dice dentro de una frase
+  function conArt(n) { return (/^(Comunidad |Región )/.test(n) ? 'la ' : /^(País Vasco|Valle de Arán)$/.test(n) ? 'el ' : '') + n; }
   function listaDias(dias, idx) {
     var mismo = idx.every(function (i) { return dias[i].m === dias[idx[0]].m; });
     if (!mismo) return lista(idx.map(function (i) { return 'el ' + largo(dias[i]); }));
@@ -265,17 +267,20 @@
       if (!l || isNaN(a) || isNaN(z)) { out.appendChild(el('p', 'Elige las dos fechas.')); return; }
       if (new Date(a).getUTCFullYear() !== D.y || new Date(z).getUTCFullYear() !== D.y) { out.appendChild(el('p', 'Las dos fechas tienen que ser de ' + D.y + '.')); return; }
       if (z < a) { out.appendChild(el('p', 'La fecha final es anterior a la inicial. Cámbialas de orden.')); return; }
-      var fm = festivosDe(D, l), lab = 0, nat = 0, finde = 0, fest = [];
+      var fm = festivosDe(D, l), lab = 0, nat = 0, finde = 0, quita = 0, fest = [];
       for (var t = a; t <= z; t += 864e5) {
         var d = new Date(t), w = d.getUTCDay(), md = pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()), f = fm[md];
         nat++;
         var descanso = w === 0 || (w === 6 && !sab.checked);
-        if (f) fest.push(DIAS[w] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] + ': ' + f);
+        if (f) { fest.push(DIAS[w] + ' ' + d.getUTCDate() + ' de ' + MESES[d.getUTCMonth()] + ': ' + f + (descanso ? ' (ya no se trabajaba)' : '')); if (!descanso) quita++; }
         if (descanso) finde++;
         if (!f && !descanso) lab++;
       }
+      var menos = [];
+      if (finde) menos.push(finde + (sab.checked ? (finde === 1 ? ' domingo' : ' domingos') : (finde === 1 ? ' día de fin de semana' : ' sábados y domingos')));
+      if (quita) menos.push(quita + (quita === 1 ? ' festivo' : ' festivos'));
       var gr = el('span', String(lab), 'gr'); out.appendChild(gr); cuentaNum(gr, calc.prev || 0, lab); calc.prev = lab;
-      out.appendChild(el('p', (lab === 1 ? 'día laborable' : 'días laborables') + ' en ' + nat + (nat === 1 ? ' día natural' : ' días naturales') + ', contando ' + finde + (sab.checked ? ' domingos' : ' sábados y domingos') + ' y ' + fest.length + (fest.length === 1 ? ' festivo.' : ' festivos.')));
+      out.appendChild(el('p', (lab === 1 ? 'día laborable' : 'días laborables') + ' en ' + nat + (nat === 1 ? ' día natural' : ' días naturales') + (menos.length ? ', quitando ' + menos.join(' y ') : '') + '.'));
       if (fest.length) { var ul = el('ul'); for (var k = 0; k < fest.length; k++) ul.appendChild(el('li', cap(fest[k]))); out.appendChild(ul); }
     };
     [ter, ini, fin, sab].forEach(function (x) { x.addEventListener('input', calc); x.addEventListener('change', calc); });
@@ -318,7 +323,7 @@
       var gr = el('span', cap(txt(fin)), 'gr gr-f'); out.appendChild(gr);
       var ul = el('ul');
       ul.appendChild(el('li', 'Empieza a contar el ' + txt(a + DIA) + '.'));
-      if (u === 'h') ul.appendChild(el('li', 'Se saltan ' + findes + (findes === 1 ? ' día de fin de semana' : ' días de fin de semana') + (saltados.length ? ' y ' + saltados.length + (saltados.length === 1 ? ' festivo: ' : ' festivos: ') + lista(saltados.map(function (t) { return 'el ' + txt(t).replace(/ de \d{4}$/, '') + ' (' + fiesta(t) + ')'; })) : ' y ningún festivo') + '.'));
+      if (u === 'h') ul.appendChild(el('li', !findes && !saltados.length ? 'No hay fines de semana ni festivos por medio.' : (findes === 1 && !saltados.length ? 'Se salta ' : 'Se saltan ') + findes + (findes === 1 ? ' día de fin de semana' : ' días de fin de semana') + (saltados.length ? ' y ' + saltados.length + (saltados.length === 1 ? ' festivo: ' : ' festivos: ') + lista(saltados.map(function (t) { return 'el ' + txt(t).replace(/ de \d{4}$/, '') + ' (' + fiesta(t) + ')'; })) : ' y ningún festivo') + '.'));
       else ul.appendChild(el('li', u === 'n' ? 'Los días naturales cuentan todos, también sábados, domingos y festivos.' : 'Los meses se cuentan de fecha a fecha.'));
       if (nota) ul.appendChild(el('li', nota));
       ul.appendChild(el('li', 'Lugar: ' + nombreDe(l) + (l.p ? ', con sus fiestas locales.' : '.')));
@@ -423,14 +428,14 @@
       cifra.appendChild(el('span', String(total) + ' ', 'salto-l')); cuentaNum(plN, prevTotal, total); prevTotal = total;
       var txt = el('p');
       txt.appendChild(el('strong', total === 1 ? 'día de descanso' : 'días de descanso'));
-      txt.appendChild(document.createTextNode(' en ' + es.length + (es.length === 1 ? ' escapada' : ' escapadas') + ', pidiendo ' + usados + (usados === 1 ? ' día' : ' días') + ' de vacaciones en ' + l.n + '.'));
+      txt.appendChild(document.createTextNode(' en ' + es.length + (es.length === 1 ? ' escapada' : ' escapadas') + ', pidiendo ' + usados + (usados === 1 ? ' día' : ' días') + ' de vacaciones en ' + conArt(l.n) + '.'));
       if (st.v && usados !== st.d) txt.appendChild(el('span', ' Tenías ' + st.d + ' para repartir: ' + (usados > st.d ? 'te has pasado en ' + (usados - st.d) + '.' : 'te quedan ' + (st.d - usados) + '.'), 'pl-aviso'));
       if (st.x.length && !st.v) txt.appendChild(el('span', ' Sin las escapadas que has quitado.', 'pl-quitadas'));
       cifra.appendChild(txt); out.appendChild(cifra);
 
       // tu año de un vistazo: una línea por mes, una raya por día
       var tira = el('div', null, 'tira' + (st.anim ? ' tira-anim' : '')); tira.setAttribute('role', 'img');
-      tira.setAttribute('aria-label', 'Tu año de un vistazo: ' + es.length + ' escapadas, ' + total + ' días de descanso');
+      tira.setAttribute('aria-label', 'Tu año de un vistazo: ' + es.length + (es.length === 1 ? ' escapada, ' : ' escapadas, ') + total + ' días de descanso');
       for (var m = 0; m < 12; m++) {
         var fila = el('div', null, 'tira-m'); fila.appendChild(el('span', MESES[m].slice(0, 3), 'tira-l'));
         var rayas = el('span', null, 'tira-d');
@@ -487,7 +492,7 @@
       if (navigator.share) {
         var bSh = el('button', 'Compartir el plan', 'boton boton-2'); bSh.type = 'button';
         bSh.addEventListener('click', function () {
-          navigator.share({ title: document.title, text: total + ' días de descanso pidiendo ' + usados + ' días de vacaciones en ' + l.n + ' (' + D.y + ')', url: location.origin + enlace() }).catch(function () {});
+          navigator.share({ title: document.title, text: total + ' días de descanso pidiendo ' + usados + ' días de vacaciones en ' + conArt(l.n) + ' (' + D.y + ')', url: location.origin + enlace() }).catch(function () {});
         });
         acc.appendChild(bSh);
       }
@@ -592,9 +597,9 @@
       var zonas = D.l.filter(function (x) { if (!x.c || x.p || !x.f[md]) return false; var cc = comunidades.filter(function (c) { return c.n === x.c; })[0]; return !cc || !cc.f[md]; });
       if (!si.length && !locales.length && !zonas.length) { bloque.appendChild(el('p', 'No es festivo en ninguna comunidad.', 'hoy-no')); return bloque; }
       if (si.length === comunidades.length) bloque.appendChild(el('p', 'Es festivo en toda España: ' + Object.keys(nombres)[0] + '.', 'hoy-si'));
-      else if (si.length) Object.keys(nombres).forEach(function (n) { bloque.appendChild(el('p', n + ': festivo en ' + lista(nombres[n]) + '.', 'hoy-si')); });
+      else if (si.length) Object.keys(nombres).forEach(function (n) { bloque.appendChild(el('p', n + ': festivo en ' + lista(nombres[n].map(conArt)) + '.', 'hoy-si')); });
       else bloque.appendChild(el('p', 'No es festivo en ninguna comunidad entera.', 'hoy-no'));
-      zonas.forEach(function (z) { var pz = el('p', null, 'hoy-si'); pz.appendChild(document.createTextNode(z.f[md] + ': festivo en ')); var az = el('a', z.n); az.href = z.u; pz.appendChild(az); pz.appendChild(document.createTextNode('.')); bloque.appendChild(pz); });
+      zonas.forEach(function (z) { var pz = el('p', null, 'hoy-si'); pz.appendChild(document.createTextNode(z.f[md] + ': festivo en ')); var az = el('a', conArt(z.n)); az.href = z.u; pz.appendChild(az); pz.appendChild(document.createTextNode('.')); bloque.appendChild(pz); });
       if (locales.length) {
         var p = el('p', null, 'hoy-loc'); p.appendChild(document.createTextNode('Fiesta local en ' + locales.length + (locales.length === 1 ? ' municipio' : ' municipios') + ': '));
         locales.slice(0, 40).forEach(function (x, k) { var a = el('a', x.n); a.href = x.u; p.appendChild(a); p.appendChild(document.createTextNode(k < Math.min(40, locales.length) - 1 ? ', ' : (locales.length > 40 ? ' y ' + (locales.length - 40) + ' más.' : '.'))); });
@@ -638,11 +643,11 @@
       var desde = ult.checked ? x : x + 864e5;
       for (var d = desde; d <= y; d += 864e5) { var w = new Date(d).getUTCDay(); if (w === 0 || w === 6) fs++; else lv++; }
       var gr = el('span', String(tot), 'gr'); out.appendChild(gr); cuentaNum(gr, prev, tot); prev = tot;
-      out.appendChild(el('p', (tot === 1 ? 'día' : 'días') + (ult.checked ? ', contando los dos días.' : ' de diferencia.')));
+      out.appendChild(el('p', (tot === 1 ? 'día' : 'días') + (!ult.checked ? ' de diferencia.' : tot === 1 ? ', contando ese día.' : ', contando los dos días.')));
       var ul = el('ul');
-      ul.appendChild(el('li', Math.floor(tot / 7) + ' semanas' + (tot % 7 ? ' y ' + (tot % 7) + (tot % 7 === 1 ? ' día' : ' días') : '')));
-      ul.appendChild(el('li', lv + ' de lunes a viernes y ' + fs + (fs === 1 ? ' de fin de semana' : ' de fin de semana (sábados y domingos)')));
-      ul.appendChild(el('li', 'Unos ' + (Math.round(tot / 30.44 * 10) / 10).toString().replace('.', ',') + ' meses, ' + (tot * 24).toLocaleString('es-ES') + ' horas'));
+      if (tot > 6) ul.appendChild(el('li', Math.floor(tot / 7) + (tot < 14 ? ' semana' : ' semanas') + (tot % 7 ? ' y ' + (tot % 7) + (tot % 7 === 1 ? ' día' : ' días') : '')));
+      ul.appendChild(el('li', lv + ' de lunes a viernes y ' + (fs || 'ninguno') + (fs > 1 ? ' de fin de semana (sábados y domingos)' : ' de fin de semana')));
+      if (tot > 44) ul.appendChild(el('li', 'Unos ' + (Math.round(tot / 30.44 * 10) / 10).toString().replace('.', ',') + ' meses'));
       out.appendChild(ul);
     };
     [a, b, ult].forEach(function (z) { z.addEventListener('input', calc); z.addEventListener('change', calc); });

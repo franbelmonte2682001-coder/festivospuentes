@@ -40,7 +40,7 @@ Ricote|01-20 X|01-22 V
 San Javier|02-03 X|12-03 V
 San Pedro del Pinatar|06-29 M|07-16 V
 Santomera|09-29 X|10-07 J
-Torre Pacheco|10-07 J|12-27 L
+Torre-Pacheco|10-07 J|12-27 L
 Las Torres de Cotillas|03-30 M|08-27 V
 Totana|01-07 J|12-10 V
 Ulea|05-03 L|08-24 M

@@ -46,7 +46,7 @@ Arcos de Jalón|02-03|09-14
 Arenillas|08-12|09-25
 ! Arévalo de la Sierra
 Ausejo de la Sierra|01-20|08-17
-> Cuellar de la Sierra|02-03|09-25
+> Cuéllar de la Sierra|02-03|09-25
 > Fuentelfresno|10-04|10-05
 Baraona|05-15|09-20
 > Pinilla del Olmo|08-14|09-11

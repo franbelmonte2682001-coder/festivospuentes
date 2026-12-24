@@ -19,7 +19,7 @@ Almonacid de Toledo|02-03|03-19
 Almorox|05-03|09-14
 Añover de Tajo|07-26|08-24
 Arcicóllar|02-05|05-14
-Arges|03-29|08-06
+Argés|03-29|08-06
 Azután|04-28|07-16
 Barcience|06-11|06-16
 Bargas|08-03|09-20
@@ -184,7 +184,7 @@ Santa Ana de Pusa|07-26|07-27
 Santa Cruz de la Zarza|05-15|08-25
 Santa Cruz del Retamar|01-25|05-03
 Santa Olalla|05-03|07-16
-Santo Domingo Caudilla|07-23|07-26
+Santo Domingo-Caudilla|07-23|07-26
 Sartajada|03-19|07-26
 Segurilla|04-23|09-14
 Seseña|05-14|08-16

@@ -12,7 +12,7 @@ Candelaria|02-23 Martes de Carnaval|07-26 Santa Ana
 Fasnia|02-09 Martes de Carnaval|08-23 Fiestas Patronales
 Garachico|06-24 San Juan|07-26 Santa Ana
 Granadilla de Abona|02-09 Martes de Carnaval|06-14 San Antonio de Padua
-La Guancha|01-18 Festividad del XVIII de enero en honor de la Virgen de la Esperanza|02-09 Martes de Carnaval
+La Guancha|01-18 Festividad del 18 de enero en honor de la Virgen de la Esperanza|02-09 Martes de Carnaval
 Guía de Isora|06-24 San Juan Bautista|09-20 Santísimo Cristo de la Dulce Muerte
 Güímar|06-29 San Pedro Apóstol|09-07 Nuestra Señora del Socorro
 Icod de los Vinos|02-23 Martes de Carnaval|04-26 Lunes posterior a San Marcos Evangelista

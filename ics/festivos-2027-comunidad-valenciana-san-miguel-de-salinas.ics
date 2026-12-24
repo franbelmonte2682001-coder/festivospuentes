@@ -57,7 +57,7 @@ UID:20270928-comunidad-valenciana-san-miguel-de-salinas@diasenrojo
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270928
 DTEND;VALUE=DATE:20270929
-SUMMARY:Víspera San Patrón San Miguel Arcángel (festivo)
+SUMMARY:Víspera de San Miguel Arcángel\, patrón (festivo)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -65,7 +65,7 @@ UID:20270929-comunidad-valenciana-san-miguel-de-salinas@diasenrojo
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270929
 DTEND;VALUE=DATE:20270930
-SUMMARY:Festividad Patrón San Miguel Arcángel (festivo)
+SUMMARY:Festividad del patrón\, San Miguel Arcángel (festivo)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

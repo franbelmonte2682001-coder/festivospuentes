@@ -57,7 +57,7 @@ UID:20270819-comunidad-valenciana-benimeli@diasenrojo
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270819
 DTEND;VALUE=DATE:20270820
-SUMMARY:Festividad Virgen María Inmaculada (festivo)
+SUMMARY:Festividad de la Virgen María Inmaculada (festivo)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -65,7 +65,7 @@ UID:20270820-comunidad-valenciana-benimeli@diasenrojo
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270820
 DTEND;VALUE=DATE:20270821
-SUMMARY:Festividad Santísimo Ecce-Homo (festivo)
+SUMMARY:Festividad del Santísimo Ecce-Homo (festivo)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

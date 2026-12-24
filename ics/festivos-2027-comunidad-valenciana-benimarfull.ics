@@ -65,7 +65,7 @@ UID:20271011-comunidad-valenciana-benimarfull@diasenrojo
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20271011
 DTEND;VALUE=DATE:20271012
-SUMMARY:Festividad puente Hispanidad (festivo)
+SUMMARY:Puente de la Hispanidad (festivo)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -97,7 +97,7 @@ UID:20271207-comunidad-valenciana-benimarfull@diasenrojo
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20271207
 DTEND;VALUE=DATE:20271208
-SUMMARY:Festividad puente de la Constitución (festivo)
+SUMMARY:Puente de la Constitución (festivo)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

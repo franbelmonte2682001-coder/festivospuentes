@@ -13,7 +13,7 @@ Becerreá|06-24 San Juan|09-14 Santo Ecce Homo
 Begonte|02-09 Martes de Carnaval|06-28 San Pedro
 Bóveda|09-01 San Gil|09-15 Divino Ecce-Homo
 Burela|02-09 Martes de Carnaval|06-07 Lunes de las fiestas patronales
-Carballedo|07-26 Festivo local|08-16 Festivo local
+Carballedo|07-26|08-16
 Castro de Rei|02-09 Martes de Carnaval|08-09 Lunes siguiente a San Roque y Dulce Nombre de María
 Castroverde|02-09 Martes de Carnaval|07-26 Día posterior al Santiago Apóstol
 Cervantes|02-09 Martes de Carnaval|05-20 Fiesta de los Remedios
@@ -21,7 +21,7 @@ Cervo|07-16 Nuestra Señora del Carmen|08-16 San Roque
 Chantada|08-24 Fiesta de la Empanada|10-18 San Lucas
 O Corgo|02-09 Martes de Carnaval|10-05 San Froilán
 Cospeito|02-09 Martes de Carnaval|09-08 Nuestra Señora Virgen del Monte
-Folgoso do Courel|08-19 Festivo local|12-07 Festivo local
+Folgoso do Courel|08-19|12-07
 A Fonsagrada|02-09 Martes de Carnaval|09-13 Fiestas patronales de A Fonsagrada
 Foz|07-16 Fiesta del Carmen|08-10 San Lorenzo
 Friol|02-09 Martes de Carnaval|07-12 Lunes de Santa Isabel
@@ -62,8 +62,8 @@ Sarria|06-24 San Juan|09-08 Virgen de los Remedios
 O Saviñao|02-09 Martes de Carnaval|08-03 Fiestas patronales de Escairón
 Sober|09-08 Romería de Cadeiras|09-20 Fiesta del Carmen de Sober
 Taboada|02-09 Martes de Carnaval|08-09 Fiestas de la villa
-Trabada|02-09 Martes de Carnaval|08-16 Festivo local
-Triacastela|02-09 Martes de Carnaval|08-17 Festivo local
+Trabada|02-09 Martes de Carnaval|08-16
+Triacastela|02-09 Martes de Carnaval|08-17
 O Valadouro|02-09 Martes de Carnaval|09-09 Fiesta del Ocho
 O Vicedo|02-09 Martes de Carnaval|08-02 San Esteban
 Vilalba|08-31 San Ramón, Día del Patrón de Vilalba|09-01 Santa María, día de la patrona de Vilalba

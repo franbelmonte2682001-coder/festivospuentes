@@ -82,7 +82,7 @@ Carrizo|02-03 San Blas|05-18 La Virgen del Villar
 > La Milla del Rio|05-15|06-24
 > Quiñones del Rio|05-15|06-14
 > Villanueva de Carrizo|02-03|05-18
-Carrocera|07-15 Nuestra Sra. del Carmen|07-16 Nuestra Sra. del Carmen
+Carrocera|07-15 Nuestra Señora del Carmen|07-16 Nuestra Señora del Carmen
 > Otero de las Dueñas|07-02|08-20
 > Piedrasecha|08-06|08-09
 > Santiago de las Villas|09-16|09-17
@@ -380,7 +380,7 @@ Valderrueda|08-06|09-08
 > Soto de Valderrueda|08-30|08-31
 > Taranilla|07-26|07-27
 > Villacorta|07-16|11-11
-Valdesamario|06-24 San Juan|09-08 Ntra. Sra. de las Angustias
+Valdesamario|06-24 San Juan|09-08 Nuestra Señora de las Angustias
 > La Utrera|07-19|07-20
 > Murias de Ponjos|02-03|06-11
 > Paladín|06-28|06-29
@@ -392,7 +392,7 @@ Valdevimbre|02-03 San Blas|08-10 San Lorenzo
 > Vallejo|07-26|12-30
 > Villagallegos|06-28|08-17
 > Villibañe|04-12|05-17
-Valencia de Don Juan|09-08 Ntra. Sra. del Castillo Viejo|09-14 Bendito Cristo de Santa Marina
+Valencia de Don Juan|09-08 Nuestra Señora del Castillo Viejo|09-14 Bendito Cristo de Santa Marina
 Valverde-Enrique|06-14 San Antonio|08-07 San Mamés
 > Castrovega de Valmadrigal|05-03|06-29
 Vega de Espinareda|07-16 Nuestra Señora del Carmen|11-30 San Andrés
@@ -460,4 +460,4 @@ Villaturiel|06-24 San Juan|10-05 San Froilán
 > Valdesogo de Arriba|05-06|05-07
 > Villarroañe|06-26|08-14
 Villazala|02-09 Martes de Carnaval|05-14 San Isidro
-Villazanzo de Valderaduey|05-15 San Isidro Labrador|05-17 Lunes de Pentecostés y La Virgen del Arbol
+Villazanzo de Valderaduey|05-15 San Isidro Labrador|05-17 Lunes de Pentecostés y la Virgen del Árbol

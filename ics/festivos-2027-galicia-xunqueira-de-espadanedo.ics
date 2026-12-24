@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//Dias en rojo//Festivos 2027//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Festivos 2027 de Xunqueira de Espadañedo
+X-WR-CALNAME:Festivos 2027 de Xunqueira de Espadanedo
 BEGIN:VEVENT
 UID:20270101-galicia-xunqueira-de-espadanedo@diasenrojo
 DTSTAMP:20261217T000000Z
@@ -73,7 +73,7 @@ UID:20270705-galicia-xunqueira-de-espadanedo@diasenrojo
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
-SUMMARY:Lunes de las fiestas patronales en la honra de Santa Isabel (festivo)
+SUMMARY:Lunes de las fiestas patronales de Santa Isabel (festivo)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

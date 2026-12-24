@@ -43,8 +43,7 @@ const F = [
   ['04-23', 'Fiesta de Castilla y León', 'A', ['CYL']],
   ['05-01', 'Fiesta del Trabajo', 'N', ALL],
   ['05-17', 'Día de las Letras Gallegas', 'A', ['GAL']],
-  ['05-17', 'Eidul Adha (Fiesta del Sacrificio)', 'A', ['CEU']],
-  ['05-17', 'Aid Al Adha (Fiesta del Sacrificio)', 'A', ['MEL']],
+  ['05-17', 'Fiesta del Sacrificio', 'A', ['CEU', 'MEL']], // «Eidul Adha» en Ceuta y «Aid Al Adha» en Melilla
   ['05-27', 'Corpus Christi', 'A', ['CLM']],
   ['05-31', 'Día de Castilla-La Mancha', 'A', ['CLM']],
   ['06-09', 'Día de la Región de Murcia', 'A', ['MUR']],

@@ -52,7 +52,7 @@ Gines|05-12|05-27
 Guadalcanal|03-29|08-30
 Guillena|03-29|09-08
 Herrera|06-25|08-06
-Huevar del Aljarafe|01-20|05-17
+Huévar del Aljarafe|01-20|05-17
 Isla Mayor|07-16|09-29
 Lantejuela|05-31|10-07
 Lebrija|09-09|09-10

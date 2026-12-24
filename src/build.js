@@ -21,8 +21,8 @@ const MUNIS = fs.readdirSync(path.join(__dirname, 'data')).filter(f => f.startsW
       mu.nucleos.push({ nombre: nucleo, fechas: ds });
     }
     else {
-      const [nombre, ...fechas] = linea.split('|');
-      g.municipios.push({ nombre, zona, nucleos: [], locales: fechas.map(x => { const k = x.match(/^(\d\d-\d\d)(?: ([LMXJVSD]))?(?: (.+))?$/); if (!k) throw new Error(`${f}: no entiendo «${linea}»`); return [k[1], k[2] ? LETRA[k[2]] : null, k[3] || null]; }) });
+      const [nom, ...fechas] = linea.split('|'), [, nombre, slug] = nom.match(/^(.+?)(?: \{([a-z0-9-]+)\})?$/); // «Nombre {direccion}» = nombre corregido que conserva su dirección
+      g.municipios.push({ nombre, slug, zona, nucleos: [], locales: fechas.map(x => { const k = x.match(/^(\d\d-\d\d)(?: ([LMXJVSD]))?(?: (.+))?$/); if (!k) throw new Error(`${f}: no entiendo «${linea}»`); return [k[1], k[2] ? LETRA[k[2]] : null, k[3] || null]; }) });
     }
   }
   for (const k of ['parent', 'comprobado', 'fuente', 'url']) if (!g[k]) throw new Error(`${f}: falta la cabecera ${k}`);
@@ -49,7 +49,7 @@ const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 function lista(xs) {
   if (xs.length <= 1) return xs.join('');
   const ult = xs[xs.length - 1];
-  return xs.slice(0, -1).join(', ') + (/^(i|hi)/i.test(ult) ? ' e ' : ' y ') + ult;
+  return xs.slice(0, -1).join(', ') + (/^h?i(?![aeouáéóú])/i.test(ult.replace(/^(<[^>]+>)+/, '')) ? ' e ' : ' y ') + ult;
 }
 
 // ---------- calendario base ----------
@@ -208,10 +208,12 @@ for (const l of LUGARES) l.an = analizar(l.fm);
 
 // ---------- piezas de HTML ----------
 const url = p => SITE + p;
-function donde(codes) {
+// «la Comunidad de Madrid», «el País Vasco»: el nombre como se dice dentro de una frase
+const conArt = l => l.en.replace(/^en /, '');
+function donde(codes, frase) {
   if (codes.length === ALL.length) return 'Toda España';
-  const nombres = cs => cs.map(c => porCodigo.get(c).nombre);
-  if (codes.length >= 13) return 'Toda España salvo ' + lista(nombres(ALL.filter(c => !codes.includes(c))));
+  const nombres = cs => cs.map(c => frase ? conArt(ccaa(c)) : porCodigo.get(c).nombre);
+  if (codes.length >= 13) return 'Toda España salvo ' + lista(ALL.filter(c => !codes.includes(c)).map(c => conArt(ccaa(c))));
   return lista(nombres(codes));
 }
 
@@ -433,7 +435,7 @@ const tituloLugar = l => {
   return `Festivos ${YEAR} ${de}`;
 };
 const descLugar = (l, an) => {
-  const pu = plural(an.puentes.length, 'puente', 'puentes');
+  const pu = 'los puentes';
   if (l.kind !== 'muni') {
     const d = `Los ${l.fm.size} festivos de ${YEAR} ${l.en}, ${pu} y ${an.labTotal} días laborables, con el calendario mes a mes. Datos del BOE.`;
     return d.length <= 158 ? d : `Los ${l.fm.size} festivos de ${YEAR} ${l.en}, ${pu} y ${an.labTotal} días laborables. Datos del BOE.`;
@@ -520,7 +522,8 @@ function noFiesta(l) {
   if (!xs.length) return '';
   return `<p>${cap(l.en)} se trabaja ${lista(xs.map(([md, n, ruta]) => {
     const loc = l.kind === 'ccaa' ? l.hijos.filter(h => h.kind === 'muni' && h.propios.includes(md)).length : 0;
-    return `<strong>${n}</strong>${/16/.test(n) ? '' : ` (${corto(IDX.get(md))})`}${loc ? `, salvo en <a href="${ruta}">${plural(loc, 'municipio', 'municipios')}</a>` : ''}`;
+    const par = [/16/.test(n) ? '' : corto(IDX.get(md)), loc ? `salvo en <a href="${ruta}">${plural(loc, 'municipio', 'municipios')}</a>` : ''].filter(Boolean).join(', ');
+    return `<strong>${n}</strong>${par ? ` (${par})` : ''}`;
   }))}.</p>`;
 }
 // Una frase en catalán en las páginas de Cataluña, para quien busca «calendari laboral 2027» o «festius 2027»
@@ -564,7 +567,7 @@ function coincidencias(l) {
     const i = IDX.get(md), w = DAYS[i].w;
     let a = i, b = i; while (LIB(a - 1) && a > 0) a--; while (LIB(b + 1) && b < DAYS.length - 1) b++;
     let uso;
-    if (w === 6) uso = 'Cae en sábado.';
+    if (w === 6) uso = 'Si no trabajas los sábados, no ganas día libre.';
     else if (b - a + 1 >= 3) uso = `${b - a + 1} días seguidos sin pedir nada, ${rango(a, b)}.`;
     else if (w === 2) uso = `Pidiendo el lunes ${DAYS[i - 1].d} salen 4 días seguidos.`;
     else if (w === 4) uso = `Pidiendo el viernes ${DAYS[i + 1].d} salen 4 días seguidos.`;
@@ -577,8 +580,8 @@ function coincidencias(l) {
   let dif = '';
   if (g !== l && ES_GRANDE.has(g)) {
     const mias = l.propios.filter(md => !g.fm.has(md)), suyas = g.propios.filter(md => !l.fm.has(md));
-    const f = ms => lista(ms.map(md => `el ${largo(IDX.get(md))}`));
-    dif = !mias.length && !suyas.length ? `<p>${enl(g)} tiene las mismas.</p>` : `<p>¿Trabajas en ${enl(g)}?${suyas.length ? ` Allí libras ${f(suyas)}` : ''}${mias.length ? `${suyas.length ? ', pero no' : ' Allí no libras'} ${f(mias)}` : ''}.</p>`;
+    const f = (ms, ni) => { const xs = ms.map(md => `el ${largo(IDX.get(md))}`); return ni ? xs.join(' ni ') : lista(xs); };
+    dif = !mias.length && !suyas.length ? `<p>${enl(g)} tiene las mismas.</p>` : `<p>¿Trabajas en ${enl(g)}?${suyas.length ? ` Allí libras ${f(suyas)}` : ''}${mias.length ? `${suyas.length ? ', pero no' : ' Allí no libras'} ${f(mias, true)}` : ''}.</p>`;
   }
   return `<section id="locales-uso"><h2>Las 2 fiestas ${l.de}</h2><ul>${fechas.join('')}</ul>${dif}</section>`;
 }
@@ -634,7 +637,7 @@ for (const l of LUGARES) {
   if (l.kind === 'ccaa' && l.code === 'CAN') entrada = `11 festivos en todas las islas, uno propio de cada isla y 2 de cada municipio.`;
   else if (l.kind === 'ccaa') {
     const suyos = an.festivos.filter(x => x.fest.tipo === 'A').map(x => `${esc(x.fest.nombre)} (${largo(x.i)})`);
-    entrada = `${l.fm.size} festivos y los 2 de cada ayuntamiento.${suyos.length ? ` ${suyos.length > 1 ? 'Los propios' : 'El propio'}: ${lista(suyos)}.` : ''}`;
+    entrada = `${l.fm.size} festivos y los 2 ${['CEU','MEL'].includes(l.code) ? 'de la ciudad' : 'de cada ayuntamiento'}.${suyos.length ? ` ${suyos.length > 1 ? 'Festivos autonómicos' : 'Festivo autonómico'}: ${lista(suyos)}.` : ''}`;
   } else if (l.kind === 'muni') {
     const sit = l.grupo && l.grupo !== l.nombre ? (l.rotulo === 'comarca' ? ` (comarca ${esc(l.grupoDe)})` : ` (${esc(l.grupo)})`) : '';
     entrada = `Fiestas locales${sit}: ${lista(propios.map(x => x.fest.sinNombre ? `<b>${largo(x.i)}</b>` : `<b>${largo(x.i)}</b> (${esc(x.fest.nombre)})`))}.${l.nucleos.length ? ' ' + l.nucleos.map((n, k) => `${k ? 'en' : 'En'} ${esc(n.nombre)}${k ? ',' : ', las fiestas locales son'} el ${n.fechas.map(md => largo(IDX.get(md))).join(' y el ')}`).join('; ') + '.' : ''}`;
@@ -704,7 +707,7 @@ ${islas}
 <section id="puentes">
 <h2>Puentes de ${YEAR} ${l.en}</h2>
 ${an.planes.length ? tablaPuentes(an.planes) : '<p>Este año, ninguno.</p>'}
-<p>Con 5 días de vacaciones puedes librar <strong>${planDe(l, 5).total}</strong>. <a href="${RUTA_PLAN}?l=${l.id}">Mira cuáles pedir</a>.</p>
+<p>Con 5 días de vacaciones bien puestos puedes juntar <strong>${planDe(l, 5).total} días de descanso</strong>, contando los fines de semana. <a href="${RUTA_PLAN}?l=${l.id}">Mira cuáles pedir</a>.</p>
 </section>
 
 <section id="laborables">
@@ -884,7 +887,7 @@ ${hermanas.map(o => `<li><a href="${rutaProv(o.nombre)}">${esc(o.nombre)}</a></l
 <section><h2>Elige provincia</h2>
 ${CCAAS.filter(c => conPag.some(p => p.parent === c)).map(c => `<h3>${esc(c.nombre)}</h3><ul class="lista-g">${conPag.filter(p => p.parent === c).map(p => `<li><a href="${p.ruta}">${esc(p.nombre)}</a> <span>${p.munis.length}</span></li>`).join('')}</ul>`).join('\n')}
 ${sinProv.length ? `<h3>Comunidades de una provincia y comarcas</h3><ul class="lista-g">${sinProv.map(c => `<li><a href="${c.path}#locales">${esc(c.nombre)}</a> <span>${c.hijos.filter(h => h.kind === 'muni').length}</span></li>`).join('')}</ul>` : ''}
-<p class="nota">Faltan los pueblos que aún no han dicho sus fechas.</p></section>
+<p class="nota">Faltan los pueblos cuyas fechas oficiales aún no hemos podido confirmar.</p></section>
 <section><h2>Las fechas que más se repiten</h2>
 ${listaRep(rsE)}
 <p>${plural(lvE, 'municipio tiene', 'municipios tienen')} al menos una fiesta local en lunes o en viernes.</p></section>
@@ -913,7 +916,7 @@ function extraSemanaSanta(mo) {
   const qs = [
     [`¿Por qué la Semana Santa cambia de fecha cada año?`, `Porque depende de la luna. El Domingo de Resurrección es el primer domingo después de la primera luna llena de la primavera, así que puede caer entre el 22 de marzo y el 25 de abril. En ${YEAR} cae pronto, el 28 de marzo.`],
   ];
-  if (sj.length) qs.unshift([`¿Se junta San José con la Semana Santa?`, `En ${YEAR} San José cae en viernes, el 19 de marzo, una semana antes del Viernes Santo. Es festivo en ${esc(lista(sj.map(c => porCodigo.get(c).nombre)))}.`]);
+  if (sj.length) qs.unshift([`¿Se junta San José con la Semana Santa?`, `En ${YEAR} San José cae en viernes, el 19 de marzo, una semana antes del Viernes Santo. Es festivo en ${esc(lista(sj.map(c => conArt(ccaa(c)))))}.`]);
   const html = `<section><h2>Fechas de marzo</h2>
 <ul class="fechas-ss">${fechas.map(([md, n]) => { const i = IDX.get(md); return `<li${['03-25', '03-26'].includes(md) ? ' class="fs-rojo"' : ''}><span class="fs-d">${DAYS[i].d}</span><span class="fs-n">${n}</span></li>`; }).join('')}</ul>
 </section>
@@ -938,7 +941,7 @@ const EXTRAS = { 'semana-santa': extraSemanaSanta };
     const traslado = (() => { // festivos que una comunidad pone justo al lado del día central (el lunes siguiente, el jueves anterior…)
       const m = new Map();
       for (const l of CCAAS) for (let i = mo.c - 3; i <= mo.c + 3; i++) { if (i === mo.c || i < 0 || i >= N_DIAS) continue; const f = l.fm.get(DAYS[i].md); if (f && DAYS[i].w >= 1 && DAYS[i].w <= 5 && !F.some(z => z[0] === DAYS[i].md && z[3].length === ALL.length)) { const k = i + '|' + f.nombre; if (!m.has(k)) m.set(k, { i, n: f.nombre, cs: [] }); m.get(k).cs.push(l.code); } }
-      return [...m.values()].sort((a, b) => a.i - b.i).map(z => `${cap(largo(z.i))} (${esc(z.n)}) es festivo en ${esc(donde(z.cs).replace(/^Toda/, 'toda'))}.`).join(' ');
+      return [...m.values()].sort((a, b) => a.i - b.i).map(z => `${cap(largo(z.i))} (${esc(z.n)}) es festivo en ${esc(donde(z.cs, true).replace(/^Toda/, 'toda'))}.`).join(' ');
     })();
     const tarjeta = gr => {
       const ult = gr.ops[gr.ops.length - 1], l = gr.ls[0];
@@ -1109,7 +1112,7 @@ ${FX_NAC}`;
   const fechas = [[jue, 'Jueves Lardero'], [dom, 'Domingo de Carnaval'], [lun, 'Lunes de Carnaval'], [mar, 'Martes de Carnaval'], [mie, 'Miércoles de Ceniza']];
   const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Carnaval ${YEAR}</h1>
-<p class="entrada">El martes de Carnaval es el ${corto(mar)}. Es fiesta local en ${con.length} municipios.</p>
+<p class="entrada">El martes de Carnaval es el ${corto(mar)}. El Carnaval es fiesta local en ${con.length} municipios, casi siempre ese martes.</p>
 </div></section>
 <div class="ancho">
 <section><h2>Fechas de febrero</h2>
@@ -1125,25 +1128,25 @@ ${sinNombre9.length ? pliega(`Fiesta local ese martes, sin decir cuál <span>${s
 <section><h2>El puente de Carnaval</h2>
 <p>Si en tu municipio es festivo el martes ${DAYS[mar].d} de febrero, pidiendo el lunes ${DAYS[lun].d} descansas 4 días seguidos, ${rango(mar - 3, mar)}.</p>
 </section>
-<p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Faltan los pueblos que aún no han dicho sus fechas.</p>
+<p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Faltan los pueblos cuyas fechas oficiales aún no hemos podido confirmar.</p>
 </div>`;
   pagina({ ruta: RUTA_CARNAVAL, titulo: `Carnaval ${YEAR}: fechas y dónde es festivo`, desc: `En ${YEAR} el martes de Carnaval es el ${corto(mar)}. Las fechas del Carnaval de ${YEAR} y los ${con.length} municipios donde es fiesta local, con su puente.`, cuerpo, migas: [[`Carnaval ${YEAR}`, RUTA_CARNAVAL]], ldExtra: [faqLd([[`¿Cuándo es el Carnaval de ${YEAR}?`, `El martes de Carnaval de ${YEAR} es el ${largo(mar)} y el Miércoles de Ceniza, el ${largo(mie)}.`]])] });
 })();
 
 // ---------- un festivo suelto: dónde es fiesta (comunidades y municipios), con su puente ----------
 const DIAS_SUELTOS = [
-  { ruta: `/san-jose-${YEAR}/`, md: '03-19', nombre: 'San José', corto: 'San José', intro: 'San José es fiesta en algunas comunidades y, en otras, en los municipios que lo eligen como fiesta local.' },
-  { ruta: `/san-juan-${YEAR}/`, md: '06-24', nombre: 'San Juan', corto: 'San Juan', intro: 'San Juan es fiesta en toda Cataluña y, en el resto de España, solo en los municipios que lo eligen como fiesta local.' },
+  { ruta: `/san-jose-${YEAR}/`, md: '03-19', nombre: 'San José', corto: 'San José', intro: 'Es fiesta en cinco comunidades y, en otras, en los municipios que lo eligen como fiesta local.' },
+  { ruta: `/san-juan-${YEAR}/`, md: '06-24', nombre: 'San Juan', corto: 'San Juan', intro: 'Es fiesta en toda Cataluña y, en el resto de España, solo en los municipios que lo eligen como fiesta local.' },
   { ruta: `/1-de-marzo-${YEAR}/`, md: '03-01', nombre: 'el 1 de marzo', corto: '1 de marzo', frase: `El 1 de marzo de ${YEAR} cae en lunes.`, intro: 'Es fiesta en Andalucía (Día de Andalucía) y en Baleares (Día de les Illes Balears).' },
   { ruta: `/23-de-abril-${YEAR}/`, md: '04-23', nombre: 'el 23 de abril', corto: '23 de abril', frase: `El 23 de abril de ${YEAR} cae en viernes.`, intro: 'Es fiesta en Aragón (San Jorge, Día de Aragón) y en Castilla y León (Fiesta de Castilla y León).' },
   { ruta: `/17-de-mayo-${YEAR}/`, md: '05-17', nombre: 'el 17 de mayo', corto: '17 de mayo', frase: `El 17 de mayo de ${YEAR} cae en lunes.`, intro: `Es el Día de las Letras Gallegas en Galicia y, en ${YEAR}, la Fiesta del Sacrificio en Ceuta y Melilla. En otras comunidades es fiesta local en muchos municipios, como Barcelona.` },
-  { ruta: `/16-de-agosto-${YEAR}/`, md: '08-16', nombre: 'el 16 de agosto', corto: '16 de agosto', frase: `El 16 de agosto de ${YEAR} cae en lunes.`, intro: `En ${YEAR} el 15 de agosto, la Asunción, cae en domingo. Seis comunidades pasan la fiesta al lunes 16; en el resto, el 16 solo es festivo en los municipios que lo tienen como fiesta local.` },
+  { ruta: `/16-de-agosto-${YEAR}/`, md: '08-16', nombre: 'el 16 de agosto', corto: '16 de agosto', frase: `El 16 de agosto de ${YEAR} cae en lunes.`, intro: `El 15, la Asunción, cae en domingo. Seis comunidades pasan la fiesta al lunes 16; en el resto, el 16 solo es festivo en los municipios que lo tienen como fiesta local.` },
   { ruta: `/corpus-christi-${YEAR}/`, md: '05-27', nombre: 'el Corpus Christi', corto: 'Corpus Christi', frase: `El Corpus Christi de ${YEAR} es el jueves 27 de mayo.`, intro: 'Es fiesta en Castilla-La Mancha y, en otras comunidades, en los municipios que lo tienen como fiesta local.' },
   { ruta: `/9-de-junio-${YEAR}/`, md: '06-09', nombre: 'el 9 de junio', corto: '9 de junio', frase: `El 9 de junio de ${YEAR} cae en miércoles.`, intro: 'Es el Día de la Región de Murcia y el Día de La Rioja.' },
   { ruta: `/8-de-septiembre-${YEAR}/`, md: '09-08', nombre: 'el 8 de septiembre', corto: '8 de septiembre', frase: `El 8 de septiembre de ${YEAR} cae en miércoles.`, intro: 'Es el Día de Asturias y el Día de Extremadura. En otras comunidades muchos municipios lo tienen como fiesta local.' },
-  { ruta: `/11-de-octubre-${YEAR}/`, md: '10-11', nombre: 'el 11 de octubre', corto: '11 de octubre', frase: `El 11 de octubre de ${YEAR} cae en lunes.`, intro: 'Es fiesta en Extremadura, que pasa a este día la fiesta del 15 de agosto (en 2027 cae en domingo). Con el 12 de octubre, allí sale un puente de 4 días.' },
-  { ruta: `/san-prudencio-${YEAR}/`, md: '04-28', nombre: 'San Prudencio', corto: 'San Prudencio', intro: 'San Prudencio, patrón de Álava, es fiesta local el 28 de abril en todos los municipios de Álava que tenemos comprobados y en algunos más de otras provincias.' },
-  { ruta: `/7-de-octubre-${YEAR}/`, md: '10-07', nombre: 'el 7 de octubre', corto: '7 de octubre', frase: `El 7 de octubre de ${YEAR} cae en jueves.`, intro: `En ${YEAR} es fiesta en el País Vasco: el aniversario del primer Gobierno de Euskadi.` },
+  { ruta: `/11-de-octubre-${YEAR}/`, md: '10-11', nombre: 'el 11 de octubre', corto: '11 de octubre', frase: `El 11 de octubre de ${YEAR} cae en lunes.`, intro: 'Es fiesta en Extremadura, que pasa a este día la fiesta del 15 de agosto, porque cae en domingo. Con el 12 de octubre, allí sale un puente de 4 días.' },
+  { ruta: `/san-prudencio-${YEAR}/`, md: '04-28', nombre: 'San Prudencio', corto: 'San Prudencio', intro: 'Es el patrón de Álava: fiesta local en todos los municipios alaveses que tenemos comprobados y en unos pocos de otras provincias.' },
+  { ruta: `/7-de-octubre-${YEAR}/`, md: '10-07', nombre: 'el 7 de octubre', corto: '7 de octubre', frase: `El 7 de octubre de ${YEAR} cae en jueves.`, intro: 'Es fiesta en el País Vasco: el aniversario del primer Gobierno de Euskadi.' },
 ];
 for (const D of DIAS_SUELTOS) {
   const i = IDX.get(D.md), d = DAYS[i];
@@ -1160,7 +1163,7 @@ for (const D of DIAS_SUELTOS) {
     : d.w === 4 ? `Cae en jueves: pidiendo el viernes ${DAYS[i + 1].d} descansas 4 días seguidos, ${rango(i, i + 3)}.`
     : d.w === 2 ? `Cae en martes: pidiendo el lunes ${DAYS[i - 1].d} descansas 4 días seguidos, ${rango(i - 3, i)}.`
     : d.w === 3 ? `Cae en miércoles: pidiendo dos días (el lunes y el martes, o el jueves y el viernes) descansas 5 días seguidos.` : `Cae en fin de semana.`;
-  const esRegional = reg.length === 1 ? `Es festivo <a href="${reg[0].path}">${esc(reg[0].en)}</a>, en toda la comunidad.` : reg.length ? `Es festivo en ${lista(reg.map(l => `<a href="${l.path}">${esc(l.nombre)}</a>`))}.` : `No es festivo en ninguna comunidad entera.`;
+  const esRegional = reg.length === 1 ? `Es festivo <a href="${reg[0].path}">${esc(reg[0].en)}</a>, en toda la comunidad.` : reg.length ? `Es festivo en ${lista(reg.map(l => `<a href="${l.path}">${esc(conArt(l))}</a>`))}.` : `No es festivo en ninguna comunidad entera.`;
   const cuerpo = `<section class="portada"><div class="ancho">
 <h1>${esc(cap(D.corto))} ${YEAR}: dónde es festivo</h1>
 <p class="entrada">${esc(frase)} ${esc(D.intro)}</p>
@@ -1176,7 +1179,7 @@ ${[...porCom].sort((a, b) => b[1].length - a[1].length).map(([c, xs]) => pliega(
 </section>` : ''}
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a> y los boletines oficiales con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>).</p>
 </div>`;
-  pagina({ ruta: D.ruta, titulo: `¿Es festivo ${D.nombre} en ${YEAR}? Dónde es fiesta`, desc: `${cap(D.nombre)} de ${YEAR} cae en ${DIAS[d.w]}. Comunidades donde es festivo${munis.length ? `, los ${munis.length} municipios donde es fiesta local` : ''} y cómo hacer puente.`, cuerpo, migas: [[`${cap(D.corto)} ${YEAR}`, D.ruta]] });
+  pagina({ ruta: D.ruta, titulo: `¿Es festivo ${D.nombre} en ${YEAR}? Dónde es fiesta`, desc: `${cap(D.nombre)} de ${YEAR} cae en ${DIAS[d.w]}. ${reg.length ? `Es festivo en ${lista(reg.map(conArt))}` : 'No es festivo en ninguna comunidad entera'}${munis.length ? `${reg.length ? ' y f' : ', pero sí f'}iesta local en ${plural(munis.length, 'municipio', 'municipios')}` : ''}. Mira dónde y cómo hacer puente.`, cuerpo, migas: [[`${cap(D.corto)} ${YEAR}`, D.ruta]] });
 }
 
 (function diasEntreFechas() {
@@ -1309,7 +1312,8 @@ ${FX_NAC}`;
     const zonas = (E.zonas || []).map(([n, fs]) => [n, quedan(fs)]).filter(z => z[1].length);
     const entrada = M
       ? `Cada colegio ${N.de} fija su propio calendario, pero todos deben respetar unos mínimos: las clases acaban como tarde el ${fTxt(fin, true)}, y como mínimo no hay clase ${tramo(nav[0], nav[1])} en Navidad y ${tramo(ss[0], ss[1])} en Semana Santa.`
-      : `Se vuelve de Navidad el ${fTxt(vNav)}. ${E.finHasta ? `Cada colegio elige su último día, ${finFrase(E, fin)}` : `Las clases acaban ${finFrase(E, fin)}`}.`;
+      // pasada la vuelta de Navidad, la primera frase pasa a ser la de Semana Santa; pasada esta, solo queda el fin de curso
+      : `${hoyUTC <= fUTC(vNav) ? `Se vuelve de Navidad el ${fTxt(vNav)}. ` : hoyUTC <= fUTC(ss[1]) ? `Semana Santa: sin clase ${tramo(ss[0], ss[1])}. ` : ''}${E.finHasta ? `Cada colegio elige su último día, ${finFrase(E, fin)}` : `Las clases acaban ${finFrase(E, fin)}`}.`;
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Calendario escolar 2026-2027 ${esc(N.de)}</h1>
 <p class="entrada">${esc(entrada)}</p>
@@ -1329,7 +1333,7 @@ ${puentes.map(([a, b, n, ms]) => `<tr><td>${esc(cap(tramoCorto(a, b)))}</td><td 
 </tbody></table></div>
 </section>` : ''}
 ${!M && nConciliar ? `<section><h2>Sin cole, pero se trabaja</h2>
-<p><strong>${nConciliar}</strong> hasta fin de curso:</p>
+<p><strong>${plural(nConciliar, 'día laborable', 'días laborables')}</strong> hasta fin de curso:</p>
 <ul class="dias-conc">${conciliar.map(([a, b, n]) => `<li><b>${esc(cap(tramoCorto(a, b)))}</b> ${plural(n, 'día laborable', 'días laborables')}</li>`).join('')}</ul>
 <p>Cuádralos con tus vacaciones en el <a href="${RUTA_PLAN}?l=${l.id}">planificador</a>.</p>
 </section>` : ''}
@@ -1425,7 +1429,7 @@ ${grupos.map(([v, q]) => `<section><h2>${cap(fTxt(v))}</h2><p>${lista(q.map(x =>
 <div class="scroll"><table class="datos fest"><thead><tr><th scope="col">Dónde</th><th scope="col">Sin clase</th><th scope="col">Días</th></tr></thead><tbody>
 ${con.map(d => `<tr><td>${enl(d)}</td><td>${[mas(d.uNav, 1), mas(d.vNav, -1)].map(x => `${fUTC(x).getUTCDate()} ${MESES[fUTC(x).getUTCMonth()].slice(0, 3)}`).join(' al ')}</td><td class="c">${d.sinNav}</td></tr>`).join('\n')}
 </tbody></table></div></section>
-${sin.length ? `<p>En ${lista(sin.map(enl))} cada colegio pone su fecha.</p>` : ''}
+${sin.length ? `<p>En el ${lista(sin.map(enl))} cada colegio pone su fecha.</p>` : ''}
 <p class="nota">Días contados con los fines de semana. Fechas de Infantil y Primaria, sacadas de la orden oficial enlazada en cada página.${faltan.length ? ` ${faltan.length === 1 ? 'Falta' : 'Faltan'} ${lista(faltan)}.` : ''}</p>
 <p>Lo siguiente: la <a href="${RUTA_BLANCA}">Semana Blanca y los días sin clase de febrero</a>.</p>
 </div>`;
@@ -1586,8 +1590,13 @@ ${pliega('Ver los 12 meses', `<table class="datos num"><thead><tr><th scope="col
 // ---------- planificador de vacaciones ----------
 (function planificadorVacaciones() {
   const def = LUGARES.find(l => l.id === 'madrid-madrid-capital') || ccaa('MAD');
-  const filas = CCAAS.map(c => ({ c, p5: planDe(c, 5), p10: planDe(c, 10, 'viajes') }));
-  const mejor = pl => pl.es.reduce((m, e) => (!m || e.len > m.len ? e : m), null);
+  // El tramo de descanso más largo que se puede juntar pidiendo como mucho k días
+  const masLargo = (c, k) => {
+    const d = c.an.days; let m = null, a = 0, coste = 0;
+    for (let b = 0; b < d.length; b++) { if (!d[b].free) coste++; while (coste > k) if (!d[a++].free) coste--; if (!m || b - a + 1 > m.len) m = { a, b, len: b - a + 1 }; }
+    return m;
+  };
+  const filas = CCAAS.map(c => ({ c, p5: planDe(c, 5), p10: masLargo(c, 10) }));
   const cuerpo = `<section class="portada pl-portada"><div class="ancho">
 <h1>Planificador de vacaciones ${YEAR}</h1>
 <p class="entrada">Coloca tus días donde más cunden, con las fiestas de tu municipio.</p>
@@ -1607,8 +1616,8 @@ ${pliega('Ver los 12 meses', `<table class="datos num"><thead><tr><th scope="col
 
 <section id="comunidades">
 <h2>Lo que dan de sí 5 días</h2>
-<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Descanso con 5 días</th><th scope="col">Escapadas</th><th scope="col">El más largo con 10 días</th></tr></thead><tbody>
-${filas.map(({ c, p5, p10 }) => { const m = mejor(p10); return `<tr><td><a href="${RUTA_PLAN}?l=${c.id}">${esc(c.nombre)}</a></td><td class="c">${p5.total} días</td><td>${p5.es.length}</td><td>${m ? `<span class="sa">${m.len} días, ${rango(m.a, m.b)}</span><span class="sm">${m.len} días: ${DAYS[m.a].d} ${MESES[DAYS[m.a].m].slice(0, 3)} al ${DAYS[m.b].d} ${MESES[DAYS[m.b].m].slice(0, 3)}</span>` : ''}</td></tr>`; }).join('\n')}
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Descanso con 5 días</th><th scope="col">Escapadas</th><th scope="col">El viaje más largo con 10 días</th></tr></thead><tbody>
+${filas.map(({ c, p5, p10 }) => { const m = p10; return `<tr><td><a href="${RUTA_PLAN}?l=${c.id}">${esc(c.nombre)}</a></td><td class="c">${p5.total} días</td><td>${p5.es.length}</td><td>${m ? `<span class="sa">${m.len} días, ${rango(m.a, m.b)}</span><span class="sm">${m.len} días: ${DAYS[m.a].d} ${MESES[DAYS[m.a].m].slice(0, 3)} al ${DAYS[m.b].d} ${MESES[DAYS[m.b].m].slice(0, 3)}</span>` : ''}</td></tr>`; }).join('\n')}
 </tbody></table></div>
 <p class="nota">Sin fiestas locales ni la de cada isla.</p>
 </section>
@@ -1657,14 +1666,14 @@ ${gr.length ? pliega(`Ciudades de más de 20.000 habitantes, día a día`, `<tab
     const celda = x => comunes.has(x.md) ? { cls: 'f', title: algun.get(x.md).join(' · ') } : algun.has(x.md) ? { cls: 'fp', title: algun.get(x.md).join(' · ') } : null;
     const nacionales = filas.filter(f => f.donde === 'Toda España');
     const lv = DAYS.filter(x => x.m === m).filter(x => x.w >= 1 && x.w <= 5).length;
-    const entrada = nacionales.length ? `En toda España: ${lista(nacionales.map(f => `${esc(f.nombre)}, <b>${largo(f.i)}</b>`))}.` : filas.length ? 'Ninguno en toda España; sí en algunas comunidades.' : 'Ninguno, salvo fiestas locales.';
+    const entrada = nacionales.length ? `En toda España: ${lista(nacionales.map(f => `${esc(f.nombre)} (<b>${largo(f.i)}</b>)`))}.` : filas.length ? `Ninguno en toda España; ${(ds => ds.length === 1 ? `solo en ${esc(ds[0])}` : 'sí en algunas comunidades')([...new Set(filas.map(f => f.donde))])}.` : 'Ninguno, salvo fiestas locales.';
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Festivos de ${mes} de ${YEAR}</h1>
 <p class="entrada">${entrada}</p>
 </div></section>
 <div class="ancho">
 <div class="hoja hoja-1">${tablaMes(m, celda, true)}</div>
-${leyenda(LEY_ALGUNAS)}
+${leyenda(filas.some(f => !comunes.has(DAYS[f.i].md)) ? LEY_ALGUNAS : '')}
 <section><h2>Dónde son</h2>
 ${filas.length ? `<div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Fiesta</th><th scope="col">Dónde</th></tr></thead><tbody>
 ${filas.map(f => `<tr><td class="nb">${fechaTabla(f.i)}</td><td>${(sp => sp ? `<a href="${sp.ruta}">${esc(f.nombre)}</a>` : esc(f.nombre))(DIAS_SUELTOS.find(D => D.md === DAYS[f.i].md))}</td><td>${f.enlace ? `<a href="${f.enlace}">${esc(f.donde)}</a>` : esc(f.donde)}</td></tr>`).join('\n')}
@@ -1786,7 +1795,7 @@ pagina({
 <h2>Titular</h2>
 <p>El titular de ${MARCA} (festivospuentes.com) es Francisco Belmonte.</p>
 <h2>Datos personales y cookies</h2>
-<p>Esta web no pide datos personales, no tiene formularios de registro y no usa cookies. La calculadora funciona en tu navegador y no envía las fechas a ningún sitio. El alojamiento (GitHub Pages, de GitHub) registra datos técnicos de cada visita, como la dirección IP, para poder servir las páginas.</p>
+<p>Esta web no pide datos personales, no tiene formularios de registro y no usa cookies. La calculadora funciona en tu navegador y no envía las fechas a ningún sitio. Si eliges tu municipio, se recuerda solo en tu navegador; con «Cambiar» se borra. El alojamiento (GitHub Pages, de GitHub) registra datos técnicos de cada visita, como la dirección IP, para poder servir las páginas.</p>
 <h2>Publicidad</h2>
 <p>Ahora mismo la web no muestra publicidad. Está en revisión para mostrar anuncios de Google AdSense. Antes de que aparezca el primer anuncio, esta página explicará qué cookies se usan, y la web te preguntará si las aceptas o las rechazas.</p>
 <h2>Contenido</h2>

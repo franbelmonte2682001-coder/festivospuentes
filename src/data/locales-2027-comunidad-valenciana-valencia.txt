@@ -21,7 +21,7 @@ Alcàntera de Xúquer|08-26|08-27
 Alcàsser|07-16 La Virgen del Carmen|08-16 Santísimo Cristo de la Fe
 Alcublas|04-05 San Vicente Ferrer|12-07
 L'Alcúdia de Crespins|06-11 Sant Onofre|09-06 El Santísimo Cristo y La Divina Aurora
-L'Alcúdia|09-08 Mare de Déu del l'Oreto|11-30 San Andrés Apóstol
+L'Alcúdia|09-08 Mare de Déu del Loreto|11-30 San Andrés Apóstol
 Aldaia|04-05 San Vicente Ferrer|08-06 El Santísimo Cristo de los Necesitados
 Alfafar|04-05 San Vicente Ferrer|09-08 Mare de Déu del Do
 Alfara de la Baronia|09-07|09-08
@@ -49,7 +49,7 @@ Atzeneta d'Albaida|09-23|09-24
 Ayora|01-11 Fiesta del Ángel|11-30 San Andrés
 Barx|04-05 San Vicente Ferrer|08-20 San Miguel Arcángel
 Barxeta|07-23 San Isidro|07-29 Santos Desposorios
-Bèlgida|02-05 San Ramón no nato|08-10 San Lorenzo
+Bèlgida|02-05 San Ramón Nonato|08-10 San Lorenzo
 Bellreguard|09-23 San Miguel|09-24 El Santísimo Cristo de la Misericordia
 Bellús|07-26 Festividad de Santa Ana|09-13 Santos de la Piedra
 Benagéber|04-05 San Vicente Ferrer|08-17 Fiestas Patronales
@@ -62,7 +62,7 @@ Beniatjar|08-26 San Roque|08-27 La Asunción y la Divina Aurora
 Benicolet|04-05 San Vicente Ferrer|10-11
 Benicull de Xúquer|04-05 San Vicente Ferrer|08-27 La Beata Inés
 Benifaió|08-20 Divina Aurora|10-11
-Benifairó de la Valldigna|04-05 San Vicente Ferrer|08-03 San Benito Martir
+Benifairó de la Valldigna|04-05 San Vicente Ferrer|08-03 San Benito Mártir
 Benifairó de les Valls|04-05 San Vicente Ferrer|09-06 Pujà de la Verge
 Beniflá|04-05 San Vicente Ferrer|07-23 Fiestas patronales de San Jaime
 Benigànim|01-21 La Beata Inés|08-30 Fiestas Patronales
@@ -92,7 +92,7 @@ Carlet|07-23 San Bernardo|09-10 Santa María de Carlet
 Carrícola|02-09 Fiesta de la Cassoleta|09-29 Fiesta de San Miguel
 Casas Altas|04-05 San Vicente Ferrer|05-24 La Santísima Trinidad
 Casas Bajas|01-18 San Antón|08-06 En honor al Divino Pastor
-Casinos|08-17 Santa Barbara|08-18 Cristo de la Paz
+Casinos|08-17 Santa Bárbara|08-18 Cristo de la Paz
 Castelló|08-24 Fiesta mayor|12-13 Feria de Santa Lucía
 Castelló de Rugat|04-05 San Vicente Ferrer|12-07 Santísimo Cristo de la Fe
 Castellonet de la Conquesta|04-05 San Vicente Ferrer|07-23 San Jaime Apóstol
@@ -112,7 +112,7 @@ Corbera|01-22 San Vicente Mártir|09-08 Nuestra Señora del Castillo
 Cortes de Pallás|04-05|08-16
 Cotes|09-28 Fiesta Patronal|09-29 San Miguel Arcángel
 Cullera|04-05 San Vicente Ferrer|04-09 Fiestas Mayores
-Daimús|06-28 Festividad Jubilados y Pensionistas|06-29 Festividad de San Pedro Apóstol
+Daimús|06-28 Festividad de los jubilados y pensionistas|06-29 Festividad de San Pedro Apóstol
 Domeño|05-03 La Santa Cruz|10-07 Día de la Municipalidad
 Dos Aguas|01-15 San Mauro|10-07 Virgen del Rosario
 L'Eliana|03-18|07-16
@@ -122,15 +122,15 @@ L'Énova|04-05 San Vicente Ferrer|07-23 La Aurora
 Estivella|02-03 San Blas|04-05 San Vicente Ferrer
 Estubeny|08-26 Fiesta patronal|08-27 El Cristo de la Buena Dicha
 Faura|04-05 San Vicente Ferrer|08-23 Pujà de Santa Bárbara
-Favara|03-18 Fallas|08-13 Fiestas patronales de la VeraCreu
+Favara|03-18 Fallas|08-13 Fiestas patronales de la Vera Creu
 Foios|04-05 San Vicente Ferrer|08-17 Virgen del Patrocinio
 La Font d'en Carròs|08-19 Nuestra Señora del Remedio|08-20 Santísimo Cristo del Amparo
 La Font de la Figuera|08-06 Santísimo Cristo de los Afligidos|09-08 Natividad de Nuestra Señora
-Fontanars dels Alforins|08-05 Centenario de la segregación de Fontanars del Alforins|08-30 La Virgen del Rosario
+Fontanars dels Alforins|08-05 Centenario de la segregación de Fontanars dels Alforins|08-30 La Virgen del Rosario
 Fortaleny|04-05 San Vicente Ferrer|08-19 Santísimo Cristo del Consuelo
 Fuenterrobles|02-05|08-19
 Gandia|04-05 San Vicente Ferrer|10-04 San Francisco de Borja-Feria de Gandía
-Gátova|09-24 Ntra. Sra. de la Merced|09-25 San José, día de la inauguración del Pozo
+Gátova|09-24 Nuestra Señora de la Merced|09-25 San José, día de la inauguración del Pozo
 Gavarda|04-05 San Vicente Ferrer|04-06 Día del perro
 El Genovés|05-17 San Pascual Bailón|08-06 Festividad del Cristo
 Gestalgar|02-03 San Blas|04-05 San Vicente Ferrer
@@ -193,10 +193,10 @@ Petrés|04-05 San Jaime|08-30 El Niño Jesús de Praga
 Picanya|07-07 Fiesta de La Sangre|09-08 Nuestra Señora de Montserrat
 Picassent|07-10 San Cristóbal|09-08 La Virgen de Vallivana
 Piles|05-19 San Felipe|12-07 Santa Bárbara
-Pinet|07-05 San Antonio María Zacarias|07-06 Santa María Goretti
+Pinet|07-05 San Antonio María Zacarías|07-06 Santa María Goretti
 La Pobla de Farnals|09-09 San José|09-10 San Félix
 La Pobla de Vallbona|01-20 Patrón San Sebastián|10-07 Patrona Virgen del Rosario
-La Pobla del Duc|01-11 Festividad de Cristo del Amparo|02-03 San Blas
+La Pobla del Duc|01-11 Festividad del Cristo del Amparo|02-03 San Blas
 La Pobla Llarga|06-29 San Pedro|10-14 San Calixto
 Polinyà de Xúquer|01-20 San Sebastián|08-06 Santísimo Cristo de la Sangre
 Potries|02-03 San Blas|04-05 San Vicente Ferrer
@@ -215,7 +215,7 @@ El Ràfol de Salem|04-05 San Vicente Ferrer|08-06 El Salvador
 Real|04-05 San Vicente Ferrer|07-09 Fiestas Patronales
 El Real de Gandia|04-05 San Vicente Ferrer|08-06 La Divina Aurora
 Requena|03-18 Día previo a Viernes de Dolores|04-05 Lunes de Pascua de San Vicente Ferrer
-Riba-Roja de Túria|04-05 San Vicente Ferrer|09-14 Santísimo Cristo de los Afligidos
+Riba-roja de Túria|04-05 San Vicente Ferrer|09-14 Santísimo Cristo de los Afligidos
 Riola|04-05 San Vicente Ferrer|08-05 Santa María la Mayor
 Rocafort|04-05 San Vicente Ferrer|08-31 Santísimo Cristo de la Providencia
 Rotglà i Corberà|09-02|09-03

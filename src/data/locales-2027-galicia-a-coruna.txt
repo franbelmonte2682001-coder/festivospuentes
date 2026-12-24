@@ -65,7 +65,7 @@ Ordes|02-09 Martes de Carnaval|08-16 San Roque
 Oroso|02-09 Martes de Carnaval|09-16 Santa Eufemia
 Ortigueira|02-09 Martes de Carnaval|07-29 Día de Santa Marta
 Outes|02-10 Miércoles de Ceniza|09-29 San Miguel
-Oza Cesuras|02-09 Martes de Carnaval|06-24 San Juan
+Oza-Cesuras|02-09 Martes de Carnaval|06-24 San Juan
 Paderne|02-09 Martes de Carnaval|08-16 Fiesta local de Paderne
 Padrón|03-29 Lunes de Pascua|05-06 San Xoán do Raio
 O Pino|06-29 San Pedro|07-22 Nuestra Señora de la Magdalena
@@ -73,7 +73,7 @@ A Pobra do Caramiñal|08-16 Lunes del Carmen de los Pincheiros|09-20 Lunes del N
 Ponteceso|09-08 El Faro|09-13 La Barquiña
 Pontedeume|09-08 Fiesta de las Peras|09-10 Fiesta de las Peras
 As Pontes de García Rodríguez|02-09 Martes de Carnaval|07-19 Fiesta del Carmen
-O Porto do Son|02-08 Lunes de Carnaval|09-09 Fiesta local de O Porto do Son
+Porto do Son {o-porto-do-son}|02-08 Lunes de Carnaval|09-09 Fiesta local de O Porto do Son
 Rianxo|07-16 Fiestas del Carmen|09-17 Viernes de Guadalupe
 Ribeira|02-09 Martes de Carnaval|07-24 Festividad de la Dorna
 Rois|03-29 Lunes de Pascua|05-15 San Isidro Labrador
@@ -88,7 +88,7 @@ Teo|05-06 La Ascensión|11-11 San Martín
 Toques|02-09 Martes de Carnaval|09-02 Día de San Antolín
 Tordoia|02-09 Martes de Carnaval|06-24 San Juan
 Touro|03-29 Lunes de Pascua|06-24 San Juan
-Trazo|08-16 San Roque|09-21 Festividad del San Mateo
+Trazo|08-16 San Roque|09-21 Festividad de San Mateo
 Val do Dubra|05-06 Día de la Ascensión|08-06 Fiesta del Emigrante
 Valdoviño|06-24 San Juan|08-17 Día de San Mamede
 Vedra|09-20 Día del Patio|12-10 Santa Baia

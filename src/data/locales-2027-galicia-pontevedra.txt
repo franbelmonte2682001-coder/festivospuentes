@@ -12,9 +12,9 @@ Caldas de Reis|06-24|08-16
 Cambados|02-09 Martes de Carnaval|07-16 Festividad de la Virgen del Carmen
 Campo Lameiro|06-14 San Antonio|09-29 San Miguel
 Cangas de Morrazo|07-16 Viernes del Carmen|08-30 Lunes del Cristo
-A Caniza|09-21 Romería de Peña de Francia|10-15 Santa Teresa
+A Cañiza|09-21 Romería de Peña de Francia|10-15 Santa Teresa
 Catoira|08-02|08-09
-Cerdedo Cotobade|07-26 Festividad del Ecce-Homo|08-23 San Roque
+Cerdedo-Cotobade|07-26 Festividad del Ecce-Homo|08-23 San Roque
 Covelo|06-24|10-11 Fiesta de las Pascuillas
 Crecente|05-13 Nuestra Señora de Fátima|06-29 San Pedro
 Cuntis|06-24 San Juan|08-17 Día de la Virgen del Carmen
@@ -32,8 +32,8 @@ Marín|07-16 Festividad de la Virgen del Carmen|09-08 Festividad de la Virgen de
 Meaño|03-29 Lunes de Pascua|12-13 Santa Lucía
 Meis|02-09 Martes de Carnaval|03-29 Lunes de Pascua (Nuestra Señora de las Cabezas)
 Moaña|07-16 Festividad del Carmen|11-11 San Martín
-Mondariz|05-18 Día después de la festividad de A Franqueira|08-16 Fiestas Mondariz
-Mondariz Balneario|02-11 Día de la festividad Nuestra Señora de Lourdes|07-16 Festividad de la Virgen del Carmen
+Mondariz|05-18 Día después de la festividad de A Franqueira|08-16 Fiestas de Mondariz
+Mondariz-Balneario|02-11 Día de la festividad de Nuestra Señora de Lourdes|07-16 Festividad de la Virgen del Carmen
 Moraña|07-19 Santa Justa|12-13 Santa Lucía
 Mos|06-14 Fiesta de la Rosa|08-09 San Mamede
 As Neves|07-29 Festividad de Santa Marta|08-05 Festividad de Nuestra Señora de las Nieves
@@ -52,11 +52,11 @@ Ribadumia|03-29 Lunes de Pascua|06-04 Fiesta del Vino Tinto
 Rodeiro|06-14 San Antonio|09-08 Nuestra Señora del Faro
 O Rosal|02-09 Martes de Carnaval|07-26 Santa Ana
 Salceda de Caselas|02-09 Martes de Carnaval|07-19 Lunes del Cristo
-Salvaterra de Miño|06-14 Festividad Santísimo Cristo de la Victoria|08-10 Festividad de San Lorenzo
+Salvaterra de Miño|06-14 Festividad del Santísimo Cristo de la Victoria|08-10 Festividad de San Lorenzo
 Sanxenxo|03-29 Romería del Con|08-16 San Roque
 Silleda|07-09 Fiesta del Lacón|08-23 Fiesta de la Empanada
 Soutomaior|03-29 Lunes de Pascua|08-06 Fiesta del Patrón
-Tomillo|02-09 Martes de Carnaval|09-13 Lunes del Alivio
+Tomiño {tomillo}|02-09 Martes de Carnaval|09-13 Lunes del Alivio
 Tui|02-09 Martes de Carnaval|04-05 Lunes de San Telmo
 Valga|07-26 Festividad de Santa Ana|08-16 Festividad de San Roque
 Vigo|03-29|08-16

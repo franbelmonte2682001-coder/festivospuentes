@@ -35,7 +35,7 @@ Borriol|04-05 San Vicente|08-23 San Bartolomé
 Burriana|02-03 Festividad de San Blas|09-08 Festividad de la Virgen de la Misericordia
 Cabanes|05-07|06-29
 Càlig|04-05|09-06
-Canet Lo Roig|05-10 Fiesta de la Mare de Déu|09-27 Fiesta de San Miquel
+Canet lo Roig|05-10 Fiesta de la Mare de Déu|09-27 Fiesta de San Miquel
 Castell de Cabres|03-01|08-10
 Castellfort|08-18|09-08
 Castellnovo|10-11|12-07
@@ -59,7 +59,7 @@ Espadilla|08-16|08-25
 Fanzara|03-01|10-11
 Figueroles|05-17|09-21
 Forcall|01-18|08-23
-Fuente la Reina|08-02 Festividad de Ntra. Sra. de los Ángeles|08-16 Asunción de la Virgen
+Fuente la Reina|08-02 Festividad de Nuestra Señora de los Ángeles|08-16 Asunción de la Virgen
 Fuentes de Ayódar|02-03|08-16
 Gaibiel|04-05 San Vicente|09-06 El Cristo de la Sed
 Geldo|09-02|09-03
@@ -86,7 +86,7 @@ Pavías|05-15 Festividad de San Isidro|11-25 Festividad de Santa Catalina
 Peñíscola|04-05|09-09
 Pina de Montalgrao|09-08|09-09
 La Pobla de Benifassà|04-30|12-07
-La Pobla de Tornesa|04-05 San Vicente|09-27 San Miguel
+La Pobla Tornesa {la-pobla-de-tornesa}|04-05 San Vicente|09-27 San Miguel
 Portell de Morella|10-11|12-07
 Puebla de Arenoso|08-06|09-24
 Ribesalbes|07-10|10-05
@@ -110,7 +110,7 @@ Tírig|10-11|12-07
 Todolella|02-01|08-23
 Toga|08-02|08-03
 Torás|09-08 Festividad de la Virgen de la Cueva Santa|09-09 Festividad del Santísimo Cristo de la Misericordia
-Torralba del Pinar|08-06 Festividad de Santísimo Salvador|12-03 Festividad de Santa Barbara
+Torralba del Pinar|08-06 Festividad del Santísimo Salvador|12-03 Festividad de Santa Bárbara
 La Torre d'en Besora|01-22|08-24
 La Torre d'en Doménec|08-02 Festividad de San Onofre|08-03 Festividad del Sagrado Corazón de Jesús
 Torreblanca|01-22|08-24
@@ -122,7 +122,7 @@ La Vall d'Uixó|04-05 Festividad de San Vicente Ferrer|10-11 Festividad de la Sa
 Vall de Almonacid|04-05|08-06
 Vallat|05-03 Festividad de la Santa Cruz|12-27 Festividad de San Juan Evangelista
 Vallibona|10-11|10-07
-Vila-Real|04-05|05-17
+Vila-real|04-05|05-17
 Vilafamés|03-08|04-05
 Vilanova d'Alcolea|01-18|08-23
 Vilar de Canes|02-03 Festividad de San Blas|08-10 Festividad de San Lorenzo

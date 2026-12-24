@@ -12,13 +12,13 @@ Alcosser|10-11|12-07
 Alcoleja|04-05 San Vicente Ferrer|08-20 Fiestas patronales
 Alcoy|04-24|04-26
 Alfafara|08-06|12-07
-L'Alfàs del Pí|11-09|11-10
+L'Alfàs del Pi|11-09|11-10
 Algorfa|04-05 San Vicente Ferrer|07-16 Virgen del Carmen
-Algueña|04-05 Segundo lunes de pascua|07-30 Día Patronos Algueña «Santos Abdón y Senén»
+Algueña|04-05 Segundo lunes de Pascua|07-30 Santos Abdón y Senén, patronos de Algueña
 Alicante|04-08 Festividad de Santa Faz|06-24 Sant Joan, Fogueres de Sant Joan
 Almoradí|07-30 Festividad de los Santicos de la Piedra|11-30 Festividad de San Andrés
 Almudaina|01-15 Sant Canut|08-20 Sant Bertomeu
-L'Alquería d'Asnar|09-24|09-27 San Miguel
+L'Alqueria d'Asnar|09-24|09-27 San Miguel
 Altea|09-27|09-28
 Aspe|02-04 Día de la Jira|08-05 Festividad de la Virgen de las Nieves
 L'Atzúbia|04-05 San Vicente Ferrer|09-03 Cristo del Milagro
@@ -36,20 +36,20 @@ Benidorm|11-15|11-16
 Benifallim|04-05 San Vicente Ferrer|09-29 San Miguel
 Benifato|08-26|08-27
 Benigembla|10-11|12-07
-Benijófar|04-05 Segundo lunes de pascua|07-26 San Jaime, fiestas patronales
+Benijófar|04-05 Segundo lunes de Pascua|07-26 San Jaime, fiestas patronales
 Benilloba|04-05|09-03
 Benillup|08-06|08-13
 Benimantell|08-06 Fiestas en honor a San Lorenzo|10-15 Fiestas en honor al Santísimo Sacramento
-Benimarfull|10-11 Festividad puente Hispanidad|12-07 Festividad puente de la Constitución
+Benimarfull|10-11 Puente de la Hispanidad|12-07 Puente de la Constitución
 Benimassot|10-11|12-07
-Benimeli|08-19 Festividad Virgen María Inmaculada|08-20 Festividad Santísimo Ecce-Homo
+Benimeli|08-19 Festividad de la Virgen María Inmaculada|08-20 Festividad del Santísimo Ecce-Homo
 Benissa|04-26 Día del Riberer|06-28 Moros y Cristianos
-Benitachell|07-22 Festividad de Sta. María Magdalena|07-23 Festividad de San Roque
-Biar|04-05 San Vicente Ferrer, Anuncio Fiestas de Mayo|05-12 Día de la Patrona dentro de las Fiestas de Moros y Cristianos
+Benitachell|07-22 Festividad de Santa María Magdalena|07-23 Festividad de San Roque
+Biar|04-05 San Vicente Ferrer, anuncio de las Fiestas de Mayo|05-12 Día de la Patrona dentro de las Fiestas de Moros y Cristianos
 Bigastro|04-05 Festividad de San Vicente Ferrer|08-16 Festividad de San Joaquín
 Bolulla|08-23 Festividad de la Virgen de los Dolores|08-24 Festividad del Santísimo Sacramento
 Busot|04-05 San Vicente Ferrer|08-10 San Lorenzo Mártir
-Callosa d'Ensarrià|07-23 Festividad de San Jaime|10-11 Fiestas patronales
+Callosa d'en Sarrià {callosa-d-ensarria}|07-23 Festividad de San Jaime|10-11 Fiestas patronales
 Callosa de Segura|04-05 San Vicente|08-16 San Roque
 Calp|08-05 Madre de Dios de las Nieves|10-22 Santísimo Cristo del Sudor
 El Campello|07-16 Festividad de la Virgen del Carmen|10-15 Festividad de Santa Teresa de Jesús
@@ -71,14 +71,14 @@ Dénia|07-07 Festividad de la Santísima Sangre|08-16 Festividad de San Roque
 Dolores|09-17|09-20 Fiestas Patronales Nuestra Señora de los Dolores
 Elche|04-05 Festividad de San Vicente Ferrer|12-29 Festividad de la Venida de la Virgen
 Elda|09-08|09-09
-Fageca|08-20 Fiestas Patronales Espíritu Santo|12-07 Puente festividad Día de la Constitución Española
+Fageca|08-20 Fiestas Patronales Espíritu Santo|12-07 Puente del Día de la Constitución
 Famorca|03-18|04-05
 Finestrat|08-20|08-24
 Formentera del Segura|05-28|08-23
 Gaianes|09-06|09-07
 Gata de Gorgos|08-06 Festividad del Santísimo Cristo|09-29 Festividad de San Miguel Arcángel
 Gorga|08-27 Víspera de las fiestas patronales|10-11 Víspera de la fiesta de la Hispanidad
-Granja de Rocamora|05-03 Festividad Santísima Cruz|06-29 Festividad de San Pedro
+Granja de Rocamora|05-03 Festividad de la Santísima Cruz|06-29 Festividad de San Pedro
 Guardamar del Segura|07-23 Víspera de la Festividad de Santiago Apóstol|10-07 Festividad de la Virgen del Rosario
 Hondón de las Nieves|02-04 Festividad del último jueves|08-05 Festividad de Nuestra Señora de las Nieves
 Hondón de los Frailes|02-04 Festividad «Último jueves»|08-30 Fiestas Patronales
@@ -88,19 +88,19 @@ Jávea|06-24 San Juan|09-08 Fiesta de Nuestra Señora de Loreto
 Jijona|01-20 Festividad de San Sebastián|08-23 Tercer día de las Fiestas de Moros y Cristianos
 Llíber|08-16|08-18
 Lorcha|07-16|07-19
-Millena|07-09 Víspera de Fiestas Patronales|07-12 Segundo día Fiestas Patronales
+Millena|07-09 Víspera de Fiestas Patronales|07-12 Segundo día de las Fiestas Patronales
 Monforte del Cid|05-17|12-07
 Monóvar|04-05 Lunes de San Vicente|09-08 Celebración de las Fiestas Patronales
-Los Montesinos|07-30 Fiestas Segregación del Ayuntamiento|10-11
+Los Montesinos|07-30 Fiestas de la segregación del ayuntamiento|10-11
 Murla|08-05|08-06
 Muro de Alcoy|05-10|05-11
 Mutxamel|03-01 Festividad del Milagro de la Lágrima de la Virgen del Loreto|09-09 Festividad de la Virgen del Loreto
-Novelda|04-05 Segundo Lunes de Pascua|07-22 Festividad de Santa María Magdalena, Patrona de Novelda
+Novelda|04-05 Segundo lunes de Pascua|07-22 Festividad de Santa María Magdalena, Patrona de Novelda
 La Nucia|04-05 Festividad de San Vicente del Cautivador|08-17 Fiestas de agosto
 Ondara|07-12 Festividad de la Virgen de la Soledad|07-26 Festividad de Santa Ana
 Onil|04-23 Día de la Virgen de la Salud|04-29 Día de la Entrada de las Fiestas de Moros y Cristianos
 Orba|04-05|05-10
-Orihuela|07-17 Gloriosa Enseña del Oriol y Fiestas de la Reconquista|09-08 Festividad de Ntra. Sra. Virgen de Monserrate Patrona de Orihuela
+Orihuela|07-17 Gloriosa Enseña del Oriol y Fiestas de la Reconquista|09-08 Virgen de Monserrate, patrona de Orihuela
 Orxeta|09-17|09-20 Fiestas patronales en honor a Santo Tomás de Villanueva y San Nazario
 Parcent|04-05 San Vicente|08-10 San Lorenzo
 Pedreguer|02-03 San Blas|07-15 San Buenaventura
@@ -118,12 +118,12 @@ El Ràfol d'Almúnia|08-12|08-13
 Redován|09-08|09-29
 Relleu|08-09 Fiestas en honor a San Alberto|09-27 Fiestas en honor a la Virgen del Milagro y los Santos Médicos San Cosme y San Damián
 Rojales|06-29 San Pedro Apóstol|10-07 Virgen del Rosario
-La Romana|04-05 San Vicente Ferrer|10-11 Lunes previo a Festividad del Pilar
+La Romana|04-05 San Vicente Ferrer|10-11 Lunes previo a la Festividad del Pilar
 Sagra|04-05|08-06
 Salinas|05-31|06-01 Fiestas de Moros y Cristianos en honor a la Virgen del Rosario
 San Fulgencio|10-11|12-07
 San Isidro|10-11 Festividad de San Juan XXIII|12-07 Festividad de San Ambrosio
-San Miguel de Salinas|09-28 Víspera San Patrón San Miguel Arcángel|09-29 Festividad Patrón San Miguel Arcángel
+San Miguel de Salinas|09-28 Víspera de San Miguel Arcángel, patrón|09-29 Festividad del patrón, San Miguel Arcángel
 Sanet y Negrals|09-02|09-03
 Sant Joan d'Alacant|06-24|09-14
 San Vicente del Raspeig|04-05|04-06

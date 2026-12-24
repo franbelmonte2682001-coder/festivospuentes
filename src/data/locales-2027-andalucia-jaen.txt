@@ -13,7 +13,7 @@ Arjonilla|04-26|10-11
 Arquillos|01-18|09-08
 Arroyo del Ojanco|04-23|10-04
 Baeza|08-13|11-30
-Bailen|07-19|08-05
+Bailén|07-19|08-05
 Baños de la Encina|05-10|10-29
 Beas de Segura|04-23|09-20
 Bedmar y Garcíez|04-26|09-27
@@ -24,21 +24,21 @@ Cambil|02-26|05-21
 Campillo de Arenas|04-22|06-04
 Canena|04-26|05-15
 Carboneros|05-17|08-06
-Carcheles|01-15|08-13
+Cárcheles|01-15|08-13
 La Carolina|05-14|11-24
 Castellar|05-03|09-08
 Castillo de Locubín|06-18|09-10
 Cazalilla|02-03|05-03
 Cazorla|05-15|09-17
 Chiclana de Segura|05-17|09-08
-Chilluevar|01-25|12-14
+Chilluévar|01-25|12-14
 Escañuela|08-02|09-13
 Espeluy|05-03|09-29
 Frailes|06-29|12-13
 Fuensanta de Martos|06-24|09-24
 Fuerte del Rey|05-14|10-07
 Génave|08-06|09-08
-La Guardia de Jaen|01-20|08-10
+La Guardia de Jaén|01-20|08-10
 Guarromán|06-04|07-23
 Higuera de Calatrava|01-20|08-17
 Hinojares|02-02|12-13

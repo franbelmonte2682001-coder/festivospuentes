@@ -49,7 +49,7 @@ UID:20270405-comunidad-valenciana-alguena@diasenrojo
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
-SUMMARY:Segundo lunes de pascua (festivo)
+SUMMARY:Segundo lunes de Pascua (festivo)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -65,7 +65,7 @@ UID:20270730-comunidad-valenciana-alguena@diasenrojo
 DTSTAMP:20261217T000000Z
 DTSTART;VALUE=DATE:20270730
 DTEND;VALUE=DATE:20270731
-SUMMARY:Día Patronos Algueña «Santos Abdón y Senén» (festivo)
+SUMMARY:Santos Abdón y Senén\, patronos de Algueña (festivo)
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT

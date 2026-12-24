@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//Dias en rojo//Festivos 2027//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Festivos 2027 de Villamartin
+X-WR-CALNAME:Festivos 2027 de Villamartín
 BEGIN:VEVENT
 UID:20270101-andalucia-villamartin@diasenrojo
 DTSTAMP:20261217T000000Z
