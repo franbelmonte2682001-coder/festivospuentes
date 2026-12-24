@@ -497,7 +497,7 @@
       out.appendChild(acc);
 
       out.appendChild(el('h3', 'Ajusta tu plan a mano'));
-      out.appendChild(el('p', 'Toca un día laborable para pedirlo o quitarlo. Los festivos van en rojo y los días que pides, en amarillo.', 'pl-ayuda'));
+      out.appendChild(el('p', 'Toca un día laborable para pedirlo o quitarlo. Los festivos van en rojo y los días que pides, subrayados a boli.', 'pl-ayuda'));
       var hoja = el('div', null, 'hoja pl-hoja'); hoja.appendChild(el('div', null, 'anillas'));
       var meses = el('div', null, 'meses');
       for (var mm = 0; mm < 12; mm++) meses.appendChild(mesTabla(dias, mm, tipo, vac, enEsc));
@@ -652,21 +652,6 @@
     a.value = new Date(hoyUTC).toISOString().slice(0, 10);
     calc();
   })();
-
-  // ---------- calendarios: los festivos se sellan en rojo al llegar a ellos ----------
-  if (!quieto && 'IntersectionObserver' in window) {
-    var hojasCal = [].slice.call(document.querySelectorAll('.hoja')).filter(function (h) { return !h.closest('[data-plan]'); });
-    var obs = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ve'); obs.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    hojasCal.forEach(function (h) {
-      var cs = h.querySelectorAll('.mes td.f, .mes td.fp, .mes td.p');
-      if (!cs.length) return;
-      var hueco = Math.min(70, 2200 / cs.length);
-      for (var k = 0; k < cs.length; k++) cs[k].style.animationDelay = Math.round(150 + k * hueco) + 'ms';
-      h.classList.add('sellos'); obs.observe(h);
-    });
-  }
 
   // ---------- tocar un día del calendario enseña qué fiesta es ----------
   var burbuja = null, burbujaT = null;
