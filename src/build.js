@@ -609,6 +609,55 @@ function coincidencias(l) {
   }
   return `<section id="locales-uso"><h2>Las fiestas locales ${l.de}, una a una</h2><ul>${fechas.join('')}</ul>${dif}</section>`;
 }
+// ---------- lo propio de cada comunidad: ciudades, fechas locales, 2026 y vecinas ----------
+const { F26, FUENTE_2026 } = require('./data/festivos-2026.js');
+for (const c of CCAAS) { const n = F26.filter(f => f[2].includes(c.code)).length; if (n !== (c.code === 'CAN' ? 11 : 12)) throw new Error(`Festivos de 2026 en ${c.nombre}: ${n}`); }
+const w26 = md => new Date(Date.UTC(2026, +md.slice(0, 2) - 1, +md.slice(3))).getUTCDay();
+const largo26 = md => `${DIAS[w26(md)]} ${+md.slice(3)} de ${MESES[+md.slice(0, 2) - 1]}`;
+const lab26 = (m, code) => { let n = 0; for (let d = 1; d <= new Date(Date.UTC(2026, m + 1, 0)).getUTCDate(); d++) { const md = `${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, w = w26(md); if (w > 0 && w < 6 && !F26.some(f => f[0] === md && (code ? f[2].includes(code) : f[2].length === ALL.length))) n++; } return n; };
+// La misma fiesta puede tener otro nombre o fecha de un año a otro (traslados al lunes)
+const claveFiesta = n => /Asunci|15 de agosto/.test(n) ? 'asuncion' : /Sacrificio/.test(n) ? 'sacrificio' : slugify(n);
+const MOVIL = new Set(['jueves-santo', 'viernes-santo', 'lunes-de-pascua', 'corpus-christi', 'sacrificio', 'fiesta-del-eid-fitr']);
+const VECINAS = { AND: 'EXT CLM MUR', ARA: 'CAT VAL CLM CYL RIO NAV', AST: 'GAL CYL CNT', BAL: 'CAT VAL', CAN: 'AND MAD', CNT: 'AST CYL PVA', CLM: 'MAD CYL ARA VAL MUR AND EXT', CYL: 'GAL AST CNT PVA RIO ARA CLM MAD EXT', CAT: 'ARA VAL', EXT: 'CYL CLM AND', GAL: 'AST CYL', MAD: 'CLM CYL', MUR: 'VAL CLM AND', NAV: 'PVA RIO ARA', PVA: 'CNT CYL RIO NAV', RIO: 'PVA NAV ARA CYL', VAL: 'CAT ARA CLM MUR', CEU: 'AND MEL', MEL: 'AND CEU' };
+function propioCcaa(l) {
+  const de26 = F26.filter(f => f[2].includes(l.code)), de27 = l.an.festivos;
+  const claves = new Map();
+  for (const f of de26) claves.set(claveFiesta(f[1]), { a: f });
+  for (const x of de27) { const k = claveFiesta(x.fest.nombre); claves.set(k, { ...(claves.get(k) || {}), b: x }); }
+  const filas = [...claves].map(([k, { a, b }]) => {
+    const nombre = k === 'asuncion' ? 'Asunción de la Virgen' : (b ? b.fest.nombre : a[1]);
+    const falta = (md, w) => MOVIL.has(k) ? 'No es festivo' : w === 0 ? 'Cae en domingo' : 'No es festivo';
+    const c26 = a ? cap(largo26(a[0])) : falta(b.md, w26(b.md)), c27 = b ? cap(largo(b.i)) + (k === 'asuncion' && b.md !== '08-16' ? ', en su lugar' : '') : falta(a[0], DAYS[IDX.get(a[0])].w);
+    return { orden: b ? b.md : a[0], html: `<tr><td>${esc(nombre)}</td><td>${c26}</td><td>${c27}</td></tr>` };
+  }).sort((x, y) => x.orden < y.orden ? -1 : 1);
+  const es26 = de26.filter(f => w26(f[0]) > 0 && w26(f[0]) < 6).length, es27 = l.an.entreSemana;
+  const tot26 = MESES.reduce((n, _, m) => n + lab26(m, l.code), 0), dif = l.an.labTotal - tot26;
+  const cambia = `<section id="cambios-2026"><h2>Qué cambia respecto a 2026 ${l.en}</h2>
+<p>En ${YEAR} caen de lunes a viernes ${es27} festivos${es27 === es26 ? ', los mismos que en 2026' : `; en 2026 fueron ${es26}`}. Eso deja ${l.an.labTotal} días laborables${dif === 0 ? ', igual que el año anterior' : `, ${plural(Math.abs(dif), 'día', 'días')} ${dif > 0 ? 'más' : 'menos'} que en 2026`}, sin contar las fiestas locales${l.code === 'CAN' ? ' ni la de cada isla' : ''}.</p>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Fiesta</th><th scope="col">2026</th><th scope="col">${YEAR}</th></tr></thead><tbody>${filas.map(f => f.html).join('')}</tbody></table></div>
+<p class="nota">Festivos de 2026: <a href="${FUENTE_2026.url}" rel="noopener">${esc(FUENTE_2026.texto)}</a>.</p></section>`;
+  const vec = VECINAS[l.code].split(' ').map(c => CCAAS.find(x => x.code === c));
+  const lineas = vec.map(v => {
+    const aqui = de27.filter(x => !v.fm.has(x.md)), alli = v.an.festivos.filter(x => !l.fm.has(x.md)), t = xs => lista(xs.map(x => corto(x.i)));
+    return `<tr><td><a href="${v.path}">${esc(v.nombre)}</a></td><td>${aqui.length ? cap(t(aqui)) : 'Ninguno'}</td><td>${alli.length ? cap(t(alli)) : 'Ninguno'}</td></tr>`;
+  });
+  const isla = l.code === 'CAN' || l.code === 'BAL' || l.code === 'CEU' || l.code === 'MEL';
+  const vecinas = `<section id="vecinas"><h2>Diferencias con ${isla ? 'otras comunidades' : 'las comunidades vecinas'}</h2>
+<p>Te sirve si trabajas o tienes clientes al otro lado, o si buscas un sitio que esté abierto (o más tranquilo) cuando aquí es fiesta.</p>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Festivo aquí y no allí</th><th scope="col">Festivo allí y no aquí</th></tr></thead><tbody>${lineas.join('')}</tbody></table></div></section>`;
+  const munis = l.hijos.filter(h => h.kind === 'muni');
+  if (!munis.length) return cambia + '\n' + vecinas;
+  const gr = GRANDES.filter(g => g.parent === l).slice(0, 12);
+  const ciudades = gr.length > 1 ? `<section id="ciudades"><h2>Fiestas locales de las ciudades más grandes ${l.de}</h2>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Ciudad</th><th scope="col">Fiestas locales de ${YEAR}</th><th scope="col">Días laborables</th></tr></thead><tbody>${gr.map(g => `<tr><td><a href="${g.path}">${esc(g.nombre.replace(/ capital$/, ''))}</a></td><td>${cap(g.propios.map(md => largo(IDX.get(md))).join(' y '))}</td><td class="c">${g.an.labTotal}</td></tr>`).join('')}</tbody></table></div>
+<p>Los días laborables son de lunes a viernes, con las fiestas locales ya restadas. Orden por habitantes (INE, 2026).</p></section>` : '';
+  const rep = new Map(); for (const h of munis) for (const md of h.propios) rep.set(md, [...(rep.get(md) || []), h]);
+  const top = [...rep].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1)).filter(x => x[1].length > 1).slice(0, 5);
+  const fechas = top.length > 2 ? `<section id="fechas-repetidas"><h2>Los días con más pueblos de fiesta ${l.en}</h2>
+<p>De los ${munis.length.toLocaleString('es-ES')} municipios comprobados, estas son las fechas de fiesta local que más se repiten:</p>
+<ol class="rep">${top.map(([md, hs]) => { const g = [...hs].sort(antesGrandes).slice(0, 3); return `<li><b>${cap(largo(IDX.get(md)))}</b>: ${hs.length} municipios, entre ellos ${lista(g.map(h => `<a href="${h.path}">${esc(h.nombre)}</a>`))}</li>`; }).join('')}</ol></section>` : '';
+  return [ciudades, cambia, vecinas, fechas].filter(Boolean).join('\n');
+}
 for (const l of LUGARES) {
   const an = l.an; const p = l.parent;
   const nNac = an.festivos.filter(x => x.fest.tipo === 'N').length;
@@ -677,7 +726,7 @@ ${(e => e ? `<p class="aviso-esc">¿Hay niños en casa? Mira el <a href="${e[0]}
 ${tablaFestivos(l)}
 ${aran}
 </section>
-${l.kind === 'muni' ? coincidencias(l) : ''}
+${l.kind === 'muni' ? coincidencias(l) : ''}${l.kind === 'ccaa' ? propioCcaa(l) : ''}
 ${islas}
 <section id="puentes">
 <h2>Puentes de ${YEAR} ${l.en}</h2>
@@ -700,7 +749,7 @@ ${siNo(l, '03-25', `¿Es festivo el Jueves Santo de ${YEAR} ${l.en}?`, true)}
 ${siNo(l, '03-29', `¿Es festivo el Lunes de Pascua de ${YEAR} ${l.en}?`, true)}
 ${siNo(l, '03-19', `¿Es festivo San José ${l.en} en ${YEAR}?`, true)}
 ${siNo(l, '08-16', `¿Es festivo el lunes 16 de agosto de ${YEAR} ${l.en}?`, false)}
-<div class="pr"><h3>¿Qué pasa con el 1 de mayo y el 25 de diciembre, que caen en sábado?</h3><p>Siguen siendo festivos ese sábado y no pasan a otro día: solo se traslada al lunes el descanso de las fiestas que caen en domingo. Si te corresponde otro día de descanso a cambio depende de tu convenio.</p></div>
+<div class="pr"><h3>¿Qué pasa con el 1 de mayo y el 25 de diciembre, que caen en sábado?</h3><p>Siguen siendo festivos ese sábado y no pasan a otro día: solo se traslada al lunes el descanso de las fiestas que caen en domingo. Si te corresponde otro día de descanso a cambio depende de tu convenio: lo explicamos en <a href="${RUTA_FINDE}">festivos en sábado o domingo</a>.</p></div>
 </section>
 ${otros.length ? `<section><h2>${l.kind === 'ccaa' ? (l.code === 'CAN' ? 'Calendario de cada isla' : 'Otros calendarios ' + l.de) : `Otros calendarios ${p.de}`}</h2><ul class="enl">${(l.kind === 'ccaa' ? [] : [p]).concat(otros).map(h => `<li><a href="${h.path}">Calendario laboral ${YEAR} ${h.de}</a></li>`).join('')}</ul>${todosMunis}</section>` : (l.kind !== 'ccaa' ? `<section><h2>Otros calendarios</h2><ul class="enl"><li><a href="${p.path}">Calendario laboral ${YEAR} ${p.de}</a></li></ul></section>` : '')}
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>.${fuenteLocal} Datos comprobados el ${comprobadoTxt(l.comprobado || COMPROBADO)}.</p>
@@ -1744,6 +1793,21 @@ const localesMes = m => {
   for (const l of LUGARES.filter(l => l.kind === 'muni')) for (const md of l.propios) if (+md.slice(0, 2) === m + 1) { const k = md + l.parent.id; if (!g.has(k)) g.set(k, { i: IDX.get(md), c: l.parent, ls: [] }); g.get(k).ls.push(l); }
   return [...g.values()].sort((a, b) => a.i - b.i || a.c.nombre.localeCompare(b.c.nombre, 'es'));
 };
+// Fiestas locales de un mes: las fechas más repetidas y las ciudades grandes (la lista completa está en la página de cada provincia).
+function localesDelMes(m) {
+  const mes = MESES[m], porDia = new Map();
+  for (const g of localesMes(m)) porDia.set(g.i, [...(porDia.get(g.i) || []), ...g.ls]);
+  if (!porDia.size) return '';
+  const nM = new Set([...porDia.values()].flat()).size, enl = l => `<a href="${l.path}">${esc(l.nombre.replace(/ capital$/, ''))}</a>`;
+  const top = [...porDia].sort((a, b) => b[1].length - a[1].length || a[0] - b[0]).slice(0, 6);
+  const gr = [...porDia].sort((a, b) => a[0] - b[0]).map(([i, ls]) => [i, ls.filter(l => ORDEN_GRANDE.has(l)).sort(antesGrandes)]).filter(x => x[1].length);
+  return `<section><h2>Dónde hay fiesta local en ${mes} de ${YEAR}</h2>
+<p>${nM.toLocaleString('es-ES')} municipios tienen alguna de sus 2 fiestas locales en ${mes}. Los días en que coinciden más:</p>
+<ol class="rep">${top.map(([i, ls]) => `<li><b>${cap(largo(i))}</b>: ${plural(ls.length, 'municipio', 'municipios')}, ${ls.length > 1 ? 'entre ellos ' : ''}${lista([...ls].sort(antesGrandes).slice(0, 4).map(enl))}</li>`).join('')}</ol>
+${gr.length ? `<h3>Ciudades de más de 20.000 habitantes con fiesta en ${mes}</h3>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Ciudades</th></tr></thead><tbody>${gr.map(([i, ls]) => `<tr><td class="nb">${cap(largo(i))}</td><td>${ls.map(enl).join(', ')}</td></tr>`).join('')}</tbody></table></div>` : ''}
+<p>¿Buscas otro municipio? Están todos en <a href="${RUTA_FL}">fiestas locales ${YEAR}</a>, por provincias.</p></section>`;
+}
 (function meses() {
   MESES.forEach((mes, m) => {
     const filas = filasMes(m);
@@ -1768,9 +1832,9 @@ ${filas.length ? `<div class="scroll"><table class="datos"><thead><tr><th scope=
 ${filas.map(f => `<tr><td class="nb"><time datetime="${iso(f.i)}">${cap(largo(f.i))}</time></td><td>${(sp => sp ? `<a href="${sp.ruta}">${esc(f.nombre)}</a>` : esc(f.nombre))(DIAS_SUELTOS.find(D => D.md === DAYS[f.i].md))}</td><td><span class="amb amb-${f.tipo}">${TIPO[f.tipo]}</span></td><td>${f.enlace ? `<a href="${f.enlace}">${esc(f.donde)}</a>` : esc(f.donde)}</td></tr>`).join('\n')}
 </tbody></table></div>` : '<p>Ninguno de ámbito nacional, autonómico o insular. Puede haber fiestas locales en tu municipio.</p>'}
 </section>
-${(fl => fl.length ? `<section><h2>Fiestas locales de ${mes} de ${YEAR}</h2><p>Solo en los municipios que ya hemos comprobado en su boletín oficial.</p><div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Comunidad</th><th scope="col">Municipios</th></tr></thead><tbody>${fl.map(x => `<tr><td class="nb">${cap(largo(x.i))}</td><td>${esc(x.c.nombre)}</td><td>${x.ls.map(l => `<a href="${l.path}">${esc(l.nombre)}</a>`).join(', ')}</td></tr>`).join('')}</tbody></table></div></section>` : '')(localesMes(m))}
+${localesDelMes(m)}
 <section><h2>Días laborables de ${mes} de ${YEAR} por comunidad</h2>
-<p>${cap(mes)} tiene ${dias.length} días, ${lv} de ellos de lunes a viernes. Sin contar las fiestas locales:</p>
+<p>${cap(mes)} tiene ${dias.length} días, ${lv} de ellos de lunes a viernes. ${(a => { const b = lv - nacionales.filter(f => DAYS[f.i].w >= 1 && DAYS[f.i].w <= 5).length; return `Con los festivos comunes a toda España quedan ${b} laborables${a === b ? ', los mismos que en ' + mes + ' de 2026' : `; en ${mes} de 2026 fueron ${a}`}.`; })(lab26(m))} Por comunidad, sin contar las fiestas locales:</p>
 <div class="scroll"><table class="datos num"><thead><tr><th scope="col">Comunidad</th><th scope="col">Días laborables</th><th scope="col">Festivos entre semana</th></tr></thead><tbody>
 ${CCAAS.map(l => { const fs_ = l.an.festivos.filter(x => x.m === m && x.w >= 1 && x.w <= 5); return `<tr><td><a href="${l.path}">${esc(l.nombre)}</a></td><td>${l.an.labMes[m]}</td><td>${fs_.length ? fs_.map(x => x.d).join(', ') : '—'}</td></tr>`; }).join('\n')}
 </tbody></table></div></section>
