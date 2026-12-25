@@ -249,8 +249,8 @@
   }, { once: true });
 
   // ---------- PDF de una hoja (A4 apaisada) ----------
-  // Se dibuja aquí con lo que ya está en la página: los 12 meses y la tabla de festivos. Letra Helvetica, que todo lector de PDF trae.
-  function pdfPagina() {
+  // El dibujante: letra Helvetica, que todo lector de PDF trae, cajas y una imagen. Lo usan las páginas de municipio y el calendario de empresa.
+  function hojaPdf() {
     var CP = { '€': 128, '‘': 145, '’': 146, '“': 147, '”': 148, '–': 150, '—': 151, 'Š': 138, 'š': 154, 'Ž': 142, 'ž': 158, 'Œ': 140, 'œ': 156 };
     var cx = document.createElement('canvas').getContext('2d'), o = [];
     var ancho = function (t, n, b) { cx.font = (b ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return cx.measureText(t).width * n / 100; };
@@ -264,6 +264,23 @@
     };
     var caja = function (x, y, w, h, col, borde) { o.push(col + (borde ? ' RG 1 w ' : ' rg ') + [x, y, w, h].map(function (v) { return v.toFixed(1); }).join(' ') + ' re ' + (borde ? 'S' : 'f')); };
     var parte = function (t, w, n) { var ls = [''], ps = t.split(' '); ps.forEach(function (q) { var k = ls.length - 1, u = ls[k] ? ls[k] + ' ' + q : q; if (ls[k] && ancho(u, n) > w) ls.push(q); else ls[k] = u; }); return ls; };
+    var corta = function (t, w, n) { if (ancho(t, n) <= w) return t; while (t && ancho(t + '...', n) > w) t = t.slice(0, -1); return t.trim() + '...'; };
+    var foto = null, imagen = function (u, w, h, x, y, an, al) { foto = { w: w, h: h, b: atob(u.split(',')[1]) }; o.push('q ' + [an, 0, 0, al, x, y].map(function (v) { return v.toFixed(2); }).join(' ') + ' cm /I Do Q'); };
+    var fin = function (titulo) {
+      var cuerpo = o.join('\n'), objs = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>',
+        '<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Contents 4 0 R/Resources<</Font<</R 5 0 R/B 6 0 R>>' + (foto ? '/XObject<</I 8 0 R>>' : '') + '>>>>', '<</Length ' + cuerpo.length + '>>\nstream\n' + cuerpo + '\nendstream',
+        '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>', '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>', '<</Title(' + bytes(titulo).replace(/([\\()])/g, '\\$1') + ')/Producer(festivospuentes.com)>>'];
+      if (foto) objs.push('<</Type/XObject/Subtype/Image/Width ' + foto.w + '/Height ' + foto.h + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + foto.b.length + '>>\nstream\n' + foto.b + '\nendstream');
+      var pdf = '%PDF-1.4\n', n1 = objs.length + 1, xs = objs.map(function (b, i) { var n = pdf.length; pdf += (i + 1) + ' 0 obj\n' + b + '\nendobj\n'; return ('000000000' + n).slice(-10) + ' 00000 n \n'; }), donde = pdf.length;
+      pdf += 'xref\n0 ' + n1 + '\n0000000000 65535 f \n' + xs.join('') + 'trailer\n<</Size ' + n1 + '/Root 1 0 R/Info 7 0 R>>\nstartxref\n' + donde + '\n%%EOF';
+      var u8 = new Uint8Array(pdf.length); for (var i = 0; i < pdf.length; i++) u8[i] = pdf.charCodeAt(i);
+      return new Blob([u8], { type: 'application/pdf' });
+    };
+    return { txt: txt, caja: caja, parte: parte, ancho: ancho, corta: corta, imagen: imagen, fin: fin, C: { ROJO: ROJO, TINTA: TINTA, GRIS: GRIS, BOLI: '.14 .25 .66' } };
+  }
+  // La página de un municipio, con lo que ya está en ella: los 12 meses y la tabla de festivos.
+  function pdfPagina() {
+    var P = hojaPdf(), txt = P.txt, caja = P.caja, parte = P.parte, ancho = P.ancho, ROJO = P.C.ROJO, TINTA = P.C.TINTA, GRIS = P.C.GRIS;
     var limpio = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
     var W = 842, M = 34, y = 548, h1 = limpio(document.querySelector('h1')), tam = 24;
     while (ancho(h1, tam, true) > W - 2 * M - 130 && tam > 12) tam--;
@@ -295,20 +312,18 @@
     y -= col * 13 + 6;
     if (document.querySelector('table.mes .fl')) { caja(M, y - 2, 9, 9, ROJO); txt('Festivo', M + 13, y, 8, GRIS); caja(M + 52, y - 2, 9, 9, ROJO, true); txt(/isla:/.test(limpio(document.querySelector('.portada .entrada'))) ? 'Fiesta de la isla' : 'Fiesta local', M + 66, y, 8, GRIS); }
     txt('Festivos del BOE y de los boletines oficiales. Comprueba siempre el calendario de tu empresa.', W - M, y, 8, GRIS, false, 'd');
-    var cuerpo = o.join('\n'), objs = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>',
-      '<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Contents 4 0 R/Resources<</Font<</R 5 0 R/B 6 0 R>>>>>>', '<</Length ' + cuerpo.length + '>>\nstream\n' + cuerpo + '\nendstream',
-      '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>', '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>', '<</Title(' + bytes(h1).replace(/([\\()])/g, '\\$1') + ')/Producer(festivospuentes.com)>>'];
-    var pdf = '%PDF-1.4\n', xs = objs.map(function (b, i) { var n = pdf.length; pdf += (i + 1) + ' 0 obj\n' + b + '\nendobj\n'; return ('000000000' + n).slice(-10) + ' 00000 n \n'; }), fin = pdf.length;
-    pdf += 'xref\n0 8\n0000000000 65535 f \n' + xs.join('') + 'trailer\n<</Size 8/Root 1 0 R/Info 7 0 R>>\nstartxref\n' + fin + '\n%%EOF';
-    var u8 = new Uint8Array(pdf.length); for (var i = 0; i < pdf.length; i++) u8[i] = pdf.charCodeAt(i);
-    return new Blob([u8], { type: 'application/pdf' });
+    return P.fin(h1);
   }
-  [].forEach.call(document.querySelectorAll('[data-pdf]'), function (b) {
-    b.addEventListener('click', function () {
-      var a = el('a'); a.href = URL.createObjectURL(pdfPagina()); a.download = norm(document.querySelector('h1').textContent).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
-    });
-  });
+  var slug = function (t) { return norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  function baja(blob, nombre) {
+    var a = el('a'); a.href = URL.createObjectURL(blob); a.download = nombre;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+  }
+  [].forEach.call(document.querySelectorAll('[data-pdf]'), function (b) { b.addEventListener('click', function () { baja(pdfPagina(), slug(document.querySelector('h1').textContent) + '.pdf'); }); });
+
+  // ---------- calendario laboral de empresa (empresa.js) ----------
+  if (document.querySelector('[data-empresa]') && window.DiasEmpresa) window.DiasEmpresa({ el: el, cap: cap, lee: lee, guarda: guarda, MESES: MESES, DIAS: DIAS, largo: largo, lista: lista, nombreDe: nombreDe,
+    cargar: cargar, buscador: buscador, festivosDe: festivosDe, anioDe: anioDe, pdf: hojaPdf, baja: baja, slug: slug });
 
   // ---------- imprimir ----------
   var bi = document.querySelectorAll('[data-imprimir]');

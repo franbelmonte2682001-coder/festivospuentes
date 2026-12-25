@@ -331,7 +331,7 @@ const gruposProvTodos = () => {
   return (provTodas = [...gruposProv(), ...m.values()]);
 };
 const provDe = l => l.kind === 'muni' ? (l.rotulo === 'comarca' ? l.prov : l.grupo) : null;
-const RUTA_ESC = '/calendario-escolar-2026-2027/', RUTA_HOY = '/es-festivo-hoy/', RUTA_CARNAVAL = `/carnaval-${YEAR}/`, RUTA_ENTRE = '/dias-entre-fechas/', RUTA_FALTA = '/cuanto-falta/', RUTA_FINDE = `/festivos-en-sabado-o-domingo-${YEAR}/`;
+const RUTA_ESC = '/calendario-escolar-2026-2027/', RUTA_HOY = '/es-festivo-hoy/', RUTA_CARNAVAL = `/carnaval-${YEAR}/`, RUTA_ENTRE = '/dias-entre-fechas/', RUTA_FALTA = '/cuanto-falta/', RUTA_EMPRESA = `/calendario-laboral-empresa-${YEAR}/`, RUTA_FINDE = `/festivos-en-sabado-o-domingo-${YEAR}/`;
 // [ruta, nombre, nombre corto (barra de abajo en el móvil), prefijos de las páginas que cuentan como esa sección]
 const NAV = [
   ['/', 'Calendario', 'Calendario', [BASE]],
@@ -346,7 +346,7 @@ const navItem = ruta => ([p, t, c, pre]) => {
 };
 const paginas = [];
 const versionDe = f => require('crypto').createHash('md5').update(fs.readFileSync(path.join(__dirname, 'static', f))).digest('hex').slice(0, 8);
-const V_CSS = versionDe('estilos.css'), V_JS = versionDe('app.js');
+const V_CSS = versionDe('estilos.css'), V_JS = versionDe('app.js'), V_EMPRESA = versionDe('empresa.js');
 
 // enlace al calendario escolar desde una página del calendario laboral: [ruta, «de …»] o null
 function enlaceEscolar(l) {
@@ -409,7 +409,7 @@ ${cuerpo}
 <p class="pie-t">Calendario laboral ${YEAR} por comunidad</p>
 <ul class="pie-l">${CCAAS.map(l => `<li><a href="${l.path}">${esc(l.nombre)}</a></li>`).join('')}</ul>
 <p class="pie-n">No somos una página oficial. Las fechas salen del BOE y de los boletines de cada comunidad y provincia; tu empresa puede tener otro calendario.</p>
-<p class="pie-n pie-mas"><a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_FL}">Fiestas locales ${YEAR}</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="${RUTA_FINDE}">Festivos en sábado</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
+<p class="pie-n pie-mas"><a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_FL}">Fiestas locales ${YEAR}</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_EMPRESA}">Calendario de empresa</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="${RUTA_FINDE}">Festivos en sábado</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
@@ -506,7 +506,7 @@ ${tablaPuentes(ccaa('MAD').an.puentes.filter(p => CCAAS.filter(l => l.code !== '
 
 <section id="lo-mas"><h2>Más cosas</h2>
 <ul class="lista-g">${[
-    [RUTA_PLAN, 'Planificador de vacaciones'], [`/puentes-${YEAR}/semana-santa/`, `Semana Santa ${YEAR}`], [`/dias-laborables-${YEAR}/`, 'Contar días laborables'],
+    [RUTA_EMPRESA, 'Calendario para tu empresa'], [RUTA_PLAN, 'Planificador de vacaciones'], [`/puentes-${YEAR}/semana-santa/`, `Semana Santa ${YEAR}`], [`/dias-laborables-${YEAR}/`, 'Contar días laborables'],
     [RUTA_ESC, 'Calendario escolar'], [RUTA_VUELTA, 'Vuelta al cole en enero'], [RUTA_BLANCA, `Semana Blanca ${YEAR}`], [RUTA_SSCOLE, 'Semana Santa en los colegios'], [RUTA_FINCURSO, 'Fin de curso'], [RUTA_FL, 'Fiestas locales por provincia'], [RUTA_HOY, '¿Es festivo hoy?'], [RUTA_FINDE, 'Festivos que caen en sábado'],
     [`/dias-inhabiles-${YEAR}/`, 'Días inhábiles'], [RUTA_ENTRE, 'Días entre dos fechas'], [RUTA_CARNAVAL, `Carnaval ${YEAR}`], [RUTA_FALTA, '¿Cuánto falta?']].map(([h, n]) => `<li><a href="${h}">${n}</a></li>`).join('')}</ul>
 </section>
@@ -703,6 +703,7 @@ ${l.kind === 'ccaa' ? `<div class="ir-a" data-ir-a data-src="${RUTA_DATOS}"><p c
 ${planificador(celdaLugar(l))}
 ${leyenda(an.festivos.some(x => x.fest.tipo === 'L' || x.fest.tipo === 'I') ? `<li><span class="k f fl">1</span> Fiesta ${l.kind === 'muni' ? 'local' : 'insular'}</li>` : '', an.puentes.length)}
 <p class="acciones"><button type="button" class="boton" data-imprimir>Imprimir</button>${l.kind === 'ccaa' ? ` <a class="boton boton-2" href="${pdfDe(l)}" download>Descargar en PDF</a>` : ''} <a class="boton boton-2" href="/ics/festivos-${YEAR}-${l.id}.ics" download>Añadir a mi calendario</a></p>
+<p class="para-em">¿Es para colgarlo en el trabajo? <a href="${RUTA_EMPRESA}#${l.id}">Ponle el nombre, el horario y los cierres de tu empresa</a>.</p>
 
 <section id="festivos">
 <h2>Festivos de ${YEAR} ${l.en}</h2>
@@ -1006,7 +1007,7 @@ h1 span{color:#cf1f27}
 .marca b{color:#cf1f27}
 .marca small{display:block;font-weight:500;color:#5a5653;font-size:7.5pt;margin-top:.8mm}
 .meses{display:grid;grid-template-columns:repeat(6,1fr);gap:6mm 5mm}
-table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:lining-nums tabular-nums}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:lining-nums}
 caption{text-align:left;font:700 12.5pt/1 Besley,serif;padding:0 0 1.5mm;margin-bottom:.2mm}
 th{font:600 6.8pt/1 "Libre Franklin",sans-serif;color:#75706c;padding:1.2mm 0 .8mm}
 td{text-align:center;font:500 10pt/1 Besley,serif;height:7.6mm;padding:0}
@@ -1707,6 +1708,58 @@ ${filas.map(({ c, p5, p10 }) => { const m = p10; return `<tr><td><a href="${RUTA
   pagina({ ruta: RUTA_PLAN, titulo: `Planificador de vacaciones ${YEAR}: qué días pedir`, desc: `Elige tu municipio y cuántos días de vacaciones tienes: te decimos qué días pedir en ${YEAR} para encadenar puentes y festivos y descansar el máximo.`, cuerpo, clase: 'plan', scripts: ['/plan.js'], migas: [[`Planificador de vacaciones ${YEAR}`, RUTA_PLAN]] });
 })();
 
+// ---------- calendario laboral de empresa ----------
+// Programas de fichar recomendados con comisión. VACÍO A PROPÓSITO: Fran tiene que decir que sí antes de apuntarse a ninguno o de poner un
+// enlace de comisión (25 dic 2026). Cuando lo haya: [{ nombre, url, frase }]. La sección sale sola, con su aviso y rel="sponsored".
+const RECOMENDADOS = [];
+(function empresa() {
+  const dia = (n, t) => `<label><input type="checkbox" name="em-t" value="${n}"${n > 0 && n < 6 ? ' checked' : ''}> ${t}</label>`;
+  const comunes = new Map(F.filter(f => f[3].length === ALL.length).map(f => [f[0], f[1]]));
+  const cuerpo = `<style>@media print{@page{size:A4 landscape;margin:9mm 11mm}}</style>
+<section class="portada"><div class="ancho">
+<h1>Calendario laboral de empresa ${YEAR}</h1>
+<p class="entrada">Elige el municipio, pon el nombre y marca los cierres. Sale en una hoja para colgar.</p>
+</div></section>
+<div class="ancho">
+<div class="em" data-empresa data-src="${RUTA_DATOS}">
+<form class="em-form" onsubmit="return false">
+<div><p class="pl-l">Municipio del centro de trabajo</p>${busca('em', 'Escribe tu municipio')}<p class="em-ok" id="em-elegido" aria-live="polite"></p>
+<p class="em-av" id="em-falta" hidden>Aquí faltan las 2 fiestas del municipio. Elígelo en la lista o márcalas a mano.</p></div>
+<p><label class="pl-l" for="em-n">Empresa</label><input type="text" id="em-n" maxlength="60" autocomplete="organization"></p>
+<p><label class="pl-l" for="em-c">Centro de trabajo <span>(si tienes varios)</span></label><input type="text" id="em-c" maxlength="60" autocomplete="off"></p>
+<p><label class="pl-l" for="em-logo">Logotipo</label><input type="file" id="em-logo" accept="image/*"> <button type="button" class="quitar" id="em-logo-q" hidden>Quitar</button><span class="em-ok" id="em-logo-av" role="status"></span></p>
+<p><label class="pl-l" for="em-h">Horario</label><textarea id="em-h" rows="3" maxlength="300" placeholder="Lunes a jueves, de 8:00 a 17:00&#10;Viernes, de 8:00 a 14:00"></textarea></p>
+<fieldset><legend class="pl-l">Días que se trabaja</legend><div class="em-dias">${dia(1, 'L')}${dia(2, 'M')}${dia(3, 'X')}${dia(4, 'J')}${dia(5, 'V')}${dia(6, 'S')}${dia(0, 'D')}</div></fieldset>
+<fieldset><legend class="pl-l">Toca un día del calendario para marcarlo como</legend><div class="em-modo"><label><input type="radio" name="em-m" value="c" checked> Cerrado</label><label><input type="radio" name="em-m" value="r"> Jornada reducida</label><label id="em-ml" hidden><input type="radio" name="em-m" value="l"> Fiesta local</label></div>
+<p class="em-tramo"><label>Del <input type="date" id="em-de" min="${YEAR}-01-01" max="${YEAR}-12-31"></label> <label>al <input type="date" id="em-a" min="${YEAR}-01-01" max="${YEAR}-12-31"></label> <button type="button" class="boton boton-2" id="em-tramo">Marcar</button></p><p class="em-ok" id="em-tramo-av" role="status"></p></fieldset>
+<p class="em-horas"><label>Horas al día <input type="number" id="em-j" min="0" max="24" step="0.25" inputmode="decimal"></label> <label id="em-kc" hidden>En jornada reducida <input type="number" id="em-k" min="0" max="24" step="0.25" inputmode="decimal"></label></p>
+</form>
+<div class="em-hoja-c">
+<p class="em-res" id="em-res" aria-live="polite"></p>
+<div class="hoja em-hoja" id="em-hoja"><div class="meses">${MESES.map((_, m) => tablaMes(m, x => comunes.has(x.md) ? { cls: 'f', title: comunes.get(x.md) } : null)).join('')}</div></div>
+<p class="acciones"><button type="button" class="boton" id="em-pdf">Descargar en PDF</button> <button type="button" class="boton boton-2" id="em-imp">Imprimir</button> <button type="button" class="boton boton-2" id="em-borra">Empezar de cero</button></p>
+<p class="em-ok">Lo que escribes se queda en tu navegador. Para otro centro, cambia solo el municipio y descarga otra hoja.</p>
+<noscript><p>Para rellenarlo hace falta JavaScript. Los calendarios ya hechos están en la <a href="/">portada</a>.</p></noscript>
+</div>
+</div>
+
+<section id="ley">
+<h2>Qué pide la ley</h2>
+<ul class="enl enl-t">
+<li>La empresa hace el calendario cada año y cuelga una copia a la vista en cada centro de trabajo (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a34" rel="noopener">Estatuto de los Trabajadores, artículo 34.6</a>).</li>
+<li>No tenerlo a la vista es una infracción leve, con multa de 70 a 750 euros (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-15060#a6" rel="noopener">Ley de Infracciones y Sanciones en el Orden Social, artículos 6.1 y 40.1</a>).</li>
+<li>Si hay representantes de los trabajadores, tienen que poder dar su informe antes (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-21346" rel="noopener">Real Decreto 1561/1995, disposición adicional tercera</a>).</li>
+</ul>
+<p>Mira también tu convenio: fija las horas del año y puede pedir que consten turnos u horarios.</p>
+</section>
+${RECOMENDADOS.length ? `<section id="fichar"><h2>Programas para fichar</h2>
+<ul class="enl enl-t">${RECOMENDADOS.map(x => `<li><a href="${x.url}" rel="sponsored nofollow noopener">${esc(x.nombre)}</a>. ${esc(x.frase)}</li>`).join('')}</ul>
+<p class="nota">Son enlaces de publicidad: si contratas desde ellos, nos llevamos una comisión y tú pagas lo mismo.</p></section>
+` : ''}<p class="nota">Festivos: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a> y los boletines de cada comunidad y provincia (<a href="/fuentes/">fuentes y método</a>).</p>
+</div>`;
+  pagina({ ruta: RUTA_EMPRESA, titulo: `Calendario laboral de empresa ${YEAR} para rellenar (PDF)`, desc: `Haz el calendario laboral ${YEAR} de tu empresa: festivos de tu municipio, nombre, logotipo, horario y cierres. En PDF, gratis y sin registro.`, cuerpo, clase: 'empresa', scripts: [`/empresa.js?v=${V_EMPRESA}`], migas: [[`Calendario de empresa ${YEAR}`, RUTA_EMPRESA]] });
+})();
+
 // ---------- mes a mes ----------
 const filasMes = m => {
   const filas = [];
@@ -1874,7 +1927,7 @@ pagina({
 <h2>Titular</h2>
 <p>El titular de ${MARCA} (festivospuentes.com) es Francisco Belmonte.</p>
 <h2>Datos personales y cookies</h2>
-<p>Esta web no pide datos personales, no tiene formularios de registro y no usa cookies. La calculadora funciona en tu navegador y no envía las fechas a ningún sitio. Si eliges tu municipio, se recuerda solo en tu navegador; con «Cambiar» se borra. El alojamiento (GitHub Pages, de GitHub) registra datos técnicos de cada visita, como la dirección IP, para poder servir las páginas.</p>
+<p>Esta web no pide datos personales, no tiene formularios de registro y no usa cookies. La calculadora funciona en tu navegador y no envía las fechas a ningún sitio. Si eliges tu municipio, se recuerda solo en tu navegador; con «Cambiar» se borra. En el calendario de empresa, el nombre, el logotipo, el horario y los cierres también se quedan solo en tu navegador; «Empezar de cero» los borra. El alojamiento (GitHub Pages, de GitHub) registra datos técnicos de cada visita, como la dirección IP, para poder servir las páginas.</p>
 <h2>Publicidad</h2>
 <p>Ahora mismo la web no muestra publicidad. Está en revisión para mostrar anuncios de Google AdSense. Antes de que aparezca el primer anuncio, esta página explicará qué cookies se usan, y la web te preguntará si las aceptas o las rechazas.</p>
 <h2>Contenido</h2>
