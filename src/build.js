@@ -3,6 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { YEAR, COMPROBADO, T, ALL, F, ZONAS, FUENTE_BOE } = require('./data/festivos-2027.js');
 const ESCOLAR = require('./data/escolar-2026-2027.js'); // calendario escolar del curso 2026-2027
+const PAISES = require('./data/paises.js'); // festivos de otros países, con la regla de su ley
 const PLAN = require('./static/plan.js'); // el mismo planificador que usa la página del planificador
 // Fiestas locales: un archivo por boletín, data/locales-AAAA-*.txt. Cabecera «# clave: valor» (parent, comprobado, fuente, url);
 // una línea por municipio «Nombre|MM-DD[ letra del día][ nombre de la fiesta]|MM-DD…»; «! Nombre» = municipio que se deja fuera.
@@ -89,7 +90,7 @@ function mapaBase(code) {
 }
 function ordenar(m) { return new Map([...m].sort((a, b) => (a[0] < b[0] ? -1 : 1))); }
 
-function analizar(fm) {
+function analizar(fm, domingos) { // domingos: en otros países hay festivos que caen en domingo y no se mueven
   const days = DAYS.map(x => ({ ...x, fest: fm.get(x.md) || null }));
   for (const x of days) x.free = x.w === 0 || x.w === 6 || !!x.fest;
   const runs = [];
@@ -118,7 +119,7 @@ function analizar(fm) {
   const labMes = Array(12).fill(0);
   for (const x of days) if (x.w >= 1 && x.w <= 5 && !x.fest) labMes[x.m]++;
   const festivos = days.filter(x => x.fest);
-  if (festivos.some(x => x.w === 0)) throw new Error('Hay un festivo en domingo: revisar datos');
+  if (!domingos && festivos.some(x => x.w === 0)) throw new Error('Hay un festivo en domingo: revisar datos');
   return {
     days, planes, largos, labMes, festivos,
     puentes: planes.filter(p => p.k === 1),
@@ -346,9 +347,9 @@ const navItem = ruta => ([p, t, c, pre]) => {
   const cur = p === ruta ? ' aria-current="page"' : pre.some(x => ruta.startsWith(x)) ? ' aria-current="true"' : '';
   return `<li><a href="${p}"${cur}><span class="nl">${t}</span>${c !== t ? `<span class="nc">${c}</span>` : ''}</a></li>`;
 };
-const paginas = [];
+const paginas = [], escribirDespues = [];
 const versionDe = f => require('crypto').createHash('md5').update(fs.readFileSync(path.join(__dirname, 'static', f))).digest('hex').slice(0, 8);
-const V_CSS = versionDe('estilos.css'), V_JS = versionDe('app.js'), V_EMPRESA = versionDe('empresa.js');
+const V_CSS = versionDe('estilos.css'), V_JS = versionDe('app.js'), V_EMPRESA = versionDe('empresa.js'), V_PAIS = versionDe('pais.js');
 
 // enlace al calendario escolar desde una página del calendario laboral: [ruta, «de …»] o null
 function enlaceEscolar(l) {
@@ -358,7 +359,7 @@ function enlaceEscolar(l) {
   const e = l.grupo && provs.find(x => x.provincia === l.grupo);
   return e ? [`${RUTA_ESC}${cc.slug}/${e.slug}/`, 'de ' + e.provincia] : [`${RUTA_ESC}${cc.slug}/`, cc.de];
 }
-function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts, ldExtra }) {
+function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts, ldExtra, lang }) {
   const canon = url(ruta);
   const ld = migas && migas.length ? `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -366,7 +367,7 @@ function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts, ldExtra }) 
   })}</script>` : `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: MARCA, url: url('/'), inLanguage: 'es-ES' })}</script>`;
   cuerpo = cuerpo.replace(/<h1>[^<]*<\/h1>/, h => h.replace('2026-2027', '<span class="nb">2026-2027</span>'));
   const html = `<!doctype html>
-<html lang="es">
+<html lang="${lang || 'es'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -375,7 +376,7 @@ function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts, ldExtra }) 
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canon}">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="es_ES">
+<meta property="og:locale" content="${(lang || 'es-ES').replace('-', '_')}">
 <meta property="og:site_name" content="${MARCA}">
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -1851,6 +1852,8 @@ ${MESES.map((mes, m) => { const fl = filasMes(m); const nac = fl.filter(f => f.d
 <section><h2>¿Dónde es fiesta?</h2>
 <ul class="ciudades">${[...DIAS_SUELTOS].sort((a, b) => IDX.get(a.md) - IDX.get(b.md)).map(D => `<li><a href="${D.ruta}">${esc(cap(D.corto))}</a></li>`).join('')}<li><a href="/puentes-${YEAR}/semana-santa/">Jueves Santo y Lunes de Pascua</a></li><li><a href="${RUTA_CARNAVAL}">Carnaval</a></li></ul>
 </section>
+<section><h2>En otros países</h2>
+<ul class="ciudades">${PAISES.map(P => `<li><a href="${P.ruta}">${P.nombre}</a></li>`).join('')}</ul></section>
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>.</p>
 </div>`;
   pagina({ ruta: `/festivos-${YEAR}/`, titulo: `Festivos ${YEAR} en España: nacionales y por comunidad`, desc: `Todos los festivos de ${YEAR}: los ${comunesF.length} de toda España, los de cada comunidad autónoma y mes a mes, con los que caen en sábado. Datos del BOE.`, cuerpo, migas: [[`Festivos ${YEAR}`, `/festivos-${YEAR}/`]] });
@@ -1944,11 +1947,73 @@ pagina({
 <p>Las fechas de los festivos son datos públicos de los boletines oficiales. Puedes reutilizar los <a href="/datos/festivos-${YEAR}.json">datos en JSON</a> citando la fuente.</p>
 </div>` });
 
+// ---------- festivos en otros países (data/paises.js) ----------
+(function paises() {
+  const base = Date.UTC(YEAR, 0, 1), aMd = t => new Date(t).toISOString().slice(5, 10), deMd = md => Date.UTC(YEAR, +md.slice(0, 2) - 1, +md.slice(3)), DIA = 864e5;
+  const domingo = base + (() => { const G = YEAR % 19, C = Math.floor(YEAR / 100), H = (C - Math.floor(C / 4) - Math.floor((8 * C + 13) / 25) + 19 * G + 15) % 30, I = H - Math.floor(H / 28) * (1 - Math.floor(29 / (H + 1)) * Math.floor((21 - G) / 11)), J = (YEAR + Math.floor(YEAR / 4) + I + 2 - C + Math.floor(C / 4)) % 7, L = I - J, m = 3 + Math.floor((L + 40) / 44), d = L + 28 - 31 * Math.floor(m / 4); return (Date.UTC(YEAR, m - 1, d) - base); })();
+  const dia = md => new Date(deMd(md)).getUTCDay(), mas = (md, n) => aMd(deMd(md) + n * DIA);
+  const R = { // las reglas de traslado de cada ley
+    pascua: n => aMd(domingo + n * DIA),
+    lunesSiguiente: md => mas(md, (8 - dia(md)) % 7), // Colombia
+    lunesN: (m, n) => { const p = new Date(Date.UTC(YEAR, m, 1)).getUTCDay(); return aMd(Date.UTC(YEAR, m, 1 + (8 - p) % 7 + 7 * (n - 1))); }, // México
+    lunesArgentina: md => { const w = dia(md); return w === 2 || w === 3 ? mas(md, 1 - w) : w === 4 || w === 5 ? mas(md, 8 - w) : md; },
+    lunesChile: md => { const w = dia(md); return w >= 2 && w <= 4 ? mas(md, 1 - w) : w === 5 ? mas(md, 3) : md; },
+  };
+  const cortoDe = md => `${+md.slice(3)} de ${MESES[+md.slice(0, 2) - 1]}`;
+  for (const P of PAISES) {
+    const mal = P.regla(R).sort().join(), bien = P.f.map(x => x[0]).join();
+    if (mal !== bien) throw new Error(`${P.nombre}: las fechas no cuadran con su ley\n${mal}\n${bien}`);
+  }
+  for (const P of PAISES) {
+    const fm = new Map(P.f.map(([md, nombre, era, marca]) => [md, { nombre, tipo: 'N', era, marca }])), an = analizar(fm, true), l = { id: 'pais-' + P.slug, de: 'de ' + P.nombre, an };
+    escribirDespues.push([`ics/festivos-${YEAR}-${l.id}.ics`, ics(l)]);
+    const celda = x => { const f = fm.get(x.md); return f ? { cls: 'f', title: f.nombre } : null; };
+    const pide = P.vos ? 'Pedís' : 'Pides', descansa = P.vos ? 'Descansás' : 'Descansas';
+    const conAlgo = an.planes.filter(p => p.len >= 4 && !an.planes.some(q => q !== p && q.a <= p.a && q.b >= p.b && q.k <= p.k));
+    const labSab = an.labMes.map((n, m) => n + an.days.filter(x => x.m === m && x.w === 6 && !x.fest).length), total = a => a.reduce((x, y) => x + y, 0);
+    const filas = an.festivos.map(x => `<tr${x.w === 0 || x.w === 6 ? ' class="finde"' : ''}><td class="nb">${fechaTabla(x.i)}</td><td>${esc(x.fest.nombre)}${x.fest.era ? ` <span class="amb">por el ${cortoDe(x.fest.era)}</span>` : x.fest.marca ? ` <span class="amb">${x.fest.marca}</span>` : ''}</td></tr>`).join('');
+    const cuerpo = `<section class="portada"><div class="ancho">
+<h1>${P.h1}</h1>
+<p class="entrada">${P.entrada}</p>
+<p class="acciones"><button type="button" class="boton" data-pdf data-pie="Fechas de la ley de ${P.nombre}, comprobadas el ${comprobadoTxt(P.comprobado)}.">Descargar en PDF</button></p>
+</div></section>
+<div class="ancho">
+${planificador(celda)}
+<ul class="leyenda"><li><span class="k f">1</span> ${cap(P.una)}</li></ul>
+<p class="acciones"><button type="button" class="boton" data-imprimir>Imprimir</button> <a class="boton boton-2" href="/ics/festivos-${YEAR}-${l.id}.ics" download>Añadir a mi calendario</a></p>
+<section id="festivos"><h2>Las ${P.f.length} fechas</h2>
+<div class="scroll"><table class="datos fest"><thead><tr><th scope="col">Fecha</th><th scope="col">${cap(P.una)}</th></tr></thead><tbody>${filas}</tbody></table></div></section>
+${P.propio}
+<section><h2>Fines de semana largos</h2>
+<p>Sin pedir ningún día:</p>
+<ul class="largos">${an.largos.map(r => `<li>${cap(rango(r.a, r.b))}: ${r.len} días</li>`).join('')}</ul>
+${conAlgo.length ? `<h3>Pidiendo pocos días</h3>${tablaPuentes(conAlgo).replace('>Pides<', `>${pide}<`).replace('>Descansas<', `>${descansa}<`)}` : ''}</section>
+<section id="calculadora" class="calc-wrap"><h2>Calculadora de días hábiles</h2>
+<form class="calc" data-pais>
+<fieldset class="chk h-modo"><legend class="salto-l">Qué quieres calcular</legend><label><input type="radio" name="h-modo" value="entre" checked> Contar entre dos fechas</label> <label><input type="radio" name="h-modo" value="suma"> Sumar días hábiles</label></fieldset>
+<p><label for="h-ini">Desde</label><input type="date" id="h-ini" min="${YEAR}-01-01" max="${YEAR}-12-31" value="${YEAR}-01-01"></p>
+<p id="h-p-fin"><label for="h-fin">Hasta</label><input type="date" id="h-fin" min="${YEAR}-01-01" max="${YEAR}-12-31" value="${YEAR}-01-31"></p>
+<p id="h-p-n" hidden><label for="h-n">Días hábiles</label><input type="number" id="h-n" min="1" max="250" value="15" inputmode="numeric"></p>
+<p class="chk"><input type="checkbox" id="h-sab"><label for="h-sab">Contar también los sábados</label></p>
+<div class="res" id="h-out" aria-live="polite"><noscript><p>La calculadora necesita JavaScript.</p></noscript></div>
+</form>
+<script type="application/json" id="pais-d">${JSON.stringify({ y: YEAR, p: P.varias, f: Object.fromEntries(P.f.map(x => [x[0], x[1]])) })}</script></section>
+<section><h2>Días hábiles de cada mes</h2>
+<div class="scroll"><table class="datos num"><thead><tr><th scope="col">Mes</th><th scope="col">Lunes a viernes</th><th scope="col">Lunes a sábado</th></tr></thead><tbody>${MESES.map((mes, m) => `<tr><td>${cap(mes)}</td><td>${an.labMes[m]}</td><td>${labSab[m]}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row">Todo ${YEAR}</th><td>${an.labTotal}</td><td>${total(labSab)}</td></tr></tfoot></table></div></section>
+<section><h2>En otros países</h2>
+<ul class="ciudades">${PAISES.filter(q => q !== P).map(q => `<li><a href="${q.ruta}">${q.nombre}</a></li>`).join('')}<li><a href="/festivos-${YEAR}/">España</a></li></ul></section>
+<p class="nota">${P.fuentes} Comprobado el ${comprobadoTxt(P.comprobado)}. No es una página oficial.</p>
+</div>`;
+    pagina({ ruta: P.ruta, titulo: P.titulo, desc: P.desc, cuerpo, lang: P.lang, scripts: [`/pais.js?v=${V_PAIS}`], migas: [[`Festivos ${YEAR}`, `/festivos-${YEAR}/`], [P.nombre, P.ruta]] });
+  }
+})();
+
 // ---------- escritura ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 const escribir = (rel, contenido) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, contenido); };
 for (const p of paginas) escribir(path.join(p.ruta, 'index.html'), p.html);
 for (const f of fs.readdirSync(path.join(__dirname, 'static'))) fs.copyFileSync(path.join(__dirname, 'static', f), (fs.mkdirSync(OUT, { recursive: true }), path.join(OUT, f)));
+for (const [r, t] of escribirDespues) escribir(r, t);
 for (const l of LUGARES) escribir(`ics/festivos-${YEAR}-${l.id}.ics`, ics(l));
 for (const [r, h] of IMPRIMIR) escribir(r, h);
 // PDF hechos con local/pdfs.py a partir de dist/imprimir/ (se guardan en pdf/ y se copian aquí en cada build)

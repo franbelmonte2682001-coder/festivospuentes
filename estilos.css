@@ -529,3 +529,5 @@ h1,h2,h3,.planes .n,.mo-d b,.fa-n,.fs-d,.tc-d{font-variant-numeric:lining-nums}
 }
 
 a.alto{display:inline-block;padding:.2rem 0}
+.h-modo{border:0;padding:0;margin:0;flex-wrap:wrap;gap:.4rem 1.4rem!important}.h-modo label{display:inline-flex;align-items:center;gap:.5rem;min-height:1.6rem}.calc input[type=number]#h-n{width:100%}
+.calc [hidden]{display:none}

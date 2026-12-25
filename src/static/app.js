@@ -311,7 +311,7 @@
     });
     y -= col * 13 + 6;
     if (document.querySelector('table.mes .fl')) { caja(M, y - 2, 9, 9, ROJO); txt('Festivo', M + 13, y, 8, GRIS); caja(M + 52, y - 2, 9, 9, ROJO, true); txt(/isla:/.test(limpio(document.querySelector('.portada .entrada'))) ? 'Fiesta de la isla' : 'Fiesta local', M + 66, y, 8, GRIS); }
-    txt('Festivos del BOE y de los boletines oficiales. Comprueba siempre el calendario de tu empresa.', W - M, y, 8, GRIS, false, 'd');
+    txt(document.querySelector('[data-pdf]').getAttribute('data-pie') || 'Festivos del BOE y de los boletines oficiales. Comprueba siempre el calendario de tu empresa.', W - M, y, 8, GRIS, false, 'd');
     return P.fin(h1);
   }
   var slug = function (t) { return norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
