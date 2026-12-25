@@ -39,7 +39,8 @@ Laviana|02-09 Martes de Carnaval|06-24 San Juan
 Lena|04-05 Festividad de la Flor|10-11 Las Ferias
 Llanera|02-09 Antroxu|05-15 San Isidro Labrador
 ! Llanes
-! Mieres
+Mieres|06-24 San Juan|09-27 Mártires de Valdecuna
+> el Valle de Turón|09-14|09-27
 Morcín|01-18 San Antón (lunes posterior)|06-14 San Antonio (lunes posterior)
 Muros de Nalón|06-14 San Antonio (lunes posterior)|07-16 Nuestra Señora del Carmen
 Nava|07-12 Festival de la Sidra|08-23 San Bartolomé
@@ -66,7 +67,8 @@ San Tirso de Abres|02-09 Martes de Carnaval|06-24 San Juan
 Santa Eulalia de Oscos|02-09 Martes de Carnaval|10-11
 Santo Adriano|06-14 San Antonio|07-16 El Carmen
 Sariego|07-26|08-17
-! Siero
+Siero|03-30 Huevos Pintos|07-19 El Carmín
+> Lugones|03-30|08-30
 Sobrescobio|08-30 San Ginés|10-11 Víspera de la Fiesta Nacional
 Somiedo|04-30 Feria|09-09 Nuestra Señora
 Soto del Barco|06-24 San Juan|06-29 San Pedro
