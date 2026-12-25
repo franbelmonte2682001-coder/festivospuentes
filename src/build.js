@@ -1789,7 +1789,7 @@ function localesDelMes(m) {
 <p>${nM.toLocaleString('es-ES')} municipios tienen fiesta local en ${mes}. Los días con más:</p>
 <ol class="rep">${top.map(([i, ls]) => `<li><b>${cap(largo(i))}</b>: ${plural(ls.length, 'municipio', 'municipios')}, ${ls.length > 3 ? 'como ' : ''}${lista([...ls].sort(antesGrandes).slice(0, 3).map(enl))}</li>`).join('')}</ol>
 ${gr.length ? pliega(`Ciudades de más de 20.000 habitantes, día a día`, `<table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Ciudades</th></tr></thead><tbody>${gr.map(([i, ls]) => `<tr><td class="nb">${fechaTabla(i)}</td><td>${ls.map(enl).join(', ')}</td></tr>`).join('')}</tbody></table>`) : ''}
-<p><a href="${RUTA_FL}">Todas las fiestas locales, por provincia</a></p></section>`;
+<p><a class="alto" href="${RUTA_FL}">Todas las fiestas locales, por provincia</a></p></section>`;
 }
 (function meses() {
   MESES.forEach((mes, m) => {
