@@ -384,11 +384,14 @@ function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts, ldExtra }) 
 <meta property="og:image:alt" content="Días en rojo: calendario laboral 2027 con festivos, puentes y fiestas locales">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icono-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icono-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Días en rojo">
 <link rel="preload" href="/besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/franklin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/estilos.css?v=${V_CSS}">
 ${ld}${(ldExtra || []).map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('')}
 </head>
@@ -1571,6 +1574,7 @@ const DATOS_LUGARES = { y: YEAR, l: CCAAS.flatMap(c => [c, ...c.hijos]).map(l =>
 <p class="chk"><input type="checkbox" id="c-sab"><label for="c-sab">En mi empresa el sábado es laborable</label></p>
 <div class="res" id="c-out" aria-live="polite"></div>
 </form>
+<p>¿Eres la empresa? <a href="${RUTA_EMPRESA}">Haz su calendario laboral</a>, con horario y cierres.</p>
 <p>Cuenta el primer día y el último. Para plazos de trámites, usa la de <a href="/dias-inhabiles-${YEAR}/#calculadora">días hábiles</a>.</p>
 </section>
 <section><h2>Por comunidad</h2>
@@ -1687,6 +1691,7 @@ ${pliega('Ver los 12 meses', `<table class="datos num"><thead><tr><th scope="col
 <label><input type="radio" name="m" value="viajes"> Pocos viajes largos</label></fieldset>
 <p class="chk pl-campo"><input type="checkbox" id="pl-s" name="s" value="1"><label for="pl-s">En mi trabajo el sábado es laborable</label></p>
 </form>
+<h2 class="salto-l">Tu plan</h2>
 <div class="pl-res" id="pl-res" aria-live="polite"><noscript><p>El planificador necesita JavaScript.</p></noscript></div>
 </section>
 
@@ -1736,9 +1741,9 @@ const RECOMENDADOS = [];
 </form>
 <div class="em-hoja-c">
 <p class="em-res" id="em-res" aria-live="polite"></p>
-<div class="hoja em-hoja" id="em-hoja"><div class="meses">${MESES.map((_, m) => tablaMes(m, x => comunes.has(x.md) ? { cls: 'f', title: comunes.get(x.md) } : null)).join('')}</div></div>
 <p class="acciones"><button type="button" class="boton" id="em-pdf">Descargar en PDF</button> <button type="button" class="boton boton-2" id="em-imp">Imprimir</button> <button type="button" class="boton boton-2" id="em-borra">Empezar de cero</button></p>
-<p class="em-ok">Lo que escribes se queda en tu navegador. Para otro centro, cambia solo el municipio y descarga otra hoja.</p>
+<div class="hoja em-hoja" id="em-hoja"><div class="meses">${MESES.map((_, m) => tablaMes(m, x => comunes.has(x.md) ? { cls: 'f', title: comunes.get(x.md) } : null)).join('')}</div></div>
+<p class="em-ok em-tras">Lo que escribes se queda en tu navegador. Para otro centro, cambia solo el municipio y descarga otra hoja.</p>
 <noscript><p>Para rellenarlo hace falta JavaScript. Los calendarios ya hechos están en la <a href="/">portada</a>.</p></noscript>
 </div>
 </div>
@@ -1974,9 +1979,10 @@ escribir('404.html', paginas.find(p => p.ruta === '/fuentes/').html
 // Fecha del último cambio de cada página (para el mapa del sitio): data/cambios.json guarda la huella del título, la descripción y el
 // contenido. La fecha solo avanza si cambia el texto; el menú, el pie y el día de hoy no cuentan.
 const ARCHIVO_CAMBIOS = path.join(__dirname, 'data', 'cambios.json');
-const huella = html => require('crypto').createHash('sha1').update([/<title>[\s\S]*?<\/title>/, /<meta name="description"[^>]*>/, /<main id="contenido">[\s\S]*<\/main>/].map(r => (html.match(r) || [''])[0]).join('\n').replaceAll(HOY, '')).digest('hex').slice(0, 10);
+// Los renglones de ayuda y los botones tampoco cuentan: Google pide que la fecha solo cambie con cambios importantes.
+const huella = html => require('crypto').createHash('sha1').update([/<title>[\s\S]*?<\/title>/, /<meta name="description"[^>]*>/, /<main id="contenido">[\s\S]*<\/main>/].map(r => (html.match(r) || [''])[0]).join('\n').replace(/<p class="(para-em|equipo|acciones)">[\s\S]*?<\/p>/g, '').replaceAll(HOY, '')).digest('hex').slice(0, 10);
 const ANTES = fs.existsSync(ARCHIVO_CAMBIOS) ? JSON.parse(fs.readFileSync(ARCHIVO_CAMBIOS, 'utf8')) : {};
-const CAMBIOS = Object.fromEntries(paginas.map(p => { const h = huella(p.html), a = ANTES[p.ruta]; return [p.ruta, a && a[0] === h ? a : [h, HOY]]; }));
+const CAMBIOS = Object.fromEntries(paginas.map(p => { const h = huella(p.html), a = ANTES[p.ruta]; return [p.ruta, a && (a[0] === h || process.env.MISMA_FECHA) ? [h, a[1]] : [h, HOY]]; }));
 fs.writeFileSync(ARCHIVO_CAMBIOS, '{\n' + Object.entries(CAMBIOS).map(([r, v]) => `${JSON.stringify(r)}:${JSON.stringify(v)}`).join(',\n') + '\n}\n');
 // Mapa del sitio, con todas las páginas en tres archivos: principales, ciudades de 20.000 habitantes o más y el resto de municipios.
 // (El 24 dic 2026 los pueblos estuvieron unas horas fuera, por un informe de cobertura del día 21. Los datos de las últimas 24 horas

@@ -149,7 +149,7 @@ select,input[type=date],input[type=number]{font:inherit;color:var(--tinta);backg
 .pie-l li{padding:.18rem 0}
 .pie-n{max-width:80ch}
 ul+.nota{margin:.4rem 0 0}
-.pie-n a{margin-right:1.1rem;line-height:1.9}
+.pie-n a{margin-right:1.1rem;line-height:1.9;display:inline-block}
 
 @media(max-width:26rem){.mes td{height:1.7rem;font-size:.95rem}.planes .n{font-size:2.5rem}.cab nav ul{gap:.1rem .85rem}.cab nav a{font-size:.88rem}.marca{font-size:1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -280,13 +280,13 @@ ul+.nota{margin:.4rem 0 0}
 .regla .w{background:var(--mesa);color:var(--tinta-2)}
 .regla .f{background:var(--rojo);color:#fff;box-shadow:none}.regla .f small{color:#fde8eb}
 .regla .p{background:var(--raya) center/86% 100% no-repeat,#fff;color:var(--boli);font-weight:800;padding-bottom:.6rem}
-.regla .fuera{opacity:.38}
+.regla .fuera{opacity:.85}
 .mom-g .regla{margin-top:.5rem}
 .regla-g{margin-top:1.2rem;gap:4px;padding-top:1.35rem}
 .regla-g span{font-size:1.7rem;padding:.55rem 0 .6rem;min-width:1.65rem}
 .regla-g small{font-size:.7rem}
 .regla-g i{top:-1.2rem;font-size:.75rem;color:var(--tinta)}
-.regla-g .fuera{opacity:.45}
+.regla-g .fuera{opacity:.85}
 @media(prefers-reduced-motion:no-preference){
   .regla-g span{animation:regla-in .5s cubic-bezier(.2,.7,.2,1) both}
   .regla-g span:nth-child(2){animation-delay:.04s}.regla-g span:nth-child(3){animation-delay:.08s}.regla-g span:nth-child(4){animation-delay:.12s}.regla-g span:nth-child(5){animation-delay:.16s}.regla-g span:nth-child(6){animation-delay:.2s}.regla-g span:nth-child(7){animation-delay:.24s}.regla-g span:nth-child(8){animation-delay:.28s}.regla-g span:nth-child(9){animation-delay:.32s}.regla-g span:nth-child(10){animation-delay:.36s}.regla-g span:nth-child(11){animation-delay:.4s}.regla-g span:nth-child(12){animation-delay:.44s}.regla-g span:nth-child(13){animation-delay:.48s}
@@ -487,9 +487,11 @@ h1,h2,h3,.planes .n,.mo-d b,.fa-n,.fs-d,.tc-d{font-variant-numeric:lining-nums}
 .em-horas{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem}
 .em-horas label{font-weight:600;font-size:.92rem}.em-horas label[hidden]{display:none}
 .em-horas input{display:block;width:6rem;margin-top:.25rem}
-.em-res{margin:0 0 1rem;min-height:1.6rem}
+.em-res{margin:0;min-height:1.6rem}
+.em-hoja-c .acciones{margin:.8rem 0 1.3rem}
+.em-tras{margin-top:.8rem}
 .em-hoja{border:1px solid var(--tinta);padding:1.1rem 1.2rem 1.2rem}
-.em-hoja .meses{gap:1.1rem 1.3rem}
+.em-hoja .meses{gap:1.1rem .9rem}
 @media(min-width:60rem){.em-hoja .meses{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .em-hoja .mes caption{font-size:1.1rem}
 .em-hoja .mes td{height:1.75rem;font-size:.95rem}
@@ -502,10 +504,12 @@ h1,h2,h3,.planes .n,.mo-d b,.fa-n,.fs-d,.tc-d{font-variant-numeric:lining-nums}
 .em-a{margin-left:auto!important;font:700 1.15rem/1.1 var(--num);color:var(--rojo)}
 .em-mes td button{display:block;width:100%;height:100%;min-height:1.75rem;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .em-mes td button:hover{background:var(--rosa)}
-.em-mes td.em-no,.k.em-no{color:#8b8580;font-weight:400}
+.em-mes td.em-no,.k.em-no{color:var(--gris);font-weight:400}
 .em-mes td.em-c,.k.em-c{background:#ccc7c1;color:var(--tinta);font-weight:800}
 .em-mes td.em-c{box-shadow:inset 0 0 0 1px #fff}
 .em-mes td.em-r,.leyenda .k.em-r{color:var(--boli);font-weight:800;background:var(--raya) center/92% 100% no-repeat}
+/* en el móvil, un mes por línea: los días hay que poder tocarlos con el dedo */
+@media(max-width:34rem){.em-hoja .meses,.pl-hoja .meses{grid-template-columns:minmax(0,1fr)}.em-mes td button,.pl-mes td button{min-height:2.2rem}.em-hoja .mes td,.pl-hoja .mes td{height:2.2rem;font-size:1.05rem}}
 .em-pie{display:grid;gap:1rem 1.8rem;margin-top:1.1rem;border-top:1px solid var(--linea);padding-top:.9rem;font-size:.9rem;line-height:1.45}
 @media(min-width:44rem){.em-pie{grid-template-columns:2fr 1.3fr 1.2fr}}
 .em-pie ul{list-style:none;margin:0;padding:0}
