@@ -98,4 +98,58 @@ module.exports = [
 <tr><td>San Pedro y San Pablo</td><td>Mar 29 de junio</td><td>Lun 5 de julio</td></tr><tr><td>José Abelardo Quiñones</td><td>Vie 23 de julio</td><td>Lun 26 de julio</td></tr><tr><td>Batalla de Junín</td><td>Vie 6 de agosto</td><td>Lun 9 de agosto</td></tr><tr><td>Combate de Angamos</td><td>Vie 8 de octubre</td><td>Lun 11 de octubre</td></tr><tr><td>Inmaculada Concepción</td><td>Mié 8 de diciembre</td><td>Lun 13 de diciembre</td></tr><tr><td>Batalla de Ayacucho</td><td>Jue 9 de diciembre</td><td>Mar 14 de diciembre</td></tr></tbody></table></div></section>`,
     fuentes: 'Fuente: <a href="https://leyes.congreso.gob.pe/Documentos/2021_2026/ADLP/Texto_Consolidado/31788-TXM.pdf" rel="noopener">Decreto Legislativo 713</a>, con el 23 de julio que añadió la <a href="https://elperuano.pe/noticia/217514-el-feriado-del-proximo-23-de-julio-sera-remunerado-revisa-aqui-el-impacto-laboral-de-la-ley-no-31822" rel="noopener">Ley 31822</a>.',
   },
+  {
+    slug: 'ecuador', ruta: '/feriados-ecuador-2027/', nombre: 'Ecuador', en: 'en Ecuador', lang: 'es-EC', una: 'feriado', varias: 'feriados', comprobado: HOY,
+    titulo: 'Feriados Ecuador 2027: calendario y días de descanso',
+    desc: 'Los 11 feriados de Ecuador en 2027 con el día en que se descansa, los dos descansos de cuatro días y calculadora de días hábiles.',
+    h1: 'Feriados en Ecuador 2027',
+    entrada: 'Son 11 y cuatro cambian de día. Hay dos descansos de cuatro días: Carnaval, y del 30 de octubre al 2 de noviembre.',
+    regla: (H) => ['01-01', '12-25', H.pascua(-48), H.pascua(-47), H.pascua(-2), '11-02', '11-01', ...['05-01', '05-24', '08-10', '10-09'].map(H.ecuador)],
+    f: [
+      ['01-01', 'Año Nuevo'], ['02-08', 'Carnaval'], ['02-09', 'Carnaval'], ['03-26', 'Viernes Santo'], ['04-30', 'Día del Trabajo', '05-01'], ['05-24', 'Batalla de Pichincha'],
+      ['08-09', 'Primer Grito de Independencia', '08-10'], ['10-08', 'Independencia de Guayaquil', '10-09'], ['11-01', 'Independencia de Cuenca', '11-03'], ['11-02', 'Día de los Difuntos'], ['12-25', 'Navidad'],
+    ],
+    propio: `<section><h2>Por qué cambian</h2>
+<p>Si el feriado cae en martes, se descansa el lunes. Si cae en miércoles o jueves, el viernes. Si cae en sábado, el viernes anterior, y si cae en domingo, el lunes. Año Nuevo, Navidad y el martes de Carnaval no se mueven.</p></section>
+<section><h2>El 3 de noviembre</h2>
+<p>Los Difuntos caen en martes y Cuenca en miércoles. Cuando hay dos feriados seguidos así, el del miércoles pasa al lunes: se descansan el 1 y el 2, y el miércoles 3 se trabaja.</p></section>
+<section><h2>Puede haber días extra</h2>
+<p>El Presidente puede suspender la jornada de otros días por decreto. En 2026 lo hizo, por ejemplo, con el <a href="https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODZiYzA5NzktZDI4MC00YWFlLTg4NTktMzk2ZDdjMWUxMjk4LnBkZiJ9" rel="noopener">30 de abril</a>.</p></section>`,
+    fuentes: 'Fuente: <a href="https://files.eluniverso.com/archivos/2017/05/ro-sup-906-ref-serv-pub-cod-tra-20-12-2016.pdf" rel="noopener">Registro Oficial 906 (suplemento) de 2016</a>, la ley que fija los feriados y sus traslados, y <a href="https://www.asambleanacional.gob.ec/es/noticia/47479-en-vigencia-ley-que-regula-los-feriados-se-aplicara" rel="noopener">Asamblea Nacional</a>.',
+  },
+  {
+    slug: 'costa-rica', ruta: '/feriados-costa-rica-2027/', nombre: 'Costa Rica', en: 'en Costa Rica', lang: 'es-CR', una: 'feriado', varias: 'feriados', comprobado: HOY,
+    titulo: 'Feriados Costa Rica 2027: fechas y pago obligatorio',
+    desc: 'Los 12 feriados de Costa Rica en 2027, cuáles son de pago obligatorio y cuáles no, los que caen en fin de semana y calculadora de días hábiles.',
+    h1: 'Feriados en Costa Rica 2027',
+    entrada: 'Son 12: nueve de pago obligatorio y tres que no lo son. Cinco caen en sábado o domingo, y ninguno se pasa al lunes.',
+    regla: (H) => ['01-01', H.pascua(-3), H.pascua(-2), '04-11', '05-01', '07-25', '08-02', '08-15', '08-31', '09-15', '12-01', '12-25'],
+    f: [
+      ['01-01', 'Año Nuevo'], ['03-25', 'Jueves Santo'], ['03-26', 'Viernes Santo'], ['04-11', 'Día de Juan Santamaría'], ['05-01', 'Día del Trabajo'], ['07-25', 'Anexión del Partido de Nicoya'],
+      ['08-02', 'Virgen de los Ángeles', '', 'pago no obligatorio'], ['08-15', 'Día de la Madre'], ['08-31', 'Día de la Persona Negra y la Cultura Afrocostarricense', '', 'pago no obligatorio'],
+      ['09-15', 'Día de la Independencia'], ['12-01', 'Abolición del Ejército', '', 'pago no obligatorio'], ['12-25', 'Navidad'],
+    ],
+    propio: `<section><h2>Qué cambia si el pago no es obligatorio</h2>
+<p>Depende de cómo te paguen. Si cobras por mes o por quincena, o trabajas en comercio, los 12 feriados ya van en tu salario. Si cobras por semana fuera del comercio, el 2 de agosto, el 31 de agosto y el 1 de diciembre solo se pagan si los trabajas.</p></section>
+<section><h2>Si te toca trabajar</h2>
+<p>Nadie está obligado a trabajar un feriado, salvo en algunas actividades que marca el Código de Trabajo. Con salario mensual o quincenal, trabajarlo suma un pago sencillo, hasta completar el doble.</p></section>`,
+    fuentes: 'Fuente: <a href="https://www.mtss.go.cr/temas-laborales/feriados/feriados_calendario_2027.pdf" rel="noopener">calendario de feriados 2027 del Ministerio de Trabajo y Seguridad Social</a>.',
+  },
+  {
+    slug: 'republica-dominicana', ruta: '/dias-feriados-republica-dominicana-2027/', nombre: 'República Dominicana', en: 'en República Dominicana', lang: 'es-DO', una: 'día feriado', varias: 'días feriados', comprobado: HOY,
+    titulo: 'Días feriados 2027 en República Dominicana: calendario',
+    desc: 'Los 12 días feriados de República Dominicana en 2027, los dos que se cambian al lunes, los fines de semana largos y calculadora de días hábiles.',
+    h1: 'Días feriados en República Dominicana 2027',
+    entrada: 'Son 12. Dos se cambian al lunes, los dos en enero: Reyes se descansa el 4 y Duarte el 25.',
+    regla: (H) => ['01-01', '01-21', '02-27', H.pascua(-2), H.pascua(60), '09-24', '12-25', ...['01-06', '01-26', '05-01', '08-16', '11-06'].map(H.lunesArgentina)],
+    f: [
+      ['01-01', 'Año Nuevo'], ['01-04', 'Día de los Santos Reyes', '01-06'], ['01-21', 'Nuestra Señora de la Altagracia'], ['01-25', 'Día de Duarte', '01-26'], ['02-27', 'Día de la Independencia'], ['03-26', 'Viernes Santo'],
+      ['05-01', 'Día del Trabajo'], ['05-27', 'Corpus Christi'], ['08-16', 'Día de la Restauración'], ['09-24', 'Nuestra Señora de las Mercedes'], ['11-06', 'Día de la Constitución'], ['12-25', 'Navidad'],
+    ],
+    propio: `<section><h2>Enero, el mejor mes</h2>
+<p>Tiene cuatro feriados. La Altagracia no se cambia y cae en jueves 21; el lunes 25 se descansa por Duarte. Si pides el viernes 22, descansas cinco días seguidos.</p></section>
+<section><h2>Los que no se mueven</h2>
+<p>Año Nuevo, la Altagracia, la Independencia, Viernes Santo, Corpus Christi, las Mercedes y Navidad se quedan en su día. El resto pasa al lunes cuando cae de martes a viernes. La Independencia, el Día del Trabajo, la Constitución y Navidad caen este año en sábado.</p></section>`,
+    fuentes: 'Fuente: <a href="https://republica-dominicana.justia.com/nacionales/leyes/ley-139-97/gdoc" rel="noopener">Ley 139-97</a> y <a href="https://presidencia.gob.do/noticias/ministerio-de-trabajo-informa-dias-feriados-correspondientes-al-ano-2026" rel="noopener">Ministerio de Trabajo</a> (cómo la aplica).',
+  },
 ];
