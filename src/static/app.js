@@ -248,6 +248,68 @@
     cargar(irA.getAttribute('data-src')).then(function (D) { buscador(irA, D, function (l) { location.href = l.u; }); });
   }, { once: true });
 
+  // ---------- PDF de una hoja (A4 apaisada) ----------
+  // Se dibuja aquí con lo que ya está en la página: los 12 meses y la tabla de festivos. Letra Helvetica, que todo lector de PDF trae.
+  function pdfPagina() {
+    var CP = { '€': 128, '‘': 145, '’': 146, '“': 147, '”': 148, '–': 150, '—': 151, 'Š': 138, 'š': 154, 'Ž': 142, 'ž': 158, 'Œ': 140, 'œ': 156 };
+    var cx = document.createElement('canvas').getContext('2d'), o = [];
+    var ancho = function (t, n, b) { cx.font = (b ? 'bold ' : '') + '100px Helvetica, Arial, sans-serif'; return cx.measureText(t).width * n / 100; };
+    var bytes = function (t) { // a la tabla de letras del PDF (WinAnsi); lo que no esté, sin su acento
+      return t.replace(/[\s\S]/g, function (c) { var n = c.charCodeAt(0); return n < 256 ? c : CP[c] ? String.fromCharCode(CP[c]) : c.normalize('NFD').charAt(0).replace(/[^\x20-\x7e]/, ''); });
+    };
+    var ROJO = '.81 .12 .15', TINTA = '.11 .11 .1', GRIS = '.42 .4 .38';
+    var txt = function (t, x, y, n, col, b, al) {
+      if (al) x -= ancho(t, n, b) / (al === 'c' ? 2 : 1);
+      o.push('BT ' + (col || TINTA) + ' rg /' + (b ? 'B' : 'R') + ' ' + n + ' Tf ' + x.toFixed(1) + ' ' + y.toFixed(1) + ' Td (' + bytes(t).replace(/([\\()])/g, '\\$1') + ') Tj ET');
+    };
+    var caja = function (x, y, w, h, col, borde) { o.push(col + (borde ? ' RG 1 w ' : ' rg ') + [x, y, w, h].map(function (v) { return v.toFixed(1); }).join(' ') + ' re ' + (borde ? 'S' : 'f')); };
+    var parte = function (t, w, n) { var ls = [''], ps = t.split(' '); ps.forEach(function (q) { var k = ls.length - 1, u = ls[k] ? ls[k] + ' ' + q : q; if (ls[k] && ancho(u, n) > w) ls.push(q); else ls[k] = u; }); return ls; };
+    var limpio = function (n) { return n ? n.textContent.replace(/\s+/g, ' ').trim() : ''; };
+    var W = 842, M = 34, y = 548, h1 = limpio(document.querySelector('h1')), tam = 24;
+    while (ancho(h1, tam, true) > W - 2 * M - 130 && tam > 12) tam--;
+    txt(h1, M, y, tam, TINTA, true); txt('festivospuentes.com', W - M, y, 10, ROJO, true, 'd');
+    y -= 17; parte(limpio(document.querySelector('.portada .entrada')), W - 2 * M, 10).slice(0, 3).forEach(function (l) { txt(l, M, y, 10, GRIS); y -= 13; });
+    y -= 4; caja(M, y, W - 2 * M, 1.6, TINTA); y -= 20;
+    var cw = 16.8, ch = 18.6, paso = (W - 2 * M - 6 * 7 * cw) / 5 + 7 * cw, alto = 164;
+    [].slice.call(document.querySelectorAll('table.mes'), 0, 12).forEach(function (t, k) {
+      var x0 = M + (k % 6) * paso, y0 = y - Math.floor(k / 6) * alto;
+      txt(limpio(t.caption), x0 + 3, y0, 12, TINTA, true);
+      [].forEach.call(t.tHead.rows[0].cells, function (c, j) { txt(limpio(c), x0 + (j + .5) * cw, y0 - 14, 7, j === 6 ? ROJO : GRIS, false, 'c'); });
+      [].forEach.call(t.tBodies[0].rows, function (r, i) {
+        [].forEach.call(r.cells, function (c, j) {
+          var d = limpio(c); if (!d) return;
+          var f = c.classList.contains('f'), l = f && c.classList.contains('fl'), cy = y0 - 31 - i * ch;
+          if (f) caja(x0 + j * cw + .8, cy - 5.4, cw - 1.6, ch - 2.6, ROJO, l);
+          txt(d, x0 + (j + .5) * cw, cy, 10.5, f && !l ? '1 1 1' : l ? ROJO : j === 6 ? ROJO : j === 5 ? GRIS : TINTA, f, 'c');
+        });
+      });
+    });
+    y -= 2 * alto - 6; caja(M, y, W - 2 * M, .6, GRIS); y -= 15;
+    var fs = [].slice.call(document.querySelectorAll('#festivos tbody tr')), col = Math.ceil(fs.length / 3), cx0 = (W - 2 * M) / 3;
+    fs.forEach(function (r, i) {
+      var x = M + Math.floor(i / col) * cx0, yy = y - (i % col) * 13, n = r.cells[1].cloneNode(true), q = n.querySelector('.amb'); if (q) n.removeChild(q);
+      var fie = limpio(n), loc = /local/i.test(q ? q.textContent : fie), t = fie + (loc && !/^Fiesta local/.test(fie) ? ' (fiesta local)' : '');
+      while (ancho(t, 9) > cx0 - 104) t = t.replace(/.(…)?$/, '…').replace(/ …$/, '…');
+      txt(limpio(r.cells[0]), M + Math.floor(i / col) * cx0, yy, 9, loc ? ROJO : TINTA, true); txt(t.replace('…', '...'), x + 98, yy, 9);
+    });
+    y -= col * 13 + 6;
+    if (document.querySelector('table.mes .fl')) { caja(M, y - 2, 9, 9, ROJO); txt('Festivo', M + 13, y, 8, GRIS); caja(M + 52, y - 2, 9, 9, ROJO, true); txt(/isla:/.test(limpio(document.querySelector('.portada .entrada'))) ? 'Fiesta de la isla' : 'Fiesta local', M + 66, y, 8, GRIS); }
+    txt('Festivos del BOE y de los boletines oficiales. Comprueba siempre el calendario de tu empresa.', W - M, y, 8, GRIS, false, 'd');
+    var cuerpo = o.join('\n'), objs = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>',
+      '<</Type/Page/Parent 2 0 R/MediaBox[0 0 842 595]/Contents 4 0 R/Resources<</Font<</R 5 0 R/B 6 0 R>>>>>>', '<</Length ' + cuerpo.length + '>>\nstream\n' + cuerpo + '\nendstream',
+      '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>', '<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>', '<</Title(' + bytes(h1).replace(/([\\()])/g, '\\$1') + ')/Producer(festivospuentes.com)>>'];
+    var pdf = '%PDF-1.4\n', xs = objs.map(function (b, i) { var n = pdf.length; pdf += (i + 1) + ' 0 obj\n' + b + '\nendobj\n'; return ('000000000' + n).slice(-10) + ' 00000 n \n'; }), fin = pdf.length;
+    pdf += 'xref\n0 8\n0000000000 65535 f \n' + xs.join('') + 'trailer\n<</Size 8/Root 1 0 R/Info 7 0 R>>\nstartxref\n' + fin + '\n%%EOF';
+    var u8 = new Uint8Array(pdf.length); for (var i = 0; i < pdf.length; i++) u8[i] = pdf.charCodeAt(i);
+    return new Blob([u8], { type: 'application/pdf' });
+  }
+  [].forEach.call(document.querySelectorAll('[data-pdf]'), function (b) {
+    b.addEventListener('click', function () {
+      var a = el('a'); a.href = URL.createObjectURL(pdfPagina()); a.download = norm(document.querySelector('h1').textContent).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(a.href); }, 60000);
+    });
+  });
+
   // ---------- imprimir ----------
   var bi = document.querySelectorAll('[data-imprimir]');
   for (var b = 0; b < bi.length; b++) bi[b].addEventListener('click', function () { window.print(); });

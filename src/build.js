@@ -432,7 +432,7 @@ const deUnico = l => {
 const enUnico = l => l.kind === 'muni' && deUnico(l) !== l.de ? `${l.en} (${l.grupo || l.parent.nombre})` : l.en;
 const tituloLugar = l => {
   const de = deUnico(l);
-  if (l.kind === 'muni') for (const t of [`Calendario laboral ${YEAR} ${de}: festivos y fiestas locales`, `Calendario laboral ${YEAR} ${de}: fiestas locales`]) if (t.length <= 65) return t;
+  if (l.kind === 'muni') for (const t of [`Calendario laboral ${YEAR} ${de}: festivos y PDF`, `Calendario laboral ${YEAR} ${de} (PDF)`]) if (t.length <= 65) return t;
   for (const t of [`Calendario laboral ${YEAR} ${de}: festivos y puentes`, `Calendario laboral ${YEAR} ${de}`, `Festivos ${YEAR} ${de}`]) if (t.length <= 62) return t;
   return `Festivos ${YEAR} ${de}`;
 };
@@ -446,8 +446,8 @@ const descLugar = (l, an) => {
   const fechas = n => lista(fl.map(x => corto(x.i) + (n && !x.fest.sinNombre ? ` (${x.fest.nombre})` : '')));
   const en = enUnico(l);
   const ops = [
-    `Fiestas locales ${YEAR} ${en}: ${fechas(true)}. Sus ${l.fm.size} festivos, ${pu} y ${an.labTotal} días laborables, con calendario mes a mes.`,
-    `Fiestas locales ${YEAR} ${en}: ${fechas(false)}. Sus ${l.fm.size} festivos, ${pu} y ${an.labTotal} días laborables, con calendario mes a mes.`,
+    `Fiestas locales ${YEAR} ${en}: ${fechas(true)}. Sus ${l.fm.size} festivos, ${pu} y ${an.labTotal} días laborables. Calendario para imprimir en PDF.`,
+    `Fiestas locales ${YEAR} ${en}: ${fechas(false)}. Sus ${l.fm.size} festivos, ${pu} y ${an.labTotal} días laborables. Calendario para imprimir en PDF.`,
     `Fiestas locales ${YEAR} ${en}: ${fechas(false)}. Sus ${l.fm.size} festivos, ${pu} y ${an.labTotal} días laborables.`,
   ];
   return ops.find(d => d.length <= 158) || ops[2];
@@ -690,6 +690,7 @@ ${cuerpoL}${deDonde || fuera.length ? `<p class="nota">${deDonde}${fuera.length 
 <h1>Calendario laboral ${YEAR} ${deUnico(l)}</h1>
 <p class="entrada">${entrada}</p>
 ${fraseCatala(l, propios)}
+${l.kind === 'ccaa' ? '' : '<p class="acciones"><button type="button" class="boton" data-pdf>Descargar en PDF</button></p>'}
 ${l.kind === 'ccaa' ? `<div class="ir-a" data-ir-a data-src="${RUTA_DATOS}"><p class="mi-t">Busca tu municipio</p>${busca('ir', 'Escribe el nombre')}</div>` : ''}
 </div>
 </section>
