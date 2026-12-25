@@ -517,6 +517,11 @@ ${tablaPuentes(ccaa('MAD').an.puentes.filter(p => CCAAS.filter(l => l.code !== '
 })();
 
 // ---------- páginas de cada lugar ----------
+// Enlace a la otra web de Fran, Reparte Vacaciones (dijo que sí el 25 dic 2026). Una línea debajo de los festivos en municipios, islas, comunidades
+// y /festivos-AÑO/; nunca en las escolares ni en las legales. En los municipios lleva nofollow: son miles y no se trata de fabricar enlaces.
+const enlaceEquipo = (l = null) => l && l.kind === 'ccaa'
+  ? `<p class="equipo">¿Organizas un equipo? En nuestra otra web hay un <a href="https://repartevacaciones.com/cuadrante-vacaciones-${YEAR}-excel">cuadrante de vacaciones ${YEAR}</a> en Excel y en PDF, con los festivos ${esc(l.de)}.</p>`
+  : `<p class="equipo">¿Organizas un equipo? En nuestra otra web puedes <a href="https://repartevacaciones.com/"${l ? ' rel="nofollow"' : ''}>repartir sus vacaciones de ${YEAR}</a>.</p>`;
 // Los días por los que más se pregunta y que aquí se trabajan
 function noFiesta(l) {
   const ss = `/puentes-${YEAR}/semana-santa/`;
@@ -703,6 +708,7 @@ ${leyenda(an.festivos.some(x => x.fest.tipo === 'L' || x.fest.tipo === 'I') ? `<
 <h2>Festivos de ${YEAR} ${l.en}</h2>
 ${tablaFestivos(l)}
 ${noFiesta(l)}
+${enlaceEquipo(l)}
 ${aran}
 </section>
 ${l.kind === 'muni' ? coincidencias(l) : ''}${l.kind === 'ccaa' ? propioCcaa(l) : ''}
@@ -1771,6 +1777,7 @@ ${pliega('Por comunidad', `<table class="datos num"><thead><tr><th scope="col">C
 ${comunesF.map(f => `<tr><td class="nb">${fechaTabla(IDX.get(f[0]))}</td><td>${esc(f[1])}</td></tr>`).join('\n')}
 </tbody></table></div>
 <p>${cap(lista(comunesF.filter(f => DAYS[IDX.get(f[0])].w === 6).map(f => largo(IDX.get(f[0])).replace(/^\S+ /, 'el '))))} caen en sábado: <a href="${RUTA_FINDE}">qué pasa con los festivos en sábado o domingo</a>.</p>
+${enlaceEquipo()}
 </section>
 <section><h2>En cada comunidad</h2>
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Sus otros festivos</th></tr></thead><tbody>
