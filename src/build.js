@@ -32,6 +32,8 @@ const MUNIS = fs.readdirSync(path.join(__dirname, 'data')).filter(f => f.startsW
 
 const SITE = (process.env.SITE_URL || process.env.URL || 'https://festivospuentes.com').replace(/\/$/, '');
 const NETLIFY_APP = 'https://calendario-laboral-festivos.netlify.app'; // dirección antigua: se redirige al dominio propio
+// Contador de visitas sin cookies (Fran: «Solo el contador», 25 dic 2026). Para quitarlo: CONTADOR = '' y su párrafo del aviso legal.
+const CONTADOR = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9e9bc7a6849941d1a2170de9de0815ab"}'></script>`;
 const ADSENSE = 'pub-3888206236683945'; // cuenta de AdSense de Fran: meta de verificación y ads.txt (de momento sin anuncios ni cookies)
 const MARCA = 'Días en rojo';
 const OUT = path.join(__dirname, 'dist');
@@ -418,6 +420,7 @@ ${cuerpo}
 </div>
 </footer>
 ${(scripts || []).map(x => `<script src="${x}" defer></script>`).join('')}<script src="/app.js?v=${V_JS}" defer></script>
+${CONTADOR}
 </body>
 </html>
 `;
@@ -1924,7 +1927,7 @@ pagina({
 <p>Los datos nacionales y autonómicos se comprobaron contra el BOE el ${comprobadoTxt(COMPROBADO)}. Si ves un error, el calendario oficial es siempre el del boletín.</p>
 </div>` });
 pagina({
-  ruta: '/aviso-legal/', titulo: `Aviso legal y privacidad · ${MARCA}`, desc: `Aviso legal y privacidad de ${MARCA}: web independiente, sin cookies ni recogida de datos personales.`, migas: [['Aviso legal y privacidad', '/aviso-legal/']],
+  ruta: '/aviso-legal/', titulo: `Aviso legal y privacidad · ${MARCA}`, desc: `Aviso legal y privacidad de ${MARCA}: web independiente, sin cookies y con un contador de visitas que no te identifica.`, migas: [['Aviso legal y privacidad', '/aviso-legal/']],
   cuerpo: `<section class="portada"><div class="ancho"><h1>Aviso legal y privacidad</h1></div></section>
 <div class="ancho texto">
 <h2>Qué es esta web</h2>
@@ -1933,6 +1936,8 @@ pagina({
 <p>El titular de ${MARCA} (festivospuentes.com) es Francisco Belmonte.</p>
 <h2>Datos personales y cookies</h2>
 <p>Esta web no pide datos personales, no tiene formularios de registro y no usa cookies. La calculadora funciona en tu navegador y no envía las fechas a ningún sitio. Si eliges tu municipio, se recuerda solo en tu navegador; con «Cambiar» se borra. En el calendario de empresa, el nombre, el logotipo, el horario y los cierres también se quedan solo en tu navegador; «Empezar de cero» los borra. El alojamiento (GitHub Pages, de GitHub) registra datos técnicos de cada visita, como la dirección IP, para poder servir las páginas.</p>
+<h2>Contador de visitas</h2>
+<p>Contamos las visitas con Cloudflare Web Analytics para saber qué páginas son útiles. No usa cookies, no guarda nada en tu navegador y no te identifica. Para contar, tu navegador envía a Cloudflare datos técnicos: la página que ves, de dónde vienes, el tipo de navegador y de aparato, el país y lo que tarda en cargar. Como en cualquier conexión, Cloudflare recibe también tu dirección IP. Nosotros solo vemos totales. Más detalles en la <a href="https://www.cloudflare.com/privacypolicy/">política de privacidad de Cloudflare</a>.</p>
 <h2>Publicidad</h2>
 <p>Ahora mismo la web no muestra publicidad. Está en revisión para mostrar anuncios de Google AdSense. Antes de que aparezca el primer anuncio, esta página explicará qué cookies se usan, y la web te preguntará si las aceptas o las rechazas.</p>
 <h2>Contenido</h2>
