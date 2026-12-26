@@ -126157,6 +126157,99 @@
    ]
   },
   {
+   "id": "asturias-llanes",
+   "nombre": "Llanes",
+   "tipo": "municipio",
+   "pertenece_a": "asturias",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/asturias/llanes/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Reyes",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-07-22",
+     "dia": "jueves",
+     "nombre": "La Magdalena",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-07-26",
+     "dia": "lunes",
+     "nombre": "Santa Ana",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Lunes siguiente a la Asunción de la Virgen",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Día de Asturias",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Navidad",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
    "id": "asturias-mieres",
    "nombre": "Mieres",
    "tipo": "municipio",
@@ -127180,6 +127273,99 @@
    ]
   },
   {
+   "id": "asturias-pilona",
+   "nombre": "Piloña",
+   "tipo": "municipio",
+   "pertenece_a": "asturias",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/asturias/pilona/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Reyes",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-06-14",
+     "dia": "lunes",
+     "nombre": "San Antonio",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Lunes siguiente a la Asunción de la Virgen",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Día de Asturias",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-10-15",
+     "dia": "viernes",
+     "nombre": "Santa Teresa",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Navidad",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
    "id": "asturias-ponga",
    "nombre": "Ponga",
    "tipo": "municipio",
@@ -127831,11 +128017,197 @@
    ]
   },
   {
+   "id": "asturias-salas",
+   "nombre": "Salas",
+   "tipo": "municipio",
+   "pertenece_a": "asturias",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/asturias/salas/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Reyes",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-04-27",
+     "dia": "martes",
+     "nombre": "Martes de Ferias",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Lunes siguiente a la Asunción de la Virgen",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-08-23",
+     "dia": "lunes",
+     "nombre": "El Bollo",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Día de Asturias",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Navidad",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
    "id": "asturias-san-martin-de-oscos",
    "nombre": "San Martín de Oscos",
    "tipo": "municipio",
    "pertenece_a": "asturias",
    "url": "https://festivospuentes.com/calendario-laboral-2027/asturias/san-martin-de-oscos/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Reyes",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-02-09",
+     "dia": "martes",
+     "nombre": "Martes de Carnaval",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Lunes siguiente a la Asunción de la Virgen",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Día de Asturias",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-11",
+     "dia": "jueves",
+     "nombre": "San Martín",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Navidad",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "asturias-san-martin-del-rey-aurelio",
+   "nombre": "San Martín del Rey Aurelio",
+   "tipo": "municipio",
+   "pertenece_a": "asturias",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/asturias/san-martin-del-rey-aurelio/",
    "festivos": [
     {
      "fecha": "2027-01-01",
@@ -128925,6 +129297,192 @@
      "dia": "lunes",
      "nombre": "Día posterior a La Feriona",
      "ambito": "local"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Navidad",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "asturias-tineo",
+   "nombre": "Tineo",
+   "tipo": "municipio",
+   "pertenece_a": "asturias",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/asturias/tineo/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Reyes",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-06-29",
+     "dia": "martes",
+     "nombre": "San Pedro",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Lunes siguiente a la Asunción de la Virgen",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-08-19",
+     "dia": "jueves",
+     "nombre": "San Roque",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Día de Asturias",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-06",
+     "dia": "lunes",
+     "nombre": "Día de la Constitución Española",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-08",
+     "dia": "miércoles",
+     "nombre": "Inmaculada Concepción",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-12-25",
+     "dia": "sábado",
+     "nombre": "Navidad",
+     "ambito": "nacional"
+    }
+   ]
+  },
+  {
+   "id": "asturias-valdes",
+   "nombre": "Valdés",
+   "tipo": "municipio",
+   "pertenece_a": "asturias",
+   "url": "https://festivospuentes.com/calendario-laboral-2027/asturias/valdes/",
+   "festivos": [
+    {
+     "fecha": "2027-01-01",
+     "dia": "viernes",
+     "nombre": "Año Nuevo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-01-06",
+     "dia": "miércoles",
+     "nombre": "Reyes",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-25",
+     "dia": "jueves",
+     "nombre": "Jueves Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-03-26",
+     "dia": "viernes",
+     "nombre": "Viernes Santo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-01",
+     "dia": "sábado",
+     "nombre": "Fiesta del Trabajo",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-21",
+     "dia": "viernes",
+     "nombre": "Día del Fuero de Valdés",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-08-16",
+     "dia": "lunes",
+     "nombre": "Lunes siguiente a la Asunción de la Virgen",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-08-23",
+     "dia": "lunes",
+     "nombre": "San Timoteo",
+     "ambito": "local"
+    },
+    {
+     "fecha": "2027-09-08",
+     "dia": "miércoles",
+     "nombre": "Día de Asturias",
+     "ambito": "autonómica"
+    },
+    {
+     "fecha": "2027-10-12",
+     "dia": "martes",
+     "nombre": "Fiesta Nacional de España",
+     "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-11-01",
+     "dia": "lunes",
+     "nombre": "Todos los Santos",
+     "ambito": "nacional"
     },
     {
      "fecha": "2027-12-06",

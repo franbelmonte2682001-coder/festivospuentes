@@ -38,7 +38,9 @@ Las Regueras|02-09 Martes de Carnaval|06-14 San Antonio
 Laviana|02-09 Martes de Carnaval|06-24 San Juan
 Lena|04-05 Festividad de la Flor|10-11 Las Ferias
 Llanera|02-09 Antroxu|05-15 San Isidro Labrador
-! Llanes
+Llanes|07-22 La Magdalena|07-26 Santa Ana
+> Posada|03-19|12-13
+> Nueva y el Valle de San Jorge|04-23|09-14
 Mieres|06-24 San Juan|09-27 Mártires de Valdecuna
 > el Valle de Turón|09-14|09-27
 Morcín|01-18 San Antón (lunes posterior)|06-14 San Antonio (lunes posterior)
@@ -51,7 +53,9 @@ Parres|05-21 Santa Rita de Casia|07-26 El Bolín
 Peñamellera Alta|06-14 San Antonio (día posterior)|07-23 La Magdalena (día posterior)
 Peñamellera Baja|08-17 Día siguiente a San Roque|09-20 Lunes siguiente a San Cipriano
 Pesoz|08-02|12-07
-! Piloña
+Piloña|06-14 San Antonio|10-15 Santa Teresa
+> Villamayor|05-28|05-31
+> Sevares|06-25|10-11
 Ponga|08-17 Nuestra Señora de la Asunción|10-11
 Pravia|05-27 El Corpus|09-06 El Cristo
 Proaza|06-24 San Juan|09-15 Remedios
@@ -60,9 +64,12 @@ Quirós|03-19 San José|09-29 San Miguel
 Ribadesella|02-08 Lunes de Carnaval|06-24 San Juan
 Ribera de Arriba|05-18 Día de los Mayores|12-13 Santa Lucía
 Riosa|06-14 San Antonio|10-01 Nuestra Señora del Rosario
-! Salas
+Salas|04-27 Martes de Ferias|08-23 El Bollo
+> Cornellana|04-27|06-24
+> La Espina|04-27|07-05
 San Martín de Oscos|02-09 Martes de Carnaval|11-11 San Martín
-! San Martín del Rey Aurelio
+San Martín del Rey Aurelio|02-09 Martes de Carnaval|11-11 San Martín
+> El Entrego y La Güeria|02-09|11-30
 San Tirso de Abres|02-09 Martes de Carnaval|06-24 San Juan
 Santa Eulalia de Oscos|02-09 Martes de Carnaval|10-11
 Santo Adriano|06-14 San Antonio|07-16 El Carmen
@@ -75,8 +82,10 @@ Soto del Barco|06-24 San Juan|06-29 San Pedro
 Tapia de Casariego|06-29 San Pedro|07-16 Virgen del Carmen
 Taramundi|02-09 Martes de Carnaval|11-11 San Martín
 Teverga|06-29 San Pedro|11-22 Día posterior a La Feriona
-! Tineo
-! Valdés
+Tineo|06-29 San Pedro|08-19 San Roque
+> Navelgas|06-29|08-27
+Valdés|05-21 Día del Fuero de Valdés|08-23 San Timoteo
+> Trevías|08-23|09-29
 Vegadeo|06-14 Lunes de Feria|08-17 Día posterior a las fiestas patronales
 Villanueva de Oscos|02-09 Martes de Carnaval|07-26 Santa Ana
 Villaviciosa|09-13 Nuestra Señora del Portal|09-15 Nuestra Señora del Portal

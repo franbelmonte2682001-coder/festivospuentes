@@ -415,7 +415,7 @@ ${cuerpo}
 <p class="pie-t">Calendario laboral ${YEAR} por comunidad</p>
 <ul class="pie-l">${CCAAS.map(l => `<li><a href="${l.path}">${esc(l.nombre)}</a></li>`).join('')}</ul>
 <p class="pie-n">No somos una página oficial. Las fechas salen del BOE y de los boletines de cada comunidad y provincia; tu empresa puede tener otro calendario.</p>
-<p class="pie-n pie-mas"><a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_FL}">Fiestas locales ${YEAR}</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_EMPRESA}">Calendario de empresa</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="${RUTA_FINDE}">Festivos en sábado</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
+<p class="pie-n pie-mas"><a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_FL}">Fiestas locales ${YEAR}</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> ${Date.now() < Date.UTC(YEAR, 0, 13) ? `<a href="${RUTA_VUELTA}">Vuelta al cole en enero</a> ` : ''}<a href="${RUTA_BLANCA}">Semana Blanca ${YEAR}</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_EMPRESA}">Calendario de empresa</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="${RUTA_FINDE}">Festivos en sábado</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
@@ -1361,7 +1361,7 @@ ${E.etapas.map(([n, a, b], i) => `<tr><td>${esc(n)}</td>${conInicio ? `<td class
 </tbody></table></div>
 </section>
 <p class="nota">Fuente: ${E.fuentes.map(f => `<a href="${f.url}" rel="noopener">${esc(f.texto)}</a>`).join('; ')}. ${esc(E.aplica)} Cada colegio puede tener días propios: pregunta en el tuyo.</p>
-<p>${P ? `<a href="${RUTA_ESC}${l.slug}/">Calendario escolar de las otras provincias de ${esc(l.nombre)}</a>. ` : ''}<a href="${RUTA_ESC}">Calendario escolar 2026-2027 de otras comunidades</a>.</p>
+<p>${P ? `<a href="${RUTA_ESC}${l.slug}/">Calendario escolar de las otras provincias de ${esc(l.nombre)}</a>. ` : ''}<a href="${RUTA_ESC}">Calendario escolar 2026-2027 de otras comunidades</a>. Compara también la <a href="${RUTA_VUELTA}">vuelta al cole en enero</a> y la <a href="${RUTA_BLANCA}">Semana Blanca de ${YEAR}</a>.</p>
 </div>`;
     const desc = M
       ? `Calendario escolar 2026-2027 ${N.de}: mínimos de Navidad y Semana Santa y último día de clase. Cada colegio fija sus fechas.`
@@ -1795,6 +1795,11 @@ function localesDelMes(m) {
 ${gr.length ? pliega(`Ciudades de más de 20.000 habitantes, día a día`, `<table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Ciudades</th></tr></thead><tbody>${gr.map(([i, ls]) => `<tr><td class="nb">${fechaTabla(i)}</td><td>${ls.map(enl).join(', ')}</td></tr>`).join('')}</tbody></table>`) : ''}
 <p><a class="alto" href="${RUTA_FL}">Todas las fiestas locales, por provincia</a></p></section>`;
 }
+// Días por los que mucha gente pregunta y que se trabajan, con los municipios donde sí son fiesta
+const diasDuda = (h2, frase, mds) => `<section><h2>${h2}</h2>
+<p>${frase}</p>
+<div class="scroll"><table class="datos"><tbody>${mds.map(md => { const i = IDX.get(md), ms = LUGARES.filter(x => x.kind === 'muni' && x.propios.includes(md)).sort(antesGrandes); return `<tr><td class="nb">${fechaTabla(i)}</td><td>${ms.length ? `Fiesta en ${plural(ms.length, 'municipio', 'municipios')}${ms.length > 3 ? ', como' : ':'} ${lista(ms.slice(0, 3).map(x => `<a href="${x.path}">${esc(x.nombre)}</a>`))}` : 'En ninguno'}${md === '01-07' ? `. <a href="${DIAS_SUELTOS[0].ruta}">Mira en cuáles</a>` : ''}</td></tr>`; }).join('')}</tbody></table></div></section>
+`;
 (function meses() {
   MESES.forEach((mes, m) => {
     const filas = filasMes(m);
@@ -1817,10 +1822,7 @@ ${filas.map(f => `<tr><td class="nb">${fechaTabla(f.i)}</td><td>${(sp => sp ? `<
 </tbody></table></div>` : '<p>Solo hay fiestas locales.</p>'}
 </section>
 ${localesDelMes(m)}
-${m === 0 ? `<section><h2>¿Y los días de alrededor de Reyes?</h2>
-<p>Se trabajan. Solo son fiesta local en algún municipio:</p>
-<div class="scroll"><table class="datos"><tbody>${['01-04', '01-05', '01-07', '01-08', '01-11'].map(md => { const i = IDX.get(md), ms = LUGARES.filter(x => x.kind === 'muni' && x.propios.includes(md)).sort(antesGrandes); return `<tr><td class="nb">${fechaTabla(i)}</td><td>${ms.length ? `Fiesta en ${plural(ms.length, 'municipio', 'municipios')}${ms.length > 3 ? ', como' : ':'} ${lista(ms.slice(0, 3).map(x => `<a href="${x.path}">${esc(x.nombre)}</a>`))}` : 'En ninguno'}${md === '01-07' ? `. <a href="${DIAS_SUELTOS[0].ruta}">Mira en cuáles</a>` : ''}</td></tr>`; }).join('')}</tbody></table></div></section>
-` : ''}<section><h2>Días laborables</h2>
+${m === 0 ? diasDuda('¿Y los días de alrededor de Reyes?', 'Se trabajan. Solo son fiesta local en algún municipio:', ['01-04', '01-05', '01-07', '01-08', '01-11']) : m === 2 ? diasDuda('¿Y los demás días de Semana Santa?', 'El Lunes, el Martes y el Miércoles Santo se trabajan, igual que el 30 y el 31 de marzo. Solo son fiesta local en algún municipio:', ['03-22', '03-23', '03-24', '03-30', '03-31']) : ''}<section><h2>Días laborables</h2>
 <p>${(a => { const b = lv - nacionales.filter(f => DAYS[f.i].w >= 1 && DAYS[f.i].w <= 5).length; return `<strong>${b}</strong> sin contar los festivos de cada comunidad${a === b ? `, los mismos que en ${mes} de 2026` : `; en ${mes} de 2026 fueron ${a}`}.`; })(lab26(m))}</p>
 ${pliega('Por comunidad', `<table class="datos num"><thead><tr><th scope="col">Comunidad</th><th scope="col">Días laborables</th><th scope="col">Festivos entre semana</th></tr></thead><tbody>${CCAAS.map(l => `<tr><td><a href="${l.path}">${esc(l.nombre)}</a></td><td>${l.an.labMes[m]}</td><td>${l.an.festivos.filter(x => x.m === m && x.w >= 1 && x.w <= 5).map(x => x.d).join(', ')}</td></tr>`).join('')}</tbody></table>`)}</section>
 <nav class="pasos" aria-label="Otros meses">${m > 0 ? `<a href="/festivos-${YEAR}/${MESES[m - 1]}/">Festivos de ${MESES[m - 1]}</a>` : '<span></span>'}${m < 11 ? `<a href="/festivos-${YEAR}/${MESES[m + 1]}/">Festivos de ${MESES[m + 1]}</a>` : '<span></span>'}</nav>
