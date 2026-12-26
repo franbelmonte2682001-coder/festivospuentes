@@ -599,6 +599,61 @@ function coincidencias(l) {
   }
   return `<section id="locales-uso"><h2>Las 2 fiestas ${l.de}</h2><ul>${fechas.join('')}</ul>${dif}</section>`;
 }
+// ---------- municipios a fondo ----------
+// Páginas con lo propio del municipio por delante (sus dos fiestas con su tira de días y los pueblos de al lado) y sin las tablas que son iguales en toda la comunidad.
+// Lista en data/municipios-a-fondo.txt. Los que lindan con cada uno, en data/vecinos.json (límites del IGN, CC BY 4.0; lo hace herramientas/vecinos.py).
+const INI = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+const A_FONDO = new Set(fs.readFileSync(path.join(__dirname, 'data/municipios-a-fondo.txt'), 'utf8').split('\n').map(x => x.trim()).filter(x => x && x[0] !== '#'));
+const VECINOS = require('./data/vecinos.json'), POR_ID = new Map(LUGARES.map(l => [l.id, l]));
+for (const id of A_FONDO) if (!POR_ID.has(id) || !(VECINOS[id] || []).some(v => POR_ID.has(v))) throw new Error('Municipio a fondo sin datos: ' + id);
+// Qué día es en el calendario. No dice que el pueblo lo celebre por eso: el boletín catalán solo da la fecha.
+const QUE_DIA = { '01-22': 'el día de San Vicente', '01-25': 'el día de la Conversión de San Pablo', '02-02': 'la Candelaria', '02-04': 'Jueves Lardero', '02-05': 'Santa Águeda', '02-08': 'lunes de Carnaval', '03-19': 'San José', '03-30': 'el martes de Pascua', '05-03': 'el día de la Santa Cruz', '05-07': 'el viernes después de la Ascensión', '05-11': 'San Anastasio', '05-17': 'lunes de Pentecostés, la Segunda Pascua', '05-20': 'San Baudilio', '05-28': 'el viernes siguiente al Corpus', '06-25': 'el día después de San Juan', '06-29': 'San Pedro', '07-16': 'la Virgen del Carmen', '07-24': 'Santa Cristina', '07-26': 'Santa Ana', '08-05': 'la Virgen de las Nieves', '08-06': 'el día de los santos Justo y Pastor', '08-10': 'San Lorenzo', '08-16': 'el lunes después de la Asunción', '08-20': 'San Bernardo', '08-30': 'San Félix', '08-31': 'San Ramón Nonato', '09-08': 'el día de la Natividad de la Virgen', '09-21': 'San Mateo', '09-24': 'la Mercè', '09-29': 'San Miguel', '10-11': 'la víspera de la Fiesta Nacional', '11-11': 'San Martín', '11-18': 'San Román', '12-07': 'la víspera de la Inmaculada', '12-14': 'San Nicasio' };
+const CELEBRA = require('./data/que-se-celebra.js');
+for (const [id, o] of Object.entries(CELEBRA)) for (const md of Object.keys(o)) if (!A_FONDO.has(id) || !POR_ID.get(id).propios.includes(md)) throw new Error(`Fiesta que no cuadra: ${id} ${md}`);
+function aFondo(l) {
+  const enl = x => `<a href="${x.path}">${esc(x.nombre)}</a>`, pv = provDe(l), donde_ = pv ? `en la provincia de ${esc(pv)}` : l.parent.en;
+  const lindan = VECINOS[l.id].map(v => POR_ID.get(v)).filter(Boolean).sort(antesGrandes), zona = POR_ZONA.get(zonaDe(l)).filter(x => x !== l).sort(antesGrandes);
+  // 1. sus dos fiestas
+  const bloques = [];
+  for (const md of l.propios) {
+    const i = IDX.get(md), o = DAYS[i].w === 6 ? null : opcionesMomento(l, i, 2)[0];
+    const prev = bloques[bloques.length - 1];
+    if (o && prev && prev.o && prev.o.a === o.a && prev.o.b === o.b) prev.mds.push(md); else bloques.push({ mds: [md], o });
+  }
+  const fiestas = bloques.map(({ mds, o }) => {
+    const partes = [];
+    for (const md of mds) { const f = l.fm.get(md), c = (CELEBRA[l.id] || {})[md]; if (c) partes.push(`${esc(c.txt.replace(/\.$/, ''))} (<a href="${c.url}" rel="noopener">según el ayuntamiento</a>).`); else if (f.sinNombre && QUE_DIA[md]) partes.push(mds.length > 1 ? `El ${DAYS[IDX.get(md)].d} es ${QUE_DIA[md]}.` : `Es ${QUE_DIA[md]}.`); }
+    if (!o) partes.push('Cae en sábado: si no lo trabajas, no ganas día libre.');
+    else partes.push(o.k ? `Pidiendo ${pedidosTxt(o.pedir)} salen <strong>${o.len} días seguidos</strong>.` : `Salen <strong>${o.len} días seguidos</strong> sin pedir nada.`);
+    const libra = x => mds.some(md => x.propios.includes(md)), lado = lindan.filter(libra), otros = zona.filter(x => libra(x) && !lado.includes(x));
+    if (lado.length) partes.push(`Al lado ${lado.length === 1 ? 'también libra' : 'también libran'} ${lista(lado.slice(0, 5).map(enl))}.`);
+    if (otros.length) partes.push(otros.length <= 3 ? `${cap(donde_)} ${lado.length ? 'se suma' : 'también libra'}${otros.length > 1 ? 'n' : ''} ${lista(otros.map(enl))}.` : `${cap(donde_)} libran otros ${otros.length} municipios, como ${lista(otros.slice(0, 2).map(enl))}.`);
+    if (!lado.length && !otros.length) partes.push(`No vemos otro municipio con esta fiesta ${donde_}.`);
+    return `<h3>${cap(lista(mds.map(md => largo(IDX.get(md)))))}</h3>\n<p>${partes.join(' ')}</p>${o ? regla(l, o) : ''}`;
+  });
+  // 2. los que lindan y, si no está, la ciudad grande de la provincia
+  const vec = lindan.slice(0, 8); if (zona.length && ES_GRANDE.has(zona[0]) && antesGrandes(zona[0], l) < 0 && !vec.includes(zona[0])) vec.push(zona[0]);
+  const fechaCorta = md => { const x = DAYS[IDX.get(md)]; return `${x.d}\u00a0${MESES[x.m].slice(0, 3)}`; };
+  const filas = vec.map(x => { const n = x.propios.filter(md => l.fm.has(md)).length;
+    return `<tr><td>${enl(x)}</td><td>${x.propios.map(md => l.fm.has(md) ? `<b>${fechaCorta(md)}</b>` : fechaCorta(md)).join(' y ')}</td><td>${n === 2 ? 'Las dos' : n ? 'Una' : 'Ninguna'}</td></tr>`; });
+  const mismas = vec.filter(x => x.propios.every(md => l.fm.has(md)));
+  return `<section id="locales-uso"><h2>Qué dan de sí las fiestas ${l.de}</h2>
+${fiestas.join('\n')}
+</section>
+<section id="cerca"><h2>Si trabajas en el pueblo de al lado</h2>
+<p>${mismas.length ? `Con ${lista(mismas.map(x => esc(x.nombre)))} coinciden las dos fiestas.` : `Ninguno de estos libra los mismos dos días que ${esc(l.nombre)}.`} Vale la fiesta del sitio donde trabajas, no la de donde vives.</p>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Municipio</th><th scope="col">Fiestas locales</th><th scope="col">Coinciden</th></tr></thead><tbody>${filas.join('')}</tbody></table></div>
+</section>`;
+}
+function puentesAFondo(l) {
+  const p = l.parent;
+  const menos = MESES.map((m, k) => [m, l.an.labMes[k], p.an.labMes[k]]).filter(x => x[1] !== x[2]);
+  return `<section id="puentes">
+<h2>Puentes y días laborables</h2>
+<p>Además de los de sus fiestas, ${l.en} tienes los <a href="${p.path}#puentes">puentes de ${esc(p.nombre)}</a>. Con 5 días de vacaciones salen <strong>${planDe(l, 5).total} días de descanso</strong>: <a href="${RUTA_PLAN}?l=${l.id}">mira cuáles pedir</a>.</p>
+<p>Se trabajan <strong>${l.an.labTotal} días</strong> de lunes a viernes.${menos.length ? ` ${cap(lista(menos.map((x, k) => k ? `${x[0]}, en ${x[1]}` : `${x[0]} se queda en ${x[1]}`)))}; el resto, <a href="${p.path}#laborables">como en toda ${esc(p.nombre)}</a>.` : ''}</p>
+</section>`;
+}
 // ---------- lo propio de cada comunidad: ciudades, fechas locales, 2026 y vecinas ----------
 const { F26, FUENTE_2026 } = require('./data/festivos-2026.js');
 for (const c of CCAAS) { const n = F26.filter(f => f[2].includes(c.code)).length; if (n !== (c.code === 'CAN' ? 11 : 12)) throw new Error(`Festivos de 2026 en ${c.nombre}: ${n}`); }
@@ -665,7 +720,7 @@ for (const l of LUGARES) {
   const munisP = hermanos.filter(h => h.kind === 'muni');
   let munisRel = [];
   // De los municipios: los 3 más grandes de su provincia (o comunidad), otros 3 grandes que van rotando y los 3 siguientes por orden, para que todos reciban enlaces.
-  if (l.kind === 'muni') { const z = POR_ZONA.get(zonaDe(l)), k = z.indexOf(l); const gz = z.filter(x => ES_GRANDE.has(x)).sort(antesGrandes), rot = gz.slice(3); munisRel = gz.slice(0, 3).filter(x => x !== l); for (let j = 0; j < rot.length && munisRel.length < 6; j++) { const x = rot[(k * 3 + j) % rot.length]; if (x !== l) munisRel.push(x); } for (let j = 1; j < z.length && munisRel.length < 9; j++) { const x = z[(k + j) % z.length]; if (!munisRel.includes(x)) munisRel.push(x); } }
+  if (l.kind === 'muni') { const z = POR_ZONA.get(zonaDe(l)), k = z.indexOf(l); const gz = z.filter(x => ES_GRANDE.has(x)).sort(antesGrandes), rot = gz.slice(3); munisRel = gz.slice(0, 3).filter(x => x !== l); for (let j = 0; j < rot.length && munisRel.length < 6; j++) { const x = rot[(k * 3 + j) % rot.length]; if (x !== l) munisRel.push(x); } for (let j = 1; j < z.length && munisRel.length < 9 && !A_FONDO.has(l.id); j++) { const x = z[(k + j) % z.length]; if (!munisRel.includes(x)) munisRel.push(x); } }
   const otros = zonasRel.concat(munisRel);
   const pvDe = provDe(l);
   const escLi = (e => e ? `<li><a href="${e[0]}">Calendario escolar ${esc(e[1])}</a></li>` : '')(enlaceEscolar(l));
@@ -711,7 +766,7 @@ ${planificador(celdaLugar(l))}
 ${leyenda(an.festivos.some(x => x.fest.tipo === 'L' || x.fest.tipo === 'I') ? `<li><span class="k f fl">1</span> Fiesta ${l.kind === 'muni' ? 'local' : 'insular'}</li>` : '', an.puentes.length)}
 <p class="acciones"><button type="button" class="boton" data-imprimir>Imprimir</button>${l.kind === 'ccaa' ? ` <a class="boton boton-2" href="${pdfDe(l)}" download>Descargar en PDF</a>` : ''} <a class="boton boton-2" href="/ics/festivos-${YEAR}-${l.id}.ics" download>Añadir a mi calendario</a></p>
 <p class="para-em">¿Es para colgarlo en el trabajo? <a href="${RUTA_EMPRESA}#${l.id}">Ponle el nombre, el horario y los cierres de tu empresa</a>.</p>
-
+${A_FONDO.has(l.id) ? aFondo(l) : ''}
 <section id="festivos">
 <h2>Festivos de ${YEAR} ${l.en}</h2>
 ${tablaFestivos(l)}
@@ -719,9 +774,9 @@ ${noFiesta(l)}
 ${enlaceEquipo(l)}
 ${aran}
 </section>
-${l.kind === 'muni' ? coincidencias(l) : ''}${l.kind === 'ccaa' ? propioCcaa(l) : ''}
+${l.kind === 'muni' && !A_FONDO.has(l.id) ? coincidencias(l) : ''}${l.kind === 'ccaa' ? propioCcaa(l) : ''}
 ${islas}
-<section id="puentes">
+${A_FONDO.has(l.id) ? puentesAFondo(l) : `<section id="puentes">
 <h2>Puentes de ${YEAR} ${l.en}</h2>
 ${an.planes.length ? tablaPuentes(an.planes) : '<p>Este año, ninguno.</p>'}
 <p>Con 5 días de vacaciones bien puestos puedes juntar <strong>${planDe(l, 5).total} días de descanso</strong>, contando los fines de semana. <a href="${RUTA_PLAN}?l=${l.id}">Mira cuáles pedir</a>.</p>
@@ -731,7 +786,7 @@ ${an.planes.length ? tablaPuentes(an.planes) : '<p>Este año, ninguno.</p>'}
 <h2>Días laborables de ${YEAR} ${l.en}</h2>
 <p><strong>${an.labTotal} días</strong> de lunes a viernes${l.kind === 'muni' ? '' : ', sin restar las fiestas locales'}.</p>
 ${pliega('Mes a mes', tablaLaborables(l))}
-</section>
+</section>`}
 ${locales}
 ${otros.length ? `<section><h2>${l.kind === 'ccaa' ? (l.code === 'CAN' ? 'Calendario de cada isla' : 'Otros calendarios ' + l.de) : `${l.kind === 'muni' ? 'Más municipios' : `Más ${p.de}`}`}</h2><ul class="lista-g">${(l.kind === 'ccaa' ? [] : [p]).concat(otros).map(h => `<li><a href="${h.path}">${esc(h.nombre)}</a></li>`).join('')}${escLi}</ul>${todosMunis}</section>` : (l.kind !== 'ccaa' ? `<section><h2>Otros calendarios</h2><ul class="lista-g"><li><a href="${p.path}">${esc(p.nombre)}</a></li>${escLi}</ul></section>` : `<section><h2>Y el colegio</h2><ul class="lista-g">${escLi}</ul></section>`)}
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>.${fuenteLocal} Datos comprobados el ${comprobadoTxt(l.comprobado || COMPROBADO)}.</p>
@@ -769,7 +824,6 @@ function opcionesMomento(l, c, max) {
   for (let k = 0; k <= max; k++) if (mejor[k] && mejor[k].len > antes) { if (k > 0 || mejor[k].len >= 3) out.push(mejor[k]); antes = mejor[k].len; } // sin pedir nada solo cuenta si es un fin de semana largo
   return out;
 }
-const INI = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
 // Tira de días: el descanso más largo, con un día antes y otro después
 function regla(l, o, grande) {
   const ped = new Set(o.pedir); let h = '';
@@ -1926,6 +1980,7 @@ pagina({
 <p>Cada municipio tiene 2 fiestas locales que publica el boletín de su comunidad o provincia. Solo añadimos un municipio cuando hemos visto sus dos fechas en una publicación oficial, y enlazamos esa publicación en su página. Municipios añadidos hasta ahora:</p>
 <ul>${[...GRUPOS.reduce((m, g) => { const k = g.parent.code + ' ' + g.fuente.url; const x = m.get(k); if (x) { x.nombres.push(g.nombre); x.n += g.lugares.length; } else m.set(k, { ...g, nombres: [g.nombre], n: g.lugares.length, porComarca: g.lugares.some(l => l.rotulo === 'comarca') }); return m; }, new Map()).values()].map(g => `<li><strong>${esc(g.parent.nombre)}${g.porComarca ? ` (${g.nombres.length} comarcas)` : g.nombres.filter(Boolean).length ? ` (${esc(lista(g.nombres.filter(Boolean)))})` : ''}</strong>, ${plural(g.n, 'municipio', 'municipios')}: <a href="${g.fuente.url}" rel="noopener">${esc(g.fuente.texto)}</a>. Comprobado el ${comprobadoTxt(g.comprobado)}. <a href="${g.parent.path}#locales">Ver la lista</a>.</li>`).join('')}</ul>
 <p>Al cargar cada municipio el programa comprueba que la fecha existe, que no es ya festivo de su comunidad, que no cae en domingo y, cuando el boletín da el día de la semana, que coincide con el calendario. Cuando un boletín da fiestas distintas según la localidad y deja claro cuáles son las del núcleo que da nombre al municipio, el calendario es el de ese núcleo; en algunos municipios la página indica también las fechas de los demás núcleos. Si no queda claro, o una fecha no se lee bien, el municipio se queda fuera hasta poder confirmarlo.</p>
+<p>Qué municipios lindan con cada uno sale de los límites del <a href="https://www.ign.es/" rel="noopener">Instituto Geográfico Nacional</a> (CC BY 4.0). Cuando un boletín no dice qué se celebra, solo lo contamos si lo dice el ayuntamiento, y lo enlazamos.</p>
 <h2>Puentes y días laborables</h2>
 <p>Se calculan para una jornada de lunes a viernes. Un puente es un día laborable que queda solo entre dos días de descanso. Día laborable es cualquier día de lunes a viernes que no sea festivo. Si tu convenio cuenta los sábados o tiene otro calendario, tus cuentas serán distintas.</p>
 <h2>Última comprobación</h2>
