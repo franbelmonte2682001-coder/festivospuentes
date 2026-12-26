@@ -334,6 +334,8 @@ const gruposProvTodos = () => {
   return (provTodas = [...gruposProv(), ...m.values()]);
 };
 const provDe = l => l.kind === 'muni' ? (l.rotulo === 'comarca' ? l.prov : l.grupo) : null;
+let csvMasPuentes = '';
+const RUTA_MASP = `/municipios-con-mas-puentes-${YEAR}/`, CSV_MASP = `/datos/puentes-por-municipio-${YEAR}.csv`;
 const RUTA_ESC = '/calendario-escolar-2026-2027/', RUTA_HOY = '/es-festivo-hoy/', RUTA_CARNAVAL = `/carnaval-${YEAR}/`, RUTA_ENTRE = '/dias-entre-fechas/', RUTA_FALTA = '/cuanto-falta/', RUTA_EMPRESA = `/calendario-laboral-empresa-${YEAR}/`, RUTA_FINDE = `/festivos-en-sabado-o-domingo-${YEAR}/`;
 // [ruta, nombre, nombre corto (barra de abajo en el móvil), prefijos de las páginas que cuentan como esa sección]
 const NAV = [
@@ -415,7 +417,7 @@ ${cuerpo}
 <p class="pie-t">Calendario laboral ${YEAR} por comunidad</p>
 <ul class="pie-l">${CCAAS.map(l => `<li><a href="${l.path}">${esc(l.nombre)}</a></li>`).join('')}</ul>
 <p class="pie-n">No somos una página oficial. Las fechas salen del BOE y de los boletines de cada comunidad y provincia; tu empresa puede tener otro calendario.</p>
-<p class="pie-n pie-mas"><a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_FL}">Fiestas locales ${YEAR}</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> ${Date.now() < Date.UTC(YEAR, 0, 13) ? `<a href="${RUTA_VUELTA}">Vuelta al cole en enero</a> ` : ''}<a href="${RUTA_BLANCA}">Semana Blanca ${YEAR}</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_EMPRESA}">Calendario de empresa</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="${RUTA_FINDE}">Festivos en sábado</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
+<p class="pie-n pie-mas"><a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_FL}">Fiestas locales ${YEAR}</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> ${Date.now() < Date.UTC(YEAR, 0, 13) ? `<a href="${RUTA_VUELTA}">Vuelta al cole en enero</a> ` : ''}<a href="${RUTA_BLANCA}">Semana Blanca ${YEAR}</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_MASP}">Municipios con más puentes</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_EMPRESA}">Calendario de empresa</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="${RUTA_FINDE}">Festivos en sábado</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
@@ -885,6 +887,7 @@ ${extra ? `<section><h2>Solo en las islas y en el Valle de Arán</h2><ul class="
 <div class="scroll"><table class="datos pu"><thead><tr><th scope="col">Descansas</th><th scope="col">Días</th></tr></thead><tbody>
 ${[...largosG.values()].sort((x, y) => x.r.a - y.r.a).map(g => `<tr><td>${descansoCorto(g.r.a, g.r.b)}<span class="solo">${esc(donde(g.codes))}</span></td><td class="c">${g.r.len}</td></tr>`).join('\n')}
 </tbody></table></div></section>
+<p><a class="alto" href="${RUTA_MASP}">¿Cuántos tiene tu municipio? Los que más y los que menos</a></p>
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>. Para quien trabaja de lunes a viernes.</p>
 </div>`;
   pagina({ ruta: `/puentes-${YEAR}/`, titulo: `Puentes ${YEAR}: qué días pedir en cada comunidad`, desc: `Todos los puentes de ${YEAR} en España y en cada comunidad autónoma: qué día pedir, cuántos días seguidos descansas y dónde. Con los festivos del BOE.`, cuerpo, migas: [[`Puentes ${YEAR}`, `/puentes-${YEAR}/`]] });
@@ -1968,6 +1971,48 @@ ${grandes.map(l => `<tr><td><a href="${l.path}">${esc(l.nombre.replace(/ capital
   pagina({ ruta: RUTA_FINDE, titulo: `Festivos en sábado ${YEAR}: ¿se pasan al lunes?`, desc: `Qué festivos de ${YEAR} caen en sábado o domingo, cuáles se pasan al lunes en cada comunidad y cuándo te deben un día libre a cambio.`, cuerpo, migas: [[`Festivos ${YEAR}`, `/festivos-${YEAR}/`], ['Festivos en sábado o domingo', RUTA_FINDE]] });
 })();
 
+// ---------- municipios con más fines de semana largos ----------
+(function masPuentes() {
+  const M = LUGARES.filter(l => l.kind === 'muni'), n = l => l.an.largos.length;
+  const com = l => { let q = l.parent; while (q.parent) q = q.parent; return q; };
+  const nom = l => esc(l.nombre.replace(/ capital$/, '')), num = x => x.toLocaleString('es-ES');
+  const max = Math.max(...M.map(n)), min = Math.min(...M.map(n)), top = M.filter(l => n(l) === max);
+  const LETRAS = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete', 'ocho', 'nueve', 'diez'];
+  const ciudades = GRANDES.slice(0, 30).map((l, i) => [l, i]).sort((a, b) => n(b[0]) - n(a[0]) || a[1] - b[1]).map(x => x[0]);
+  const dia = md => { const i = IDX.get(md); return `<span class="nb">${DIAS[DAYS[i].w].slice(0, 3)} ${DAYS[i].d} ${MESES[DAYS[i].m].slice(0, 3)}</span>`; };
+  const porCom = CCAAS.map(c => { const m = M.filter(l => com(l) === c); if (!m.length) return null; const t = Math.max(...m.map(n)); return { c, m, t, min: Math.min(...m.map(n)), k: m.filter(l => n(l) === t).length }; }).filter(Boolean).sort((a, b) => b.t - a.t || b.k / b.m.length - a.k / a.m.length);
+  if (porCom.reduce((a, x) => a + x.m.length, 0) !== M.length) throw new Error('Municipios sin comunidad en ' + RUTA_MASP);
+  const zgz = M.find(l => l.id === 'aragon-zaragoza'), vit = M.find(l => l.id === 'pais-vasco-vitoria-gasteiz');
+  const wd = l => l.propios.map(md => DIAS[DAYS[IDX.get(md)].w]);
+  if (n(zgz) !== max || n(vit) !== min || wd(zgz).join() !== 'viernes,viernes' || wd(vit).join() !== 'miércoles,jueves') throw new Error('Cambian Zaragoza o Vitoria: revisar ' + RUTA_MASP);
+  const cuerpo = `<section class="portada"><div class="ancho">
+<h1>Los municipios con más puentes en ${YEAR}</h1>
+<p class="entrada">En ${num(top.length)} municipios hay ${LETRAS[max]} fines de semana de tres días o más sin pedir vacaciones. En los que menos, ${LETRAS[min]}. Hemos mirado ${num(M.length)}.</p>
+</div></section>
+<div class="ancho">
+<section><h2>Las 30 ciudades más grandes</h2>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Ciudad</th><th scope="col">Puentes</th><th scope="col">Sus fiestas locales</th></tr></thead><tbody>
+${ciudades.map(l => `<tr><td><a href="${l.path}">${nom(l)}</a></td><td class="c">${n(l)}</td><td>${l.propios.map(dia).join(' y ')}</td></tr>`).join('\n')}
+</tbody></table></div></section>
+<section class="texto"><h2>Por qué unos tienen el doble</h2>
+<p>Todos tienen 14 festivos. Lo que cambia es el día en que caen. Las dos fiestas locales de Zaragoza son en viernes: dos fines de semana largos más. Las de Vitoria caen en miércoles y jueves, y no suman ninguno.</p></section>
+<section><h2>Comunidad por comunidad</h2>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">El que más</th><th scope="col">El que menos</th><th scope="col">Cuántos llegan al máximo</th></tr></thead><tbody>
+${porCom.map(x => `<tr><td><a href="${x.c.path}">${esc(x.c.nombre)}</a></td><td class="c">${x.t}</td><td class="c">${x.min}</td><td>${num(x.k)} de ${num(x.m.length)}</td></tr>`).join('\n')}
+</tbody></table></div></section>
+<section><h2>Los ${num(top.length)} municipios con ${LETRAS[max]}</h2>
+${porCom.filter(x => x.t === max).map(x => pliega(`${esc(x.c.nombre)}: ${num(x.k)}`, `<ul class="ciudades">${x.m.filter(l => n(l) === max).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es')).map(l => `<li><a href="${l.path}">${nom(l)}</a></li>`).join('')}</ul>`)).join('\n')}</section>
+<section class="texto"><h2>Cómo está contado</h2>
+<p>Para quien trabaja de lunes a viernes. Cuenta cada vez que se juntan tres días libres o más con los festivos nacionales, los de la comunidad y los dos locales. Semana Santa cuenta como uno. Faltan los municipios de los que no hemos visto las fechas en un boletín oficial.</p>
+<p><a class="alto" href="${CSV_MASP}" download>Descargar la lista entera (CSV)</a></p>
+<p>Puedes publicar estos datos si citas y enlazas ${MARCA}.</p></section>
+<p class="nota">Fuentes: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a> y los boletines de cada comunidad y provincia, <a href="/fuentes/">uno a uno</a>.</p>
+</div>`;
+  const q = t => /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t;
+  csvMasPuentes = '\ufeff' + ['municipio;provincia;comunidad;fiesta local 1;fiesta local 2;fines de semana de 3 dias o mas', ...M.map(l => [l.nombre.replace(/ capital$/, ''), provDe(l) || com(l).nombre, com(l).nombre, ...[0, 1].map(k => l.propios[k] ? iso(IDX.get(l.propios[k])) : ''), n(l)].map(x => q(String(x))).join(';'))].join('\r\n') + '\r\n';
+  pagina({ ruta: RUTA_MASP, titulo: `Los municipios con más puentes en ${YEAR}, por comunidad`, desc: `Qué municipios de España tienen más fines de semana largos en ${YEAR} sin pedir vacaciones: las 30 ciudades más grandes, cada comunidad y la lista completa.`, cuerpo, migas: [[`Puentes ${YEAR}`, `/puentes-${YEAR}/`], ['Municipios con más puentes', RUTA_MASP]] });
+})();
+
 // ---------- fuentes y aviso legal ----------
 pagina({
   ruta: '/fuentes/', titulo: `Fuentes y método · ${MARCA}`, desc: `De dónde salen los festivos de ${MARCA}, cómo se calculan los puentes y los días laborables y cuándo se comprobaron los datos.`, migas: [['Fuentes y método', '/fuentes/']],
@@ -2071,6 +2116,7 @@ ${conAlgo.length ? `<h3>Pidiendo pocos días</h3>${tablaPuentes(conAlgo).replace
 // ---------- escritura ----------
 fs.rmSync(OUT, { recursive: true, force: true });
 const escribir = (rel, contenido) => { const f = path.join(OUT, rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, contenido); };
+escribir(CSV_MASP, csvMasPuentes);
 for (const p of paginas) escribir(path.join(p.ruta, 'index.html'), p.html);
 for (const f of fs.readdirSync(path.join(__dirname, 'static'))) fs.copyFileSync(path.join(__dirname, 'static', f), (fs.mkdirSync(OUT, { recursive: true }), path.join(OUT, f)));
 for (const [r, t] of escribirDespues) escribir(r, t);
