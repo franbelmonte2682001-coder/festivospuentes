@@ -664,8 +664,8 @@ for (const l of LUGARES) {
   const zonasRel = hermanos.filter(h => h.kind === 'zona' && h !== l);
   const munisP = hermanos.filter(h => h.kind === 'muni');
   let munisRel = [];
-  // De los municipios: los 5 más grandes de su provincia (o comunidad) y los 3 siguientes por orden, para que todos reciban enlaces.
-  if (l.kind === 'muni') { const z = POR_ZONA.get(zonaDe(l)), k = z.indexOf(l); munisRel = z.filter(x => x !== l && ES_GRANDE.has(x)).sort(antesGrandes).slice(0, 5); for (let j = 1; j < z.length && munisRel.length < 8; j++) { const x = z[(k + j) % z.length]; if (!munisRel.includes(x)) munisRel.push(x); } }
+  // De los municipios: los 3 más grandes de su provincia (o comunidad), otros 3 grandes que van rotando y los 3 siguientes por orden, para que todos reciban enlaces.
+  if (l.kind === 'muni') { const z = POR_ZONA.get(zonaDe(l)), k = z.indexOf(l); const gz = z.filter(x => ES_GRANDE.has(x)).sort(antesGrandes), rot = gz.slice(3); munisRel = gz.slice(0, 3).filter(x => x !== l); for (let j = 0; j < rot.length && munisRel.length < 6; j++) { const x = rot[(k * 3 + j) % rot.length]; if (x !== l) munisRel.push(x); } for (let j = 1; j < z.length && munisRel.length < 9; j++) { const x = z[(k + j) % z.length]; if (!munisRel.includes(x)) munisRel.push(x); } }
   const otros = zonasRel.concat(munisRel);
   const pvDe = provDe(l);
   const escLi = (e => e ? `<li><a href="${e[0]}">Calendario escolar ${esc(e[1])}</a></li>` : '')(enlaceEscolar(l));
@@ -733,7 +733,7 @@ ${an.planes.length ? tablaPuentes(an.planes) : '<p>Este año, ninguno.</p>'}
 ${pliega('Mes a mes', tablaLaborables(l))}
 </section>
 ${locales}
-${otros.length ? `<section><h2>${l.kind === 'ccaa' ? (l.code === 'CAN' ? 'Calendario de cada isla' : 'Otros calendarios ' + l.de) : `${l.kind === 'muni' ? 'Cerca' : `Más ${p.de}`}`}</h2><ul class="lista-g">${(l.kind === 'ccaa' ? [] : [p]).concat(otros).map(h => `<li><a href="${h.path}">${esc(h.nombre)}</a></li>`).join('')}${escLi}</ul>${todosMunis}</section>` : (l.kind !== 'ccaa' ? `<section><h2>Otros calendarios</h2><ul class="lista-g"><li><a href="${p.path}">${esc(p.nombre)}</a></li>${escLi}</ul></section>` : `<section><h2>Y el colegio</h2><ul class="lista-g">${escLi}</ul></section>`)}
+${otros.length ? `<section><h2>${l.kind === 'ccaa' ? (l.code === 'CAN' ? 'Calendario de cada isla' : 'Otros calendarios ' + l.de) : `${l.kind === 'muni' ? 'Más municipios' : `Más ${p.de}`}`}</h2><ul class="lista-g">${(l.kind === 'ccaa' ? [] : [p]).concat(otros).map(h => `<li><a href="${h.path}">${esc(h.nombre)}</a></li>`).join('')}${escLi}</ul>${todosMunis}</section>` : (l.kind !== 'ccaa' ? `<section><h2>Otros calendarios</h2><ul class="lista-g"><li><a href="${p.path}">${esc(p.nombre)}</a></li>${escLi}</ul></section>` : `<section><h2>Y el colegio</h2><ul class="lista-g">${escLi}</ul></section>`)}
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a>.${fuenteLocal} Datos comprobados el ${comprobadoTxt(l.comprobado || COMPROBADO)}.</p>
 </div>`;
   pagina({
