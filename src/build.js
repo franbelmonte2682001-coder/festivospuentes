@@ -2015,6 +2015,8 @@ pagina({
     lunesN: (m, n) => { const p = new Date(Date.UTC(YEAR, m, 1)).getUTCDay(); return aMd(Date.UTC(YEAR, m, 1 + (8 - p) % 7 + 7 * (n - 1))); }, // México
     lunesArgentina: md => { const w = dia(md); return w === 2 || w === 3 ? mas(md, 1 - w) : w === 4 || w === 5 ? mas(md, 8 - w) : md; },
     ecuador: md => mas(md, [1, 0, -1, 2, 1, 0, -1][dia(md)]), // un feriado suelto
+    juevesN: (m, n) => { const p = new Date(Date.UTC(YEAR, m, 1)).getUTCDay(); return aMd(Date.UTC(YEAR, m, 1 + (11 - p) % 7 + 7 * (n - 1))); }, // Estados Unidos: Acción de Gracias
+    federal: md => mas(md, { 6: -1, 0: 1 }[dia(md)] || 0), // Estados Unidos: el sábado pasa al viernes y el domingo al lunes
     lunesChile: md => { const w = dia(md); return w >= 2 && w <= 4 ? mas(md, 1 - w) : w === 5 ? mas(md, 3) : md; },
   };
   const cortoDe = md => `${+md.slice(3)} de ${MESES[+md.slice(0, 2) - 1]}`;

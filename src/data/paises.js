@@ -152,4 +152,24 @@ module.exports = [
 <p>Año Nuevo, la Altagracia, la Independencia, Viernes Santo, Corpus Christi, las Mercedes y Navidad se quedan en su día. El resto pasa al lunes cuando cae de martes a viernes. La Independencia, el Día del Trabajo, la Constitución y Navidad caen este año en sábado.</p></section>`,
     fuentes: 'Fuente: <a href="https://republica-dominicana.justia.com/nacionales/leyes/ley-139-97/gdoc" rel="noopener">Ley 139-97</a> y <a href="https://presidencia.gob.do/noticias/ministerio-de-trabajo-informa-dias-feriados-correspondientes-al-ano-2026" rel="noopener">Ministerio de Trabajo</a> (cómo la aplica).',
   },
+  {
+    slug: 'estados-unidos', ruta: '/dias-feriados-estados-unidos-2027/', nombre: 'Estados Unidos', en: 'en Estados Unidos', lang: 'es-US', una: 'feriado', varias: 'feriados', comprobado: '2026-12-26',
+    titulo: 'Días feriados 2027 en Estados Unidos: lista federal',
+    desc: 'Los feriados federales de Estados Unidos en 2027 con el día en que se descansan: Juneteenth el 18 de junio, el 4 de julio en lunes y Navidad el viernes 24.',
+    h1: 'Días feriados en Estados Unidos 2027',
+    entrada: 'Son 11 feriados federales y, este año, un día más: el Año Nuevo de 2028 ya se descansa el viernes 31 de diciembre.',
+    regla: (H) => ['01-01', H.lunesN(0, 3), H.lunesN(1, 3), H.lunesN(4, 5), H.federal('06-19'), H.federal('07-04'), H.lunesN(8, 1), H.lunesN(9, 2), H.federal('11-11'), H.juevesN(10, 4), H.federal('12-25'), '12-31'],
+    f: [
+      ['01-01', 'Año Nuevo'], ['01-18', 'Día de Martin Luther King Jr.'], ['02-15', 'Día de los Presidentes (Washington)'], ['05-31', 'Día de los Caídos (Memorial Day)'],
+      ['06-18', 'Juneteenth', '06-19'], ['07-05', 'Día de la Independencia', '07-04'], ['09-06', 'Día del Trabajo (Labor Day)'], ['10-11', 'Día de Colón (Columbus Day)'],
+      ['11-11', 'Día de los Veteranos'], ['11-25', 'Día de Acción de Gracias (Thanksgiving)'], ['12-24', 'Navidad', '12-25'], ['12-31', 'Año Nuevo de 2028', '01-01'],
+    ],
+    propio: `<section><h2>Los que cambian de día</h2>
+<p>Si un feriado cae en sábado, los empleados federales descansan el viernes; si cae en domingo, el lunes. En 2027 pasa con Juneteenth, el 4 de julio, Navidad y el Año Nuevo siguiente. En la empresa privada ese cambio lo decide cada una.</p></section>
+<section><h2>¿Tu trabajo tiene que darte el día?</h2>
+<p>No por ley federal. Una empresa privada <a href="https://www.dol.gov/general/topic/workhours/holidays" rel="noopener">no está obligada a pagarte un feriado que no trabajas</a>: depende de lo que hayas acordado con ella.</p></section>
+<section><h2>Thanksgiving y el viernes</h2>
+<p>El jueves 25 de noviembre es feriado federal. El viernes 26, el Black Friday, no. Si lo pides, descansas del jueves 25 al domingo 28.</p></section>`,
+    fuentes: 'Fuente: <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" rel="noopener">calendario de feriados federales de la OPM</a>, la oficina de personal del Gobierno de Estados Unidos.',
+  },
 ];
