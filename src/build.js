@@ -351,7 +351,7 @@ const navItem = ruta => ([p, t, c, pre]) => {
 };
 const paginas = [], escribirDespues = [];
 const versionDe = f => require('crypto').createHash('md5').update(fs.readFileSync(path.join(__dirname, 'static', f))).digest('hex').slice(0, 8);
-const V_CSS = versionDe('estilos.css'), V_JS = versionDe('app.js'), V_EMPRESA = versionDe('empresa.js'), V_PAIS = versionDe('pais.js');
+const V_CSS = versionDe('estilos.css'), V_JS = versionDe('app.js'), V_EMPRESA = versionDe('empresa.js'), V_PAIS = versionDe('pais.js'), V_BLANCA = versionDe('blanca.js');
 
 // enlace al calendario escolar desde una página del calendario laboral: [ruta, «de …»] o null
 function enlaceEscolar(l) {
@@ -624,7 +624,7 @@ function aFondo(l) {
   }
   const fiestas = bloques.map(({ mds, o }) => {
     const partes = [];
-    for (const md of mds) { const f = l.fm.get(md), c = (CELEBRA[l.id] || {})[md]; if (c) partes.push(`${esc(c.txt.replace(/\.$/, ''))} (<a href="${c.url}" rel="noopener">según el ayuntamiento</a>).`); else if (f.sinNombre && QUE_DIA[md]) partes.push(mds.length > 1 ? `El ${DAYS[IDX.get(md)].d} es ${QUE_DIA[md]}.` : `Es ${QUE_DIA[md]}.`); }
+    for (const md of mds) { const f = l.fm.get(md), c = (CELEBRA[l.id] || {})[md]; if (c) partes.push(`${esc((mds.length > 1 ? c.txt.replace(/^Es /, `El ${DAYS[IDX.get(md)].d} es `) : c.txt).replace(/\.$/, ''))} (<a href="${c.url}" rel="noopener">${c.quien || 'según el ayuntamiento'}</a>).`); else if (f.sinNombre && QUE_DIA[md]) partes.push(mds.length > 1 ? `El ${DAYS[IDX.get(md)].d} es ${QUE_DIA[md]}.` : `Es ${QUE_DIA[md]}.`); }
     if (!o) partes.push('Cae en sábado: si no lo trabajas, no ganas día libre.');
     else partes.push(o.k ? `Pidiendo ${pedidosTxt(o.pedir)} salen <strong>${o.len} días seguidos</strong>.` : `Salen <strong>${o.len} días seguidos</strong> sin pedir nada.`);
     const libra = x => mds.some(md => x.propios.includes(md)), lado = lindan.filter(libra), otros = zona.filter(x => libra(x) && !lado.includes(x));
@@ -1579,7 +1579,7 @@ ${bach.length ? pliega('2.º de Bachillerato, que acaba en mayo', `<p>En las dem
   // Semana Blanca y días sin clase de febrero (del 1 de febrero al 1 de marzo de 2027)
   (function semanaBlanca() {
     const F0 = `${YEAR}-02-01`, F1 = `${YEAR}-03-01`;
-    const enV = x => x[1] >= F0 && x[0] <= F1;
+    const enV = x => x[1] >= F0 && x[0] <= F1, rango2 = (a, b) => `del ${fTxt(a)} al ${fTxt(b)}`;
     const fila = (nombre, ruta, l, entradas) => {
       const festF = l.an.festivos.map(x => [iso(x.i), x]).filter(([d, x]) => d >= F0 && d <= F1 && DAYS[x.i].w >= 1 && DAYS[x.i].w <= 5).map(([d, x]) => [d, d, x.fest.nombre]);
       const items = [...entradas.filter(enV), ...festF.filter(f => !entradas.some(e => f[0] >= e[0] && f[0] <= e[1]))].sort((a, b) => fUTC(a[0]) - fUTC(b[0]));
@@ -1587,30 +1587,44 @@ ${bach.length ? pliega('2.º de Bachillerato, que acaba en mayo', `<p>En las dem
       const libre = d => finde(d) || items.some(([a, b]) => d >= a && d <= b);
       let mejor = null;
       for (const [a0] of items) { let a = a0, b = a0; while (libre(mas(a, -1))) a = mas(a, -1); while (libre(mas(b, 1))) b = mas(b, 1); const n = nDias(a, b); if (!mejor || n > mejor[2]) mejor = [a, b, n]; }
-      return { nombre, ruta, items, mejor };
+      // días de lunes a viernes sin clase que no son festivo: los que los padres tienen que cubrir
+      const cubrir = []; for (const [a, b] of items) for (let d = a; d <= b; d = mas(d, 1)) if (!finde(d) && !l.an.festivos.some(x => iso(x.i) === d)) cubrir.push(d);
+      return { nombre, ruta, items, mejor, cubrir };
     };
-    const filas = [], sinFeb = [];
+    const filas = [], sinFeb = [], opciones = [];
+    const apunta = (nombre, ruta, f) => { opciones.push({ nombre, ruta, f }); if (f) filas.push(f); else sinFeb.push(nombre); };
     for (const d of [...datos].sort((x, y) => (x.l.nombre + (x.P || '')).localeCompare(y.l.nombre + (y.P || ''), 'es'))) {
       if (d.M) continue;
       const nombre = d.P ? `${d.P} (${d.l.nombre})` : d.l.nombre;
       const zs = (d.E.zonas || []).filter(([, fs]) => fs.some(enV));
-      if (zs.length) { for (const [zn, fs] of d.E.zonas) { const f = fila(`${zn.replace(/^Provincia de /, '')} (${d.l.nombre})`, d.ruta, d.l, [...d.E.sinClase, ...fs]); if (f) filas.push(f); else sinFeb.push(`${zn.replace(/^Provincia de /, '')} (${d.l.nombre})`); } continue; }
-      const f = fila(nombre, d.ruta, d.l, d.E.sinClase); if (f) filas.push(f); else sinFeb.push(nombre);
+      if (zs.length) { for (const [zn, fs] of d.E.zonas) { const n = `${zn.replace(/^Provincia de /, '')} (${d.l.nombre})`; apunta(n, d.ruta, fila(n, d.ruta, d.l, [...d.E.sinClase, ...fs])); } continue; }
+      apunta(nombre, d.ruta, fila(nombre, d.ruta, d.l, d.E.sinClase));
     }
+    const D = Object.fromEntries(opciones.map(({ nombre, ruta, f }) => {
+      const id = ruta.slice(RUTA_ESC.length, -1).replace('/', '-'), pdf = `/pdf/calendario-escolar-2026-2027-${id}.pdf`, k = slugify(nombre);
+      if (!f) return [k, { pdf }];
+      return [k, { id: k, pdf, n: f.mejor[2], t: `${cap(rango2(f.mejor[0], f.mejor[1]))}.`, i: f.items.map(([a, b, q]) => [a, b, q.replace(/ \(.*\)$/, '')]), w: lista(f.cubrir.map((d, i, t) => i < t.length - 1 && mismoMes(d, t[t.length - 1]) ? diaSemNum(d) : fTxt(d))) }];
+    }));
+    if (Object.keys(D).length !== opciones.length) throw new Error('Semana Blanca: dos sitios con el mismo nombre');
     const blancas = filas.filter(f => f.items.some(x => /Semana Blanca/.test(x[2])));
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Semana Blanca ${YEAR}</h1>
-<p class="entrada">${blancas.length ? `Semana entera solo en ${lista(blancas.map(f => f.nombre))}, ${tramoCorto(...blancas[0].items.find(x => /Semana Blanca/.test(x[2])).slice(0, 2))}.` : ''} En el resto, días sueltos.</p>
+<p class="entrada">${blancas.length ? `Semana entera solo en ${lista(blancas.map(f => f.nombre))}, ${tramoCorto(...blancas[0].items.find(x => /Semana Blanca/.test(x[2])).slice(0, 2))}.` : ''} En el resto, días sueltos o ninguno.</p>
 </div></section>
 <div class="ancho">
+<section class="calc-wrap"><h2>¿Dónde va al cole?</h2>
+<form class="calc"><p><label for="b-donde">Comunidad o provincia</label><select id="b-donde"><option value="">Elige</option>${opciones.map(o => `<option value="${slugify(o.nombre)}">${esc(o.nombre)}</option>`).join('')}</select></p>
+<div class="res" id="b-out" aria-live="polite" hidden></div></form>
+<script type="application/json" id="blanca-d">${JSON.stringify(D)}</script></section>
+<h2>Todas las fechas</h2>
 <div class="scroll"><table class="datos fest"><thead><tr><th scope="col">Dónde</th><th scope="col">Sin clase</th><th scope="col">Días</th></tr></thead><tbody>
 ${filas.map(f => `<tr><td><a href="${f.ruta}">${esc(f.nombre)}</a></td><td>${f.items.map(([a, b, q]) => `${esc(cap(tramoCorto(a, b)))}<span class="solo">${esc(q.replace(/ \(.*\)$/, ''))}</span>`).join('')}</td><td class="c">${f.mejor[2]}</td></tr>`).join('\n')}
 </tbody></table></div>
 <p class="nota">Los días son los del descanso más largo, con el fin de semana. En muchos pueblos también es fiesta el martes de Carnaval: <a href="${RUTA_CARNAVAL}">mira en cuáles</a>.</p>
-${sinFeb.length ? `<p>En febrero no libran: ${esc(lista(sinFeb))}.</p>` : ''}
+${sinFeb.length ? `<p>No hay días sin clase fijados para todos en febrero en: ${esc(lista(sinFeb))}. Algunos colegios o municipios ponen los suyos, sobre todo en Carnaval.</p>` : ''}
 <p>Antes viene la <a href="${RUTA_VUELTA}">vuelta al cole en enero</a> y después, las <a href="${RUTA_SSCOLE}">vacaciones de Semana Santa</a>. Todo junto, en el <a href="${RUTA_ESC}">calendario escolar de cada comunidad</a>.</p>
 </div>`;
-    pagina({ ruta: RUTA_BLANCA, titulo: `Semana Blanca ${YEAR}: cuándo es en cada comunidad`, desc: `Semana Blanca ${YEAR}: fechas oficiales, días sin clase de febrero en cada comunidad y provincia y el descanso más largo que se puede hacer.`, cuerpo, migas: [[`Semana Blanca ${YEAR}`, RUTA_BLANCA]] });
+    pagina({ ruta: RUTA_BLANCA, titulo: `Semana Blanca ${YEAR}: cuándo es en cada comunidad`, desc: `Semana Blanca ${YEAR}: fechas oficiales, días sin clase de febrero en cada comunidad y provincia y el descanso más largo que se puede hacer.`, cuerpo, scripts: [`/blanca.js?v=${V_BLANCA}`], migas: [[`Semana Blanca ${YEAR}`, RUTA_BLANCA]] });
   })();
 })();
 

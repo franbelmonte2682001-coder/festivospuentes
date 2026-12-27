@@ -445,7 +445,7 @@ ul+.nota{margin:.4rem 0 0}
 .dias-conc b{font-weight:600}
 .plazo .p-n span{display:flex;gap:.5rem}.plazo .p-n input{width:5.5rem}.plazo .p-n select{flex:1}
 .res .p-lab{margin:0 0 .2rem;font-weight:600}
-.res .gr-f{font-size:clamp(1.45rem,5.4vw,2.1rem);line-height:1.15}
+#b-out p{margin-top:.5rem}#b-out .acciones{margin:.9rem 0 0}.res .gr-f{font-size:clamp(1.45rem,5.4vw,2.1rem);line-height:1.15}
 .calc .p-busca{max-width:none}.calc .p-busca label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.2rem}
 .ciudades{list-style:none;margin:.6rem 0 0;padding:0;columns:9.5rem;column-gap:1.4rem}
 .ciudades li{break-inside:avoid}.ciudades a{display:block;padding:.28rem 0;text-decoration-thickness:1px}
