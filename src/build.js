@@ -1494,11 +1494,23 @@ ${ds.map(d => `<tr><td><a href="${d.ruta}">${esc(d.P ? `${d.P} (${d.l.nombre})` 
     };
     const faltan = CCAAS.filter(c => !ESCOLAR[c.id] && !Object.values(ESCOLAR).some(e => e.ccaa === c.id)).map(c => c.nombre);
     const grupos = dias.map(v => [v, quien(v)]), txt = grupos.map(([v, q]) => `${fTxt(v)}: ${lista(q.map(x => x[0]))}`).join('. ');
+    // datos del selector: fecha, días de enero sin cole en los que se trabaja y a qué enseñanzas se aplica la orden
+    const D = Object.fromEntries(ds.map(d => {
+      const k = slugify(nom(d)), pdf = `/pdf/calendario-escolar-2026-2027-${d.ruta.slice(RUTA_ESC.length, -1).replace('/', '-')}.pdf`;
+      if (d.M) return [k, { m: `Como mínimo, no hay clase hasta el ${fTxt(d.nav[1])}.`, pdf }];
+      const cubrir = []; for (let x = `${YEAR}-01-01`; x < d.vNav; x = mas(x, 1)) if (!finde(x) && !d.l.an.festivos.some(f => iso(f.i) === x)) cubrir.push(x);
+      return [k, { id: k, pdf, v: d.vNav, t: cap(fTxt(d.vNav)), w: lista(cubrir.map((x, i, t) => i < t.length - 1 ? diaSemNum(x) : fTxt(x))), e: d.E.aplica }];
+    }));
+    if (Object.keys(D).length !== ds.length) throw new Error('Vuelta al cole: dos sitios con el mismo nombre');
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Vuelta al cole en enero de ${YEAR}</h1>
 <p class="entrada">${dias.length > 1 ? `Entre el ${diaSemNum(dias[0])} y el ${fTxt(dias[dias.length - 1])}, según la comunidad.` : `El ${fTxt(dias[0])}.`}</p>
 </div></section>
 <div class="ancho">
+<section class="calc-wrap"><h2>¿Dónde va al cole?</h2>
+<form class="calc"><p><label for="b-donde">Comunidad o provincia</label><select id="b-donde"><option value="">Elige</option>${ds.map(d => `<option value="${slugify(nom(d))}">${esc(nom(d))}</option>`).join('')}</select></p>
+<div class="res" id="b-out" aria-live="polite" hidden></div></form>
+<script type="application/json" id="blanca-d">${JSON.stringify(D)}</script></section>
 ${grupos.map(([v, q]) => `<section><h2>${cap(fTxt(v))}</h2><p>${lista(q.map(x => x[1]))}.</p></section>`).join('\n')}
 <section><h2>Cuánto duran las vacaciones</h2>
 <div class="scroll"><table class="datos fest"><thead><tr><th scope="col">Dónde</th><th scope="col">Sin clase</th><th scope="col">Días</th></tr></thead><tbody>
@@ -1508,7 +1520,7 @@ ${sin.length ? `<p>En el ${lista(sin.map(enl))} cada colegio pone su fecha.</p>`
 <p class="nota">Días contados con los fines de semana. Fechas de Infantil y Primaria, sacadas de la orden oficial enlazada en cada página.${faltan.length ? ` ${faltan.length === 1 ? 'Falta' : 'Faltan'} ${lista(faltan)}.` : ''}</p>
 <p>Lo siguiente: la <a href="${RUTA_BLANCA}">Semana Blanca y los días sin clase de febrero</a>.</p>
 </div>`;
-    pagina({ ruta: RUTA_VUELTA, titulo: `¿Cuándo empieza el cole en enero de ${YEAR}? Fecha por comunidad`, desc: `Vuelta al cole en enero de ${YEAR} en cada comunidad: ${mismoMes(dias[0], dias[dias.length - 1]) ? `entre el ${diaSemNum(dias[0])} y el ${fTxt(dias[dias.length - 1])}` : ''}. Con las fechas oficiales y lo que duran las vacaciones.`, cuerpo, migas: [['Calendario escolar 2026-2027', RUTA_ESC], ['Vuelta al cole en enero', RUTA_VUELTA]] });
+    pagina({ ruta: RUTA_VUELTA, titulo: `¿Cuándo empieza el cole en enero de ${YEAR}? Fecha por comunidad`, desc: `Vuelta al cole en enero de ${YEAR} en cada comunidad: ${mismoMes(dias[0], dias[dias.length - 1]) ? `entre el ${diaSemNum(dias[0])} y el ${fTxt(dias[dias.length - 1])}` : ''}. Con las fechas oficiales y lo que duran las vacaciones.`, cuerpo, scripts: [`/blanca.js?v=${V_BLANCA}`], migas: [['Calendario escolar 2026-2027', RUTA_ESC], ['Vuelta al cole en enero', RUTA_VUELTA]] });
     if (process.env.VER) console.log(txt);
   })();
   // Vacaciones de Semana Santa en los colegios

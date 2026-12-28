@@ -56,7 +56,7 @@ module.exports = [
       ['11-20', 'Día de la Soberanía Nacional'], ['12-08', 'Inmaculada Concepción'], ['12-25', 'Navidad'],
     ],
     propio: `<section><h2>Lo que falta por fijar</h2>
-<p>El Gobierno puede sumar hasta tres días no laborables con fines turísticos. A 25 de diciembre de 2026 no los encontramos publicados en el Boletín Oficial. También <a href="https://www.argentina.gob.ar/normativa/nacional/norma-416911/texto" rel="noopener">puede mover</a> el 20 de noviembre, que cae en sábado, al viernes 19 o al lunes 22.</p></section>
+<p>El Gobierno puede sumar hasta tres días no laborables con fines turísticos. A 28 de diciembre de 2026 no los encontramos publicados en el Boletín Oficial. También <a href="https://www.argentina.gob.ar/normativa/nacional/norma-416911/texto" rel="noopener">puede mover</a> el 20 de noviembre, que cae en sábado, al viernes 19 o al lunes 22.</p></section>
 <section><h2>Semana Santa</h2>
 <p>El Jueves Santo, 25 de marzo, es día no laborable y no feriado. El miércoles 24 y el viernes 26 sí son feriados, así que solo queda ese jueves entre los dos.</p></section>`,
     fuentes: 'Fuente: <a href="https://servicios.infoleg.gob.ar/infolegInternet/anexos/280000-284999/281835/norma.htm" rel="noopener">Ley 27.399</a> (feriados y traslados) y <a href="https://www.argentina.gob.ar/normativa/nacional/norma-416911/texto" rel="noopener">Decreto 614/2025</a>.',
