@@ -365,6 +365,44 @@
     calc();
   }).catch(function () { var o = document.getElementById('c-out'); if (o) o.textContent = 'No se han podido cargar los festivos. Recarga la página.'; });
 
+  // ---------- calendario de días inhábiles por comunidad (un selector en lugar de 19 páginas) ----------
+  var fi = document.querySelector('[data-inh]');
+  if (fi) (function () {
+    var D = JSON.parse(document.getElementById('i-datos').textContent), sel = document.getElementById('i-ter'), otro = document.getElementById('p-ter');
+    var tablas = [].map.call(fi.querySelectorAll('.mes'), function (t) { return [].filter.call(t.querySelectorAll('tbody td'), function (c) { return c.textContent; }); });
+    var pinta = function () {
+      var x = D[sel.value], filas = document.getElementById('i-filas'), meses = document.getElementById('i-meses').rows;
+      [].forEach.call(fi.querySelectorAll('.mes td.f'), function (c) { c.className = ''; c.removeAttribute('title'); });
+      filas.textContent = '';
+      x.f.forEach(function (f) {
+        var m = +f[0].slice(0, 2) - 1, d = +f[0].slice(3), c = tablas[m][d - 1], tr = el('tr'), td = el('td'), t = el('time', cap(DIAS[new Date(Date.UTC(2027, m, d)).getUTCDay()].slice(0, 3)) + ' ' + d + ' de ' + MESES[m]);
+        c.className = 'f'; c.title = 'Inhábil: ' + f[1];
+        t.setAttribute('datetime', '2027-' + f[0]); td.appendChild(t); tr.appendChild(td);
+        tr.appendChild(el('td', f[1])); tr.appendChild(el('td', f[2] ? 'Toda España' : x.n)); filas.appendChild(tr);
+      });
+      for (var k = 0; k < 12; k++) meses[k].cells[1].textContent = x.m[k];
+      document.getElementById('i-res').textContent = x.r;
+      var a = document.getElementById('i-cal'); a.href = x.c; a.textContent = x.de;
+    };
+    var manda = function () { otro.value = sel.options[sel.selectedIndex].getAttribute('data-id'); otro.dispatchEvent(new Event('change')); };
+    sel.addEventListener('change', function () { pinta(); manda(); });
+    otro.addEventListener('change', function () {
+      var g = otro.options[otro.selectedIndex].parentNode, id = g.tagName === 'OPTGROUP' ? g.querySelector('option').value : otro.value;
+      var o = sel.querySelector('option[data-id="' + id + '"]');
+      if (o && !o.selected) { o.selected = true; pinta(); }
+    });
+    var ancla = function () {
+      var h = decodeURIComponent(location.hash.slice(1));
+      if (!D[h]) return;
+      sel.value = h; pinta(); manda();
+      var ir = function () { fi.scrollIntoView({ behavior: 'instant' }); };
+      ir(); cargar(document.querySelector('[data-plazo]').getAttribute('data-src')).then(function () { setTimeout(ir, 0); }); // al cargar los festivos, la calculadora crece y empuja
+    };
+    window.addEventListener('hashchange', ancla);
+    [].forEach.call(document.querySelectorAll('a[data-c]'), function (a) { a.addEventListener('click', function (e) { e.preventDefault(); sel.value = a.getAttribute('data-c'); pinta(); manda(); fi.scrollIntoView({ behavior: 'instant' }); sel.focus({ preventScroll: true }); }); });
+    ancla();
+  })();
+
   // ---------- calculadora de plazos administrativos (artículo 30 de la Ley 39/2015) ----------
   var fp = document.querySelector('[data-plazo]');
   if (fp) cargar(fp.getAttribute('data-src')).then(function (D) {

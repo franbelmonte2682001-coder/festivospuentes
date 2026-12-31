@@ -1721,19 +1721,28 @@ const RUTA_INH = `/dias-inhabiles-${YEAR}/`;
     ['¿Y si presento por internet en un día inhábil?', 'El registro electrónico está abierto todos los días a todas horas. Pero, para los plazos por días hábiles, lo que presentas un día inhábil cuenta como presentado a primera hora del siguiente día hábil (artículo 31 de la Ley 39/2015). En el registro electrónico vale el calendario de la sede del organismo.'],
   ];
   const tablaCcaa = `<div class="scroll"><table class="datos"><thead><tr><th scope="col">Comunidad</th><th scope="col">Inhábiles entre semana</th><th scope="col">Días propios de la comunidad</th><th scope="col">Días hábiles</th></tr></thead><tbody>
-${CCAAS.map(l => { const propios = inhDe(l).filter(i => !nac.includes(i)); return `<tr><td><a href="${RUTA_INH}${l.slug}/">${esc(l.nombre)}</a></td><td class="nb">${inhDe(l).length}</td><td>${propios.map(fechaCorta).join(', ')}</td><td class="nb"><strong>${l.an.labTotal}</strong></td></tr>`; }).join('\n')}
+${CCAAS.map(l => { const propios = inhDe(l).filter(i => !nac.includes(i)); return `<tr><td><a href="#calendario" data-c="${l.slug}">${esc(l.nombre)}</a></td><td class="nb">${inhDe(l).length}</td><td>${propios.map(fechaCorta).join(', ')}</td><td class="nb"><strong>${l.an.labTotal}</strong></td></tr>`; }).join('\n')}
 </tbody></table></div>`;
+  const inicial = CCAAS.find(l => l.id === 'madrid');
+  const resumen = l => `Los sábados, los domingos y ${plural(inhDe(l).length, 'día', 'días')} entre semana. Quedan ${l.an.labTotal} días hábiles.`;
+  const celdaDe = l => x => { const f = l.fm.get(x.md); return f && x.w >= 1 && x.w <= 5 ? { cls: 'f', title: `Inhábil: ${f.nombre}` } : null; };
   const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Días inhábiles ${YEAR}</h1>
 <p class="entrada">Los días que no cuentan en los plazos de la Administración.</p>
 </div></section>
 <div class="ancho">
 ${calc('madrid')}
-<section><h2>En toda España</h2>
-<p>Los sábados, los domingos y estos ${nac.length}:</p>
-<ul class="largos">${nac.map(i => `<li><time datetime="${iso(i)}">${cap(largo(i))}</time>: ${esc(DAYS[i] && F.find(f => f[0] === DAYS[i].md)[1])}</li>`).join('')}</ul>
+<section id="calendario" data-inh><h2>El calendario de tu comunidad</h2>
+<p class="chk-ter"><label for="i-ter">Comunidad</label> <select id="i-ter">${CCAAS.map(l => `<option value="${l.slug}" data-id="${l.id}"${l === inicial ? ' selected' : ''}>${esc(l.nombre)}</option>`).join('')}</select></p>
+<p id="i-res" aria-live="polite">${resumen(inicial)}</p>
+${planificador(celdaDe(inicial))}
+<ul class="leyenda"><li><span class="k f">1</span> Inhábil por festivo</li><li><span class="k w">1</span> Sábado y domingo, también inhábiles</li></ul>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Fiesta</th><th scope="col">Dónde</th></tr></thead><tbody id="i-filas">${inhDe(inicial).map(i => `<tr><td>${fechaTabla(i)}</td><td>${esc(inicial.fm.get(DAYS[i].md).nombre)}</td><td>${nac.includes(i) ? 'Toda España' : esc(inicial.nombre)}</td></tr>`).join('')}</tbody></table></div>
+<p>También las 2 fiestas de cada municipio: míralas en el <a id="i-cal" href="${inicial.path}">calendario ${esc(inicial.de)}</a>.</p>
+${pliega('Días hábiles de cada mes', `<table class="datos num"><thead><tr><th scope="col">Mes</th><th scope="col">Días hábiles</th></tr></thead><tbody id="i-meses">${MESES.map((m, k) => `<tr><td>${cap(m)}</td><td>${inicial.an.labMes[k]}</td></tr>`).join('')}</tbody></table>`)}
+<script type="application/json" id="i-datos">${JSON.stringify(Object.fromEntries(CCAAS.map(l => [l.slug, { n: l.nombre, r: resumen(l), c: l.path, de: `calendario ${l.de}`, m: l.an.labMes, f: inhDe(l).map(i => [DAYS[i].md, l.fm.get(DAYS[i].md).nombre, nac.includes(i) ? 1 : 0]) }]))).replace(/</g, '\\u003c')}</script>
 </section>
-<section><h2>Por comunidad</h2>
+<section><h2>Todas las comunidades</h2>
 ${tablaCcaa}
 ${pliega('En Canarias y en Arán', `<p>${NOTAS_INHABILES.CAN} ${NOTAS_INHABILES.CAT}</p>`)}
 </section>
@@ -1742,32 +1751,6 @@ ${faqHtml(reglas, 'Cómo se cuentan los plazos')}
 </div>`;
   pagina({ ruta: RUTA_INH, titulo: `Días inhábiles ${YEAR}: calendario oficial y calculadora de plazos`, desc: `Calendario de días inhábiles de ${YEAR} del BOE para plazos administrativos: los de toda España, los de cada comunidad y calculadora de plazos en días hábiles.`, cuerpo, migas: [[`Días inhábiles ${YEAR}`, RUTA_INH]], ldExtra: [faqLd(reglas)] });
 
-  for (const l of CCAAS) {
-    const ids = inhDe(l), propios = ids.filter(i => !nac.includes(i));
-    const celda = x => { const f = l.fm.get(x.md); return f && x.w >= 1 && x.w <= 5 ? { cls: 'f', title: `Inhábil: ${f.nombre}` } : null; };
-    const cuerpoC = `<section class="portada"><div class="ancho">
-<h1>Días inhábiles ${YEAR} ${esc(l.en)}</h1>
-<p class="entrada">Los sábados, los domingos y ${plural(ids.length, 'día', 'días')} entre semana. Quedan ${l.an.labTotal} días hábiles.</p>
-</div></section>
-<div class="ancho">
-${planificador(celda)}
-<ul class="leyenda"><li><span class="k f">1</span> Inhábil por festivo</li><li><span class="k w">1</span> Sábado y domingo, también inhábiles</li></ul>
-<section><h2>Entre semana</h2>
-<div class="scroll"><table class="datos"><thead><tr><th scope="col">Fecha</th><th scope="col">Fiesta</th><th scope="col">Dónde</th></tr></thead><tbody>
-${ids.map(i => `<tr><td>${fechaTabla(i)}</td><td>${esc(l.fm.get(DAYS[i].md).nombre)}</td><td>${nac.includes(i) ? 'Toda España' : esc(l.nombre)}</td></tr>`).join('\n')}
-</tbody></table></div>
-${NOTAS_INHABILES[l.code] ? `<p>${NOTAS_INHABILES[l.code]}</p>` : ''}
-<p>También las 2 fiestas de cada municipio: míralas en el <a href="${l.path}">calendario ${esc(l.de)}</a>.</p>
-</section>
-${calc(l.id)}
-<section><h2>Días hábiles por mes</h2>
-${pliega('Ver los 12 meses', `<table class="datos num"><thead><tr><th scope="col">Mes</th><th scope="col">Días hábiles</th><th scope="col">Inhábiles entre semana</th></tr></thead><tbody>${MESES.map((m, k) => `<tr><td>${cap(m)}</td><td>${l.an.labMes[k]}</td><td>${ids.filter(i => DAYS[i].m === k).length}</td></tr>`).join('')}</tbody></table>`)}
-</section>
-<p>Otras comunidades: ${CCAAS.filter(c => c !== l).map(c => `<a href="${RUTA_INH}${c.slug}/">${esc(c.nombre)}</a>`).join(', ')}.</p>
-<p class="nota">Fuente: <a href="${FUENTE_INHABILES.url}" rel="noopener">${esc(FUENTE_INHABILES.texto)}</a>. Las reglas de los plazos son las del artículo 30 de la Ley 39/2015. Ante la duda, pregunta al organismo de tu trámite.</p>
-</div>`;
-    pagina({ ruta: `${RUTA_INH}${l.slug}/`, titulo: `Días inhábiles ${YEAR} ${l.en}: calendario`, desc: `Días inhábiles de ${YEAR} ${l.en} para plazos: ${ids.length} entre semana más sábados y domingos, ${l.an.labTotal} días hábiles y calculadora de plazos.`, cuerpo: cuerpoC, migas: [[`Días inhábiles ${YEAR}`, RUTA_INH], [l.nombre, `${RUTA_INH}${l.slug}/`]] });
-  }
 })();
 
 // ---------- planificador de vacaciones ----------
@@ -2224,6 +2207,9 @@ escribir('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: 
 escribir('_redirects', `${SITE !== NETLIFY_APP ? `${NETLIFY_APP}/* ${SITE}/:splat 301!\n` : ''}${BASE} / 301\n`);
 // En GitHub Pages no hay _redirects: la carpeta de los calendarios lleva a la portada.
 if (!paginas.some(x => x.ruta === BASE)) escribir(BASE.slice(1) + 'index.html', `<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="canonical" href="${url('/')}"><meta http-equiv="refresh" content="0; url=/"><title>${MARCA}</title></head><body><p><a href="/">Ir al calendario laboral ${YEAR}</a></p></body></html>\n`);
+// Hasta el 31 dic 2026 cada comunidad tenía su página (coincidían un 96 %). Las direcciones antiguas llevan a esta, con su comunidad elegida.
+// Para volver atrás: local/build-antes-de-juntar-inhabiles-2026-12-31.js
+for (const l of CCAAS) escribir(`${RUTA_INH.slice(1)}${l.slug}/index.html`, `<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="canonical" href="${url(RUTA_INH)}"><meta http-equiv="refresh" content="0; url=${RUTA_INH}#${l.slug}"><title>Días inhábiles ${YEAR} ${esc(l.en)}</title></head><body><p><a href="${RUTA_INH}#${l.slug}">Días inhábiles ${YEAR} ${esc(l.en)}</a></p></body></html>\n`);
 // Copia del código en /src/: la siguiente publicación solo manda los archivos que cambian (herramientas/publicar.js).
 const FUENTES = ['build.js', 'netlify.toml'].concat(...['data', 'static', 'herramientas'].map(d => fs.readdirSync(path.join(__dirname, d)).sort().map(f => `${d}/${f}`)));
 for (const f of FUENTES) { const d = path.join(OUT, 'src', f); fs.mkdirSync(path.dirname(d), { recursive: true }); fs.copyFileSync(path.join(__dirname, f), d); }
