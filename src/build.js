@@ -590,7 +590,8 @@ function coincidencias(l) {
     else uso = 'Queda suelto entre semana.';
     const igual = vec.filter(x => x.propios.includes(md)).sort(antesGrandes);
     const quien = !igual.length ? `Nadie más lo celebra ${donde_}.` : `También en ${lista(igual.slice(0, 4).map(enl).concat(igual.length > 4 ? [plural(igual.length - 4, 'municipio más', 'municipios más')] : []))}.`;
-    return `<li><strong>${cap(largo(i))}.</strong> ${uso} ${quien}</li>`;
+    const c = (CELEBRA[l.id] || {})[md];
+    return `<li><strong>${cap(largo(i))}.</strong> ${c ? `${esc(c.txt.replace(/\.$/, ''))} (<a href="${esc(c.url)}" rel="noopener">${c.quien || 'según el ayuntamiento'}</a>). ` : ''}${uso} ${quien}</li>`;
   });
   const g = [l, ...vec].sort(antesGrandes)[0];
   let dif = '';
@@ -611,7 +612,7 @@ for (const id of A_FONDO) if (!POR_ID.has(id) || !(VECINOS[id] || []).some(v => 
 // Qué día es en el calendario. No dice que el pueblo lo celebre por eso: el boletín catalán solo da la fecha.
 const QUE_DIA = { '01-22': 'el día de San Vicente', '01-25': 'el día de la Conversión de San Pablo', '02-02': 'la Candelaria', '02-04': 'Jueves Lardero', '02-05': 'Santa Águeda', '02-08': 'lunes de Carnaval', '03-19': 'San José', '03-30': 'el martes de Pascua', '05-03': 'el día de la Santa Cruz', '05-07': 'el viernes después de la Ascensión', '05-11': 'San Anastasio', '05-17': 'lunes de Pentecostés, la Segunda Pascua', '05-20': 'San Baudilio', '05-28': 'el viernes siguiente al Corpus', '06-25': 'el día después de San Juan', '06-29': 'San Pedro', '07-16': 'la Virgen del Carmen', '07-24': 'Santa Cristina', '07-26': 'Santa Ana', '08-05': 'la Virgen de las Nieves', '08-06': 'el día de los santos Justo y Pastor', '08-10': 'San Lorenzo', '08-16': 'el lunes después de la Asunción', '08-20': 'San Bernardo', '08-30': 'San Félix', '08-31': 'San Ramón Nonato', '09-08': 'el día de la Natividad de la Virgen', '09-21': 'San Mateo', '09-24': 'la Mercè', '09-29': 'San Miguel', '10-11': 'la víspera de la Fiesta Nacional', '11-11': 'San Martín', '11-18': 'San Román', '12-07': 'la víspera de la Inmaculada', '12-14': 'San Nicasio' };
 const CELEBRA = require('./data/que-se-celebra.js');
-for (const [id, o] of Object.entries(CELEBRA)) for (const md of Object.keys(o)) if (!A_FONDO.has(id) || !POR_ID.get(id).propios.includes(md)) throw new Error(`Fiesta que no cuadra: ${id} ${md}`);
+for (const [id, o] of Object.entries(CELEBRA)) for (const md of Object.keys(o)) if (!POR_ID.has(id) || !POR_ID.get(id).propios.includes(md)) throw new Error(`Fiesta que no cuadra: ${id} ${md}`);
 function aFondo(l) {
   const enl = x => `<a href="${x.path}">${esc(x.nombre)}</a>`, pv = provDe(l), donde_ = pv ? `en la provincia de ${esc(pv)}` : l.parent.en;
   const lindan = VECINOS[l.id].map(v => POR_ID.get(v)).filter(Boolean).sort(antesGrandes), zona = POR_ZONA.get(zonaDe(l)).filter(x => x !== l).sort(antesGrandes);
@@ -951,6 +952,7 @@ ${hermanas.map(o => `<li><a href="${rutaProv(o.nombre)}">${esc(o.nombre)}</a></l
   // portada de las fiestas locales
   const conPag = provs.filter(p => p.ruta);
   const todos = LUGARES.filter(l => l.kind === 'muni');
+  const contados = Object.keys(CELEBRA).map(id => POR_ID.get(id)).sort((a, b) => a.parent.nombre.localeCompare(b.parent.nombre, 'es') || a.nombre.localeCompare(b.nombre, 'es'));
   const rsE = repetidas(todos, 10), lvE = puenteLV(todos);
   const sinProv = CCAAS.filter(c => c.hijos.some(h => h.kind === 'muni') && !conPag.some(p => p.parent === c));
   const cuerpo = `<section class="portada"><div class="ancho">
@@ -965,6 +967,10 @@ ${sinProv.length ? `<h3>Comunidades de una provincia y comarcas</h3><ul class="l
 <section><h2>Las fechas que más se repiten</h2>
 ${listaRep(rsE)}
 <p>${plural(lvE, 'municipio tiene', 'municipios tienen')} al menos una fiesta local en lunes o en viernes.</p></section>
+<section><h2>Qué se celebra en cada uno</h2>
+<p>El boletín casi nunca dice el motivo. En estos ${contados.length} municipios lo hemos buscado, sobre todo en la web de su ayuntamiento.</p>
+${[...new Set(contados.map(x => x.parent))].map(c => { const xs = contados.filter(x => x.parent === c); return `<h3>${esc(c.nombre)}</h3>\n<p>${xs.map(x => `<a href="${x.path}">${esc(x.nombre)}</a>`).join(', ')}.</p>`; }).join('\n')}
+</section>
 <section><h2>Qué es una fiesta local</h2>
 <p>Cada ayuntamiento elige 2 y completan las 14 del año (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430#a37" rel="noopener">artículo 37.2 del Estatuto de los Trabajadores</a>). Cuentan las del municipio donde trabajas, no donde vives.</p></section>
 <p class="nota">Fuente: los boletines oficiales de cada provincia y comunidad, citados en la página de cada provincia y de cada municipio.</p>
@@ -2196,7 +2202,8 @@ const MAPAS = [['sitemap-principal.xml', paginas.filter(p => !RUTAS_MUNI.has(p.r
 if (GRANDES.length < 400 || MAPAS.some(x => x[1].some(p => !p)) || MAPAS.reduce((t, x) => t + x[1].length, 0) !== paginas.length) throw new Error('Mapa del sitio incompleto');
 for (const [f, ps] of MAPAS) escribir(f, mapa(ps));
 escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${MAPAS.map(([f, ps]) => `<sitemap><loc>${url('/' + f)}</loc><lastmod>${ps.map(p => CAMBIOS[p.ruta][1]).sort().pop()}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
-escribir('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /imprimir/\n\nSitemap: ${url('/sitemap.xml')}\n`);
+// 31 dic 2026: Googlebot gastaba 1 de cada 4 lecturas en los .ics (7.464 archivos). Solo se le cierran a él: los calendarios de la gente siguen pudiendo leerlos.
+escribir('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\nDisallow: /imprimir/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /src/\nDisallow: /imprimir/\nDisallow: /ics/\n\nSitemap: ${url('/sitemap.xml')}\n`);
 escribir('ads.txt', `google.com, ${ADSENSE}, DIRECT, f08c47fec0942fa0\n`);
 // Clave de IndexNow (Bing y otros buscadores): el archivo debe estar en la raíz con la clave dentro.
 const INDEXNOW = '8439c60864db50fff2c14624ba8fed85';

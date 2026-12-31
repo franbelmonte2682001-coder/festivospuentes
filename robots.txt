@@ -3,4 +3,10 @@ Allow: /
 Disallow: /src/
 Disallow: /imprimir/
 
+User-agent: Googlebot
+Allow: /
+Disallow: /src/
+Disallow: /imprimir/
+Disallow: /ics/
+
 Sitemap: https://festivospuentes.com/sitemap.xml
