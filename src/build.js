@@ -361,6 +361,8 @@ function enlaceEscolar(l) {
   const e = l.grupo && provs.find(x => x.provincia === l.grupo);
   return e ? [`${RUTA_ESC}${cc.slug}/${e.slug}/`, 'de ' + e.provincia] : [`${RUTA_ESC}${cc.slug}/`, cc.de];
 }
+// Municipios que se quedan en la web pero fuera de Google. Fran dijo sí el 31 dic 2026 (AdSense: «Contenido de poco valor»). Para deshacerlo: SACAR_PUEBLOS=0. Se llena más abajo, junto a CELEBRA.
+let FUERA = new Set();
 function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts, ldExtra, lang }) {
   const canon = url(ruta);
   const ld = migas && migas.length ? `<script type="application/ld+json">${JSON.stringify({
@@ -377,7 +379,7 @@ function pagina({ ruta, titulo, desc, cuerpo, migas, clase, scripts, ldExtra, la
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canon}">
-<meta property="og:type" content="website">
+${FUERA.has(ruta) ? '<meta name="googlebot" content="noindex">\n' : ''}<meta property="og:type" content="website">
 <meta property="og:locale" content="${(lang || 'es-ES').replace('-', '_')}">
 <meta property="og:site_name" content="${MARCA}">
 <meta property="og:title" content="${esc(titulo)}">
@@ -419,7 +421,7 @@ ${cuerpo}
 <p class="pie-n">No somos una página oficial. Las fechas salen del BOE y de los boletines de cada comunidad y provincia; tu empresa puede tener otro calendario.</p>
 <p class="pie-n pie-mas"><a href="${RUTA_HOY}">¿Es festivo hoy?</a> <a href="${RUTA_FL}">Fiestas locales ${YEAR}</a> <a href="${RUTA_ESC}">Calendario escolar 2026-2027</a> ${Date.now() < Date.UTC(YEAR, 0, 13) ? `<a href="${RUTA_VUELTA}">Vuelta al cole en enero</a> ` : ''}<a href="${RUTA_BLANCA}">Semana Blanca ${YEAR}</a> <a href="/puentes-${YEAR}/semana-santa/">Semana Santa ${YEAR}</a> <a href="${RUTA_CARNAVAL}">Carnaval ${YEAR}</a> <a href="${RUTA_CAL}">Calendario ${YEAR} para imprimir</a> <a href="/puentes-${YEAR}/">Puentes ${YEAR}</a> <a href="${RUTA_MASP}">Municipios con más puentes</a> <a href="${RUTA_PLAN}">Planificador de vacaciones</a> <a href="${RUTA_EMPRESA}">Calendario de empresa</a> <a href="${RUTA_FALTA}">¿Cuánto falta?</a> <a href="${RUTA_ENTRE}">Días entre dos fechas</a> <a href="/dias-inhabiles-${YEAR}/">Días inhábiles ${YEAR}</a> <a href="/san-jose-${YEAR}/">San José</a> <a href="/san-juan-${YEAR}/">San Juan</a> <a href="/16-de-agosto-${YEAR}/">16 de agosto</a> <a href="${RUTA_FINDE}">Festivos en sábado</a> <a href="/festivos-${YEAR}/">Festivos mes a mes</a></p>
 <p class="pie-inst" hidden><button class="boton instalar" type="button">Añadir ${MARCA} a la pantalla de inicio</button></p>
-<p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
+<p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/aviso-legal/#contacto">Contacto: avisa de un error</a> <a href="/datos/festivos-${YEAR}.json">Datos en JSON</a></p>
 </div>
 </footer>
 ${(scripts || []).map(x => `<script src="${x}" defer></script>`).join('')}<script src="/app.js?v=${V_JS}" defer></script>
@@ -613,6 +615,14 @@ for (const id of A_FONDO) if (!POR_ID.has(id) || !(VECINOS[id] || []).some(v => 
 const QUE_DIA = { '01-22': 'el día de San Vicente', '01-25': 'el día de la Conversión de San Pablo', '02-02': 'la Candelaria', '02-04': 'Jueves Lardero', '02-05': 'Santa Águeda', '02-08': 'lunes de Carnaval', '03-19': 'San José', '03-30': 'el martes de Pascua', '05-03': 'el día de la Santa Cruz', '05-07': 'el viernes después de la Ascensión', '05-11': 'San Anastasio', '05-17': 'lunes de Pentecostés, la Segunda Pascua', '05-20': 'San Baudilio', '05-28': 'el viernes siguiente al Corpus', '06-25': 'el día después de San Juan', '06-29': 'San Pedro', '07-16': 'la Virgen del Carmen', '07-24': 'Santa Cristina', '07-26': 'Santa Ana', '08-05': 'la Virgen de las Nieves', '08-06': 'el día de los santos Justo y Pastor', '08-10': 'San Lorenzo', '08-16': 'el lunes después de la Asunción', '08-20': 'San Bernardo', '08-30': 'San Félix', '08-31': 'San Ramón Nonato', '09-08': 'el día de la Natividad de la Virgen', '09-21': 'San Mateo', '09-24': 'la Mercè', '09-29': 'San Miguel', '10-11': 'la víspera de la Fiesta Nacional', '11-11': 'San Martín', '11-18': 'San Román', '12-07': 'la víspera de la Inmaculada', '12-14': 'San Nicasio' };
 const CELEBRA = require('./data/que-se-celebra.js');
 for (const [id, o] of Object.entries(CELEBRA)) for (const md of Object.keys(o)) if (!POR_ID.has(id) || !POR_ID.get(id).propios.includes(md)) throw new Error(`Fiesta que no cuadra: ${id} ${md}`);
+if (process.env.SACAR_PUEBLOS !== '0') {
+  // Se quedan: 20.000 habitantes o más, los que explican su fiesta, los a fondo y los que ya han traído clics de Google.
+  const CON_CLICS = new Set(fs.readFileSync(path.join(__dirname, 'data/municipios-con-clics.txt'), 'utf8').split('\n').map(x => x.trim()).filter(x => x && x[0] !== '#'));
+  for (const id of CON_CLICS) if (!POR_ID.has(id)) throw new Error('Municipio con clics que no existe: ' + id);
+  const munis = LUGARES.filter(l => l.kind === 'muni'), queda = l => ES_GRANDE.has(l) || CELEBRA[l.id] || A_FONDO.has(l.id) || CON_CLICS.has(l.id);
+  FUERA = new Set(munis.filter(l => !queda(l)).map(l => l.path));
+  console.log(`Fuera de Google: ${FUERA.size} municipios; se quedan ${munis.length - FUERA.size}`);
+}
 function aFondo(l) {
   const enl = x => `<a href="${x.path}">${esc(x.nombre)}</a>`, pv = provDe(l), donde_ = pv ? `en la provincia de ${esc(pv)}` : l.parent.en;
   const lindan = VECINOS[l.id].map(v => POR_ID.get(v)).filter(Boolean).sort(antesGrandes), zona = POR_ZONA.get(zonaDe(l)).filter(x => x !== l).sort(antesGrandes);
@@ -2071,12 +2081,14 @@ pagina({
 <p>${MARCA} es una web informativa e independiente. No es una página oficial y no tiene relación con el Boletín Oficial del Estado ni con ninguna administración. La información es general: el calendario que vale para tu trabajo es el oficial y el de tu empresa.</p>
 <h2>Titular</h2>
 <p>El titular de ${MARCA} (festivospuentes.com) es Francisco Belmonte.</p>
+<h2 id="contacto">Contacto</h2>
+<p>Escribe a <a href="mailto:franbelmonte26@gmail.com">franbelmonte26@gmail.com</a>. Si ves una fecha mal, dinos el municipio y, si lo tienes, el enlace al boletín: lo miramos y lo corregimos.</p>
 <h2>Datos personales y cookies</h2>
 <p>Esta web no pide datos personales, no tiene formularios de registro y no usa cookies. La calculadora funciona en tu navegador y no envía las fechas a ningún sitio. Si eliges tu municipio, se recuerda solo en tu navegador; con «Cambiar» se borra. En el calendario de empresa, el nombre, el logotipo, el horario y los cierres también se quedan solo en tu navegador; «Empezar de cero» los borra. El alojamiento (GitHub Pages, de GitHub) registra datos técnicos de cada visita, como la dirección IP, para poder servir las páginas.</p>
 <h2>Contador de visitas</h2>
 <p>Contamos las visitas con Cloudflare Web Analytics para saber qué páginas son útiles. No usa cookies, no guarda nada en tu navegador y no te identifica. Para contar, tu navegador envía a Cloudflare datos técnicos: la página que ves, de dónde vienes, el tipo de navegador y de aparato, el país y lo que tarda en cargar. Como en cualquier conexión, Cloudflare recibe también tu dirección IP. Nosotros solo vemos totales. Más detalles en la <a href="https://www.cloudflare.com/privacypolicy/">política de privacidad de Cloudflare</a>.</p>
 <h2>Publicidad</h2>
-<p>Ahora mismo la web no muestra publicidad. Está en revisión para mostrar anuncios de Google AdSense. Antes de que aparezca el primer anuncio, esta página explicará qué cookies se usan, y la web te preguntará si las aceptas o las rechazas.</p>
+<p>Ahora mismo la web no muestra publicidad. Queremos mostrar anuncios de Google AdSense más adelante. Antes de que aparezca el primer anuncio, esta página explicará qué cookies se usan, y la web te preguntará si las aceptas o las rechazas.</p>
 <h2>Contenido</h2>
 <p>Las fechas de los festivos son datos públicos de los boletines oficiales. Puedes reutilizar los <a href="/datos/festivos-${YEAR}.json">datos en JSON</a> citando la fuente.</p>
 </div>` });
@@ -2198,8 +2210,8 @@ fs.writeFileSync(ARCHIVO_CAMBIOS, '{\n' + Object.entries(CAMBIOS).map(([r, v]) =
 const mapa = ps => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ps.map(p => `<url><loc>${url(p.ruta)}</loc><lastmod>${CAMBIOS[p.ruta][1]}</lastmod></url>`).join('\n')}\n</urlset>\n`;
 const RUTAS_MUNI = new Set(LUGARES.filter(l => l.kind === 'muni').map(l => l.path)), PAG = new Map(paginas.map(p => [p.ruta, p]));
 const MAPAS = [['sitemap-principal.xml', paginas.filter(p => !RUTAS_MUNI.has(p.ruta))], ['sitemap-ciudades.xml', GRANDES.map(l => PAG.get(l.path))],
-  ['sitemap-municipios.xml', (g => paginas.filter(p => RUTAS_MUNI.has(p.ruta) && !g.has(p.ruta)))(new Set(GRANDES.map(l => l.path)))]];
-if (GRANDES.length < 400 || MAPAS.some(x => x[1].some(p => !p)) || MAPAS.reduce((t, x) => t + x[1].length, 0) !== paginas.length) throw new Error('Mapa del sitio incompleto');
+  ['sitemap-municipios.xml', (g => paginas.filter(p => RUTAS_MUNI.has(p.ruta) && !g.has(p.ruta) && !FUERA.has(p.ruta)))(new Set(GRANDES.map(l => l.path)))]];
+if (GRANDES.length < 400 || MAPAS.some(x => x[1].some(p => !p)) || MAPAS.reduce((t, x) => t + x[1].length, 0) + FUERA.size !== paginas.length) throw new Error('Mapa del sitio incompleto');
 for (const [f, ps] of MAPAS) escribir(f, mapa(ps));
 escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${MAPAS.map(([f, ps]) => `<sitemap><loc>${url('/' + f)}</loc><lastmod>${ps.map(p => CAMBIOS[p.ruta][1]).sort().pop()}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 // 31 dic 2026: Googlebot gastaba 1 de cada 4 lecturas en los .ics (7.464 archivos). Solo se le cierran a él: los calendarios de la gente siguen pudiendo leerlos.
