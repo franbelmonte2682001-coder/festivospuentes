@@ -51,7 +51,20 @@
 <section><h2>Días sin clase que quedan</h2>
 <ul class="faltas esc"><li><span class="fa-n" data-falta="2026-12-23" data-falta-fin="2027-01-10">0</span><span class="fa-u" data-falta-u="2026-12-23">días</span><span class="fa-t">Del miércoles 23 de diciembre de 2026 al domingo 10 de enero de 2027</span><span class="fa-f">Vacaciones de Navidad · 19 días</span></li><li><span class="fa-n" data-falta="2027-02-08" data-falta-fin="2027-02-09">38</span><span class="fa-u" data-falta-u="2027-02-08">días</span><span class="fa-t">Del lunes 8 al martes 9 de febrero de 2027</span><span class="fa-f">Antroxu (Carnaval) · 2 días</span></li><li><span class="fa-n" data-falta="2027-03-22" data-falta-fin="2027-03-28">80</span><span class="fa-u" data-falta-u="2027-03-22">días</span><span class="fa-t">Del lunes 22 al domingo 28 de marzo de 2027</span><span class="fa-f">Vacaciones de Semana Santa · 7 días</span></li><li><span class="fa-n" data-falta="2027-04-30" data-falta-fin="2027-05-03">119</span><span class="fa-u" data-falta-u="2027-04-30">días</span><span class="fa-t">Del viernes 30 de abril al lunes 3 de mayo de 2027</span><span class="fa-f">Días no lectivos (viernes 30 de abril y lunes 3 de mayo) · 4 días</span></li></ul>
 
-<p>Además, no hay clase en las fiestas locales de cada municipio. Mira las fiestas locales de tu municipio en el <a href="/calendario-laboral-2027/asturias/">calendario laboral 2027 de Asturias</a>.</p>
+<p>Además, no hay clase en las fiestas locales de cada municipio. Las fiestas locales de todos los municipios están en el <a href="/calendario-laboral-2027/asturias/">calendario laboral 2027 de Asturias</a>.</p>
+</section>
+<section data-empresa data-cole data-src="/datos/lugares-2027.json"><h2>¿Y en tu municipio?</h2>
+<p>Escríbelo y verás qué días sin clase añaden sus fiestas locales.</p>
+<div class="busca" data-busca><label class="salto-l" for="cole-q">Municipio, isla o comunidad</label><input id="cole-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="cole-lista" aria-autocomplete="list" placeholder="Tu municipio"><ul id="cole-lista" class="busca-l" role="listbox" hidden></ul></div><div id="cole-res" aria-live="polite" style="margin-top:1rem"></div>
+<p class="acciones" style="margin-bottom:1.5rem"><button type="button" class="boton" id="cole-ics">Añadir los días sin cole a mi calendario</button></p>
+<div class="scroll"><table class="datos"><thead><tr><th scope="col">Ciudad</th><th scope="col">Sin clase por fiesta local, de enero a junio</th></tr></thead><tbody>
+<tr><td><a href="/calendario-laboral-2027/asturias/oviedo/">Oviedo</a></td><td>Martes 18 de mayo</td></tr>
+<tr><td><a href="/calendario-laboral-2027/asturias/aviles/">Avilés</a></td><td>Lunes 29 de marzo</td></tr>
+<tr><td><a href="/calendario-laboral-2027/asturias/siero/">Siero</a></td><td>Martes 30 de marzo</td></tr>
+<tr><td><a href="/calendario-laboral-2027/asturias/castrillon/">Castrillón</a></td><td>Lunes 29 de marzo</td></tr>
+</tbody></table></div>
+<p>En <a href="/calendario-laboral-2027/asturias/gijon/">Gijón</a>, <a href="/calendario-laboral-2027/asturias/langreo/">Langreo</a> y <a href="/calendario-laboral-2027/asturias/mieres/">Mieres</a> las fiestas locales no quitan ningún día de clase de enero a junio.</p>
+<script type="application/json" id="cole-d">{"id":"asturias","n":"Asturias","y":2027,"fin":"2027-06-23","ult":true,"c":"Asturias","pre":"asturias","libres":[["2026-10-12","2026-10-12"],["2026-10-30","2026-10-30"],["2026-11-03","2026-11-04"],["2026-12-08","2026-12-08"],["2026-12-23","2027-01-10"],["2027-02-08","2027-02-09"],["2027-03-22","2027-03-28"],["2027-04-30","2027-05-03"],["2027-01-01","2027-01-01"],["2027-01-06","2027-01-06"],["2027-03-25","2027-03-25"],["2027-03-26","2027-03-26"],["2027-05-01","2027-05-01"],["2027-08-16","2027-08-16"],["2027-09-08","2027-09-08"],["2027-10-12","2027-10-12"],["2027-11-01","2027-11-01"],["2027-12-06","2027-12-06"],["2027-12-08","2027-12-08"],["2027-12-25","2027-12-25"],["2026-12-25","2026-12-25"]],"dias":[["2026-12-23","2027-01-10","Vacaciones de Navidad"],["2027-02-08","2027-02-09","Antroxu"],["2027-03-22","2027-03-28","Vacaciones de Semana Santa"],["2027-04-30","2027-05-03","Días no lectivos"]]}</script>
 </section>
 <section><h2>Días seguidos sin colegio</h2>
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Fechas</th><th scope="col">Días sin clase</th><th scope="col">Por qué</th></tr></thead><tbody>
@@ -86,7 +99,7 @@
 <p class="pie-n"><a href="/fuentes/">Fuentes y método</a> <a href="/aviso-legal/">Aviso legal y privacidad</a> <a href="/aviso-legal/#contacto">Contacto: avisa de un error</a> <a href="/datos/festivos-2027.json">Datos en JSON</a></p>
 </div>
 </footer>
-<script src="/app.js?v=288fd0fb" defer></script>
+<script src="/cole.js?v=447dc76b" defer></script><script src="/app.js?v=288fd0fb" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9e9bc7a6849941d1a2170de9de0815ab"}'></script>
 </body>
 </html>

@@ -351,7 +351,7 @@ const navItem = ruta => ([p, t, c, pre]) => {
 };
 const paginas = [], escribirDespues = [];
 const versionDe = f => require('crypto').createHash('md5').update(fs.readFileSync(path.join(__dirname, 'static', f))).digest('hex').slice(0, 8);
-const V_CSS = versionDe('estilos.css'), V_JS = process.env.V_JS || versionDe('app.js'), V_EMPRESA = versionDe('empresa.js'), V_PAIS = versionDe('pais.js'), V_BLANCA = versionDe('blanca.js'), V_DIA = versionDe('dia.js');
+const V_CSS = process.env.V_CSS || versionDe('estilos.css'), V_JS = process.env.V_JS || versionDe('app.js'), V_EMPRESA = versionDe('empresa.js'), V_PAIS = versionDe('pais.js'), V_BLANCA = versionDe('blanca.js'), V_DIA = versionDe('dia.js'), V_COLE = versionDe('cole.js');
 
 // enlace al calendario escolar desde una página del calendario laboral: [ruta, «de …»] o null
 function enlaceEscolar(l) {
@@ -1410,6 +1410,24 @@ ${FX_NAC}`;
       ? `Cada colegio ${N.de} fija su propio calendario, pero todos deben respetar unos mínimos: las clases acaban como tarde el ${fTxt(fin, true)}, y como mínimo no hay clase ${tramo(nav[0], nav[1])} en Navidad y ${tramo(ss[0], ss[1])} en Semana Santa.`
       // pasada la vuelta de Navidad, la primera frase pasa a ser la de Semana Santa; pasada esta, solo queda el fin de curso
       : `${hoyUTC <= fUTC(vNav) ? `Se vuelve de Navidad el ${fTxt(vNav)}. ` : hoyUTC <= fUTC(ss[1]) ? `Semana Santa: sin clase ${tramo(ss[0], ss[1])}. ` : ''}${E.finHasta ? `Cada colegio elige su último día, ${finFrase(E, fin)}` : `Las clases acaban ${finFrase(E, fin)}`}.`;
+    // qué días sin clase añade cada municipio con sus fiestas locales (static/cole.js) y los de las ciudades grandes, a la vista
+    const pueblos = M ? [] : l.hijos.filter(h => h.kind === 'muni' && (!P || h.grupo === P));
+    if (P && !pueblos.length) throw new Error('Calendario escolar: sin municipios en ' + P);
+    const localesCole = h => [...h.fm.keys()].filter(md => !l.fm.has(md) && `${YEAR}-${md}` <= fin && lectivo(`${YEAR}-${md}`));
+    const ciudades = GRANDES.filter(g => pueblos.includes(g)).slice(0, 8);
+    const conDia = ciudades.filter(c => localesCole(c).length), sinDia = ciudades.filter(c => !localesCole(c).length);
+    const coleD = { id: id, n: N.nombre, y: YEAR, fin, ult: !E.finHasta, c: l.nombre, pre: l.slug, libres: [...E.sinClase.map(x => [x[0], x[1]]), ...[...festivos].map(f => [f, f])], dias: filas.map(([a, b, q]) => [a, b, q.replace(/ \(.*$/, '')]), ...(P ? { solo: pueblos.map(h => h.id) } : {}) };
+    const tuPueblo = M ? '' : `<section data-empresa data-cole data-src="${RUTA_DATOS}">${pueblos.length ? `<h2>¿Y en tu municipio?</h2>
+<p>Escríbelo y verás qué días sin clase añaden sus fiestas locales.</p>
+${busca('cole', 'Tu municipio')}<div id="cole-res" aria-live="polite" style="margin-top:1rem"></div>` : ''}
+<p class="acciones" style="margin-bottom:1.5rem"><button type="button" class="boton" id="cole-ics">Añadir los días sin cole a mi calendario</button></p>
+${conDia.length ? `<div class="scroll"><table class="datos"><thead><tr><th scope="col">Ciudad</th><th scope="col">Sin clase por fiesta ${ciudades.some(c => c.base) ? 'local o de la isla' : 'local'}, de enero a junio</th></tr></thead><tbody>
+${conDia.map(c => `<tr><td><a href="${c.path}">${esc(c.nombre)}</a></td><td>${cap(lista(localesCole(c).map(md => largo(IDX.get(md)))))}</td></tr>`).join('\n')}
+</tbody></table></div>` : ''}
+${sinDia.length ? `<p>En ${lista(sinDia.map(c => `<a href="${c.path}">${esc(c.nombre)}</a>`))} las fiestas locales no quitan ningún día de clase de enero a junio.</p>` : ''}
+<script type="application/json" id="cole-d">${JSON.stringify(coleD).replace(/</g, '\\u003c')}</script>
+</section>
+`;
     const cuerpo = `<section class="portada"><div class="ancho">
 <h1>Calendario escolar 2026-2027 ${esc(N.de)}</h1>
 <p class="entrada">${esc(entrada)}</p>
@@ -1421,9 +1439,9 @@ ${hayPdf ? `<p class="acciones"><a class="boton boton-pdf" href="${pdfEsc}" down
 <section><h2>Días sin clase que quedan</h2>
 ${listaUl(filas)}
 ${zonas.length ? `<h3>Según la provincia</h3>${zonas.map(([n, fs]) => `<h4>${esc(n)}</h4>${listaUl(fs)}`).join('\n')}` : ''}
-<p>${esc(E.notas)} Mira las fiestas locales de tu municipio en el <a href="${l.path}">calendario laboral ${YEAR} ${esc(l.de)}</a>.</p>
+<p>${esc(E.notas)} ${pueblos.length ? 'Las fiestas locales de todos los municipios están en el' : 'Mira las fiestas locales de tu municipio en el'} <a href="${l.path}">calendario laboral ${YEAR} ${esc(l.de)}</a>.</p>
 </section>
-${!M && puentes.length ? `<section><h2>Días seguidos sin colegio</h2>
+${tuPueblo}${!M && puentes.length ? `<section><h2>Días seguidos sin colegio</h2>
 <div class="scroll"><table class="datos"><thead><tr><th scope="col">Fechas</th><th scope="col">Días sin clase</th><th scope="col">Por qué</th></tr></thead><tbody>
 ${puentes.map(([a, b, n, ms]) => `<tr><td>${esc(cap(tramoCorto(a, b)))}</td><td class="nb">${n} días</td><td>${esc(lista(ms))}</td></tr>`).join('\n')}
 </tbody></table></div>
@@ -1444,7 +1462,7 @@ ${E.etapas.map(([n, a, b], i) => `<tr><td>${esc(n)}</td>${conInicio ? `<td class
     const desc = M
       ? `Calendario escolar 2026-2027 ${N.de}: mínimos de Navidad y Semana Santa y último día de clase. Cada colegio fija sus fechas.`
       : `Calendario escolar ${N.de}: Navidad ${tramoCorto(nav[0], nav[1])}, Semana Santa ${tramoCorto(ss[0], ss[1])} y fin de curso ${E.finHasta ? finCorto(E, fin).toLowerCase() : `el ${fCorta(fin)}`}. `.trim();
-    pagina({ ruta, titulo: (t => t.length <= 65 ? t : `Calendario escolar 2026-2027 ${N.de}`)(`Calendario escolar 2026-2027 ${N.de}: vacaciones y festivos`), desc, cuerpo, migas: P ? [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, `${RUTA_ESC}${l.slug}/`], [P, ruta]] : [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, ruta]] });
+    pagina({ ruta, titulo: (t => t.length <= 65 ? t : `Calendario escolar 2026-2027 ${N.de}`)(`Calendario escolar 2026-2027 ${N.de}: vacaciones y festivos`), desc, cuerpo, scripts: M ? [] : [`/cole.js?v=${V_COLE}`], migas: P ? [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, `${RUTA_ESC}${l.slug}/`], [P, ruta]] : [['Calendario escolar 2026-2027', RUTA_ESC], [l.nombre, ruta]] });
     datos.push({ l, N, P, E, ruta, M, nav, ss, vNav, uNav, vSs, uSs: ultimo(ss[0]), fin, sinNav: nDias(mas(uNav, 1), mas(vNav, -1)), pdf: hayPdf ? pdfEsc : null, quedanJson, lectivosQuedan });
   }
 
