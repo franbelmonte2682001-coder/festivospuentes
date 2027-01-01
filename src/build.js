@@ -351,7 +351,7 @@ const navItem = ruta => ([p, t, c, pre]) => {
 };
 const paginas = [], escribirDespues = [];
 const versionDe = f => require('crypto').createHash('md5').update(fs.readFileSync(path.join(__dirname, 'static', f))).digest('hex').slice(0, 8);
-const V_CSS = versionDe('estilos.css'), V_JS = versionDe('app.js'), V_EMPRESA = versionDe('empresa.js'), V_PAIS = versionDe('pais.js'), V_BLANCA = versionDe('blanca.js');
+const V_CSS = versionDe('estilos.css'), V_JS = process.env.V_JS || versionDe('app.js'), V_EMPRESA = versionDe('empresa.js'), V_PAIS = versionDe('pais.js'), V_BLANCA = versionDe('blanca.js'), V_DIA = versionDe('dia.js');
 
 // enlace al calendario escolar desde una página del calendario laboral: [ruta, «de …»] o null
 function enlaceEscolar(l) {
@@ -464,6 +464,11 @@ const descLugar = (l, an) => {
   return ops.find(d => d.length <= 158) || ops[2];
 };
 const busca = (id, ph) => `<div class="busca" data-busca><label class="salto-l" for="${id}-q">Municipio, isla o comunidad</label><input id="${id}-q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="${id}-lista" aria-autocomplete="list" placeholder="${esc(ph)}"><ul id="${id}-lista" class="busca-l" role="listbox" hidden></ul></div>`;
+// ¿es festivo ese día en tu municipio? (static/dia.js); data-empresa es la puerta por la que app.js le pasa sus herramientas
+const miDia = mds => `<section class="hoy" data-empresa data-dias="${mds.join(',')}" data-src="${RUTA_DATOS}"><h2>¿Es festivo en tu municipio?</h2>
+<div class="hoy-lugar">${busca('dia', 'Escribe tu municipio')}<div id="dia-res" aria-live="polite" style="margin-top:1rem"></div></div>
+</section>
+`;
 const comprobadoTxt = f => { const [a, m, d] = f.split('-'); return `${+d} de ${MESES[+m - 1]} de ${a}`; };
 
 // ---------- portada ----------
@@ -1208,7 +1213,7 @@ ${FX_NAC}`;
 <section><h2>Fechas de febrero</h2>
 <ul class="fechas-ss">${fechas.map(([i, n]) => `<li${i === mar ? ' class="fs-rojo"' : ''}><span class="fs-d">${DAYS[i].d}</span><span class="fs-n">${n}</span></li>`).join('')}</ul>
 </section>
-<section><h2>Dónde es festivo</h2>
+${miDia([jue, lun, mar, mie].map(i => DAYS[i].md))}<section><h2>Dónde es festivo</h2>
 ${[...porCom].sort((a, b) => b[1].length - a[1].length).map(([c, xs]) => `${pliega(`${esc(c.nombre)} <span>${xs.length}</span>`, `<ul class="carn">${xs.sort((a, b) => a.l.nombre.localeCompare(b.l.nombre, 'es')).map(x => `<li><a href="${x.l.path}">${esc(x.l.nombre)}</a> <span>${x.ds.map(md => { const i = IDX.get(md); return `${DIAS[DAYS[i].w]} ${DAYS[i].d} ${MESES[DAYS[i].m].slice(0, 3)}`; }).join(' y ')}</span></li>`).join('')}</ul>`)}`).join('\n')}
 ${sinNombre9.length ? pliega(`Fiesta local ese martes, sin decir cuál <span>${sinNombre9.length}</span>`, `<p>${sinNombre9.map(l => `<a href="${l.path}">${esc(l.nombre)}</a>`).join(', ')}.</p>`) : ''}
 </section>
@@ -1220,7 +1225,7 @@ ${sinNombre9.length ? pliega(`Fiesta local ese martes, sin decir cuál <span>${s
 </section>
 <p class="nota">Fuente: los boletines oficiales de cada comunidad con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>). Faltan los pueblos cuyas fechas oficiales aún no hemos podido confirmar.</p>
 </div>`;
-  pagina({ ruta: RUTA_CARNAVAL, titulo: `Carnaval ${YEAR}: fechas y dónde es festivo`, desc: `En ${YEAR} el martes de Carnaval es el ${corto(mar)}. Las fechas del Carnaval de ${YEAR} y los ${con.length} municipios donde es fiesta local, con su puente.`, cuerpo, migas: [[`Carnaval ${YEAR}`, RUTA_CARNAVAL]] });
+  pagina({ ruta: RUTA_CARNAVAL, titulo: `Carnaval ${YEAR}: fechas y dónde es festivo`, desc: `En ${YEAR} el martes de Carnaval es el ${corto(mar)}. Las fechas del Carnaval de ${YEAR} y los ${con.length} municipios donde es fiesta local, con su puente.`, cuerpo, scripts: [`/dia.js?v=${V_DIA}`], migas: [[`Carnaval ${YEAR}`, RUTA_CARNAVAL]] });
 })();
 
 // ---------- un festivo suelto: dónde es fiesta (comunidades y municipios), con su puente ----------
@@ -1260,7 +1265,7 @@ for (const D of DIAS_SUELTOS) {
 <p class="entrada">${esc(frase)} ${esc(D.intro)}</p>
 </div></section>
 <div class="ancho">
-<section><h2>Comunidades</h2>
+${miDia([D.md])}<section><h2>Comunidades</h2>
 <p>${esRegional}</p>
 ${zonas.length ? `<p>También en ${lista(zonas.map(z => `<a href="${z.path}">${esc(z.nombre)}</a>`))}.</p>` : ''}
 <p>${D.puente || puente}</p>
@@ -1270,7 +1275,7 @@ ${[...porCom].sort((a, b) => b[1].length - a[1].length).map(([c, xs]) => pliega(
 </section>` : ''}
 <p class="nota">Fuente: <a href="${FUENTE_BOE.url}" rel="noopener">${esc(FUENTE_BOE.texto)}</a> y los boletines oficiales con las fiestas locales de ${YEAR} (en <a href="/fuentes/">fuentes y método</a>).</p>
 </div>`;
-  pagina({ ruta: D.ruta, titulo: `¿Es festivo ${D.nombre} en ${YEAR}? Dónde es fiesta`, desc: `${cap(D.nombre)} de ${YEAR} cae en ${DIAS[d.w]}. ${reg.length ? `Es festivo en ${lista(reg.map(conArt))}` : 'No es festivo en ninguna comunidad entera'}${munis.length ? `${reg.length ? ' y f' : ', pero sí f'}iesta local en ${plural(munis.length, 'municipio', 'municipios')}` : ''}. Mira dónde.`.replace(/la (Comunidad|Región) de /g, ''), cuerpo, migas: [[`${cap(D.corto)} ${YEAR}`, D.ruta]] });
+  pagina({ ruta: D.ruta, titulo: `¿Es festivo ${D.nombre} en ${YEAR}? Dónde es fiesta`, desc: `${cap(D.nombre)} de ${YEAR} cae en ${DIAS[d.w]}. ${reg.length ? `Es festivo en ${lista(reg.map(conArt))}` : 'No es festivo en ninguna comunidad entera'}${munis.length ? `${reg.length ? ' y f' : ', pero sí f'}iesta local en ${plural(munis.length, 'municipio', 'municipios')}` : ''}. Mira dónde.`.replace(/la (Comunidad|Región) de /g, ''), cuerpo, scripts: [`/dia.js?v=${V_DIA}`], migas: [[`${cap(D.corto)} ${YEAR}`, D.ruta]] });
 }
 
 (function diasEntreFechas() {
@@ -2168,7 +2173,9 @@ const DATOS_MINI = (() => {
     if (cortoDe(l.n) !== corto) fila.push(corto);
     g[2].push(fila);
   }
-  return { y: YEAR, b, m, g: nombres };
+  // k = posición en la lista de las ciudades grandes, de mayor a menor: el buscador las pone primero
+  const pos = new Map(DATOS_LUGARES.l.map((l, i) => [l.id, i]));
+  return { y: YEAR, b, m, g: nombres, k: GRANDES.map(l => pos.get(l.id)).filter(i => i !== undefined) };
 })();
 escribir(RUTA_DATOS.slice(1).replace('.json', '.min.json'), JSON.stringify(DATOS_MINI));
 escribir(`datos/festivos-${YEAR}.json`, JSON.stringify({

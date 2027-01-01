@@ -47,7 +47,8 @@
   }
   var cache = {};
   function cargar(src) {
-    if (!cache[src]) cache[src] = fetch(src.replace(/\.json$/, '.min.json')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(descomprimir)
+    if (!cache[src]) cache[src] = fetch(src.replace(/\.json$/, '.min.json')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (M) { var D = descomprimir(M); D.orden = {}; (M.k || []).forEach(function (i, n) { D.orden[D.l[i].id] = n + 1; }); return D; }) // M.k: ciudades grandes, de mayor a menor
       .then(function (D) { D.porId = {}; for (var i = 0; i < D.l.length; i++) D.porId[D.l[i].id] = D.l[i]; return D; });
     return cache[src];
   }
@@ -112,8 +113,11 @@
         var x = idx[i];
         if (x.n.indexOf(q) === 0) a.push(x); else if (x.n.indexOf(' ' + q) >= 0 || x.n.indexOf('-' + q) >= 0) b.push(x); else if (x.t.indexOf(q) >= 0) c.push(x);
       }
-      a.sort(function (x, y) { return x.n.length - y.n.length; });
-      res = a.concat(b, c).slice(0, 8).map(function (x) { return x.l; });
+      // primero el nombre exacto; luego las ciudades grandes, de mayor a menor: «santiago» es Santiago de Compostela y «madri», Madrid capital
+      var peso = function (x) { return x.n === q ? 0 : D.orden[x.l.id] || (x.l.c ? 9999 : 500); };
+      var cerca = a.concat(b); cerca.forEach(function (x, k) { x.k = k < a.length ? 0 : 1; });
+      cerca.sort(function (x, y) { return peso(x) - peso(y) || x.k - y.k || x.n.length - y.n.length; });
+      res = cerca.concat(c).slice(0, 8).map(function (x) { return x.l; });
       if (!res.length) { var v = el('li', 'No lo encontramos. Prueba con tu comunidad.', 'busca-no'); v.setAttribute('role', 'option'); v.setAttribute('aria-disabled', 'true'); ul.appendChild(v); }
       res.forEach(function (l, k) {
         var li = el('li'); li.id = ul.id + '-' + k; li.setAttribute('role', 'option');
