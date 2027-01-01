@@ -1,6 +1,6 @@
 # parent: PVA
-# comprobado: 2026-12-22
-# fuente: Resolución de 21 de septiembre de 2026 del delegado territorial de Trabajo y Seguridad Social de Gipuzkoa, por la que se aprueba el calendario de las fiestas locales de Gipuzkoa para el año 2027 (BOG núm. 187, de 1 de octubre de 2026)
+# comprobado: 2027-01-01
+# fuente: Resolución de 21 de septiembre de 2026 del delegado territorial de Trabajo y Seguridad Social de Gipuzkoa, por la que se aprueba el calendario de las fiestas locales de Gipuzkoa para el año 2027 (BOG núm. 187, de 1 de octubre de 2026), con la rectificación del BOG núm. 200, de 20 de octubre de 2026 (Anoeta)
 # url: https://www.euskadi.eus/contenidos/informacion/5907/es_2296/BOG-187.pdf
 # grupo: Gipuzkoa
 Abaltzisketa|06-24 San Juan|07-31 San Ignacio de Loyola
@@ -14,7 +14,7 @@ Altzaga|07-31 San Ignacio de Loyola|09-29 San Miguel
 Altzo|02-08 Lunes de Carnaval|07-31 San Ignacio de Loyola
 Amezketa|07-31 San Ignacio de Loyola|08-24 San Bartolomé
 Andoain|06-24 San Juan|07-31 San Ignacio de Loyola
-Anoeta|02-08 Lunes de Carnaval|07-31 San Ignacio de Loyola
+Anoeta|05-27 Corpus Christi|07-31 San Ignacio de Loyola
 Antzuola|07-16|07-31 San Ignacio de Loyola
 Arama|07-31 San Ignacio de Loyola|11-11 San Martín
 Aretxabaleta|07-31 San Ignacio de Loyola|08-16

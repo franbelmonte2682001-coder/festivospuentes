@@ -535,3 +535,4 @@ a.alto{display:inline-block;padding:.2rem 0}
 [data-inh] select{margin-left:.4rem}
 [data-inh] .leyenda{margin-bottom:1.6rem}
 [data-inh]{scroll-margin-top:1rem}
+.portada{overflow-x:clip}

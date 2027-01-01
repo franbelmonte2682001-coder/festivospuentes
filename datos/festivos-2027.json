@@ -687152,12 +687152,6 @@
      "ambito": "nacional"
     },
     {
-     "fecha": "2027-02-08",
-     "dia": "lunes",
-     "nombre": "Lunes de Carnaval",
-     "ambito": "local"
-    },
-    {
      "fecha": "2027-03-25",
      "dia": "jueves",
      "nombre": "Jueves Santo",
@@ -687180,6 +687174,12 @@
      "dia": "sábado",
      "nombre": "Fiesta del Trabajo",
      "ambito": "nacional"
+    },
+    {
+     "fecha": "2027-05-27",
+     "dia": "jueves",
+     "nombre": "Corpus Christi",
+     "ambito": "local"
     },
     {
      "fecha": "2027-07-31",
