@@ -154,9 +154,12 @@ ul+.nota{margin:.4rem 0 0}
 @media(max-width:26rem){.mes td{height:1.7rem;font-size:.95rem}.planes .n{font-size:2.5rem}.cab nav ul{gap:.1rem .85rem}.cab nav a{font-size:.88rem}.marca{font-size:1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{
-  .cab,.pie,.acciones,.prox,.salto,.migas,section,.nota,.pasos{display:none!important}
+  .cab,.pie,.acciones,.prox,.salto,.migas{display:none!important}
+  /* con calendario (.hoja) se imprime solo la hoja; en las demás páginas, su contenido: si no, salía un folio en blanco */
+  :where(body:has(.hoja)) :is(section,.nota,.pasos){display:none!important}
+  :where(body:not(:has(.hoja))) :is(.busca,.hoy-lugar,.pl-form,[data-dias],[data-cole]>p:first-of-type){display:none!important}
   section.portada{display:block!important;background:none;color:#000;padding:0 0 4pt}
-  .portada .entrada{display:none}
+  :where(body:has(.hoja)) .portada .entrada{display:none}
   h1{font-size:19pt;max-width:none;margin:0 0 4pt;color:#000}
   .hoja{margin:0;border:0;box-shadow:none;padding:0}
     html{--rojo:#cf1f27}
@@ -171,6 +174,7 @@ ul+.nota{margin:.4rem 0 0}
   .datos{font-size:8.5pt}.datos th,.datos td{padding:1.5pt 8pt 1.5pt 0}
   .amb{border:0;padding:0;background:none}
   .leyenda{font-size:7.5pt;margin-top:5pt}
+  h2,h3{break-after:avoid}tr,.faltas li{break-inside:avoid}
   @page{margin:11mm}
 }
 

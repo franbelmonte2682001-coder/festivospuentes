@@ -48,7 +48,7 @@
   var cache = {};
   function cargar(src) {
     if (!cache[src]) cache[src] = fetch(src.replace(/\.json$/, '.min.json')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (M) { var D = descomprimir(M); D.orden = {}; (M.k || []).forEach(function (i, n) { D.orden[D.l[i].id] = n + 1; }); return D; }) // M.k: ciudades grandes, de mayor a menor
+      .then(function (M) { var D = descomprimir(M); D.orden = {}; (M.k || []).forEach(function (i, n) { D.orden[D.l[i].id] = n + 1; }); (M.o || []).forEach(function (x) { D.l[x[0]].a = x[1]; }); return D; }) // M.k: ciudades grandes, de mayor a menor
       .then(function (D) { D.porId = {}; for (var i = 0; i < D.l.length; i++) D.porId[D.l[i].id] = D.l[i]; return D; });
     return cache[src];
   }
@@ -97,7 +97,7 @@
   // ---------- buscador de municipios con lista de sugerencias ----------
   function buscador(box, D, alElegir) {
     var inp = box.querySelector('input'), ul = box.querySelector('ul'), act = -1, res = [];
-    var idx = D.l.map(function (l) { return { l: l, n: norm(l.n), t: norm(l.n + ' ' + (l.c || '')) }; });
+    var idx = D.l.map(function (l) { return { l: l, n: norm(l.n), a: l.a ? norm(l.a).split(', ') : [], t: norm(l.n + ' ' + (l.c || '')) }; }); // a: otros nombres (La Coruña, Lérida)
     function cierra() { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); act = -1; }
     function marca(k) {
       act = k;
@@ -111,10 +111,10 @@
       var a = [], b = [], c = [];
       for (var i = 0; i < idx.length; i++) {
         var x = idx[i];
-        if (x.n.indexOf(q) === 0) a.push(x); else if (x.n.indexOf(' ' + q) >= 0 || x.n.indexOf('-' + q) >= 0) b.push(x); else if (x.t.indexOf(q) >= 0) c.push(x);
+        if (x.n.indexOf(q) === 0 || x.a.some(function (o) { return o.indexOf(q) === 0; })) a.push(x); else if (x.n.indexOf(' ' + q) >= 0 || x.n.indexOf('-' + q) >= 0) b.push(x); else if (x.t.indexOf(q) >= 0) c.push(x);
       }
       // primero el nombre exacto; luego las ciudades grandes, de mayor a menor: «santiago» es Santiago de Compostela y «madri», Madrid capital
-      var peso = function (x) { return x.n === q ? 0 : D.orden[x.l.id] || (x.l.c ? 9999 : 500); };
+      var peso = function (x) { return x.n === q || x.a.indexOf(q) >= 0 ? 0 : D.orden[x.l.id] || (x.l.c ? 9999 : 500); };
       var cerca = a.concat(b); cerca.forEach(function (x, k) { x.k = k < a.length ? 0 : 1; });
       cerca.sort(function (x, y) { return peso(x) - peso(y) || x.k - y.k || x.n.length - y.n.length; });
       res = cerca.concat(c).slice(0, 8).map(function (x) { return x.l; });

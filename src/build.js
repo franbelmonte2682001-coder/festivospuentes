@@ -2193,7 +2193,7 @@ const DATOS_MINI = (() => {
   }
   // k = posición en la lista de las ciudades grandes, de mayor a menor: el buscador las pone primero
   const pos = new Map(DATOS_LUGARES.l.map((l, i) => [l.id, i]));
-  return { y: YEAR, b, m, g: nombres, k: GRANDES.map(l => pos.get(l.id)).filter(i => i !== undefined) };
+  return { y: YEAR, b, m, g: nombres, k: GRANDES.map(l => pos.get(l.id)).filter(i => i !== undefined), o: Object.entries(require('./data/otros-nombres.js')).map(([n, a]) => { const x = DATOS_LUGARES.l.filter(l => l.p && l.n === n); if (x.length !== 1) throw new Error('otros-nombres.js: ' + n); return [pos.get(x[0].id), a]; }) };
 })();
 escribir(RUTA_DATOS.slice(1).replace('.json', '.min.json'), JSON.stringify(DATOS_MINI));
 escribir(`datos/festivos-${YEAR}.json`, JSON.stringify({
